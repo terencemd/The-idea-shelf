@@ -1,0 +1,33 @@
+import crypto from 'crypto';
+
+// Authoritative server-side credit package prices (integer minor units = centavos)
+export const CREDIT_PACKAGES_SERVER = [
+  { id: 'starter', name: 'Starter', credits: 10, pricePhpCentavos: 2900, pricePhp: 29, recommended: false },
+  { id: 'basic', name: 'Basic', credits: 25, pricePhpCentavos: 4900, pricePhp: 49, recommended: false },
+  { id: 'plus', name: 'Plus', credits: 60, pricePhpCentavos: 9900, pricePhp: 99, recommended: true },
+  { id: 'pro', name: 'Pro', credits: 150, pricePhpCentavos: 19900, pricePhp: 199, recommended: false },
+  { id: 'business', name: 'Business', credits: 450, pricePhpCentavos: 49900, pricePhp: 499, recommended: false },
+] as const;
+
+export const PRODUCT_LICENSES_SERVER = [
+  { id: 'shiftcraft', name: 'ShiftCraft Full License', credits: 0, pricePhpCentavos: 129000, pricePhp: 1290 },
+  { id: 'rentfolio', name: 'Rentfolio Full License', credits: 0, pricePhpCentavos: 149000, pricePhp: 1490 },
+] as const;
+
+export function getAvailablePaymentMethods() {
+  return {
+    qrph: {
+      available: true,
+      mode: 'manual_qr' as const,
+      label: 'QR Ph (Owner QR Code)',
+      currency: 'PHP' as const,
+      verification: 'manual_owner_review' as const,
+    },
+  };
+}
+
+export function generateOrderReference(): string {
+  const year = new Date().getFullYear();
+  const suffix = crypto.randomBytes(4).toString('hex').toUpperCase();
+  return `TIS-${year}-${suffix}`;
+}

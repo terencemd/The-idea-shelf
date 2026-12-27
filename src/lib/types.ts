@@ -1,0 +1,162 @@
+export type ToolCategoryId =
+  | 'writing'
+  | 'academic'
+  | 'pdf'
+  | 'image'
+  | 'finance'
+  | 'household'
+  | 'business'
+  | 'design';
+
+export type ProcessingMethod = 'browser' | 'ai' | 'external' | 'formula';
+
+export type ToolStatus = 'working' | 'requires_gemini' | 'requires_provider' | 'review_rate';
+
+export interface ToolCategoryMeta {
+  id: ToolCategoryId;
+  name: string;
+  shortName: string;
+  description: string;
+  accentClass: string;
+  division: 'ToolShelf' | 'StudyShelf' | 'BusinessShelf';
+}
+
+export interface ToolDefinition {
+  id: string;
+  number: number;
+  name: string;
+  slug: string;
+  category: ToolCategoryId;
+  description: string;
+  keywords: string[];
+  tagalogKeywords?: string[];
+  processingMethod: ProcessingMethod;
+  creditCost: number;
+  freeTrialEligible: boolean;
+  permanentlyFree: boolean;
+  outputFormat: string;
+  status: ToolStatus;
+  statusNote?: string;
+  relatedToolIds?: string[];
+  relatedProductIds?: string[];
+  instructions?: string[];
+  faq?: Array<{ q: string; a: string }>;
+  estimatedCostPhp: number;
+  featured?: boolean;
+}
+
+export interface DigitalProduct {
+  id: string;
+  slug: string;
+  name: string;
+  tagline: string;
+  category: 'Software' | 'Ebook' | 'Workbook' | 'Template' | 'Question Bank' | 'Craft Kit';
+  division: 'Digital Store' | 'StudyShelf' | 'BusinessShelf';
+  description: string;
+  pricePhp: number;
+  discountPricePhp?: number;
+  status: 'draft' | 'published';
+  salesMode: 'native' | 'payhip' | 'both';
+  payhipUrl?: string;
+  hasAttachedFile: boolean;
+  formats: string[];
+  compatibility: string;
+  image?: string;
+  featured?: boolean;
+  relatedToolIds: string[];
+}
+
+export interface CreditPackage {
+  id: string;
+  name: string;
+  pricePhp: number;
+  credits: number;
+  recommended?: boolean;
+  note: string;
+}
+
+export interface UserProfile {
+  uid: string;
+  displayName?: string;
+  email: string;
+  role: 'customer' | 'admin';
+  creditBalance: number;
+  freeUsesRemaining: number;
+  favorites: string[];
+  recentTools: string[];
+  wishlist: string[];
+  language: 'en' | 'fil';
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface QrPhConfig {
+  enabled: boolean;
+  accountName: string;
+  instructions: string;
+  qrImageDataUrl: string;
+  updatedAt: string;
+  updatedBy?: string;
+}
+
+export interface PaymentOrder {
+  id: string;
+  orderRef: string;
+  userId: string;
+  userEmail: string;
+  packageId: string;
+  packageName: string;
+  amountPhp: number;
+  credits: number;
+  paymentMethod: 'qrph';
+  referenceNumber: string;
+  senderName?: string;
+  notes?: string;
+  status: 'pending_verification' | 'verified' | 'rejected';
+  createdAt: string;
+  verifiedAt?: string;
+  verifiedBy?: string;
+  adminNote?: string;
+}
+
+export interface ProductEntitlement {
+  userId: string;
+  userEmail: string;
+  productId: 'shiftcraft' | 'rentfolio';
+  orderId: string;
+  orderRef: string;
+  licenseId: string;
+  amountPhp: number;
+  status: 'active' | 'revoked';
+  issuedAt: string;
+  issuedBy: string;
+}
+
+export interface ProductReview {
+  id: string;
+  productId: 'shiftcraft' | 'rentfolio';
+  userId: string;
+  authorName: string;
+  authorRole?: string;
+  rating: number;
+  title?: string;
+  comment: string;
+  verifiedBuyer: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type AppView =
+  | 'home'
+  | 'tools'
+  | 'tool-detail'
+  | 'store'
+  | 'product-detail'
+  | 'studyshelf'
+  | 'businessshelf'
+  | 'pricing'
+  | 'myshelf'
+  | 'admin'
+  | 'policy'
+  | 'shiftcraft'
+  | 'rentfolio';

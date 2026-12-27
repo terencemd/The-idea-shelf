@@ -1,0 +1,285 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitive helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'TerenceBurgo@gmail.com' ||
+        request.auth.token.email == 'terenceburgo@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidUserProfileCreate(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'creditBalance', 'freeUsesRemaining', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'role', 'creditBalance', 'freeUsesRemaining', 'favorites', 'recentTools', 'wishlist', 'language', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && data.uid == request.auth.uid
+        && data.email is string && data.email.size() <= 200
+        && data.role == 'customer'
+        && data.creditBalance is number && data.creditBalance == 0
+        && data.freeUsesRemaining is number && data.freeUsesRemaining >= 0 && data.freeUsesRemaining <= 3
+        && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 120))
+        && (!('favorites' in data) || (data.favorites is list && data.favorites.size() <= 50))
+        && (!('recentTools' in data) || (data.recentTools is list && data.recentTools.size() <= 20))
+        && (!('wishlist' in data) || (data.wishlist is list && data.wishlist.size() <= 50))
+        && (!('language' in data) || (data.language in ['en', 'fil']));
+    }
+
+    function isValidUserProfileUpdate(data) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'creditBalance', 'freeUsesRemaining', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'role', 'creditBalance', 'freeUsesRemaining', 'favorites', 'recentTools', 'wishlist', 'language', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == existing().uid
+        && data.email is string && data.email.size() <= 200
+        && data.role is string && data.role == existing().role
+        && data.creditBalance is number && data.creditBalance >= 0
+        && data.freeUsesRemaining is number && data.freeUsesRemaining >= 0 && data.freeUsesRemaining <= 3
+        && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 120))
+        && (!('favorites' in data) || (data.favorites is list && data.favorites.size() <= 50))
+        && (!('recentTools' in data) || (data.recentTools is list && data.recentTools.size() <= 20))
+        && (!('wishlist' in data) || (data.wishlist is list && data.wishlist.size() <= 50))
+        && (!('language' in data) || (data.language in ['en', 'fil']));
+    }
+
+    function isValidSupportTicket(data) {
+      return data.keys().hasAll(['userId', 'subject', 'message', 'status', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'userEmail', 'subject', 'message', 'status', 'createdAt'])
+        && data.userId is string && data.userId == request.auth.uid
+        && (!('userEmail' in data) || (data.userEmail is string && data.userEmail.size() <= 200))
+        && data.subject is string && data.subject.size() >= 3 && data.subject.size() <= 200
+        && data.message is string && data.message.size() >= 5 && data.message.size() <= 4000
+        && data.status in ['open', 'in_progress', 'resolved'];
+    }
+
+    function isValidNewsletter(data) {
+      return data.keys().hasAll(['email', 'consent', 'createdAt'])
+        && data.keys().hasOnly(['email', 'consent', 'createdAt'])
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 200
+        && data.consent is bool && data.consent == true;
+    }
+
+    function isValidUsageEvent(data) {
+      return data.keys().hasAll(['toolId', 'toolName', 'processingMode', 'creditsUsed', 'createdAt'])
+        && data.keys().hasOnly(['toolId', 'toolName', 'userId', 'processingMode', 'creditsUsed', 'createdAt'])
+        && data.toolId is string && data.toolId.size() <= 100
+        && data.toolName is string && data.toolName.size() <= 160
+        && data.processingMode in ['browser', 'ai', 'external']
+        && data.creditsUsed is number && data.creditsUsed >= 0 && data.creditsUsed <= 100;
+    }
+
+    function isValidQrPhConfig(data) {
+      return data.keys().hasAll(['enabled', 'accountName', 'instructions', 'qrImageDataUrl', 'updatedAt'])
+        && data.keys().hasOnly(['enabled', 'accountName', 'instructions', 'qrImageDataUrl', 'updatedAt', 'updatedBy'])
+        && data.enabled is bool
+        && data.accountName is string && data.accountName.size() <= 120
+        && data.instructions is string && data.instructions.size() <= 1000
+        && data.qrImageDataUrl is string && data.qrImageDataUrl.size() <= 350000
+        && (data.qrImageDataUrl == '' || data.qrImageDataUrl.matches('^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$'))
+        && data.updatedAt is string && data.updatedAt.size() <= 64
+        && (!('updatedBy' in data) || (data.updatedBy is string && data.updatedBy.size() <= 200));
+    }
+
+    function isValidPackageTuple(packageId, amountPhp, credits) {
+      return (packageId == 'starter' && amountPhp == 29 && credits == 10)
+        || (packageId == 'basic' && amountPhp == 49 && credits == 25)
+        || (packageId == 'plus' && amountPhp == 99 && credits == 60)
+        || (packageId == 'pro' && amountPhp == 199 && credits == 150)
+        || (packageId == 'business' && amountPhp == 499 && credits == 450)
+        || (packageId == 'shiftcraft' && amountPhp == 1290 && credits == 0)
+        || (packageId == 'rentfolio' && amountPhp == 1490 && credits == 0);
+    }
+
+    function isValidPaymentOrderCreate(data) {
+      return data.keys().hasAll(['orderRef', 'userId', 'userEmail', 'packageId', 'packageName', 'amountPhp', 'credits', 'paymentMethod', 'referenceNumber', 'status', 'createdAt'])
+        && data.keys().hasOnly(['orderRef', 'userId', 'userEmail', 'packageId', 'packageName', 'amountPhp', 'credits', 'paymentMethod', 'referenceNumber', 'senderName', 'notes', 'status', 'createdAt'])
+        && data.orderRef is string && data.orderRef.matches('^TIS-[0-9]{4}-[A-Z0-9]{8}$')
+        && data.userId is string && data.userId == request.auth.uid
+        && data.userEmail is string && data.userEmail.size() <= 200
+        && data.packageId in ['starter', 'basic', 'plus', 'pro', 'business', 'shiftcraft', 'rentfolio']
+        && data.packageName is string && data.packageName.size() <= 40
+        && data.amountPhp is number && data.credits is number
+        && isValidPackageTuple(data.packageId, data.amountPhp, data.credits)
+        && data.paymentMethod == 'qrph'
+        && data.referenceNumber is string && data.referenceNumber.size() >= 4 && data.referenceNumber.size() <= 80
+        && (!('senderName' in data) || (data.senderName is string && data.senderName.size() <= 120))
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 500))
+        && data.status == 'pending_verification'
+        && data.createdAt is string && data.createdAt.size() <= 64;
+    }
+
+    function isValidPaymentOrderAdminUpdate(data) {
+      return data.keys().hasOnly(['orderRef', 'userId', 'userEmail', 'packageId', 'packageName', 'amountPhp', 'credits', 'paymentMethod', 'referenceNumber', 'senderName', 'notes', 'status', 'createdAt', 'verifiedAt', 'verifiedBy', 'adminNote'])
+        && data.orderRef == existing().orderRef
+        && data.userId == existing().userId
+        && data.userEmail == existing().userEmail
+        && data.packageId == existing().packageId
+        && data.packageName == existing().packageName
+        && data.amountPhp == existing().amountPhp
+        && data.credits == existing().credits
+        && data.paymentMethod == existing().paymentMethod
+        && data.referenceNumber == existing().referenceNumber
+        && data.createdAt == existing().createdAt
+        && existing().status == 'pending_verification'
+        && data.status in ['verified', 'rejected']
+        && (!('verifiedAt' in data) || (data.verifiedAt is string && data.verifiedAt.size() <= 64))
+        && (!('verifiedBy' in data) || (data.verifiedBy is string && data.verifiedBy.size() <= 200))
+        && (!('adminNote' in data) || (data.adminNote is string && data.adminNote.size() <= 500));
+    }
+
+    // Connection test doc (public read-only for startup offline check)
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Admins directory (managed by owner/admin only)
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && isAdmin();
+      allow list, create, update, delete: if isAdmin();
+    }
+
+    // Private customer profiles (strict PII isolation)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isSignedIn() && request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && isVerified() && isValidUserProfileCreate(incoming(), userId);
+      allow update: if isValidId(userId) && isVerified() && (
+        isAdmin() || (
+          request.auth.uid == userId
+          && isValidUserProfileUpdate(incoming())
+          && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'favorites', 'recentTools', 'wishlist', 'language', 'updatedAt'])
+        )
+      );
+      allow delete: if isValidId(userId) && (request.auth.uid == userId || isAdmin());
+    }
+
+    // Customer support tickets
+    match /supportTickets/{ticketId} {
+      allow get: if isValidId(ticketId) && (isSignedIn() && existing().userId == request.auth.uid || isAdmin());
+      allow list: if isAdmin() || (isSignedIn() && existing().userId == request.auth.uid);
+      allow create: if isValidId(ticketId) && isVerified() && isValidSupportTicket(incoming()) && incoming().status == 'open';
+      allow update: if isValidId(ticketId) && isAdmin() && isValidSupportTicket(incoming());
+      allow delete: if isValidId(ticketId) && isAdmin();
+    }
+
+    // Newsletter opt-ins (create-only public, admin read/manage)
+    match /newsletter/{subscriberId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(subscriberId) && isValidNewsletter(incoming());
+      allow update, delete: if isAdmin();
+    }
+
+    // Real anonymized tool usage events
+    match /usageEvents/{eventId} {
+      allow get, list: if isAdmin();
+      allow create: if isValidId(eventId) && isValidUsageEvent(incoming());
+      allow update, delete: if isAdmin();
+    }
+
+    // Admin settings, autopilot config, and approval inbox
+    match /adminSettings/{settingKey} {
+      allow get, list, create, update, delete: if isAdmin();
+    }
+
+    match /approvalRequests/{requestId} {
+      allow get, list, create, update, delete: if isAdmin();
+    }
+
+    // Public QR Ph checkout config (admin-only write)
+    match /siteConfig/qrph {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && isValidQrPhConfig(incoming());
+      allow delete: if isAdmin();
+    }
+
+    // Manual QR Ph payment verification queue (never auto-confirmed)
+    match /paymentOrders/{orderId} {
+      allow get: if isValidId(orderId) && (isAdmin() || (isSignedIn() && existing().userId == request.auth.uid));
+      allow list: if isAdmin() || (isSignedIn() && existing().userId == request.auth.uid);
+      allow create: if isValidId(orderId) && isVerified() && isValidPaymentOrderCreate(incoming());
+      allow update: if isValidId(orderId) && isAdmin() && isValidPaymentOrderAdminUpdate(incoming());
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+
+    function isValidEntitlement(data, entitlementId) {
+      return data.keys().hasAll(['userId', 'userEmail', 'productId', 'orderId', 'orderRef', 'licenseId', 'amountPhp', 'status', 'issuedAt', 'issuedBy'])
+        && data.keys().hasOnly(['userId', 'userEmail', 'productId', 'orderId', 'orderRef', 'licenseId', 'amountPhp', 'status', 'issuedAt', 'issuedBy'])
+        && data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 && data.userId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.userEmail is string && data.userEmail.size() <= 200
+        && data.productId in ['shiftcraft', 'rentfolio']
+        && entitlementId == data.userId + '_' + data.productId
+        && data.orderId is string && data.orderId.size() >= 1 && data.orderId.size() <= 128
+        && data.orderRef is string && data.orderRef.matches('^TIS-[0-9]{4}-[A-Z0-9]{8}$')
+        && (
+          (data.productId == 'shiftcraft' && data.amountPhp == 1290 && data.licenseId is string && data.licenseId.matches('^SHF-[0-9]{4}-[A-Z0-9]{8}$')) ||
+          (data.productId == 'rentfolio' && data.amountPhp == 1490 && data.licenseId is string && data.licenseId.matches('^RNT-[0-9]{4}-[A-Z0-9]{8}$'))
+        )
+        && data.status in ['active', 'revoked']
+        && data.issuedAt is string && data.issuedAt.size() <= 64
+        && data.issuedBy is string && data.issuedBy.size() <= 200;
+    }
+
+    function hasActiveEntitlement(userId, productId) {
+      return exists(/databases/$(database)/documents/productEntitlements/$(userId + '_' + productId))
+        && get(/databases/$(database)/documents/productEntitlements/$(userId + '_' + productId)).data.status == 'active';
+    }
+
+    function isValidProductReview(data, reviewId) {
+      return data.keys().hasAll(['productId', 'userId', 'authorName', 'rating', 'comment', 'verifiedBuyer', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['productId', 'userId', 'authorName', 'authorRole', 'rating', 'title', 'comment', 'verifiedBuyer', 'createdAt', 'updatedAt'])
+        && data.productId in ['shiftcraft', 'rentfolio']
+        && data.userId is string && data.userId == request.auth.uid
+        && reviewId == data.productId + '_' + request.auth.uid
+        && data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 100
+        && (!('authorRole' in data) || (data.authorRole is string && data.authorRole.size() <= 100))
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && (!('title' in data) || (data.title is string && data.title.size() <= 120))
+        && data.comment is string && data.comment.size() >= 10 && data.comment.size() <= 2000
+        && data.verifiedBuyer is bool
+        && (data.verifiedBuyer == false || hasActiveEntitlement(request.auth.uid, data.productId))
+        && data.createdAt is string && data.createdAt.size() <= 64
+        && data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    // Verified software entitlements (admin-only write; buyer can read only their own)
+    match /productEntitlements/{entitlementId} {
+      allow get: if isValidId(entitlementId) && (isAdmin() || (isSignedIn() && (entitlementId == request.auth.uid + '_shiftcraft' || entitlementId == request.auth.uid + '_rentfolio' || (resource != null && existing().userId == request.auth.uid))));
+      allow list: if isAdmin() || (isSignedIn() && existing().userId == request.auth.uid);
+      allow create, update: if isValidId(entitlementId) && isAdmin() && isValidEntitlement(incoming(), entitlementId);
+      allow delete: if isValidId(entitlementId) && isAdmin();
+    }
+
+    // Customer product reviews (publicly readable; verified signed-in users submit 1 review per product)
+    match /productReviews/{reviewId} {
+      allow get, list: if true;
+      allow create: if isValidId(reviewId) && isVerified() && isValidProductReview(incoming(), reviewId);
+      allow update: if isValidId(reviewId) && isVerified() && isValidProductReview(incoming(), reviewId) && existing().userId == request.auth.uid && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(reviewId) && (isAdmin() || (isSignedIn() && existing().userId == request.auth.uid));
+    }
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer profile, credit balance metadata, and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "creditBalance": { "type": "number" },
+        "freeUsesRemaining": { "type": "number" },
+        "favorites": { "type": "array" },
+        "recentTools": { "type": "array" },
+        "wishlist": { "type": "array" },
+        "language": { "type": "string", "enum": ["en", "fil"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "creditBalance", "freeUsesRemaining", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer support inquiry escalated from Shelf Assistant or My Shelf.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userEmail": { "type": "string", "maxLength": 200 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "message", "status", "createdAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Opted-in newsletter subscription record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 },
+        "consent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "consent", "createdAt"]
+    },
+    "ToolUsageEvent": {
+      "title": "ToolUsageEvent",
+      "description": "Real usage log for completed tool runs powering honest analytics.",
+      "type": "object",
+      "properties": {
+        "toolId": { "type": "string", "maxLength": 100 },
+        "toolName": { "type": "string", "maxLength": 160 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "processingMode": { "type": "string", "enum": ["browser", "ai", "external"] },
+        "creditsUsed": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["toolId", "toolName", "processingMode", "creditsUsed", "createdAt"]
+    },
+    "AdminSetting": {
+      "title": "AdminSetting",
+      "description": "Platform configuration, tool toggles, autopilot controls, and product overrides.",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "updatedAt"]
+    },
+    "ApprovalRequest": {
+      "title": "ApprovalRequest",
+      "description": "Owner Approval Inbox item requiring explicit review.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "reason": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "reason", "status", "createdAt"]
+    },
+    "SiteQrPhConfig": {
+      "title": "SiteQrPhConfig",
+      "description": "Publicly readable owner QR Ph checkout configuration (admin-only write).",
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "accountName": { "type": "string", "maxLength": 120 },
+        "instructions": { "type": "string", "maxLength": 1000 },
+        "qrImageDataUrl": { "type": "string", "maxLength": 350000 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 200 }
+      },
+      "required": ["enabled", "accountName", "instructions", "qrImageDataUrl", "updatedAt"]
+    },
+    "PaymentOrder": {
+      "title": "PaymentOrder",
+      "description": "Customer QR Ph payment submission awaiting manual owner verification.",
+      "type": "object",
+      "properties": {
+        "orderRef": { "type": "string", "maxLength": 40, "pattern": "^TIS-[0-9]{4}-[A-Z0-9]{8}$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userEmail": { "type": "string", "maxLength": 200 },
+        "packageId": { "type": "string", "enum": ["starter", "basic", "plus", "pro", "business", "shiftcraft", "rentfolio"] },
+        "packageName": { "type": "string", "maxLength": 40 },
+        "amountPhp": { "type": "number" },
+        "credits": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["qrph"] },
+        "referenceNumber": { "type": "string", "maxLength": 80 },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["pending_verification", "verified", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "verifiedAt": { "type": "string", "format": "date-time" },
+        "verifiedBy": { "type": "string", "maxLength": 200 },
+        "adminNote": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["orderRef", "userId", "userEmail", "packageId", "packageName", "amountPhp", "credits", "paymentMethod", "referenceNumber", "status", "createdAt"]
+    },
+    "ProductEntitlement": {
+      "title": "ProductEntitlement",
+      "description": "Verified digital product ownership license issued strictly by admin approval after QR Ph payment verification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userEmail": { "type": "string", "maxLength": 200 },
+        "productId": { "type": "string", "enum": ["shiftcraft", "rentfolio"] },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderRef": { "type": "string", "maxLength": 40, "pattern": "^TIS-[0-9]{4}-[A-Z0-9]{8}$" },
+        "licenseId": { "type": "string", "maxLength": 40, "pattern": "^(SHF|RNT)-[0-9]{4}-[A-Z0-9]{8}$" },
+        "amountPhp": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "revoked"] },
+        "issuedAt": { "type": "string", "format": "date-time" },
+        "issuedBy": { "type": "string", "maxLength": 200 }
+      },
+      "required": ["userId", "userEmail", "productId", "orderId", "orderRef", "licenseId", "amountPhp", "status", "issuedAt", "issuedBy"]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Real customer review submitted by a signed-in user for a digital product; verifiedBuyer is validated server-side by Firestore rules against productEntitlements.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "enum": ["shiftcraft", "rentfolio"] },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "authorRole": { "type": "string", "maxLength": 100 },
+        "rating": { "type": "number", "minimum": 1, "maximum": 5 },
+        "title": { "type": "string", "maxLength": 120 },
+        "comment": { "type": "string", "maxLength": 2000 },
+        "verifiedBuyer": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "authorName", "rating", "comment", "verifiedBuyer", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile, favorites, wishlist, and account settings."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer support tickets readable only by ticket owner or verified admin."
+    },
+    "/newsletter/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Opted-in newsletter email subscriptions."
+    },
+    "/usageEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/ToolUsageEvent" },
+      "description": "Real anonymized tool completion events for Popular Tools analytics."
+    },
+    "/adminSettings/{settingKey}": {
+      "schema": { "$ref": "#/entities/AdminSetting" },
+      "description": "Owner-controlled platform configuration and Autopilot settings."
+    },
+    "/approvalRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ApprovalRequest" },
+      "description": "Owner Approval Inbox records."
+    },
+    "/siteConfig/qrph": {
+      "schema": { "$ref": "#/entities/SiteQrPhConfig" },
+      "description": "Owner-configured QR Ph code, account name, and payment instructions."
+    },
+    "/paymentOrders/{orderId}": {
+      "schema": { "$ref": "#/entities/PaymentOrder" },
+      "description": "Manual QR Ph payment verification queue (never auto-confirmed)."
+    },
+    "/productEntitlements/{entitlementId}": {
+      "schema": { "$ref": "#/entities/ProductEntitlement" },
+      "description": "Admin-issued software licenses unlocking full features and watermarked downloads."
+    },
+    "/productReviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Customer-submitted reviews for ShiftCraft and Rentfolio (publicly readable, owner-editable, verifiedBuyer enforced by rules)."
+    }
+  }
+}

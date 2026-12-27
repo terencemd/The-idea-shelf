@@ -1,0 +1,6 @@
+{
+  "name": "The Idea Shelf",
+  "description": "Useful tools. Thoughtful products. Everyday solutions. Online utilities, AI-powered productivity tools, and downloadable digital products for work, study, and everyday life.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
