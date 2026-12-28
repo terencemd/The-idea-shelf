@@ -41,6 +41,7 @@ import { MyShelfView } from './components/MyShelfView';
 import { AdminDashboard } from './components/AdminDashboard';
 import { ShiftCraftApp } from './components/shiftcraft/ShiftCraftApp';
 import { RentfolioApp } from './components/rentfolio/RentfolioApp';
+import { MedLedgerApp } from './components/medledger/MedLedgerApp';
 import { ProductReviewsSection } from './components/ProductReviewsSection';
 
 function searchMatch(query: string, item: { name: string; description: string; keywords?: string[]; tagalogKeywords?: string[]; category?: string }) {
@@ -64,6 +65,7 @@ export default function App() {
     if (typeof window === 'undefined') return 'home';
     if (window.location.hash === '#shiftcraft') return 'shiftcraft';
     if (window.location.hash === '#rentfolio') return 'rentfolio';
+    if (window.location.hash === '#medledger') return 'medledger';
     return 'home';
   });
   const [selectedTool, setSelectedTool] = useState<ToolDefinition | null>(null);
@@ -176,7 +178,8 @@ export default function App() {
     if (typeof window !== 'undefined') {
       if (next === 'shiftcraft') window.history.replaceState(null, '', '#shiftcraft');
       else if (next === 'rentfolio') window.history.replaceState(null, '', '#rentfolio');
-      else if (window.location.hash === '#shiftcraft' || window.location.hash === '#rentfolio') {
+      else if (next === 'medledger') window.history.replaceState(null, '', '#medledger');
+      else if (window.location.hash === '#shiftcraft' || window.location.hash === '#rentfolio' || window.location.hash === '#medledger') {
         window.history.replaceState(null, '', window.location.pathname + window.location.search);
       }
     }
@@ -888,6 +891,14 @@ export default function App() {
                     Open Rentfolio App
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate('medledger')}
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#0B4F4A] px-4 py-2.5 text-xs font-semibold text-white hover:opacity-90 whitespace-nowrap"
+                  >
+                    Open MedLedger App
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
                 </div>
               )}
             </div>
@@ -934,8 +945,8 @@ export default function App() {
                       <p className="mt-1 flex-1 text-xs leading-relaxed text-[#475467] dark:text-slate-300">{p.tagline}</p>
                       <div className="mt-4 flex items-center justify-between border-t border-[#E4DAC7] dark:border-slate-800 pt-3 text-xs">
                         <span className="font-mono font-semibold text-[#17243B] dark:text-white tabular-nums">PHP {p.pricePhp.toLocaleString()}</span>
-                        <span className={p.id === 'shiftcraft' || p.id === 'rentfolio' ? 'font-semibold text-[#147D78]' : 'text-[#9A6820] dark:text-[#E9A84A]'}>
-                          {p.id === 'shiftcraft' || p.id === 'rentfolio' ? 'Interactive app ready' : 'Draft'}
+                        <span className={p.id === 'shiftcraft' || p.id === 'rentfolio' || p.id === 'medledger' ? 'font-semibold text-[#147D78]' : 'text-[#9A6820] dark:text-[#E9A84A]'}>
+                          {p.id === 'shiftcraft' || p.id === 'rentfolio' || p.id === 'medledger' ? 'Interactive app ready' : 'Draft'}
                         </span>
                       </div>
                     </div>
@@ -989,6 +1000,13 @@ export default function App() {
                       Try Rentfolio free in your browser with up to <strong>3 rental units</strong>, a <strong>1-month ledger view</strong>, and watermarked statements. Upgrade once via QR Ph to unlock unlimited properties &amp; units, quarterly/annual cashflow summaries, Excel/CSV/JSON backup &amp; restore, and a verified buyer-only offline HTML download stamped with your licensed email and order ID.
                     </p>
                   </div>
+                ) : selectedProduct.id === 'medledger' ? (
+                  <div className="mt-6 rounded-xl border border-[#0B4F4A]/35 bg-[#EFF5F4] dark:bg-[#0B4F4A]/20 p-4 text-xs text-[#0B4F4A] dark:text-[#A6E3DF]">
+                    <p className="font-semibold">Interactive Web &amp; Mobile Workspace Ready</p>
+                    <p className="mt-1 leading-relaxed">
+                      Track physician professional fees across Philippine hospitals and HMOs (Maxicare, Intellicare, MediCard, PhilCare), reconcile deductions and partial payments, manage Form 2307 credits, and compare 8% Flat vs. Graduated BIR tax regimes.
+                    </p>
+                  </div>
                 ) : (
                   <div className="mt-6 rounded-xl border border-amber-200 dark:border-amber-900 bg-amber-50/70 dark:bg-amber-950/20 p-4 text-xs text-amber-900 dark:text-amber-200">
                     Draft catalog entry — checkout is intentionally paused until the owner uploads a verified downloadable file or configures an approved external Payhip URL.
@@ -1012,6 +1030,16 @@ export default function App() {
                       className="inline-flex items-center gap-2 rounded-lg bg-[#147D78] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0F5C59]"
                     >
                       Try Free / Launch Rentfolio
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  )}
+                  {selectedProduct.id === 'medledger' && (
+                    <button
+                      type="button"
+                      onClick={() => navigate('medledger')}
+                      className="inline-flex items-center gap-2 rounded-lg bg-[#0B4F4A] px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90"
+                    >
+                      Open MedLedger PH
                       <ArrowRight className="h-4 w-4" />
                     </button>
                   )}
@@ -1047,6 +1075,11 @@ export default function App() {
         {/* RENTFOLIO APP */}
         {view === 'rentfolio' && (
           <RentfolioApp user={user} onSignIn={handleSignIn} onBack={() => navigate('businessshelf')} />
+        )}
+
+        {/* MEDLEDGER APP */}
+        {view === 'medledger' && (
+          <MedLedgerApp onBack={() => navigate('businessshelf')} />
         )}
 
         {/* PRICING */}

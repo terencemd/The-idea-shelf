@@ -159,4 +159,5 @@ export type AppView =
   | 'admin'
   | 'policy'
   | 'shiftcraft'
-  | 'rentfolio';
+  | 'rentfolio'
+  | 'medledger';
