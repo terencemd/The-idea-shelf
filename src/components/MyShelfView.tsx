@@ -1,7 +1,20 @@
 import { useEffect, useState } from 'react';
-import { addDoc, collection, db, doc, getDoc, getDocs, handleFirestoreError, limit, OperationType, query, where, type User } from '../lib/firebase';
+import {
+  addDoc,
+  collection,
+  db,
+  doc,
+  getDoc,
+  getDocs,
+  handleFirestoreError,
+  limit,
+  OperationType,
+  query,
+  where,
+  type User,
+} from '../lib/firebase';
 import type { DigitalProduct, PaymentOrder, ProductEntitlement, ToolDefinition } from '../lib/types';
-import { getProductImage } from '../data/productImages';
+import { ProductIllustration, ToolIcon } from './ShelfAssets';
 
 interface MyShelfProps {
   user: User | null;
@@ -19,6 +32,9 @@ interface MyShelfProps {
   onOpenProduct: (product: DigitalProduct) => void;
   onOpenShiftCraft?: () => void;
   onOpenRentfolio?: () => void;
+  onOpenPayrollPro?: () => void;
+  onOpenStatsPro?: () => void;
+  onOpenMedBoardQBank?: () => void;
 }
 
 export function MyShelfView({
@@ -37,6 +53,9 @@ export function MyShelfView({
   onOpenProduct,
   onOpenShiftCraft,
   onOpenRentfolio,
+  onOpenPayrollPro,
+  onOpenStatsPro,
+  onOpenMedBoardQBank,
 }: MyShelfProps) {
   const [ticketSubject, setTicketSubject] = useState('');
   const [ticketMessage, setTicketMessage] = useState('');
@@ -46,23 +65,37 @@ export function MyShelfView({
   const [ordersLoading, setOrdersLoading] = useState(false);
   const [shiftcraftLicense, setShiftcraftLicense] = useState<ProductEntitlement | null>(null);
   const [rentfolioLicense, setRentfolioLicense] = useState<ProductEntitlement | null>(null);
+  const [payrollLicense, setPayrollLicense] = useState<ProductEntitlement | null>(null);
+  const [statsLicense, setStatsLicense] = useState<ProductEntitlement | null>(null);
+  const [qbankLicense, setQbankLicense] = useState<ProductEntitlement | null>(null);
 
   useEffect(() => {
     if (!user) {
       setPaymentOrders([]);
       setShiftcraftLicense(null);
       setRentfolioLicense(null);
+      setPayrollLicense(null);
+      setStatsLicense(null);
+      setQbankLicense(null);
       return;
     }
     let cancelled = false;
     setOrdersLoading(true);
     const q = query(collection(db, 'paymentOrders'), where('userId', '==', user.uid), limit(25));
+    const readActive = (snap: { exists: () => boolean; data: () => unknown } | null): ProductEntitlement | null => {
+      if (!snap || !snap.exists()) return null;
+      const data = snap.data() as ProductEntitlement;
+      return data.status === 'active' ? data : null;
+    };
     Promise.all([
       getDocs(q),
       getDoc(doc(db, 'productEntitlements', `${user.uid}_shiftcraft`)).catch(() => null),
       getDoc(doc(db, 'productEntitlements', `${user.uid}_rentfolio`)).catch(() => null),
+      getDoc(doc(db, 'productEntitlements', `${user.uid}_ph-salary-payroll-pro`)).catch(() => null),
+      getDoc(doc(db, 'productEntitlements', `${user.uid}_research-stats-pro`)).catch(() => null),
+      getDoc(doc(db, 'productEntitlements', `${user.uid}_med-board-qbank`)).catch(() => null),
     ])
-      .then(([snap, shfSnap, rntSnap]) => {
+      .then(([snap, shfSnap, rntSnap, paySnap, rstSnap, mbqSnap]) => {
         if (cancelled) return;
         const rows: PaymentOrder[] = snap.docs.map((d) => ({
           id: d.id,
@@ -70,24 +103,20 @@ export function MyShelfView({
         }));
         rows.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
         setPaymentOrders(rows);
-        if (shfSnap && shfSnap.exists()) {
-          const data = shfSnap.data() as ProductEntitlement;
-          setShiftcraftLicense(data.status === 'active' ? data : null);
-        } else {
-          setShiftcraftLicense(null);
-        }
-        if (rntSnap && rntSnap.exists()) {
-          const data = rntSnap.data() as ProductEntitlement;
-          setRentfolioLicense(data.status === 'active' ? data : null);
-        } else {
-          setRentfolioLicense(null);
-        }
+        setShiftcraftLicense(readActive(shfSnap));
+        setRentfolioLicense(readActive(rntSnap));
+        setPayrollLicense(readActive(paySnap));
+        setStatsLicense(readActive(rstSnap));
+        setQbankLicense(readActive(mbqSnap));
       })
       .catch(() => {
         if (!cancelled) {
           setPaymentOrders([]);
           setShiftcraftLicense(null);
           setRentfolioLicense(null);
+          setPayrollLicense(null);
+          setStatsLicense(null);
+          setQbankLicense(null);
         }
       })
       .finally(() => {
@@ -100,21 +129,29 @@ export function MyShelfView({
 
   if (!user) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-16 text-center">
-        <h1 className="font-serif text-3xl font-semibold text-[#17243B] dark:text-white">My Shelf</h1>
-        <p className="mt-3 text-sm text-[#475467] dark:text-slate-300">
-          Sign in with Google to save your tools, manage credit packages, access purchased downloads, and track support tickets across devices.
+      <div className="mx-auto max-w-xl px-4 py-16 text-center">
+        <h1 className="text-[32px] font-bold tracking-[-0.025em] text-[#202339] dark:text-[#F4F5F8]">My Shelf</h1>
+        <p className="mt-3 text-[15px] leading-relaxed text-[#62677A] dark:text-[#B8BDCA]">
+          Sign in with Google to save your favorite tools, track credits, access licensed software, and manage support requests.
         </p>
-        <div className="mt-6 flex justify-center gap-3">
-          <button type="button" onClick={onSignIn} className="rounded-lg bg-[#147D78] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0F5C59]">
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <button
+            type="button"
+            onClick={onSignIn}
+            className="h-11 rounded-[10px] bg-[#5146D8] px-5 text-[14px] font-semibold text-white hover:bg-[#4237C4] dark:bg-[#A7A2FF] dark:text-[#17181C]"
+          >
             Sign in with Google
           </button>
-          <button type="button" onClick={onOpenPaywall} className="rounded-lg border border-[#E5E7EB] dark:border-slate-700 px-5 py-2.5 text-sm font-medium">
+          <button
+            type="button"
+            onClick={onOpenPaywall}
+            className="h-11 rounded-[10px] border border-[#E8E9F0] bg-[#FFFFFF] px-5 text-[14px] font-medium text-[#202339] hover:border-[#5146D8]/40 dark:border-[#353842] dark:bg-[#22242A] dark:text-[#F4F5F8]"
+          >
             View Credit Packages
           </button>
         </div>
-        <p className="mt-4 text-xs text-[#667085]">
-          Guest balance: {freeUsesRemaining} complimentary eligible tool use{freeUsesRemaining === 1 ? '' : 's'} remaining.
+        <p className="mt-4 text-[12px] text-[#62677A] dark:text-[#B8BDCA]">
+          Guest balance: {freeUsesRemaining} free eligible tool use{freeUsesRemaining === 1 ? '' : 's'} left.
         </p>
       </div>
     );
@@ -125,6 +162,12 @@ export function MyShelfView({
     .map((id) => allTools.find((t) => t.id === id))
     .filter((t): t is ToolDefinition => Boolean(t));
   const wishlistObjects = products.filter((p) => wishlist.includes(p.id));
+  const activeLicenseCount =
+    (shiftcraftLicense ? 1 : 0) +
+    (rentfolioLicense ? 1 : 0) +
+    (payrollLicense ? 1 : 0) +
+    (statsLicense ? 1 : 0) +
+    (qbankLicense ? 1 : 0);
 
   const submitTicket = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -145,7 +188,7 @@ export function MyShelfView({
       });
       setTicketSubject('');
       setTicketMessage('');
-      setTicketStatus('Support ticket submitted. Our team will review it promptly.');
+      setTicketStatus('Support ticket submitted. We will review it shortly.');
     } catch (err) {
       try {
         handleFirestoreError(err, OperationType.CREATE, 'supportTickets');
@@ -157,60 +200,134 @@ export function MyShelfView({
     }
   };
 
+  const licensedRows = [
+    shiftcraftLicense && {
+      key: 'shiftcraft',
+      name: 'ShiftCraft',
+      license: shiftcraftLicense,
+      note: 'Open ShiftCraft to export Excel/CSV/JSON or download your offline HTML copy.',
+      action: onOpenShiftCraft,
+      actionLabel: 'Open ShiftCraft',
+    },
+    rentfolioLicense && {
+      key: 'rentfolio',
+      name: 'Rentfolio',
+      license: rentfolioLicense,
+      note: 'Open Rentfolio to export Excel/CSV/JSON or download your offline HTML copy.',
+      action: onOpenRentfolio,
+      actionLabel: 'Open Rentfolio',
+    },
+    payrollLicense && {
+      key: 'ph-salary-payroll-pro',
+      name: 'Philippine Payroll Pro',
+      license: payrollLicense,
+      note: 'Open Payroll Pro for unlimited employees, exports, and your offline HTML register.',
+      action: onOpenPayrollPro,
+      actionLabel: 'Open Payroll Pro',
+    },
+    statsLicense && {
+      key: 'research-stats-pro',
+      name: 'Research Statistics Pro',
+      license: statsLicense,
+      note: 'Open Research Stats Pro for unlimited CSV rows, ANOVA, Chi-Square, and APA HTML reports.',
+      action: onOpenStatsPro,
+      actionLabel: 'Open Stats Pro',
+    },
+    qbankLicense && {
+      key: 'med-board-qbank',
+      name: 'Medical Board Exam Question Bank',
+      license: qbankLicense,
+      note: 'Open the full 1,935-question PLE bank, timed mock simulations, and printable study sheets.',
+      action: onOpenMedBoardQBank,
+      actionLabel: 'Open QBank',
+    },
+  ].filter(Boolean) as Array<{
+    key: string;
+    name: string;
+    license: ProductEntitlement;
+    note: string;
+    action?: () => void;
+    actionLabel: string;
+  }>;
+
   return (
-    <div className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E7EB] dark:border-slate-800 pb-6">
+    <div className="mx-auto max-w-[1120px] space-y-10 px-4 py-10 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E8E9F0] pb-6 dark:border-[#353842]">
         <div>
-          <p className="text-xs text-[#667085]">Personal Dashboard</p>
-          <h1 className="mt-1 font-serif text-3xl font-semibold text-[#17243B] dark:text-white">
-            {user.displayName ? `Welcome, ${user.displayName}` : 'My Shelf'}
+          <p className="text-[12px] font-medium text-[#62677A] dark:text-[#B8BDCA]">Personal dashboard</p>
+          <h1 className="mt-1 text-[28px] font-bold tracking-[-0.025em] text-[#202339] sm:text-[32px] dark:text-[#F4F5F8]">
+            {user.displayName ? `Hi, ${user.displayName}` : 'My Shelf'}
           </h1>
-          <p className="mt-0.5 text-sm text-[#667085]">{user.email}</p>
+          <p className="mt-0.5 text-[13px] text-[#62677A] dark:text-[#B8BDCA]">{user.email}</p>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <button type="button" onClick={onOpenPaywall} className="rounded-lg bg-[#147D78] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0F5C59]">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={onOpenPaywall}
+            className="h-10 rounded-[10px] bg-[#5146D8] px-4 text-[13px] font-semibold text-white hover:bg-[#4237C4] dark:bg-[#A7A2FF] dark:text-[#17181C]"
+          >
             Buy Credits
           </button>
-          <button type="button" onClick={onSignOut} className="rounded-lg border border-[#E5E7EB] dark:border-slate-700 px-4 py-2 text-sm font-medium">
+          <button
+            type="button"
+            onClick={onSignOut}
+            className="h-10 rounded-[10px] border border-[#E8E9F0] bg-[#FFFFFF] px-4 text-[13px] font-medium text-[#202339] hover:border-[#5146D8]/40 dark:border-[#353842] dark:bg-[#22242A] dark:text-[#F4F5F8]"
+          >
             Sign Out
           </button>
         </div>
       </div>
 
-      {/* Wallet & Usage Strip */}
-      <div className="grid gap-6 border-b border-[#E5E7EB] dark:border-slate-800 pb-8 sm:grid-cols-4">
+      {/* Summary Strip */}
+      <div className="grid grid-cols-2 gap-6 border-b border-[#E8E9F0] pb-8 sm:grid-cols-4 dark:border-[#353842]">
         <div>
-          <p className="text-xs text-[#667085]">Credit Balance</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-[#17243B] dark:text-white tabular-nums">{creditBalance}</p>
-        </div>
-        <div>
-          <p className="text-xs text-[#667085]">Complimentary Uses Left</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-[#147D78] tabular-nums">{freeUsesRemaining} / 3</p>
-        </div>
-        <div>
-          <p className="text-xs text-[#667085]">Purchased Products</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-[#17243B] dark:text-white tabular-nums">
-            {(shiftcraftLicense ? 1 : 0) + (rentfolioLicense ? 1 : 0)}
+          <p className="text-[12px] text-[#62677A] dark:text-[#B8BDCA]">Credit balance</p>
+          <p className="mt-1 font-mono text-[24px] font-semibold text-[#202339] tabular-nums dark:text-[#F4F5F8]">
+            {creditBalance}
           </p>
         </div>
         <div>
-          <p className="text-xs text-[#667085]">Saved Tools</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-[#17243B] dark:text-white tabular-nums">{savedToolObjects.length}</p>
+          <p className="text-[12px] text-[#62677A] dark:text-[#B8BDCA]">Free uses left</p>
+          <p className="mt-1 font-mono text-[24px] font-semibold text-[#5146D8] tabular-nums dark:text-[#A7A2FF]">
+            {freeUsesRemaining} / 3
+          </p>
+        </div>
+        <div>
+          <p className="text-[12px] text-[#62677A] dark:text-[#B8BDCA]">Active licenses</p>
+          <p className="mt-1 font-mono text-[24px] font-semibold text-[#202339] tabular-nums dark:text-[#F4F5F8]">
+            {activeLicenseCount}
+          </p>
+        </div>
+        <div>
+          <p className="text-[12px] text-[#62677A] dark:text-[#B8BDCA]">Saved tools</p>
+          <p className="mt-1 font-mono text-[24px] font-semibold text-[#202339] tabular-nums dark:text-[#F4F5F8]">
+            {savedToolObjects.length}
+          </p>
         </div>
       </div>
 
-      {/* Saved & Recent Tools */}
+      {/* Saved & Recent Tools with Custom Miniature Icons */}
       <div className="grid gap-10 lg:grid-cols-2">
         <section>
-          <h2 className="font-serif text-xl font-semibold text-[#17243B] dark:text-white">Favorite Tools</h2>
+          <h2 className="text-[18px] font-bold text-[#202339] dark:text-[#F4F5F8]">Favorite tools</h2>
           {savedToolObjects.length === 0 ? (
-            <p className="mt-3 text-sm text-[#667085]">Save any tool from its workspace to keep it pinned here.</p>
+            <p className="mt-3 text-[13px] text-[#62677A] dark:text-[#B8BDCA]">
+              Save any tool from its workspace to keep it pinned here.
+            </p>
           ) : (
-            <div className="mt-3 divide-y divide-[#E5E7EB] dark:divide-slate-800">
+            <div className="mt-3 divide-y divide-[#E8E9F0] dark:divide-[#353842]">
               {savedToolObjects.map((t) => (
-                <button key={t.id} type="button" onClick={() => onOpenTool(t)} className="flex w-full items-center justify-between py-3 text-left text-sm hover:text-[#147D78]">
-                  <span className="font-medium text-[#17243B] dark:text-white">{t.name}</span>
-                  <span className="text-xs text-[#667085]">{t.permanentlyFree ? 'Free' : `${t.creditCost} cr`}</span>
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => onOpenTool(t)}
+                  className="flex w-full items-center gap-3 py-3 text-left text-[14px] hover:text-[#5146D8] dark:hover:text-[#A7A2FF]"
+                >
+                  <ToolIcon tool={t} size={36} />
+                  <span className="min-w-0 flex-1 truncate font-medium text-[#202339] dark:text-[#F4F5F8]">{t.name}</span>
+                  <span className="shrink-0 font-mono text-[12px] text-[#62677A] tabular-nums dark:text-[#B8BDCA]">
+                    {t.permanentlyFree ? 'Free' : `${t.creditCost} cr`}
+                  </span>
                 </button>
               ))}
             </div>
@@ -218,15 +335,23 @@ export function MyShelfView({
         </section>
 
         <section>
-          <h2 className="font-serif text-xl font-semibold text-[#17243B] dark:text-white">Recently Used Tools</h2>
+          <h2 className="text-[18px] font-bold text-[#202339] dark:text-[#F4F5F8]">Recently used</h2>
           {recentToolObjects.length === 0 ? (
-            <p className="mt-3 text-sm text-[#667085]">Your recently completed tools will appear here automatically.</p>
+            <p className="mt-3 text-[13px] text-[#62677A] dark:text-[#B8BDCA]">
+              Tools you complete will appear here for quick access.
+            </p>
           ) : (
-            <div className="mt-3 divide-y divide-[#E5E7EB] dark:divide-slate-800">
+            <div className="mt-3 divide-y divide-[#E8E9F0] dark:divide-[#353842]">
               {recentToolObjects.map((t) => (
-                <button key={t.id} type="button" onClick={() => onOpenTool(t)} className="flex w-full items-center justify-between py-3 text-left text-sm hover:text-[#147D78]">
-                  <span className="font-medium text-[#17243B] dark:text-white">{t.name}</span>
-                  <span className="text-xs text-[#667085]">{t.outputFormat}</span>
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => onOpenTool(t)}
+                  className="flex w-full items-center gap-3 py-3 text-left text-[14px] hover:text-[#5146D8] dark:hover:text-[#A7A2FF]"
+                >
+                  <ToolIcon tool={t} size={36} />
+                  <span className="min-w-0 flex-1 truncate font-medium text-[#202339] dark:text-[#F4F5F8]">{t.name}</span>
+                  <span className="shrink-0 text-[12px] text-[#62677A] dark:text-[#B8BDCA]">{t.outputFormat}</span>
                 </button>
               ))}
             </div>
@@ -235,57 +360,69 @@ export function MyShelfView({
       </div>
 
       {/* QR Ph Credit Orders */}
-      <section className="border-t border-[#E5E7EB] dark:border-slate-800 pt-8">
+      <section className="border-t border-[#E8E9F0] pt-8 dark:border-[#353842]">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-serif text-xl font-semibold text-[#17243B] dark:text-white">QR Ph Payment History</h2>
-          <button type="button" onClick={onOpenPaywall} className="text-xs font-semibold text-[#147D78] hover:underline">
+          <h2 className="text-[18px] font-bold text-[#202339] dark:text-[#F4F5F8]">QR Ph payment history</h2>
+          <button
+            type="button"
+            onClick={onOpenPaywall}
+            className="text-[13px] font-semibold text-[#5146D8] hover:underline dark:text-[#A7A2FF]"
+          >
             + Buy more credits
           </button>
         </div>
         {ordersLoading ? (
-          <p className="mt-3 text-sm text-[#667085]">Loading payment orders…</p>
+          <p className="mt-3 text-[13px] text-[#62677A] dark:text-[#B8BDCA]">Loading payment orders…</p>
         ) : paymentOrders.length === 0 ? (
-          <p className="mt-3 text-sm text-[#667085]">No QR Ph credit orders submitted yet.</p>
+          <p className="mt-3 text-[13px] text-[#62677A] dark:text-[#B8BDCA]">No QR Ph orders submitted yet.</p>
         ) : (
-          <div className="mt-4 overflow-x-auto rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-[#131C2D]">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#E5E7EB] dark:border-slate-800 text-[#667085]">
+          <div className="mt-4 overflow-x-auto rounded-[14px] border border-[#E8E9F0] bg-[#FFFFFF] dark:border-[#353842] dark:bg-[#22242A]">
+            <table className="w-full text-left text-[12px]">
+              <thead className="border-b border-[#E8E9F0] text-[#62677A] dark:border-[#353842] dark:text-[#B8BDCA]">
                 <tr>
-                  <th className="px-4 py-2.5">Order Ref</th>
-                  <th className="px-4 py-2.5">Package</th>
-                  <th className="px-4 py-2.5">Amount</th>
-                  <th className="px-4 py-2.5">QR Ph Ref #</th>
-                  <th className="px-4 py-2.5">Status</th>
-                  <th className="px-4 py-2.5">Submitted</th>
+                  <th className="px-4 py-3 font-medium">Order Ref</th>
+                  <th className="px-4 py-3 font-medium">Package</th>
+                  <th className="px-4 py-3 font-medium">Amount</th>
+                  <th className="px-4 py-3 font-medium">QR Ph Ref #</th>
+                  <th className="px-4 py-3 font-medium">Status</th>
+                  <th className="px-4 py-3 font-medium">Submitted</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E7EB] dark:divide-slate-800">
+              <tbody className="divide-y divide-[#E8E9F0] dark:divide-[#353842]">
                 {paymentOrders.map((order) => (
                   <tr key={order.id}>
-                    <td className="px-4 py-2.5 font-mono text-[#17243B] dark:text-white">{order.orderRef}</td>
-                    <td className="px-4 py-2.5">
-                      {order.packageId === 'shiftcraft' || order.packageId === 'rentfolio' ? (
-                        <span className="font-medium text-[#147D78]">{order.packageName} (Full License)</span>
+                    <td className="px-4 py-3 font-mono text-[#202339] dark:text-[#F4F5F8]">{order.orderRef}</td>
+                    <td className="px-4 py-3 text-[#202339] dark:text-[#F4F5F8]">
+                      {order.packageId === 'shiftcraft' ||
+                      order.packageId === 'rentfolio' ||
+                      order.packageId === 'ph-salary-payroll-pro' ||
+                      order.packageId === 'research-stats-pro' ||
+                      order.packageId === 'med-board-qbank' ? (
+                        <span className="font-medium text-[#5146D8] dark:text-[#A7A2FF]">
+                          {order.packageName} (Full License)
+                        </span>
                       ) : (
                         `${order.packageName} (${order.credits} cr)`
                       )}
                     </td>
-                    <td className="px-4 py-2.5 font-mono tabular-nums">PHP {order.amountPhp.toFixed(2)}</td>
-                    <td className="px-4 py-2.5 font-mono text-[#667085]">{order.referenceNumber}</td>
-                    <td className="px-4 py-2.5 font-medium capitalize">
+                    <td className="px-4 py-3 font-mono tabular-nums text-[#202339] dark:text-[#F4F5F8]">
+                      PHP {order.amountPhp.toFixed(2)}
+                    </td>
+                    <td className="px-4 py-3 font-mono text-[#62677A] dark:text-[#B8BDCA]">{order.referenceNumber}</td>
+                    <td className="px-4 py-3 font-medium capitalize">
                       <span
                         className={
                           order.status === 'verified'
-                            ? 'text-[#147D78]'
+                            ? 'text-[#1C7450] dark:text-[#8EE0BA]'
                             : order.status === 'rejected'
-                              ? 'text-rose-600 dark:text-rose-400'
-                              : 'text-[#8B5E1A] dark:text-[#E9A84A]'
+                              ? 'text-[#B03931] dark:text-[#FFA39D]'
+                              : 'text-[#9A4B16] dark:text-[#FFC498]'
                         }
                       >
                         {order.status.replace(/_/g, ' ')}
                       </span>
                     </td>
-                    <td className="px-4 py-2.5 text-[#667085]">
+                    <td className="px-4 py-3 text-[#62677A] dark:text-[#B8BDCA]">
                       {order.createdAt ? new Date(order.createdAt).toLocaleDateString() : '—'}
                     </td>
                   </tr>
@@ -296,104 +433,95 @@ export function MyShelfView({
         )}
       </section>
 
-      {/* Wishlist & Downloads */}
-      <section className="border-t border-[#E5E7EB] dark:border-slate-800 pt-8">
-        <h2 className="font-serif text-xl font-semibold text-[#17243B] dark:text-white">Licensed Software &amp; Wishlist</h2>
-        {shiftcraftLicense || rentfolioLicense ? (
+      {/* Licensed Software & Wishlist */}
+      <section className="border-t border-[#E8E9F0] pt-8 dark:border-[#353842]">
+        <h2 className="text-[18px] font-bold text-[#202339] dark:text-[#F4F5F8]">Licensed software &amp; wishlist</h2>
+        {licensedRows.length > 0 ? (
           <div className="mt-4 space-y-3">
-            {shiftcraftLicense && (
-              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#147D78]/40 bg-[#E1F3F2]/50 dark:bg-[#147D78]/15 p-5">
-                <div className="flex items-center gap-4 min-w-0">
-                  <div className="aspect-[4/3] w-20 shrink-0 overflow-hidden rounded-lg border border-[#E4DAC7] bg-[#FCF1DD] p-1">
-                    <img src={getProductImage('shiftcraft', 'ShiftCraft').src} alt={getProductImage('shiftcraft', 'ShiftCraft').alt} loading="lazy" className="h-full w-full rounded object-contain" />
+            {licensedRows.map((row) => (
+              <div
+                key={row.key}
+                className="flex flex-wrap items-center justify-between gap-4 rounded-[14px] border border-[#E8E9F0] bg-[#FFFFFF] p-4 dark:border-[#353842] dark:bg-[#22242A]"
+              >
+                <div className="flex min-w-0 items-center gap-4">
+                  <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-[12px] bg-[#F3F4F8] dark:bg-[#292C33]">
+                    <ProductIllustration product={row.key} size={56} />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#147D78]">Active Full License</p>
-                    <h3 className="font-serif text-lg font-semibold text-[#17243B] dark:text-white">ShiftCraft</h3>
-                    <p className="mt-0.5 font-mono text-[11px] text-[#475467] dark:text-slate-300">
-                      License: {shiftcraftLicense.licenseId} · Order: {shiftcraftLicense.orderRef}
+                    <p className="text-[11px] font-semibold text-[#1C7450] dark:text-[#8EE0BA]">Active license</p>
+                    <h3 className="text-[16px] font-semibold text-[#202339] dark:text-[#F4F5F8]">{row.name}</h3>
+                    <p className="mt-0.5 font-mono text-[11px] text-[#62677A] dark:text-[#B8BDCA]">
+                      License: {row.license.licenseId} · Order: {row.license.orderRef}
                     </p>
-                    <p className="mt-1 text-xs text-[#5F6878] dark:text-slate-400">
-                      Open ShiftCraft to export Excel/CSV/JSON or download your watermarked standalone offline HTML copy.
-                    </p>
+                    <p className="mt-1 text-[12px] text-[#62677A] dark:text-[#B8BDCA]">{row.note}</p>
                   </div>
                 </div>
-                {onOpenShiftCraft && (
-                  <button type="button" onClick={onOpenShiftCraft} className="rounded-lg bg-[#147D78] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0F5C59] whitespace-nowrap">
-                    Open Full ShiftCraft
+                {row.action && (
+                  <button
+                    type="button"
+                    onClick={row.action}
+                    className="h-10 rounded-[10px] bg-[#5146D8] px-4 text-[13px] font-semibold text-white hover:bg-[#4237C4] dark:bg-[#A7A2FF] dark:text-[#17181C] whitespace-nowrap"
+                  >
+                    {row.actionLabel}
                   </button>
                 )}
               </div>
-            )}
-            {rentfolioLicense && (
-              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#147D78]/40 bg-[#E1F3F2]/50 dark:bg-[#147D78]/15 p-5">
-                <div className="flex items-center gap-4 min-w-0">
-                  <div className="aspect-[4/3] w-20 shrink-0 overflow-hidden rounded-lg border border-[#E4DAC7] bg-[#FCF1DD] p-1">
-                    <img src={getProductImage('rentfolio', 'Rentfolio').src} alt={getProductImage('rentfolio', 'Rentfolio').alt} loading="lazy" className="h-full w-full rounded object-contain" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#147D78]">Active Full License</p>
-                    <h3 className="font-serif text-lg font-semibold text-[#17243B] dark:text-white">Rentfolio</h3>
-                    <p className="mt-0.5 font-mono text-[11px] text-[#475467] dark:text-slate-300">
-                      License: {rentfolioLicense.licenseId} · Order: {rentfolioLicense.orderRef}
-                    </p>
-                    <p className="mt-1 text-xs text-[#5F6878] dark:text-slate-400">
-                      Open Rentfolio to export Excel/CSV/JSON or download your watermarked standalone offline HTML copy.
-                    </p>
-                  </div>
-                </div>
-                {onOpenRentfolio && (
-                  <button type="button" onClick={onOpenRentfolio} className="rounded-lg bg-[#147D78] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#0F5C59] whitespace-nowrap">
-                    Open Full Rentfolio
-                  </button>
-                )}
-              </div>
-            )}
+            ))}
           </div>
         ) : (
-          <p className="mt-2 text-sm text-[#667085]">
-            No active software licenses yet. Try ShiftCraft or Rentfolio free on the web, or verify a QR Ph purchase to unlock full access and watermarked offline downloads.
+          <p className="mt-2 text-[13px] text-[#62677A] dark:text-[#B8BDCA]">
+            No active software licenses yet. Try ShiftCraft, Rentfolio, Payroll Pro, or Research Stats Pro in the browser, or verify a QR Ph purchase to unlock full offline downloads.
           </p>
         )}
+
         {wishlistObjects.length > 0 && (
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {wishlistObjects.map((p) => {
-              const img = getProductImage(p.id, p.name);
-              return (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => onOpenProduct(p)}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#147D78]/70"
-                >
-                  <div className="aspect-[4/3] w-full overflow-hidden border-b border-[#E4DAC7]/70 dark:border-slate-800 bg-[#FCF1DD] dark:bg-[#F5E9D3] p-2">
-                    <img
-                      src={img.src}
-                      alt={img.alt}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full rounded-lg object-contain transition-transform duration-300 group-hover:-translate-y-0.5"
-                    />
-                  </div>
-                  <div className="p-4">
-                    <p className="text-xs text-[#5F6878] dark:text-slate-400">{p.category}</p>
-                    <p className="mt-1 font-semibold text-[#17243B] dark:text-white group-hover:text-[#147D78]">{p.name}</p>
-                  </div>
-                </button>
-              );
-            })}
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {wishlistObjects.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => onOpenProduct(p)}
+                className="shelf-card flex items-center gap-3.5 rounded-[14px] border border-[#E8E9F0] bg-[#FFFFFF] p-4 text-left hover:border-[#5146D8]/35 dark:border-[#353842] dark:bg-[#22242A]"
+              >
+                <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-[10px] bg-[#F3F4F8] dark:bg-[#292C33]">
+                  <ProductIllustration product={p} size={54} className="shelf-icon" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-medium text-[#62677A] dark:text-[#B8BDCA]">{p.category}</p>
+                  <p className="mt-0.5 truncate text-[14px] font-semibold text-[#202339] dark:text-[#F4F5F8]">{p.name}</p>
+                  <p className="mt-0.5 font-mono text-[12px] text-[#62677A] tabular-nums dark:text-[#B8BDCA]">
+                    PHP {p.pricePhp.toLocaleString()}
+                  </p>
+                </div>
+              </button>
+            ))}
           </div>
         )}
       </section>
 
       {/* Support Ticket Form */}
-      <section className="border-t border-[#E5E7EB] dark:border-slate-800 pt-8">
-        <h2 className="font-serif text-xl font-semibold text-[#17243B] dark:text-white">Submit a Support Ticket</h2>
+      <section className="border-t border-[#E8E9F0] pt-8 dark:border-[#353842]">
+        <h2 className="text-[18px] font-bold text-[#202339] dark:text-[#F4F5F8]">Submit a support ticket</h2>
         <form onSubmit={submitTicket} className="mt-4 max-w-xl space-y-3">
-          <input value={ticketSubject} onChange={(e) => setTicketSubject(e.target.value)} placeholder="Subject" className="w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
-          <textarea rows={4} value={ticketMessage} onChange={(e) => setTicketMessage(e.target.value)} placeholder="Describe your question, order reference, or issue…" className="w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-3 text-sm" />
-          {ticketStatus && <p className="text-xs text-[#147D78]">{ticketStatus}</p>}
-          <button type="submit" disabled={busy} className="rounded-lg bg-[#17243B] dark:bg-[#147D78] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
+          <input
+            value={ticketSubject}
+            onChange={(e) => setTicketSubject(e.target.value)}
+            placeholder="Subject"
+            className="h-11 w-full rounded-[10px] border border-[#E8E9F0] bg-[#FFFFFF] px-3.5 text-[14px] text-[#202339] outline-none focus:border-[#5146D8] dark:border-[#353842] dark:bg-[#22242A] dark:text-[#F4F5F8]"
+          />
+          <textarea
+            rows={4}
+            value={ticketMessage}
+            onChange={(e) => setTicketMessage(e.target.value)}
+            placeholder="Describe your question, order reference, or issue…"
+            className="w-full rounded-[10px] border border-[#E8E9F0] bg-[#FFFFFF] p-3.5 text-[14px] text-[#202339] outline-none focus:border-[#5146D8] dark:border-[#353842] dark:bg-[#22242A] dark:text-[#F4F5F8]"
+          />
+          {ticketStatus && <p className="text-[12px] font-medium text-[#5146D8] dark:text-[#A7A2FF]">{ticketStatus}</p>}
+          <button
+            type="submit"
+            disabled={busy}
+            className="h-10 rounded-[10px] bg-[#5146D8] px-5 text-[13px] font-semibold text-white hover:bg-[#4237C4] disabled:opacity-50 dark:bg-[#A7A2FF] dark:text-[#17181C]"
+          >
             {busy ? 'Submitting…' : 'Send Support Ticket'}
           </button>
         </form>

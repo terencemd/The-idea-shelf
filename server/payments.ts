@@ -12,6 +12,9 @@ export const CREDIT_PACKAGES_SERVER = [
 export const PRODUCT_LICENSES_SERVER = [
   { id: 'shiftcraft', name: 'ShiftCraft Full License', credits: 0, pricePhpCentavos: 129000, pricePhp: 1290 },
   { id: 'rentfolio', name: 'Rentfolio Full License', credits: 0, pricePhpCentavos: 149000, pricePhp: 1490 },
+  { id: 'ph-salary-payroll-pro', name: 'Payroll Calculator Pro', credits: 0, pricePhpCentavos: 59900, pricePhp: 599 },
+  { id: 'research-stats-pro', name: 'Research Stats Pro', credits: 0, pricePhpCentavos: 49900, pricePhp: 499 },
+  { id: 'med-board-qbank', name: 'Medical Board QBank', credits: 0, pricePhpCentavos: 99000, pricePhp: 990 },
 ] as const;
 
 export function getAvailablePaymentMethods() {

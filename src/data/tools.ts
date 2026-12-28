@@ -6,7 +6,7 @@ export const TOOL_CATEGORIES: ToolCategoryMeta[] = [
     name: 'Writing & Translation',
     shortName: 'Writing',
     description: 'Tagalog, Taglish, grammar, paraphrasing, email, and document writing tools.',
-    accentClass: 'text-[#147D78] dark:text-[#4BB5AE]',
+    accentClass: 'text-[#5A429E] dark:text-[#CBB7F8]',
     division: 'ToolShelf',
   },
   {
@@ -14,7 +14,7 @@ export const TOOL_CATEGORIES: ToolCategoryMeta[] = [
     name: 'Academic & Research',
     shortName: 'Academic',
     description: 'Citations, Crossref reference checks, GWA, statistics, and study reviewers.',
-    accentClass: 'text-[#17243B] dark:text-[#9CB3D8]',
+    accentClass: 'text-[#1E63A1] dark:text-[#9BCEFA]',
     division: 'StudyShelf',
   },
   {
@@ -22,7 +22,7 @@ export const TOOL_CATEGORIES: ToolCategoryMeta[] = [
     name: 'PDF & Documents',
     shortName: 'PDF',
     description: 'Merge, split, rotate, watermark, sign, number, and convert PDF files locally.',
-    accentClass: 'text-[#0F5C59] dark:text-[#57BEB7]',
+    accentClass: 'text-[#B03931] dark:text-[#FFA39D]',
     division: 'ToolShelf',
   },
   {
@@ -30,7 +30,7 @@ export const TOOL_CATEGORIES: ToolCategoryMeta[] = [
     name: 'Image & Photo',
     shortName: 'Image',
     description: 'ID picture maker, compression, resizing, poster tiling, OCR, and signature tools.',
-    accentClass: 'text-[#8B5E1A] dark:text-[#E9A84A]',
+    accentClass: 'text-[#A4325F] dark:text-[#F8A8C6]',
     division: 'ToolShelf',
   },
   {
@@ -38,7 +38,7 @@ export const TOOL_CATEGORIES: ToolCategoryMeta[] = [
     name: 'Money & Finance',
     shortName: 'Finance',
     description: 'Philippine salary, tax, SSS, PhilHealth, Pag-IBIG, loan, and savings calculators.',
-    accentClass: 'text-[#147D78] dark:text-[#4BB5AE]',
+    accentClass: 'text-[#1C7450] dark:text-[#8EE0BA]',
     division: 'BusinessShelf',
   },
   {
@@ -46,7 +46,7 @@ export const TOOL_CATEGORIES: ToolCategoryMeta[] = [
     name: 'Household & Everyday',
     shortName: 'Everyday',
     description: 'Submeter billing statements, electricity, fuel, materials, age, and unit tools.',
-    accentClass: 'text-[#17243B] dark:text-[#9CB3D8]',
+    accentClass: 'text-[#A4521C] dark:text-[#FFB783]',
     division: 'ToolShelf',
   },
   {
@@ -54,7 +54,7 @@ export const TOOL_CATEGORIES: ToolCategoryMeta[] = [
     name: 'Business & Employment',
     shortName: 'Business',
     description: 'Resumes, invoices, quotations, payslips, margins, payroll, and Excel sheets.',
-    accentClass: 'text-[#0F5C59] dark:text-[#57BEB7]',
+    accentClass: 'text-[#8B620E] dark:text-[#FFD67D]',
     division: 'BusinessShelf',
   },
   {
@@ -62,7 +62,7 @@ export const TOOL_CATEGORIES: ToolCategoryMeta[] = [
     name: 'Design & Digital',
     shortName: 'Design',
     description: 'QR codes, barcodes, palettes, typography, cards, certificates, and passwords.',
-    accentClass: 'text-[#8B5E1A] dark:text-[#E9A84A]',
+    accentClass: 'text-[#127476] dark:text-[#7FDFDE]',
     division: 'ToolShelf',
   },
 ];

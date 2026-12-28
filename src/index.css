@@ -2,45 +2,78 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: "Fraunces", ui-serif, Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-navy: #17243B;
-  --color-teal: #147D78;
-  --color-teal-dark: #0F5C59;
-  --color-ivory: #FAF4E8;
-  --color-cream: #FCF1DD;
-  --color-paper: #F7EFE0;
-  --color-charcoal: #202936;
-  --color-muted: #5F6878;
-  --color-border-light: #E4DAC7;
-  --color-amber: #E9A84A;
+  /* Brand & Neutrals derived from official illustration set */
+  --color-indigo-brand: #5146D8;
+  --color-indigo-brand-hover: #4237C4;
+  --color-indigo-soft: #A7A2FF;
+
+  --color-page: #FAFAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #F3F4F8;
+  --color-ink: #202339;
+  --color-ink-secondary: #62677A;
+  --color-border-subtle: #E8E9F0;
+
+  /* Dark mode palette */
+  --color-dark-page: #17181C;
+  --color-dark-surface: #22242A;
+  --color-dark-elevated: #292C33;
+  --color-dark-ink: #F4F5F8;
+  --color-dark-ink-secondary: #B8BDCA;
+  --color-dark-border: #353842;
+
+  /* Supporting accents matching illustration palette */
+  --color-accent-lavender: #B79AEF;
+  --color-accent-sky: #72B9F7;
+  --color-accent-mint: #72D5AB;
+  --color-accent-coral: #FF8178;
+  --color-accent-golden: #FFCA62;
+  --color-accent-peach: #FFA568;
+  --color-accent-rose: #F58FB2;
+  --color-accent-turquoise: #4DD3D1;
+
+  /* Legacy aliases mapped softly so nested workspaces stay cohesive */
+  --color-navy: #202339;
+  --color-teal: #5146D8;
+  --color-teal-dark: #4237C4;
+  --color-ivory: #FAFAFC;
+  --color-cream: #F3F4F8;
+  --color-paper: #F3F4F8;
+  --color-charcoal: #202339;
+  --color-muted: #62677A;
+  --color-border-light: #E8E9F0;
+  --color-amber: #FFCA62;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #FAF4E8;
-    background-image:
-      radial-gradient(rgba(23, 36, 59, 0.025) 0.5px, transparent 0.5px),
-      radial-gradient(rgba(233, 168, 74, 0.03) 0.5px, transparent 0.5px);
-    background-size: 24px 24px;
-    background-position: 0 0, 12px 12px;
+    background-color: #FAFAFC;
+    color: #202339;
   }
 
   .dark body {
-    background-color: #0E1522;
-    background-image: none;
+    background-color: #17181C;
+    color: #F4F5F8;
   }
 
   h1, h2 {
     text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    font-family: inherit;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -57,6 +90,33 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Tactile miniature shelf card hover interaction */
+.shelf-card {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms ease,
+              box-shadow 180ms ease,
+              background-color 180ms ease;
+}
+
+.shelf-card:hover {
+  transform: translateY(-2px);
+}
+
+.shelf-card:hover .shelf-icon {
+  transform: scale(1.05);
+}
+
+.shelf-icon {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shelf-card:hover,
+  .shelf-card:hover .shelf-icon {
+    transform: none;
+  }
 }
 
 @media print {

@@ -21,7 +21,7 @@ export function ShelfAssistant({ currentContext }: { currentContext: string }) {
   const [messages, setMessages] = useState<ChatMsg[]>([
     {
       role: 'assistant',
-      content: "Hi! I'm your Shelf Assistant. How can I help you today? You can ask in English, Filipino, or Taglish.",
+      content: "Hi! How can I help you find a tool or check your order? Feel free to ask in English, Filipino, or Taglish.",
     },
   ]);
   const endRef = useRef<HTMLDivElement | null>(null);
@@ -71,42 +71,47 @@ export function ShelfAssistant({ currentContext }: { currentContext: string }) {
   return (
     <div className="fixed bottom-5 right-5 z-50 no-print">
       {open ? (
-        <div className="flex h-[460px] w-[340px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] dark:border-slate-700 bg-white dark:bg-[#131C2D] shadow-xl">
-          <div className="flex items-center justify-between border-b border-[#E5E7EB] dark:border-slate-800 bg-[#17243B] px-4 py-3 text-white">
+        <div className="flex h-[460px] w-[340px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-[20px] border border-[#E8E9F0] bg-[#FFFFFF] shadow-[0_20px_50px_rgba(32,35,57,0.16)] dark:border-[#353842] dark:bg-[#22242A] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+          <div className="flex items-center justify-between border-b border-[#E8E9F0] bg-[#FFFFFF] px-4 py-3 dark:border-[#353842] dark:bg-[#22242A]">
             <div>
-              <p className="text-sm font-semibold">Shelf Assistant</p>
-              <p className="text-[11px] text-slate-300">English · Filipino · Taglish</p>
+              <p className="text-[14px] font-semibold text-[#202339] dark:text-[#F4F5F8]">Shelf Assistant</p>
+              <p className="text-[11px] text-[#62677A] dark:text-[#B8BDCA]">English · Filipino · Taglish</p>
             </div>
-            <button type="button" onClick={() => setOpen(false)} className="rounded p-1 hover:bg-white/10" aria-label="Close assistant">
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="rounded-[8px] p-1.5 text-[#62677A] hover:bg-[#F3F4F8] dark:text-[#B8BDCA] dark:hover:bg-[#292C33]"
+              aria-label="Close assistant"
+            >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto p-4 text-sm">
+          <div className="flex-1 space-y-2.5 overflow-y-auto bg-[#FAFAFC] p-4 text-[13px] dark:bg-[#17181C]">
             {messages.map((m, i) => (
               <div
                 key={i}
-                className={`max-w-[85%] rounded-xl px-3.5 py-2.5 leading-relaxed whitespace-pre-wrap ${
+                className={`max-w-[85%] rounded-[14px] px-3.5 py-2.5 leading-relaxed whitespace-pre-wrap ${
                   m.role === 'user'
-                    ? 'ml-auto bg-[#147D78] text-white'
-                    : 'bg-[#FAF9F6] dark:bg-[#0E1522] text-[#202936] dark:text-slate-200 border border-[#E5E7EB] dark:border-slate-800'
+                    ? 'ml-auto bg-[#5146D8] text-white dark:bg-[#A7A2FF] dark:text-[#17181C]'
+                    : 'border border-[#E8E9F0] bg-[#FFFFFF] text-[#202339] dark:border-[#353842] dark:bg-[#22242A] dark:text-[#F4F5F8]'
                 }`}
               >
                 {m.content}
               </div>
             ))}
-            {busy && <p className="text-xs text-[#667085]">Replying…</p>}
+            {busy && <p className="text-[12px] text-[#62677A] dark:text-[#B8BDCA]">Replying…</p>}
             <div ref={endRef} />
           </div>
 
           {messages.length <= 2 && (
-            <div className="flex flex-wrap gap-1.5 border-t border-[#E5E7EB] dark:border-slate-800 px-3 py-2">
+            <div className="flex flex-wrap gap-1.5 border-t border-[#E8E9F0] bg-[#FFFFFF] px-3 py-2.5 dark:border-[#353842] dark:bg-[#22242A]">
               {SUGGESTIONS.map((s) => (
                 <button
                   key={s}
                   type="button"
                   onClick={() => sendMessage(s)}
-                  className="rounded-md border border-[#E5E7EB] dark:border-slate-700 px-2 py-1 text-[11px] font-medium text-[#475467] dark:text-slate-300 hover:border-[#147D78] hover:text-[#147D78]"
+                  className="rounded-[8px] border border-[#E8E9F0] bg-[#FAFAFC] px-2.5 py-1 text-[11px] font-medium text-[#62677A] transition-colors hover:border-[#5146D8]/40 hover:text-[#202339] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#B8BDCA] dark:hover:text-[#F4F5F8]"
                 >
                   {s}
                 </button>
@@ -119,19 +124,19 @@ export function ShelfAssistant({ currentContext }: { currentContext: string }) {
               e.preventDefault();
               sendMessage(input);
             }}
-            className="flex items-center gap-2 border-t border-[#E5E7EB] dark:border-slate-800 p-3"
+            className="flex items-center gap-2 border-t border-[#E8E9F0] bg-[#FFFFFF] p-3 dark:border-[#353842] dark:bg-[#22242A]"
           >
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask anything…"
-              className="min-w-0 flex-1 rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm"
+              className="h-10 min-w-0 flex-1 rounded-[10px] border border-[#E8E9F0] bg-[#FAFAFC] px-3 text-[13px] text-[#202339] outline-none focus:border-[#5146D8] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
             />
             <button
               type="submit"
               disabled={busy}
-              className="rounded-lg bg-[#147D78] p-2 text-white hover:bg-[#0F5C59] disabled:opacity-50"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#5146D8] text-white hover:bg-[#4237C4] disabled:opacity-50 dark:bg-[#A7A2FF] dark:text-[#17181C]"
               aria-label="Send message"
             >
               <Send className="h-4 w-4" />
@@ -142,11 +147,11 @@ export function ShelfAssistant({ currentContext }: { currentContext: string }) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-2 rounded-full bg-[#17243B] dark:bg-[#147D78] px-4 py-3 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-[1.02]"
+          className="inline-flex h-11 items-center gap-2 rounded-[12px] border border-[#E8E9F0] bg-[#FFFFFF] px-4 text-[13px] font-semibold text-[#202339] shadow-[0_8px_24px_rgba(32,35,57,0.12)] transition-transform hover:-translate-y-0.5 dark:border-[#353842] dark:bg-[#22242A] dark:text-[#F4F5F8] dark:shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
           aria-label="Open Shelf Assistant"
         >
-          <MessageSquare className="h-4 w-4" />
-          <span>Shelf Assistant</span>
+          <MessageSquare className="h-4 w-4 text-[#5146D8] dark:text-[#A7A2FF]" />
+          <span>Help</span>
         </button>
       )}
     </div>

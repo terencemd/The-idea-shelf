@@ -1,0 +1,923 @@
+[
+  {
+    "type": "hero",
+    "title": "The Idea Shelf",
+    "src": "/shelf/hero.webp"
+  },
+  {
+    "type": "product",
+    "title": "ShiftCraft",
+    "category": "Digital Store",
+    "description": "Software · ZIP, HTML",
+    "src": "/shelf/product-shiftcraft.webp"
+  },
+  {
+    "type": "product",
+    "title": "Rentfolio",
+    "category": "Digital Store",
+    "description": "Software · ZIP, HTML",
+    "src": "/shelf/product-rentfolio.webp"
+  },
+  {
+    "type": "product",
+    "title": "The Philippines We Once Knew",
+    "category": "Digital Store",
+    "description": "Ebook · PDF",
+    "src": "/shelf/product-the-philippines-we-once-knew.webp"
+  },
+  {
+    "type": "product",
+    "title": "The Anatomy Sketchbook",
+    "category": "Digital Store",
+    "description": "Workbook · PDF",
+    "src": "/shelf/product-the-anatomy-sketchbook.webp"
+  },
+  {
+    "type": "product",
+    "title": "Medical Board Exam Question Bank",
+    "category": "Digital Store",
+    "description": "Question Bank · ZIP, HTML",
+    "src": "/shelf/product-medical-board-exam-question-bank.webp"
+  },
+  {
+    "type": "product",
+    "title": "Philippine Salary and Payroll Calculator",
+    "category": "Digital Store",
+    "description": "Software · XLSX, ZIP",
+    "src": "/shelf/product-philippine-salary-and-payroll-calculator.webp"
+  },
+  {
+    "type": "product",
+    "title": "Research Statistics Calculator",
+    "category": "Digital Store",
+    "description": "Software · ZIP, HTML, XLSX",
+    "src": "/shelf/product-research-statistics-calculator.webp"
+  },
+  {
+    "type": "product",
+    "title": "Clinic Website Template",
+    "category": "Digital Store",
+    "description": "Template · ZIP, HTML",
+    "src": "/shelf/product-clinic-website-template.webp"
+  },
+  {
+    "type": "product",
+    "title": "Airbnb Property Website Template",
+    "category": "Digital Store",
+    "description": "Template · ZIP, HTML",
+    "src": "/shelf/product-airbnb-property-website-template.webp"
+  },
+  {
+    "type": "product",
+    "title": "Dental Studio Website Template",
+    "category": "Digital Store",
+    "description": "Template · ZIP, HTML",
+    "src": "/shelf/product-dental-studio-website-template.webp"
+  },
+  {
+    "type": "product",
+    "title": "RadPhrase Studio",
+    "category": "Digital Store",
+    "description": "Software · ZIP, HTML",
+    "src": "/shelf/product-radphrase-studio.webp"
+  },
+  {
+    "type": "product",
+    "title": "The Radiology Reporting Phrasebook",
+    "category": "Digital Store",
+    "description": "Ebook · PDF, EPUB",
+    "src": "/shelf/product-the-radiology-reporting-phrasebook.webp"
+  },
+  {
+    "type": "product",
+    "title": "MedLedger",
+    "category": "Digital Store",
+    "description": "Software · ZIP, HTML",
+    "src": "/shelf/product-medledger.webp"
+  },
+  {
+    "type": "category",
+    "title": "Writing & Translation",
+    "category": "Writing & Translation",
+    "src": "/shelf/category-writing-translation.webp"
+  },
+  {
+    "type": "category",
+    "title": "Academic & Research",
+    "category": "Academic & Research",
+    "src": "/shelf/category-academic-research.webp"
+  },
+  {
+    "type": "category",
+    "title": "PDF & Documents",
+    "category": "PDF & Documents",
+    "src": "/shelf/category-pdf-documents.webp"
+  },
+  {
+    "type": "category",
+    "title": "Image & Photo",
+    "category": "Image & Photo",
+    "src": "/shelf/category-image-photo.webp"
+  },
+  {
+    "type": "category",
+    "title": "Money & Finance",
+    "category": "Money & Finance",
+    "src": "/shelf/category-money-finance.webp"
+  },
+  {
+    "type": "category",
+    "title": "Household & Everyday",
+    "category": "Household & Everyday",
+    "src": "/shelf/category-household-everyday.webp"
+  },
+  {
+    "type": "category",
+    "title": "Business & Employment",
+    "category": "Business & Employment",
+    "src": "/shelf/category-business-employment.webp"
+  },
+  {
+    "type": "category",
+    "title": "Design & Digital",
+    "category": "Design & Digital",
+    "src": "/shelf/category-design-digital.webp"
+  },
+  {
+    "type": "tool",
+    "title": "English to Tagalog Translator",
+    "category": "Writing & Translation",
+    "description": "Translate English text into natural, context-aware Filipino (Tagalog) with selectable tone.",
+    "src": "/shelf/tool-english-to-tagalog-translator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Tagalog to English Translator",
+    "category": "Writing & Translation",
+    "description": "Convert Filipino and Tagalog sentences into clear, natural English.",
+    "src": "/shelf/tool-tagalog-to-english-translator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Taglish to Professional English",
+    "category": "Writing & Translation",
+    "description": "Polish mixed Taglish drafts into crisp professional, academic, or friendly English.",
+    "src": "/shelf/tool-taglish-to-professional-english.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Grammar Checker",
+    "category": "Writing & Translation",
+    "description": "Check grammar, spelling, punctuation, and clarity with an itemized list of corrections.",
+    "src": "/shelf/tool-grammar-checker.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Paraphrasing Tool",
+    "category": "Writing & Translation",
+    "description": "Rewrite passages for clarity and tone while keeping original meaning intact.",
+    "src": "/shelf/tool-paraphrasing-tool.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Text Summarizer",
+    "category": "Writing & Translation",
+    "description": "Distill long documents or notes into concise summaries and key takeaways.",
+    "src": "/shelf/tool-text-summarizer.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Professional Email Writer",
+    "category": "Writing & Translation",
+    "description": "Draft clear, ready-to-send emails with subject line, greeting, and closing.",
+    "src": "/shelf/tool-professional-email-writer.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Letter Generator",
+    "category": "Writing & Translation",
+    "description": "Compose formal requests, excuses, notices, or personal letters with editable placeholders.",
+    "src": "/shelf/tool-letter-generator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Sentence Expander",
+    "category": "Writing & Translation",
+    "description": "Elaborate brief bullet points into well-paced, clear sentences.",
+    "src": "/shelf/tool-sentence-expander.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Tone Changer",
+    "category": "Writing & Translation",
+    "description": "Shift drafts between formal, friendly, academic, concise, or conversational tones.",
+    "src": "/shelf/tool-tone-changer.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Word Counter",
+    "category": "Writing & Translation",
+    "description": "Count words, characters, sentences, paragraphs, and estimated reading time instantly in your browser.",
+    "src": "/shelf/tool-word-counter.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Text to Speech",
+    "category": "Writing & Translation",
+    "description": "Listen to pasted text aloud using built-in browser speech synthesis with speed and voice controls.",
+    "src": "/shelf/tool-text-to-speech.webp"
+  },
+  {
+    "type": "tool",
+    "title": "AI Writing Detection",
+    "category": "Academic & Research",
+    "description": "Probabilistic AI-text screening via an external detection provider with clear limitation disclosures.",
+    "src": "/shelf/tool-ai-writing-detection.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Plagiarism and Similarity Screening",
+    "category": "Academic & Research",
+    "description": "Includes a free local Document-vs-Document similarity check. Full-web screening requires a licensed provider API.",
+    "src": "/shelf/tool-plagiarism-and-similarity-screening.webp"
+  },
+  {
+    "type": "tool",
+    "title": "APA Citation Generator",
+    "category": "Academic & Research",
+    "description": "Build accurate APA 7th edition citations for journals, books, websites, and thesis papers.",
+    "src": "/shelf/tool-apa-citation-generator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Reference Checker",
+    "category": "Academic & Research",
+    "description": "Verify DOIs, paper titles, authors, and publication years directly against the live Crossref database.",
+    "src": "/shelf/tool-reference-checker.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Thesis Reviewer",
+    "category": "Academic & Research",
+    "description": "Receive structured academic feedback on clarity, cohesion, argument structure, and methodology gaps.",
+    "src": "/shelf/tool-thesis-reviewer.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Research Title Evaluator",
+    "category": "Academic & Research",
+    "description": "Evaluate proposed thesis titles for scope, feasibility, clarity, and stronger alternatives.",
+    "src": "/shelf/tool-research-title-evaluator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Abstract Generator",
+    "category": "Academic & Research",
+    "description": "Format your real study facts into a structured academic abstract without inventing findings.",
+    "src": "/shelf/tool-abstract-generator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Mock Thesis Defense",
+    "category": "Academic & Research",
+    "description": "Practice panel defense questions generated from your thesis summary with response guidance.",
+    "src": "/shelf/tool-mock-thesis-defense.webp"
+  },
+  {
+    "type": "tool",
+    "title": "AI Reviewer Generator",
+    "category": "Academic & Research",
+    "description": "Turn lecture notes into structured study reviewers, definitions, and memory hooks.",
+    "src": "/shelf/tool-ai-reviewer-generator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Quiz Generator",
+    "category": "Academic & Research",
+    "description": "Generate multiple-choice practice questions and answer keys directly from your notes.",
+    "src": "/shelf/tool-quiz-generator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Flashcard Generator",
+    "category": "Academic & Research",
+    "description": "Convert notes into Q&A flashcards for fast active recall review.",
+    "src": "/shelf/tool-flashcard-generator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Research Statistics Calculator",
+    "category": "Academic & Research",
+    "description": "Deterministic mean, median, mode, SD, CI, Pearson r, Welch t-test, and simple linear regression.",
+    "src": "/shelf/tool-research-statistics-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Sample Size Calculator",
+    "category": "Academic & Research",
+    "description": "Compute Slovin's formula and Cochran finite-population sample sizes with clear assumptions.",
+    "src": "/shelf/tool-sample-size-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Philippine GWA Calculator",
+    "category": "Academic & Research",
+    "description": "Calculate General Weighted Average supporting both 1.0–5.0 and 4.0 college grading scales.",
+    "src": "/shelf/tool-philippine-gwa-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Merge PDF",
+    "category": "PDF & Documents",
+    "description": "Combine multiple PDF documents in your chosen order directly inside the browser.",
+    "src": "/shelf/tool-merge-pdf.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Split PDF",
+    "category": "PDF & Documents",
+    "description": "Extract specific page ranges from a PDF into a new standalone document locally.",
+    "src": "/shelf/tool-split-pdf.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Compress PDF",
+    "category": "PDF & Documents",
+    "description": "Strip redundant object streams and optimize PDF structure locally using pdf-lib.",
+    "src": "/shelf/tool-compress-pdf.webp"
+  },
+  {
+    "type": "tool",
+    "title": "PDF to Word",
+    "category": "PDF & Documents",
+    "description": "Extract text from text-based PDFs directly into editable DOCX files in your browser.",
+    "src": "/shelf/tool-pdf-to-word.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Word to PDF",
+    "category": "PDF & Documents",
+    "description": "Convert DOCX Word files into clean paginated PDF documents locally in your browser.",
+    "src": "/shelf/tool-word-to-pdf.webp"
+  },
+  {
+    "type": "tool",
+    "title": "JPG to PDF",
+    "category": "PDF & Documents",
+    "description": "Convert one or more JPG/PNG images into a clean multi-page A4 or Letter PDF.",
+    "src": "/shelf/tool-jpg-to-pdf.webp"
+  },
+  {
+    "type": "tool",
+    "title": "PDF to JPG",
+    "category": "PDF & Documents",
+    "description": "Render PDF pages to high-resolution JPG or PNG images locally with ZIP download.",
+    "src": "/shelf/tool-pdf-to-jpg.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Excel to PDF",
+    "category": "PDF & Documents",
+    "description": "Convert XLSX or CSV spreadsheets into paginated landscape PDF tables locally in your browser.",
+    "src": "/shelf/tool-excel-to-pdf.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Rotate PDF",
+    "category": "PDF & Documents",
+    "description": "Rotate all or selected PDF pages by 90°, 180°, or 270° right in your browser.",
+    "src": "/shelf/tool-rotate-pdf.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Organize PDF",
+    "category": "PDF & Documents",
+    "description": "Reorder or delete specific pages from any PDF document using comma-separated page indices.",
+    "src": "/shelf/tool-organize-pdf.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Add PDF Watermark",
+    "category": "PDF & Documents",
+    "description": "Stamp a diagonal text watermark across every page of your PDF with custom opacity.",
+    "src": "/shelf/tool-add-pdf-watermark.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Sign PDF",
+    "category": "PDF & Documents",
+    "description": "Place a visual electronic signature image onto a PDF page (not a cryptographic CA signature).",
+    "src": "/shelf/tool-sign-pdf.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Add Page Numbers",
+    "category": "PDF & Documents",
+    "description": "Insert clean footer page numbers onto every page of a PDF document locally.",
+    "src": "/shelf/tool-add-page-numbers.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Scan to PDF",
+    "category": "PDF & Documents",
+    "description": "Upload camera photos of documents, apply clean grayscale contrast, and export to PDF.",
+    "src": "/shelf/tool-scan-to-pdf.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Extract Text from PDF",
+    "category": "PDF & Documents",
+    "description": "Extract selectable text page-by-page from PDF documents locally with Copy and TXT download.",
+    "src": "/shelf/tool-extract-text-from-pdf.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Background Remover",
+    "category": "Image & Photo",
+    "description": "Remove uniform/solid photo backgrounds locally via chroma-key tolerance with PNG transparency.",
+    "src": "/shelf/tool-background-remover.webp"
+  },
+  {
+    "type": "tool",
+    "title": "ID Picture Maker",
+    "category": "Image & Photo",
+    "description": "Create 1x1, 2x2, 35x45mm, or custom ID photos with background color, name tag, and 300 DPI print sheets.",
+    "src": "/shelf/tool-id-picture-maker.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Passport Photo Formatter",
+    "category": "Image & Photo",
+    "description": "Format 35×45 mm DFA/Schengen or 2×2 inch US passport photos onto 4R, A4, or Letter print sheets.",
+    "src": "/shelf/tool-passport-photo-formatter.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Image Compressor",
+    "category": "Image & Photo",
+    "description": "Compress JPG, PNG, or WebP images by quality or target KB size locally without uploading.",
+    "src": "/shelf/tool-image-compressor.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Image Resizer",
+    "category": "Image & Photo",
+    "description": "Resize photos to exact pixel dimensions with optional aspect-ratio lock.",
+    "src": "/shelf/tool-image-resizer.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Image Format Converter",
+    "category": "Image & Photo",
+    "description": "Convert between PNG, JPG, and WebP formats right inside your browser.",
+    "src": "/shelf/tool-image-format-converter.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Photo Enhancer",
+    "category": "Image & Photo",
+    "description": "Adjust brightness, contrast, saturation, and sharpness interactively with instant download.",
+    "src": "/shelf/tool-photo-enhancer.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Signature Extractor",
+    "category": "Image & Photo",
+    "description": "Isolate dark ink signatures from white paper photos and export a crisp transparent PNG.",
+    "src": "/shelf/tool-signature-extractor.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Image to Text",
+    "category": "Image & Photo",
+    "description": "Extract readable text from photos and screenshots while flagging unreadable regions.",
+    "src": "/shelf/tool-image-to-text.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Image to Excel",
+    "category": "Image & Photo",
+    "description": "Extract tables from photos into an editable verification grid before exporting XLSX.",
+    "src": "/shelf/tool-image-to-excel.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Photo Collage Maker",
+    "category": "Image & Photo",
+    "description": "Arrange multiple uploaded photos into balanced 2-up, 3-up, or 4-grid PNG collages locally.",
+    "src": "/shelf/tool-photo-collage-maker.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Poster Tiling Tool",
+    "category": "Image & Photo",
+    "description": "Split a large image across multiple A4 or Letter pages with overlap margins and cut guides.",
+    "src": "/shelf/tool-poster-tiling-tool.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Product Photo Editor",
+    "category": "Image & Photo",
+    "description": "Place product photos onto clean square marketplace canvases with padding and solid backdrops.",
+    "src": "/shelf/tool-product-photo-editor.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Face Blur Tool",
+    "category": "Image & Photo",
+    "description": "Click or drag regions on any image to blur or pixelate sensitive areas locally before sharing.",
+    "src": "/shelf/tool-face-blur-tool.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Image Watermark Tool",
+    "category": "Image & Photo",
+    "description": "Add customizable text watermarks with opacity, rotation, and tiled or corner placement.",
+    "src": "/shelf/tool-image-watermark-tool.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Philippine Salary Calculator",
+    "category": "Money & Finance",
+    "description": "Estimate net monthly take-home pay with itemized BIR tax, SSS, PhilHealth, and Pag-IBIG reference deductions.",
+    "src": "/shelf/tool-philippine-salary-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Income Tax Calculator",
+    "category": "Money & Finance",
+    "description": "Compute Philippine annual and monthly income tax under BIR TRAIN Law (RA 10963) brackets.",
+    "src": "/shelf/tool-income-tax-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "SSS Contribution Calculator",
+    "category": "Money & Finance",
+    "description": "Reference SSS employee/employer share estimate based on RA 11199 15% schedule (MSC PHP 5,000–35,000).",
+    "src": "/shelf/tool-sss-contribution-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "PhilHealth Contribution Calculator",
+    "category": "Money & Finance",
+    "description": "Estimate 5% PhilHealth monthly premium split evenly between employee and employer.",
+    "src": "/shelf/tool-philhealth-contribution-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Pag-IBIG Contribution Calculator",
+    "category": "Money & Finance",
+    "description": "Calculate Pag-IBIG (HDMF) employee and employer contributions under Circular 460.",
+    "src": "/shelf/tool-pag-ibig-contribution-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "13th Month Pay Calculator",
+    "category": "Money & Finance",
+    "description": "Compute prorated 13th month pay and check tax-exempt threshold (PHP 90,000 cap).",
+    "src": "/shelf/tool-13th-month-pay-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Overtime Calculator",
+    "category": "Money & Finance",
+    "description": "Calculate ordinary day, rest day, and holiday overtime pay using DOLE multipliers.",
+    "src": "/shelf/tool-overtime-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Loan Amortization Calculator",
+    "category": "Money & Finance",
+    "description": "Generate monthly payment totals and a full principal-vs-interest amortization schedule.",
+    "src": "/shelf/tool-loan-amortization-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Car Loan Calculator",
+    "category": "Money & Finance",
+    "description": "Estimate auto loan monthly payments with down payment percentage and total interest.",
+    "src": "/shelf/tool-car-loan-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Housing Loan Calculator",
+    "category": "Money & Finance",
+    "description": "Estimate Pag-IBIG or bank mortgage payments, equity, and long-term interest cost.",
+    "src": "/shelf/tool-housing-loan-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Savings Calculator",
+    "category": "Money & Finance",
+    "description": "Project savings growth from initial deposit, monthly contribution, and annual interest rate.",
+    "src": "/shelf/tool-savings-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Compound Interest Calculator",
+    "category": "Money & Finance",
+    "description": "Calculate compounded investment growth across annual, quarterly, monthly, or daily frequencies.",
+    "src": "/shelf/tool-compound-interest-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Currency Converter",
+    "category": "Money & Finance",
+    "description": "Convert between PHP, USD, EUR, JPY, SGD, GBP, and 150+ currencies using live daily rates or manual override.",
+    "src": "/shelf/tool-currency-converter.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Credit Card Payoff Calculator",
+    "category": "Money & Finance",
+    "description": "Find months to payoff and total interest based on balance, APR, and fixed monthly payment.",
+    "src": "/shelf/tool-credit-card-payoff-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Retirement Calculator",
+    "category": "Money & Finance",
+    "description": "Estimate future retirement nest egg and inflation-adjusted monthly withdrawal potential.",
+    "src": "/shelf/tool-retirement-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Electricity Submeter Calculator",
+    "category": "Household & Everyday",
+    "description": "Allocate master Meralco/electric bills across multiple submeters with shared charges and PDF statement.",
+    "src": "/shelf/tool-electricity-submeter-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Water Submeter Calculator",
+    "category": "Household & Everyday",
+    "description": "Split master water bills fairly among tenants using cubic meter readings, fixed fees, and PDF statements.",
+    "src": "/shelf/tool-water-submeter-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Aircon Consumption Calculator",
+    "category": "Household & Everyday",
+    "description": "Estimate daily and monthly electricity cost for window or inverter air conditioners in PHP.",
+    "src": "/shelf/tool-aircon-consumption-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Appliance Electricity Calculator",
+    "category": "Household & Everyday",
+    "description": "Compute wattage, kWh, and monthly PHP bill share across household appliances.",
+    "src": "/shelf/tool-appliance-electricity-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Fuel Consumption Calculator",
+    "category": "Household & Everyday",
+    "description": "Calculate km/L efficiency, trip fuel needed, and estimated PHP gas cost.",
+    "src": "/shelf/tool-fuel-consumption-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Bill Splitter",
+    "category": "Household & Everyday",
+    "description": "Split group bills evenly or with custom weights including service charge and tip in PHP.",
+    "src": "/shelf/tool-bill-splitter.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Rental Yield Calculator",
+    "category": "Household & Everyday",
+    "description": "Estimate gross and net annual rental yield, cap rate, and payback period for properties.",
+    "src": "/shelf/tool-rental-yield-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Construction Materials Estimator",
+    "category": "Household & Everyday",
+    "description": "Estimate concrete volume, cement bags, sand, gravel, and CHB wall counts with wastage allowance.",
+    "src": "/shelf/tool-construction-materials-estimator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Paint Calculator",
+    "category": "Household & Everyday",
+    "description": "Estimate liters or gallons of paint needed based on wall area, openings, and coats.",
+    "src": "/shelf/tool-paint-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Tile Calculator",
+    "category": "Household & Everyday",
+    "description": "Calculate floor or wall tiles needed including custom tile sizes and wastage margin.",
+    "src": "/shelf/tool-tile-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Age Calculator",
+    "category": "Household & Everyday",
+    "description": "Compute exact age in years, months, days, and days until next birthday.",
+    "src": "/shelf/tool-age-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Date Calculator",
+    "category": "Household & Everyday",
+    "description": "Find exact days/weeks between two dates or add/subtract calendar days.",
+    "src": "/shelf/tool-date-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Unit Converter",
+    "category": "Household & Everyday",
+    "description": "Convert length, weight, volume, area, temperature, and digital storage accurately.",
+    "src": "/shelf/tool-unit-converter.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Resume Builder",
+    "category": "Business & Employment",
+    "description": "Format your real work experience and education into a clean, print-ready ATS resume.",
+    "src": "/shelf/tool-resume-builder.webp"
+  },
+  {
+    "type": "tool",
+    "title": "ATS Resume Checker",
+    "category": "Business & Employment",
+    "description": "Audit your resume text for keyword alignment, structure, and clear readability improvements.",
+    "src": "/shelf/tool-ats-resume-checker.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Cover Letter Generator",
+    "category": "Business & Employment",
+    "description": "Draft tailored job cover letters strictly grounded in the skills you provide.",
+    "src": "/shelf/tool-cover-letter-generator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Interview Simulator",
+    "category": "Business & Employment",
+    "description": "Generate realistic interview questions and STAR coaching tips for your target role.",
+    "src": "/shelf/tool-interview-simulator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Resignation Letter Generator",
+    "category": "Business & Employment",
+    "description": "Create courteous, concise resignation letters with customizable notice period.",
+    "src": "/shelf/tool-resignation-letter-generator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Authorization Letter Generator",
+    "category": "Business & Employment",
+    "description": "Generate clean authorization letter templates for representatives, claiming documents, or banking.",
+    "src": "/shelf/tool-authorization-letter-generator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Invoice Generator",
+    "category": "Business & Employment",
+    "description": "Create itemized PHP/USD invoices with tax/discount calculations and print-ready PDF download.",
+    "src": "/shelf/tool-invoice-generator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Quotation Generator",
+    "category": "Business & Employment",
+    "description": "Generate polished client price quotations with line items, validity notes, and PDF export.",
+    "src": "/shelf/tool-quotation-generator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Payslip Generator",
+    "category": "Business & Employment",
+    "description": "Build clean itemized employee payslips with earnings, deductions, net pay, and PDF download.",
+    "src": "/shelf/tool-payslip-generator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Receipt Scanner",
+    "category": "Business & Employment",
+    "description": "Extract merchant, date, items, and total from receipt photos into a reviewable verification screen.",
+    "src": "/shelf/tool-receipt-scanner.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Payroll Calculator",
+    "category": "Business & Employment",
+    "description": "Compute multi-employee gross pay, deductions, and net payroll summaries with CSV/XLSX export.",
+    "src": "/shelf/tool-payroll-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Profit Margin Calculator",
+    "category": "Business & Employment",
+    "description": "Calculate gross profit, markup percentage, and margin percentage for any cost and selling price.",
+    "src": "/shelf/tool-profit-margin-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Break-even Calculator",
+    "category": "Business & Employment",
+    "description": "Find exact break-even units and revenue from fixed costs, variable cost per unit, and price.",
+    "src": "/shelf/tool-break-even-calculator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Inventory Spreadsheet Generator",
+    "category": "Business & Employment",
+    "description": "Generate a clean, formula-ready Excel (.xlsx) inventory tracker tailored to your SKU list.",
+    "src": "/shelf/tool-inventory-spreadsheet-generator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Bank Statement to Excel",
+    "category": "Business & Employment",
+    "description": "Extract bank statement rows from an image into a customer-verified grid before XLSX export.",
+    "src": "/shelf/tool-bank-statement-to-excel.webp"
+  },
+  {
+    "type": "tool",
+    "title": "QR Code Generator",
+    "category": "Design & Digital",
+    "description": "Create crisp custom-colored QR codes for URLs, text, Wi-Fi, or contact cards with PNG download.",
+    "src": "/shelf/tool-qr-code-generator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Barcode Generator",
+    "category": "Design & Digital",
+    "description": "Generate CODE128, EAN13, UPC, and CODE39 barcodes locally with PNG/SVG export.",
+    "src": "/shelf/tool-barcode-generator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Business Card Maker",
+    "category": "Design & Digital",
+    "description": "Design crisp minimalist 3.5×2 inch business cards with live preview and print-ready PNG download.",
+    "src": "/shelf/tool-business-card-maker.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Certificate Template Maker",
+    "category": "Design & Digital",
+    "description": "Generate clean printable appreciation, completion, or attendance certificates as landscape PDF.",
+    "src": "/shelf/tool-certificate-template-maker.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Invitation Maker",
+    "category": "Design & Digital",
+    "description": "Compose elegant printable event invitations with custom titles, dates, venue, and PNG download.",
+    "src": "/shelf/tool-invitation-maker.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Color Palette Generator",
+    "category": "Design & Digital",
+    "description": "Generate harmonious 5-color brand palettes with hex copy and WCAG contrast ratio preview.",
+    "src": "/shelf/tool-color-palette-generator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Font Pairing Tool",
+    "category": "Design & Digital",
+    "description": "Preview curated serif and sans-serif editorial font pairings with live editable sample copy.",
+    "src": "/shelf/tool-font-pairing-tool.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Social Media Caption Generator",
+    "category": "Design & Digital",
+    "description": "Write three concise caption options tailored for Facebook, Instagram, LinkedIn, or TikTok.",
+    "src": "/shelf/tool-social-media-caption-generator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Hashtag Generator",
+    "category": "Design & Digital",
+    "description": "Organize relevant broad, niche, and community hashtags without spammy tag stuffing.",
+    "src": "/shelf/tool-hashtag-generator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Text Case Converter",
+    "category": "Design & Digital",
+    "description": "Switch text instantly between Title Case, UPPERCASE, lowercase, Sentence case, camelCase, and kebab-case.",
+    "src": "/shelf/tool-text-case-converter.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Password Generator",
+    "category": "Design & Digital",
+    "description": "Generate cryptographically strong passwords locally using browser Web Crypto randomness. Never transmitted.",
+    "src": "/shelf/tool-password-generator.webp"
+  },
+  {
+    "type": "tool",
+    "title": "Random Name Picker",
+    "category": "Design & Digital",
+    "description": "Pick fair random winners or student recitation names from any pasted list using browser randomness.",
+    "src": "/shelf/tool-random-name-picker.webp"
+  }
+]

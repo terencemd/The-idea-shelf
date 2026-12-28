@@ -58,6 +58,7 @@ export interface DigitalProduct {
   status: 'draft' | 'published';
   salesMode: 'native' | 'payhip' | 'both';
   payhipUrl?: string;
+  externalUrl?: string;
   hasAttachedFile: boolean;
   formats: string[];
   compatibility: string;
@@ -119,10 +120,17 @@ export interface PaymentOrder {
   adminNote?: string;
 }
 
+export type LicensedProductId =
+  | 'shiftcraft'
+  | 'rentfolio'
+  | 'ph-salary-payroll-pro'
+  | 'research-stats-pro'
+  | 'med-board-qbank';
+
 export interface ProductEntitlement {
   userId: string;
   userEmail: string;
-  productId: 'shiftcraft' | 'rentfolio';
+  productId: LicensedProductId;
   orderId: string;
   orderRef: string;
   licenseId: string;
@@ -134,7 +142,7 @@ export interface ProductEntitlement {
 
 export interface ProductReview {
   id: string;
-  productId: 'shiftcraft' | 'rentfolio';
+  productId: LicensedProductId;
   userId: string;
   authorName: string;
   authorRole?: string;
@@ -160,4 +168,6 @@ export type AppView =
   | 'policy'
   | 'shiftcraft'
   | 'rentfolio'
-  | 'medledger';
+  | 'payroll-pro'
+  | 'stats-pro'
+  | 'med-board-qbank';

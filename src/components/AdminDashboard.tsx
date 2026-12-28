@@ -289,8 +289,16 @@ export function AdminDashboard({
     setActionOrderId(order.id);
     setOrderActionMsg(null);
     const now = new Date().toISOString();
-    const isSoftwareLicense = order.packageId === 'shiftcraft' || order.packageId === 'rentfolio';
-    const licensePrefix = order.packageId === 'rentfolio' ? 'RNT' : 'SHF';
+    const licenseMap: Record<string, { prefix: string; amountPhp: number }> = {
+      shiftcraft: { prefix: 'SHF', amountPhp: 1290 },
+      rentfolio: { prefix: 'RNT', amountPhp: 1490 },
+      'ph-salary-payroll-pro': { prefix: 'PAY', amountPhp: 599 },
+      'research-stats-pro': { prefix: 'RST', amountPhp: 499 },
+      'med-board-qbank': { prefix: 'MBQ', amountPhp: 990 },
+    };
+    const licenseSpec = licenseMap[order.packageId];
+    const isSoftwareLicense = Boolean(licenseSpec);
+    const licensePrefix = licenseSpec?.prefix || 'SHF';
     const randBytes = new Uint8Array(4);
     crypto.getRandomValues(randBytes);
     const licenseSuffix = Array.from(randBytes)
@@ -309,9 +317,9 @@ export function AdminDashboard({
           throw new Error('This order has already been processed.');
         }
 
-        if (currentOrder.packageId === 'shiftcraft' || currentOrder.packageId === 'rentfolio') {
+        const currentSpec = licenseMap[currentOrder.packageId];
+        if (currentSpec) {
           const prodId = currentOrder.packageId;
-          const expectedPhp = prodId === 'rentfolio' ? 1490 : 1290;
           tx.update(orderRef, {
             status: 'verified',
             verifiedAt: now,
@@ -325,7 +333,7 @@ export function AdminDashboard({
             orderId: order.id,
             orderRef: currentOrder.orderRef,
             licenseId: generatedLicenseId,
-            amountPhp: expectedPhp,
+            amountPhp: currentSpec.amountPhp,
             status: 'active',
             issuedAt: now,
             issuedBy: (user?.email || '').slice(0, 200),
@@ -401,7 +409,7 @@ export function AdminDashboard({
       </div>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-[#E5E7EB] dark:border-slate-800 pb-3">
+      <div className="flex flex-wrap gap-2">
         {[
           ['overview', 'Overview'],
           ['qrph', `QR Ph Payments${pendingOrders.length ? ` (${pendingOrders.length})` : ''}`],
@@ -416,8 +424,10 @@ export function AdminDashboard({
             key={id}
             type="button"
             onClick={() => setTab(id as typeof tab)}
-            className={`rounded-lg px-3.5 py-1.5 text-sm font-medium whitespace-nowrap ${
-              tab === id ? 'bg-[#17243B] text-white dark:bg-[#147D78]' : 'text-[#475467] dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+            className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
+              tab === id
+                ? 'bg-[#17243B] dark:bg-[#147D78] text-white'
+                : 'border border-[#E5E7EB] dark:border-slate-700 text-[#475467] dark:text-slate-300 hover:border-[#147D78]'
             }`}
           >
             {label}
@@ -427,14 +437,18 @@ export function AdminDashboard({
 
       {tab === 'overview' && (
         <div className="space-y-8">
-          <div className="grid gap-6 border-b border-[#E5E7EB] dark:border-slate-800 pb-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               ['Verified Revenue (QR Ph)', `PHP ${verifiedRevenuePhp.toFixed(2)}`, `${verifiedOrders.length} verified · ${pendingOrders.length} pending`],
               ['Completed Orders', `${verifiedOrders.length}`, 'Zero fake records seeded'],
               ['Browser / Live Tools', `${workingCount} / ${allTools.length}`, `${reviewCount} rate-review · ${geminiCount} Gemini · ${providerCount} ext.`],
-              ['Draft Store Products', `${products.length}`, 'Awaiting owner file upload / Payhip URL'],
+              [
+                'Store Catalog',
+                `${products.filter((p) => p.status === 'published' || Boolean(p.externalUrl) || p.id === 'shiftcraft' || p.id === 'rentfolio' || p.id === 'ph-salary-payroll-pro' || p.id === 'research-stats-pro' || p.id === 'med-board-qbank').length} / ${products.length} Live`,
+                'Interactive & linked apps active',
+              ],
             ].map(([label, val, sub]) => (
-              <div key={label}>
+              <div key={label} className="rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-5">
                 <p className="text-xs text-[#667085]">{label}</p>
                 <p className="mt-1 font-mono text-2xl font-semibold text-[#17243B] dark:text-white tabular-nums">{val}</p>
                 <p className="mt-1 text-xs text-[#667085]">{sub}</p>
@@ -555,7 +569,7 @@ export function AdminDashboard({
               <div>
                 <h2 className="font-serif text-xl font-semibold text-[#17243B] dark:text-white">Payment Verification Queue</h2>
                 <p className="text-xs text-[#667085]">
-                  Always confirm receipt in your GCash/Maya/bank app before clicking Approve. Approving atomically adds credits or issues a ShiftCraft / Rentfolio Full License entitlement.
+                  Always confirm receipt in your GCash/Maya/bank app before clicking Approve. Approving atomically adds credits or issues a ShiftCraft / Rentfolio / Payroll Pro / Research Stats Pro Full License entitlement.
                 </p>
               </div>
               <button
@@ -594,7 +608,11 @@ export function AdminDashboard({
                         <td className="px-4 py-2.5 font-mono text-[#17243B] dark:text-white">{o.orderRef}</td>
                         <td className="px-4 py-2.5">{o.userEmail}</td>
                         <td className="px-4 py-2.5">
-                          {o.packageId === 'shiftcraft' || o.packageId === 'rentfolio' ? (
+                          {o.packageId === 'shiftcraft' ||
+                          o.packageId === 'rentfolio' ||
+                          o.packageId === 'ph-salary-payroll-pro' ||
+                          o.packageId === 'research-stats-pro' ||
+                          o.packageId === 'med-board-qbank' ? (
                             <span className="font-medium text-[#147D78]">{o.packageName} (Full License)</span>
                           ) : (
                             `${o.packageName} (${o.credits} cr)`
@@ -740,29 +758,46 @@ export function AdminDashboard({
       )}
 
       {tab === 'products' && (
-        <div className="divide-y divide-[#E4DAC7] dark:divide-slate-800 rounded-xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D]">
+        <div className="divide-y divide-[#E8E9F0] rounded-[14px] border border-[#E8E9F0] bg-[#FFFFFF] dark:divide-[#353842] dark:border-[#353842] dark:bg-[#22242A]">
           {products.map((p) => {
             const img = getProductImage(p.id, p.name);
             return (
               <div key={p.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 text-sm">
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="aspect-[4/3] w-16 shrink-0 overflow-hidden rounded-lg border border-[#E4DAC7] dark:border-slate-700 bg-[#FCF1DD] dark:bg-[#F5E9D3] p-0.5">
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[10px] bg-[#F3F4F8] p-1 dark:bg-[#292C33]">
                     <img
                       src={img.src}
                       alt={img.alt}
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full rounded object-contain"
+                      className="h-full w-full object-contain"
                     />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-semibold text-[#17243B] dark:text-white">{p.name}</p>
-                    <p className="text-xs text-[#5F6878] dark:text-slate-400">{p.category} · {p.division} · Sales mode: {p.salesMode}</p>
+                    <p className="font-semibold text-[#202339] dark:text-[#F4F5F8]">{p.name}</p>
+                    <p className="text-xs text-[#62677A] dark:text-[#B8BDCA]">{p.category} · {p.division} · Sales mode: {p.salesMode}</p>
                   </div>
                 </div>
                 <div className="text-right text-xs">
-                  <p className="font-mono font-semibold text-[#17243B] dark:text-white tabular-nums">PHP {p.pricePhp.toLocaleString()}</p>
-                  <p className="text-[#9A6820] dark:text-[#E9A84A]">Draft — upload real file to publish</p>
+                  <p className="font-mono font-semibold text-[#202339] tabular-nums dark:text-[#F4F5F8]">PHP {p.pricePhp.toLocaleString()}</p>
+                  {p.externalUrl ? (
+                    <a
+                      href={p.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-[#147D78] hover:underline"
+                    >
+                      Live linked app ↗
+                    </a>
+                  ) : p.id === 'shiftcraft' ||
+                    p.id === 'rentfolio' ||
+                    p.id === 'ph-salary-payroll-pro' ||
+                    p.id === 'research-stats-pro' ||
+                    p.id === 'med-board-qbank' ? (
+                    <p className="font-medium text-[#147D78]">Interactive web app + QR Ph license</p>
+                  ) : (
+                    <p className="text-[#9A6820] dark:text-[#E9A84A]">Draft — upload real file to publish</p>
+                  )}
                 </div>
               </div>
             );

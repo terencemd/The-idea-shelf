@@ -195,22 +195,22 @@ export function PaywallModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs">
-      <div className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#E5E7EB] dark:border-slate-700 bg-white dark:bg-[#131C2D] p-6 sm:p-8 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#202339]/40 p-4 backdrop-blur-[2px] dark:bg-black/65">
+      <div className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-[20px] border border-[#E8E9F0] bg-[#FFFFFF] p-6 shadow-2xl sm:p-8 dark:border-[#353842] dark:bg-[#22242A]">
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-4 top-4 rounded p-1.5 text-[#667085] hover:bg-slate-100 dark:hover:bg-slate-800"
+          className="absolute right-4 top-4 rounded-[8px] p-1.5 text-[#62677A] hover:bg-[#F3F4F8] dark:text-[#B8BDCA] dark:hover:bg-[#292C33]"
           aria-label="Close"
         >
           <X className="h-5 w-5" />
         </button>
 
-        <h2 className="font-serif text-2xl font-semibold text-[#17243B] dark:text-white pr-8">
-          {headline || "Buy ToolShelf Credits via QR Ph"}
+        <h2 className="pr-8 text-[22px] font-bold tracking-[-0.02em] text-[#202339] sm:text-[26px] dark:text-[#F4F5F8]">
+          {headline || 'Buy ToolShelf credits via QR Ph'}
         </h2>
-        <p className="mt-1.5 text-sm text-[#475467] dark:text-slate-300">
-          No monthly subscription. Credits do not expire. Scan our QR Ph code using GCash, Maya, or any Philippine banking app.
+        <p className="mt-1.5 text-[14px] text-[#62677A] dark:text-[#B8BDCA]">
+          No subscription. Credits do not expire. Scan our QR Ph code with GCash, Maya, or any Philippine bank app.
         </p>
 
         {/* Step 1: Select Credit Package */}
@@ -227,20 +227,22 @@ export function PaywallModal({
                   setStatusMsg(null);
                   setErrorMsg(null);
                 }}
-                className={`flex flex-col items-start rounded-xl border p-3 text-left transition-colors ${
+                className={`flex flex-col items-start rounded-[12px] border p-3 text-left transition-colors ${
                   active
-                    ? 'border-[#147D78] bg-[#147D78]/5'
-                    : 'border-[#E5E7EB] dark:border-slate-700 hover:border-[#147D78]/50'
+                    ? 'border-[#5146D8] bg-[#5146D8]/5 dark:border-[#A7A2FF] dark:bg-[#A7A2FF]/10'
+                    : 'border-[#E8E9F0] bg-[#FAFAFC] hover:border-[#5146D8]/40 dark:border-[#353842] dark:bg-[#292C33]'
                 }`}
               >
                 <div className="flex w-full items-center justify-between gap-1">
-                  <span className="text-xs font-semibold text-[#17243B] dark:text-white">{item.name}</span>
-                  {item.recommended && <span className="text-[10px] font-semibold text-[#147D78]">Best</span>}
+                  <span className="text-[12px] font-semibold text-[#202339] dark:text-[#F4F5F8]">{item.name}</span>
+                  {item.recommended && (
+                    <span className="text-[10px] font-semibold text-[#5146D8] dark:text-[#A7A2FF]">Best</span>
+                  )}
                 </div>
-                <p className="mt-1.5 font-mono text-base font-semibold text-[#17243B] dark:text-white tabular-nums">
+                <p className="mt-1.5 font-mono text-[15px] font-semibold text-[#202339] tabular-nums dark:text-[#F4F5F8]">
                   PHP {item.pricePhp}
                 </p>
-                <p className="text-[11px] text-[#667085] tabular-nums">{item.credits} credits</p>
+                <p className="text-[11px] text-[#62677A] tabular-nums dark:text-[#B8BDCA]">{item.credits} credits</p>
               </button>
             );
           })}
@@ -248,42 +250,42 @@ export function PaywallModal({
 
         {/* Step 2: QR Ph Payment & Verification Form */}
         {submittedOrderRef ? (
-          <div className="mt-6 rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 p-5">
+          <div className="mt-6 rounded-[14px] border border-[#D2F2E2] bg-[#EAF9F1] p-5 dark:border-[#2C4B3F] dark:bg-[#1E312A]">
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#147D78]" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#1C7450] dark:text-[#8EE0BA]" />
               <div>
-                <h3 className="text-sm font-semibold text-[#17243B] dark:text-white">
+                <h3 className="text-[14px] font-semibold text-[#202339] dark:text-[#F4F5F8]">
                   Payment submitted for verification ({submittedOrderRef})
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#475467] dark:text-slate-300">
+                <p className="mt-1 text-[12px] leading-relaxed text-[#62677A] dark:text-[#B8BDCA]">
                   {statusMsg} You can track your order status anytime inside My Shelf.
                 </p>
               </div>
             </div>
           </div>
         ) : loadingConfig ? (
-          <div className="mt-6 rounded-xl border border-[#E5E7EB] dark:border-slate-800 p-6 text-center text-sm text-[#667085]">
+          <div className="mt-6 rounded-[14px] border border-[#E8E9F0] p-6 text-center text-[13px] text-[#62677A] dark:border-[#353842] dark:text-[#B8BDCA]">
             Loading QR Ph payment details…
           </div>
         ) : !qrReady ? (
-          <div className="mt-6 rounded-xl border border-amber-200 dark:border-amber-900 bg-amber-50/70 dark:bg-amber-950/20 p-5">
+          <div className="mt-6 rounded-[14px] border border-[#FBE3CE] bg-[#FFF3E9] p-5 dark:border-[#543B2E] dark:bg-[#392920]">
             <div className="flex items-start gap-3">
-              <QrCode className="mt-0.5 h-5 w-5 shrink-0 text-[#8B5E1A] dark:text-[#E9A84A]" />
+              <QrCode className="mt-0.5 h-5 w-5 shrink-0 text-[#A4521C] dark:text-[#FFB783]" />
               <div>
-                <h3 className="text-sm font-semibold text-[#17243B] dark:text-white">
+                <h3 className="text-[14px] font-semibold text-[#202339] dark:text-[#F4F5F8]">
                   QR Ph code not yet uploaded
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#475467] dark:text-slate-300">
-                  QR Ph checkout is paused until the owner uploads their QR Ph code in Admin → QR Ph Payments. Please check back shortly or continue using all permanently free tools.
+                <p className="mt-1 text-[12px] leading-relaxed text-[#62677A] dark:text-[#B8BDCA]">
+                  QR Ph checkout is paused until the owner uploads their QR Ph code in Admin → QR Ph Payments. Please check back shortly or continue using permanently free tools.
                 </p>
               </div>
             </div>
           </div>
         ) : (
-          <div className="mt-6 grid gap-6 border-t border-[#E5E7EB] dark:border-slate-800 pt-6 md:grid-cols-12">
+          <div className="mt-6 grid gap-6 border-t border-[#E8E9F0] pt-6 md:grid-cols-12 dark:border-[#353842]">
             {/* Left: Owner QR Code */}
-            <div className="flex flex-col items-center rounded-xl border border-[#E5E7EB] dark:border-slate-700 bg-[#FAF9F6] dark:bg-[#0E1522] p-4 text-center md:col-span-5">
-              <div className="w-full max-w-[220px] overflow-hidden rounded-lg border border-[#E5E7EB] bg-white p-2">
+            <div className="flex flex-col items-center rounded-[14px] border border-[#E8E9F0] bg-[#FAFAFC] p-4 text-center md:col-span-5 dark:border-[#353842] dark:bg-[#292C33]">
+              <div className="w-full max-w-[220px] overflow-hidden rounded-[10px] border border-[#E8E9F0] bg-white p-2">
                 <img
                   src={qrConfig?.qrImageDataUrl}
                   alt={`QR Ph code for ${qrConfig?.accountName || 'The Idea Shelf'}`}
@@ -291,25 +293,27 @@ export function PaywallModal({
                 />
               </div>
               {qrConfig?.accountName && (
-                <p className="mt-3 text-xs font-semibold text-[#17243B] dark:text-white">{qrConfig.accountName}</p>
+                <p className="mt-3 text-[12px] font-semibold text-[#202339] dark:text-[#F4F5F8]">{qrConfig.accountName}</p>
               )}
-              <p className="mt-1 font-mono text-lg font-semibold text-[#147D78] tabular-nums">
+              <p className="mt-1 font-mono text-[18px] font-semibold text-[#5146D8] tabular-nums dark:text-[#A7A2FF]">
                 PHP {pkg.pricePhp.toFixed(2)}
               </p>
-              <p className="text-[11px] text-[#667085] tabular-nums">{pkg.name} · {pkg.credits} credits</p>
+              <p className="text-[11px] text-[#62677A] tabular-nums dark:text-[#B8BDCA]">
+                {pkg.name} · {pkg.credits} credits
+              </p>
               {orderRef && (
                 <button
                   type="button"
                   onClick={handleCopyRef}
-                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-slate-700 bg-white dark:bg-[#131C2D] px-2.5 py-1 text-[11px] font-mono text-[#475467] dark:text-slate-300 hover:border-[#147D78]"
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-[8px] border border-[#E8E9F0] bg-[#FFFFFF] px-2.5 py-1 font-mono text-[11px] text-[#62677A] hover:border-[#5146D8]/40 dark:border-[#353842] dark:bg-[#22242A] dark:text-[#B8BDCA]"
                 >
                   {orderRef}
                   <Copy className="h-3 w-3" />
-                  {copiedRef && <span className="font-sans text-[#147D78]">Copied</span>}
+                  {copiedRef && <span className="font-sans text-[#5146D8] dark:text-[#A7A2FF]">Copied</span>}
                 </button>
               )}
               {qrConfig?.instructions && (
-                <p className="mt-3 text-[11px] leading-relaxed text-[#667085] dark:text-slate-400">
+                <p className="mt-3 text-[11px] leading-relaxed text-[#62677A] dark:text-[#B8BDCA]">
                   {qrConfig.instructions}
                 </p>
               )}
@@ -318,23 +322,23 @@ export function PaywallModal({
             {/* Right: Submit Reference Form */}
             <form onSubmit={handleSubmitClaim} className="space-y-3.5 md:col-span-7">
               <div>
-                <h3 className="text-sm font-semibold text-[#17243B] dark:text-white">
+                <h3 className="text-[14px] font-semibold text-[#202339] dark:text-[#F4F5F8]">
                   Submit payment reference for verification
                 </h3>
-                <p className="mt-0.5 text-xs text-[#667085]">
-                  After transferring <strong className="tabular-nums">PHP {pkg.pricePhp.toFixed(2)}</strong> via QR Ph, enter your receipt reference number below. Credits are added only after manual confirmation.
+                <p className="mt-0.5 text-[12px] text-[#62677A] dark:text-[#B8BDCA]">
+                  After transferring <strong className="tabular-nums">PHP {pkg.pricePhp.toFixed(2)}</strong> via QR Ph, enter your receipt reference number below. Credits are added after manual confirmation.
                 </p>
               </div>
 
               {!user ? (
-                <div className="rounded-xl border border-[#E5E7EB] dark:border-slate-700 bg-[#FAF9F6] dark:bg-[#0E1522] p-4">
-                  <p className="text-xs text-[#475467] dark:text-slate-300">
+                <div className="rounded-[12px] border border-[#E8E9F0] bg-[#FAFAFC] p-4 dark:border-[#353842] dark:bg-[#292C33]">
+                  <p className="text-[12px] text-[#62677A] dark:text-[#B8BDCA]">
                     Sign in with Google so we can link this order to your account and add your credits once verified.
                   </p>
                   <button
                     type="button"
                     onClick={onSignIn}
-                    className="mt-3 rounded-lg bg-[#17243B] dark:bg-[#147D78] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
+                    className="mt-3 h-9 rounded-[10px] bg-[#5146D8] px-4 text-[12px] font-semibold text-white hover:bg-[#4237C4] dark:bg-[#A7A2FF] dark:text-[#17181C]"
                   >
                     Sign in with Google
                   </button>
@@ -342,7 +346,7 @@ export function PaywallModal({
               ) : (
                 <>
                   <div>
-                    <label className="text-xs font-medium text-[#475467] dark:text-slate-300">
+                    <label className="text-[12px] font-medium text-[#62677A] dark:text-[#B8BDCA]">
                       GCash / Maya / Bank Reference Number *
                     </label>
                     <input
@@ -352,11 +356,11 @@ export function PaywallModal({
                       value={referenceNumber}
                       onChange={(e) => setReferenceNumber(e.target.value)}
                       placeholder="e.g. 1029 4857 1234"
-                      className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 font-mono text-sm text-[#17243B] dark:text-white"
+                      className="mt-1 h-10 w-full rounded-[10px] border border-[#E8E9F0] bg-[#FAFAFC] px-3 font-mono text-[13px] text-[#202339] outline-none focus:border-[#5146D8] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-medium text-[#475467] dark:text-slate-300">
+                    <label className="text-[12px] font-medium text-[#62677A] dark:text-[#B8BDCA]">
                       Sender Name / Account (optional)
                     </label>
                     <input
@@ -365,11 +369,11 @@ export function PaywallModal({
                       value={senderName}
                       onChange={(e) => setSenderName(e.target.value)}
                       placeholder="Name shown on your e-wallet/bank receipt"
-                      className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm text-[#17243B] dark:text-white"
+                      className="mt-1 h-10 w-full rounded-[10px] border border-[#E8E9F0] bg-[#FAFAFC] px-3 text-[13px] text-[#202339] outline-none focus:border-[#5146D8] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-medium text-[#475467] dark:text-slate-300">
+                    <label className="text-[12px] font-medium text-[#62677A] dark:text-[#B8BDCA]">
                       Notes (optional)
                     </label>
                     <textarea
@@ -378,23 +382,23 @@ export function PaywallModal({
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Optional bank/e-wallet app name or transfer time"
-                      className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm text-[#17243B] dark:text-white"
+                      className="mt-1 w-full rounded-[10px] border border-[#E8E9F0] bg-[#FAFAFC] px-3 py-2 text-[13px] text-[#202339] outline-none focus:border-[#5146D8] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
                     />
                   </div>
 
                   {errorMsg && (
-                    <p className="text-xs text-rose-600 dark:text-rose-400">{errorMsg}</p>
+                    <p className="text-[12px] text-[#B03931] dark:text-[#FFA39D]">{errorMsg}</p>
                   )}
 
                   <button
                     type="submit"
                     disabled={busy}
-                    className="w-full rounded-lg bg-[#147D78] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0F5C59] disabled:opacity-50"
+                    className="h-11 w-full rounded-[10px] bg-[#5146D8] px-4 text-[13px] font-semibold text-white hover:bg-[#4237C4] disabled:opacity-50 dark:bg-[#A7A2FF] dark:text-[#17181C]"
                   >
                     {busy ? 'Submitting…' : `Submit Reference (PHP ${pkg.pricePhp})`}
                   </button>
-                  <p className="text-[11px] text-[#667085]">
-                    Order will stay <strong>Pending Verification</strong> until approved by the owner. Submitting a reference never unlocks credits automatically.
+                  <p className="text-[11px] text-[#62677A] dark:text-[#B8BDCA]">
+                    Order stays <strong>Pending verification</strong> until approved by the owner. Submitting a reference never unlocks credits automatically.
                   </p>
                 </>
               )}
@@ -402,17 +406,17 @@ export function PaywallModal({
           </div>
         )}
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E7EB] dark:border-slate-800 pt-4">
-          <p className="text-xs text-[#667085]">Payment method: QR Ph (manual verification)</p>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E8E9F0] pt-4 dark:border-[#353842]">
+          <p className="text-[12px] text-[#62677A] dark:text-[#B8BDCA]">Payment method: QR Ph (manual verification)</p>
           <button
             type="button"
             onClick={() => {
               onClose();
               onExploreFree();
             }}
-            className="text-sm font-medium text-[#147D78] hover:underline whitespace-nowrap"
+            className="text-[13px] font-semibold text-[#5146D8] hover:underline whitespace-nowrap dark:text-[#A7A2FF]"
           >
-            Explore Free Tools
+            Explore free tools
           </button>
         </div>
       </div>

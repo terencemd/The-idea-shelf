@@ -53,9 +53,24 @@ export async function verifyFirebaseIdToken(idToken: string): Promise<{ uid: str
   }
 }
 
+export type ServerLicensedProductId =
+  | 'shiftcraft'
+  | 'rentfolio'
+  | 'ph-salary-payroll-pro'
+  | 'research-stats-pro'
+  | 'med-board-qbank';
+
+const PRODUCT_META: Record<ServerLicensedProductId, { label: string; prefix: string }> = {
+  shiftcraft: { label: 'ShiftCraft', prefix: 'SHF' },
+  rentfolio: { label: 'Rentfolio', prefix: 'RNT' },
+  'ph-salary-payroll-pro': { label: 'Payroll Calculator Pro', prefix: 'PAY' },
+  'research-stats-pro': { label: 'Research Stats Pro', prefix: 'RST' },
+  'med-board-qbank': { label: 'Medical Board Exam Question Bank', prefix: 'MBQ' },
+};
+
 export async function fetchProductEntitlement(
   idToken: string,
-  targetProductId: 'shiftcraft' | 'rentfolio',
+  targetProductId: ServerLicensedProductId,
 ): Promise<{ license: VerifiedBuyerLicense | null; statusCode: number; error?: string }> {
   const identity = await verifyFirebaseIdToken(idToken);
   if (!identity) {
@@ -65,8 +80,7 @@ export async function fetchProductEntitlement(
     return { license: null, statusCode: 403, error: 'A verified email address is required to download licensed software.' };
   }
 
-  const label = targetProductId === 'rentfolio' ? 'Rentfolio' : 'ShiftCraft';
-  const prefix = targetProductId === 'rentfolio' ? 'RNT' : 'SHF';
+  const { label, prefix } = PRODUCT_META[targetProductId];
   const cfg = getFirebaseConfig();
   const entitlementId = `${identity.uid}_${targetProductId}`;
   const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cfg.projectId)}/databases/${encodeURIComponent(cfg.firestoreDatabaseId)}/documents/productEntitlements/${encodeURIComponent(entitlementId)}`;

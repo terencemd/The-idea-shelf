@@ -27,6 +27,12 @@ import {
   buildLicensedRentfolioHtml,
   type RentfolioSnapshotPayload,
 } from './server/rentfolioLicense.ts';
+import {
+  buildLicensedPayrollHtml,
+  buildLicensedStatsHtml,
+  type PayrollSnapshotPayload,
+  type StatsSnapshotPayload,
+} from './server/proAppsLicense.ts';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -572,7 +578,13 @@ app.post('/api/payments/qrph/reference', (req, res) => {
         ? 'ShiftCraft license unlocks strictly after the owner verifies your QR Ph transfer in Admin.'
         : pkg.id === 'rentfolio'
           ? 'Rentfolio license unlocks strictly after the owner verifies your QR Ph transfer in Admin.'
-          : 'Credits are allocated strictly after the owner verifies your QR Ph transfer in Admin.',
+          : pkg.id === 'ph-salary-payroll-pro'
+            ? 'Payroll Calculator Pro license unlocks strictly after the owner verifies your QR Ph transfer in Admin.'
+            : pkg.id === 'research-stats-pro'
+              ? 'Research Stats Pro license unlocks strictly after the owner verifies your QR Ph transfer in Admin.'
+              : pkg.id === 'med-board-qbank'
+                ? 'Medical Board Exam Question Bank license unlocks strictly after the owner verifies your QR Ph transfer in Admin.'
+                : 'Credits are allocated strictly after the owner verifies your QR Ph transfer in Admin.',
   });
 });
 
@@ -643,6 +655,67 @@ app.post('/api/rentfolio/download', async (req, res) => {
   const safeOrderRef = check.license.orderRef.replace(/[^A-Z0-9-]/gi, '');
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Content-Disposition', `attachment; filename="rentfolio-licensed-${safeOrderRef || 'copy'}.html"`);
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  return res.status(200).send(html);
+});
+
+// ============================================================
+// LICENSE-GATED PAYROLL PRO DOWNLOAD (VERIFIED BUYERS ONLY)
+// ============================================================
+app.post('/api/payroll-pro/download', async (req, res) => {
+  const authHeader = req.headers.authorization || '';
+  const match = authHeader.match(/^Bearer\s+(.+)$/i);
+  const idToken = match?.[1]?.trim();
+  if (!idToken) {
+    return res.status(401).json({ error: 'Please sign in with your licensed Google account to download Payroll Calculator Pro.' });
+  }
+  const check = await fetchProductEntitlement(idToken, 'ph-salary-payroll-pro');
+  if (!check.license) {
+    return res.status(check.statusCode).json({ error: check.error || 'Access denied.' });
+  }
+  const body = (req.body || {}) as Partial<PayrollSnapshotPayload>;
+  const html = buildLicensedPayrollHtml(
+    {
+      companyName: typeof body.companyName === 'string' ? body.companyName : 'Philippine Payroll Register',
+      cutoffLabel: typeof body.cutoffLabel === 'string' ? body.cutoffLabel : '',
+      payFrequency: typeof body.payFrequency === 'string' ? body.payFrequency : 'semi-monthly',
+      rows: Array.isArray(body.rows) ? body.rows : [],
+    },
+    check.license,
+  );
+  const safeOrderRef = check.license.orderRef.replace(/[^A-Z0-9-]/gi, '');
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Content-Disposition', `attachment; filename="payroll-pro-licensed-${safeOrderRef || 'copy'}.html"`);
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  return res.status(200).send(html);
+});
+
+// ============================================================
+// LICENSE-GATED RESEARCH STATS PRO DOWNLOAD (VERIFIED BUYERS ONLY)
+// ============================================================
+app.post('/api/stats-pro/download', async (req, res) => {
+  const authHeader = req.headers.authorization || '';
+  const match = authHeader.match(/^Bearer\s+(.+)$/i);
+  const idToken = match?.[1]?.trim();
+  if (!idToken) {
+    return res.status(401).json({ error: 'Please sign in with your licensed Google account to download Research Stats Pro.' });
+  }
+  const check = await fetchProductEntitlement(idToken, 'research-stats-pro');
+  if (!check.license) {
+    return res.status(check.statusCode).json({ error: check.error || 'Access denied.' });
+  }
+  const body = (req.body || {}) as Partial<StatsSnapshotPayload>;
+  const html = buildLicensedStatsHtml(
+    {
+      studyTitle: typeof body.studyTitle === 'string' ? body.studyTitle : 'Research Statistics Report',
+      alpha: typeof body.alpha === 'number' ? body.alpha : 0.05,
+      summaryBlocks: Array.isArray(body.summaryBlocks) ? body.summaryBlocks : [],
+    },
+    check.license,
+  );
+  const safeOrderRef = check.license.orderRef.replace(/[^A-Z0-9-]/gi, '');
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Content-Disposition', `attachment; filename="research-stats-licensed-${safeOrderRef || 'copy'}.html"`);
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
   return res.status(200).send(html);
 });

@@ -288,8 +288,8 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
       {/* Workspace Header */}
       <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#E4DAC7] dark:border-slate-800 pb-5">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="hidden sm:block aspect-[4/3] w-20 shrink-0 overflow-hidden rounded-xl border border-[#E4DAC7] dark:border-slate-700 bg-[#FCF1DD] dark:bg-[#F5E9D3] p-1">
-            <img src={shiftcraftImg.src} alt={shiftcraftImg.alt} className="h-full w-full rounded-lg object-contain" />
+          <div className="hidden h-[64px] w-[64px] shrink-0 items-center justify-center rounded-[12px] bg-[#F3F4F8] p-1.5 sm:flex dark:bg-[#292C33]">
+            <img src={shiftcraftImg.src} alt={shiftcraftImg.alt} className="h-full w-full object-contain" />
           </div>
           <div className="min-w-0">
             <button
