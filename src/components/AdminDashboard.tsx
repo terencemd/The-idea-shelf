@@ -295,6 +295,9 @@ export function AdminDashboard({
       'ph-salary-payroll-pro': { prefix: 'PAY', amountPhp: 599 },
       'research-stats-pro': { prefix: 'RST', amountPhp: 499 },
       'med-board-qbank': { prefix: 'MBQ', amountPhp: 990 },
+      'clinic-website-template': { prefix: 'CLN', amountPhp: 1990 },
+      'airbnb-website-template': { prefix: 'AIR', amountPhp: 1490 },
+      'dental-studio-template': { prefix: 'DNT', amountPhp: 1990 },
     };
     const licenseSpec = licenseMap[order.packageId];
     const isSoftwareLicense = Boolean(licenseSpec);
