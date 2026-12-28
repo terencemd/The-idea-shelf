@@ -48,6 +48,9 @@ import { RentfolioApp } from './components/rentfolio/RentfolioApp';
 import { PayrollProApp } from './components/payroll/PayrollProApp';
 import { StatsProApp } from './components/stats/StatsProApp';
 import { MedBoardQBankApp } from './components/qbank/MedBoardQBankApp';
+import { MedLedgerApp } from './components/medledger/MedLedgerApp';
+import { TemplateStudioApp } from './components/templates/TemplateStudioApp';
+import type { TemplateId } from './components/templates/types';
 import { ProductReviewsSection } from './components/ProductReviewsSection';
 
 const HERO_SHORTCUTS: Array<{ label: string; toolId: string }> = [
@@ -128,6 +131,12 @@ function isLiveSoftwareProduct(p: DigitalProduct) {
 
 export default function App() {
   const [dark, setDark] = useState(false);
+  const [activeTemplateId, setActiveTemplateId] = useState<TemplateId>(() => {
+    if (typeof window === 'undefined') return 'clinic-website-template';
+    if (window.location.hash === '#airbnb-template') return 'airbnb-website-template';
+    if (window.location.hash === '#dental-template') return 'dental-studio-template';
+    return 'clinic-website-template';
+  });
   const [view, setView] = useState<AppView>(() => {
     if (typeof window === 'undefined') return 'home';
     if (window.location.hash === '#shiftcraft') return 'shiftcraft';
@@ -135,6 +144,14 @@ export default function App() {
     if (window.location.hash === '#payroll-pro') return 'payroll-pro';
     if (window.location.hash === '#stats-pro') return 'stats-pro';
     if (window.location.hash === '#med-board-qbank') return 'med-board-qbank';
+    if (window.location.hash === '#medledger') return 'medledger';
+    if (
+      window.location.hash === '#clinic-template' ||
+      window.location.hash === '#airbnb-template' ||
+      window.location.hash === '#dental-template'
+    ) {
+      return 'templates';
+    }
     return 'home';
   });
   const [selectedTool, setSelectedTool] = useState<ToolDefinition | null>(null);
@@ -278,6 +295,24 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const openTemplate = (id: TemplateId) => {
+    setActiveTemplateId(id);
+    setView('templates');
+    setToolsMegaOpen(false);
+    setMobileMenuOpen(false);
+    setSearchOpen(false);
+    if (typeof window !== 'undefined') {
+      const hash =
+        id === 'airbnb-website-template'
+          ? '#airbnb-template'
+          : id === 'dental-studio-template'
+            ? '#dental-template'
+            : '#clinic-template';
+      window.history.replaceState(null, '', hash);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const navigate = (next: AppView) => {
     setView(next);
     setToolsMegaOpen(false);
@@ -290,12 +325,25 @@ export default function App() {
       else if (next === 'payroll-pro') window.history.replaceState(null, '', '#payroll-pro');
       else if (next === 'stats-pro') window.history.replaceState(null, '', '#stats-pro');
       else if (next === 'med-board-qbank') window.history.replaceState(null, '', '#med-board-qbank');
-      else if (
+      else if (next === 'medledger') window.history.replaceState(null, '', '#medledger');
+      else if (next === 'templates') {
+        const hash =
+          activeTemplateId === 'airbnb-website-template'
+            ? '#airbnb-template'
+            : activeTemplateId === 'dental-studio-template'
+              ? '#dental-template'
+              : '#clinic-template';
+        window.history.replaceState(null, '', hash);
+      } else if (
         window.location.hash === '#shiftcraft' ||
         window.location.hash === '#rentfolio' ||
         window.location.hash === '#payroll-pro' ||
         window.location.hash === '#stats-pro' ||
-        window.location.hash === '#med-board-qbank'
+        window.location.hash === '#med-board-qbank' ||
+        window.location.hash === '#medledger' ||
+        window.location.hash === '#clinic-template' ||
+        window.location.hash === '#airbnb-template' ||
+        window.location.hash === '#dental-template'
       ) {
         window.history.replaceState(null, '', window.location.pathname + window.location.search);
       }
@@ -1648,8 +1696,20 @@ export default function App() {
                       <span className="font-mono text-[14px] font-semibold text-[#202339] tabular-nums dark:text-[#F4F5F8]">
                         PHP {p.pricePhp.toLocaleString()}
                       </span>
-                      <span className={`text-[12px] font-semibold ${isLive ? 'text-[#5146D8] dark:text-[#A7A2FF]' : 'text-[#62677A] dark:text-[#B8BDCA]'}`}>
-                        {p.externalUrl ? 'Open web app ↗' : isLive ? 'Free trial' : 'In preparation'}
+                      <span className={`text-[12px] font-semibold ${
+                        isLive || p.id === 'medledger' || p.id === 'clinic-website-template' || p.id === 'airbnb-website-template' || p.id === 'dental-studio-template'
+                          ? 'text-[#5146D8] dark:text-[#A7A2FF]'
+                          : 'text-[#62677A] dark:text-[#B8BDCA]'
+                      }`}>
+                        {p.externalUrl
+                          ? 'Open web app ↗'
+                          : p.id === 'clinic-website-template' || p.id === 'airbnb-website-template' || p.id === 'dental-studio-template'
+                            ? 'Interactive preview ready'
+                            : p.id === 'medledger'
+                              ? 'Interactive app ready'
+                              : isLive
+                                ? 'Free trial'
+                                : 'In preparation'}
                       </span>
                     </div>
                   </button>
@@ -1742,6 +1802,17 @@ export default function App() {
                       RadPhrase Studio is live and linked directly from The Idea Shelf. Open it in a new browser tab to use structured reporting phrases and macros.
                     </p>
                   </div>
+                ) : selectedProduct.id === 'clinic-website-template' ||
+                  selectedProduct.id === 'airbnb-website-template' ||
+                  selectedProduct.id === 'dental-studio-template' ? (
+                  <div className="mt-6 rounded-xl border border-[#147D78]/40 bg-[#E1F3F2]/55 dark:bg-[#147D78]/15 p-4 text-xs text-[#0F5C59] dark:text-[#A6E3DF]">
+                    <p className="font-semibold">
+                      Live Interactive Preview + One-Time Download (PHP {selectedProduct.pricePhp.toLocaleString()} via QR Ph)
+                    </p>
+                    <p className="mt-1 leading-relaxed">
+                      Customize your brand name, tagline, location, contact details, and accent color live on desktop and mobile, then download a clean, self-contained HTML + README ZIP package once verified.
+                    </p>
+                  </div>
                 ) : (
                   <div className="mt-5 rounded-[12px] border border-[#FBE3CE] bg-[#FFF3E9] p-4 text-[13px] text-[#9A4B16] dark:border-[#543B2E] dark:bg-[#392920] dark:text-[#FFC498]">
                     Draft mode — downloadable files haven&apos;t been attached yet. Checkout stays off until the owner publishes verified files in Admin.
@@ -1796,6 +1867,28 @@ export default function App() {
                       className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-[#5146D8] px-5 text-[14px] font-semibold text-white hover:bg-[#4237C4] dark:bg-[#A7A2FF] dark:text-[#17181C]"
                     >
                       Try Free / Launch Question Bank
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  )}
+                  {selectedProduct.id === 'medledger' && (
+                    <button
+                      type="button"
+                      onClick={() => navigate('medledger')}
+                      className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-[#0B4F4A] px-5 text-[14px] font-semibold text-white hover:opacity-90"
+                    >
+                      Open MedLedger PH
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  )}
+                  {(selectedProduct.id === 'clinic-website-template' ||
+                    selectedProduct.id === 'airbnb-website-template' ||
+                    selectedProduct.id === 'dental-studio-template') && (
+                    <button
+                      type="button"
+                      onClick={() => openTemplate(selectedProduct.id as TemplateId)}
+                      className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-[#5146D8] px-5 text-[14px] font-semibold text-white hover:bg-[#4237C4] dark:bg-[#A7A2FF] dark:text-[#17181C]"
+                    >
+                      Preview &amp; Customize Template
                       <ArrowRight className="h-4 w-4" />
                     </button>
                   )}
@@ -1864,6 +1957,22 @@ export default function App() {
         {/* MEDICAL BOARD EXAM QUESTION BANK APP */}
         {view === 'med-board-qbank' && (
           <MedBoardQBankApp user={user} onSignIn={handleSignIn} onBack={() => navigate('studyshelf')} />
+        )}
+
+        {/* MEDLEDGER APP */}
+        {view === 'medledger' && (
+          <MedLedgerApp onBack={() => navigate('businessshelf')} />
+        )}
+
+        {/* WEBSITE TEMPLATE STUDIO */}
+        {view === 'templates' && (
+          <TemplateStudioApp
+            initialTemplateId={activeTemplateId}
+            user={user}
+            onSignIn={handleSignIn}
+            onBack={() => navigate('businessshelf')}
+            onSelectTemplate={(id) => openTemplate(id)}
+          />
         )}
 
         {/* PRICING */}

@@ -15,6 +15,9 @@ export const PRODUCT_LICENSES_SERVER = [
   { id: 'ph-salary-payroll-pro', name: 'Payroll Calculator Pro', credits: 0, pricePhpCentavos: 59900, pricePhp: 599 },
   { id: 'research-stats-pro', name: 'Research Stats Pro', credits: 0, pricePhpCentavos: 49900, pricePhp: 499 },
   { id: 'med-board-qbank', name: 'Medical Board QBank', credits: 0, pricePhpCentavos: 99000, pricePhp: 990 },
+  { id: 'clinic-website-template', name: 'Clinic Website Template (One-Time Download)', credits: 0, pricePhpCentavos: 199000, pricePhp: 1990 },
+  { id: 'airbnb-website-template', name: 'Airbnb Property Website Template (One-Time Download)', credits: 0, pricePhpCentavos: 149000, pricePhp: 1490 },
+  { id: 'dental-studio-template', name: 'Dental Studio Website Template (One-Time Download)', credits: 0, pricePhpCentavos: 199000, pricePhp: 1990 },
 ] as const;
 
 export function getAvailablePaymentMethods() {

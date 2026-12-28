@@ -125,7 +125,10 @@ export type LicensedProductId =
   | 'rentfolio'
   | 'ph-salary-payroll-pro'
   | 'research-stats-pro'
-  | 'med-board-qbank';
+  | 'med-board-qbank'
+  | 'clinic-website-template'
+  | 'airbnb-website-template'
+  | 'dental-studio-template';
 
 export interface ProductEntitlement {
   userId: string;
@@ -170,4 +173,6 @@ export type AppView =
   | 'rentfolio'
   | 'payroll-pro'
   | 'stats-pro'
-  | 'med-board-qbank';
+  | 'med-board-qbank'
+  | 'medledger'
+  | 'templates';
