@@ -115,14 +115,15 @@ export function DesignBusinessWorkspace({
 
   // WORD COUNTER
   if (tool.id === 'word-counter') {
-    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-    const chars = text.length;
-    const sentences = text.trim() ? text.split(/[.!?]+/).filter((s) => s.trim()).length : 0;
-    const paragraphs = text.trim() ? text.split(/\n+/).filter((s) => s.trim()).length : 0;
+    const activeText = text === 'https://theideashelf.ph' ? '' : text;
+    const words = activeText.trim() ? activeText.trim().split(/\s+/).length : 0;
+    const chars = activeText.length;
+    const sentences = activeText.trim() ? activeText.split(/[.!?]+/).filter((s) => s.trim()).length : 0;
+    const paragraphs = activeText.trim() ? activeText.split(/\n+/).filter((s) => s.trim()).length : 0;
     const readMin = Math.max(1, Math.ceil(words / 220));
     return (
       <div className="space-y-4">
-        <textarea rows={7} value={text === 'https://theideashelf.ph' ? '' : text} onChange={(e) => setText(e.target.value)} placeholder="Paste or type your text here…" className="w-full rounded-xl border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-4 text-sm leading-relaxed" />
+        <textarea rows={7} value={activeText} onChange={(e) => setText(e.target.value)} placeholder="Paste or type your text here…" className="w-full rounded-xl border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-4 text-sm leading-relaxed" />
         <div className="grid grid-cols-2 gap-4 border-t border-[#E5E7EB] dark:border-slate-800 pt-4 sm:grid-cols-5">
           {[['Words', words], ['Characters', chars], ['Sentences', sentences], ['Paragraphs', paragraphs], ['Read Time', words ? `~${readMin} min` : '0 min']].map(([k, v]) => (
             <div key={String(k)}>
@@ -137,15 +138,16 @@ export function DesignBusinessWorkspace({
 
   // TEXT TO SPEECH (Browser SpeechSynthesis)
   if (tool.id === 'text-to-speech') {
+    const activeText = text === 'https://theideashelf.ph' ? '' : text;
     const speak = () => {
-      if (!('speechSynthesis' in window)) return;
+      if (!('speechSynthesis' in window) || !activeText.trim()) return;
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
+      const u = new SpeechSynthesisUtterance(activeText);
       window.speechSynthesis.speak(u);
     };
     return (
       <div className="space-y-4">
-        <textarea rows={5} value={text === 'https://theideashelf.ph' ? '' : text} onChange={(e) => setText(e.target.value)} placeholder="Enter text to listen aloud…" className="w-full rounded-xl border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-4 text-sm" />
+        <textarea rows={5} value={activeText} onChange={(e) => setText(e.target.value)} placeholder="Enter text to listen aloud…" className="w-full rounded-xl border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-4 text-sm" />
         <div className="flex gap-2">
           <button type="button" onClick={speak} className="inline-flex items-center gap-2 rounded-lg bg-[#147D78] px-4 py-2 text-sm font-semibold text-white"><Volume2 className="h-4 w-4" /> Speak</button>
           <button type="button" onClick={() => window.speechSynthesis?.cancel()} className="rounded-lg border border-[#E5E7EB] dark:border-slate-700 px-4 py-2 text-sm">Stop</button>
