@@ -1,7 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
 import path from 'path';
-import { createServer as createViteServer } from 'vite';
 import { z } from 'zod';
 import { APP_CONFIG, getIntegrationStatuses } from './server/config.ts';
 import { getSpendSnapshot, runGeminiImageOcr, runGeminiText, updateSpendLimits } from './server/gemini.ts';
@@ -745,6 +744,7 @@ const PORT = Number(process.env.PORT || 3000);
 
 async function startServer() {
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
