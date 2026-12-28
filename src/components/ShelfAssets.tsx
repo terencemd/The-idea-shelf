@@ -7,13 +7,13 @@ import {
 } from '../lib/assetRegistry';
 import type { ToolCategoryId } from '../lib/types';
 
-function AssetFallback({ size, label }: { size: number; label: string }) {
+function AssetFallback({ size, label, className = '' }: { size: number; label: string; className?: string }) {
   const initial = (label || '?').trim().charAt(0).toUpperCase();
   return (
     <span
       style={{ width: size, height: size }}
       aria-hidden="true"
-      className="inline-flex shrink-0 items-center justify-center rounded-md bg-[#F4F4F5] text-xs font-semibold text-[#6B7280] dark:bg-[#1F1F23] dark:text-[#A1A1AA]"
+      className={`inline-flex shrink-0 items-center justify-center rounded-md bg-[#F4F4F5] text-xs font-semibold text-[#6B7280] dark:bg-[#1F1F23] dark:text-[#A1A1AA] ${className}`}
     >
       {initial}
     </span>
@@ -43,7 +43,7 @@ export function ToolIcon({
   const asset = getToolAsset(tool);
 
   if (!asset.src || failed) {
-    return <AssetFallback size={size} label={asset.title} />;
+    return <AssetFallback size={size} label={asset.title} className={className} />;
   }
 
   return (
@@ -83,7 +83,7 @@ export function CategoryIcon({
   const asset = getCategoryAsset(categoryId);
 
   if (!asset?.src || failed) {
-    return <AssetFallback size={size} label={asset?.title || categoryId} />;
+    return <AssetFallback size={size} label={asset?.title || categoryId} className={className} />;
   }
 
   return (
@@ -126,7 +126,7 @@ export function ProductIllustration({
   const asset = getProductAsset(product);
 
   if (!asset?.src || failed) {
-    return <AssetFallback size={size} label={asset?.title || 'Product'} />;
+    return <AssetFallback size={size} label={asset?.title || 'Product'} className={className} />;
   }
 
   return (
