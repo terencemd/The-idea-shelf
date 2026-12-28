@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import JSZip from 'jszip';
 import * as pdfjsLib from 'pdfjs-dist';
-import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+const pdfWorkerUrl = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.min.mjs';
 import mammoth from 'mammoth';
 import { Document, HeadingLevel, Packer, Paragraph, TextRun } from 'docx';
 import { PDFDocument, rgb, StandardFonts, type PDFFont } from 'pdf-lib';

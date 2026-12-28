@@ -1,13 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { SimpleBarChart } from './SimpleBarChart';
 import { Check } from 'lucide-react';
 import { AppState, TaxRegime, TaxpayerType } from '../types/tax';
 import {
@@ -436,33 +428,24 @@ export const RegimeCompareView: React.FC<RegimeCompareViewProps> = ({
           <h2 className="text-base font-semibold text-slate-900">Tax Breakdown by Regime</h2>
           <p className="mt-0.5 text-xs text-slate-500">Income tax vs 3% quarterly percentage tax (Form 2551Q)</p>
           <div className="mt-5 h-60 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#475569', fontSize: 12 }} />
-                <YAxis
-                  axisLine={false}
-                  tickLine={false}
-                  width={60}
-                  tick={{ fill: '#64748B', fontSize: 11, fontFamily: 'IBM Plex Mono, monospace' }}
-                  tickFormatter={(v) => `₱${Math.round(v / 1000)}k`}
-                />
-                <Tooltip
-                  formatter={(value: unknown, name: unknown) => [
-                    formatPHP(Number(value)),
-                    name === 'incomeTax' ? 'Income Tax' : '3% Percentage Tax',
-                  ]}
-                  contentStyle={{
-                    borderRadius: '8px',
-                    border: '1px solid #CBD5E1',
-                    fontSize: '12px',
-                    fontFamily: 'IBM Plex Mono, monospace',
-                  }}
-                />
-                <Bar dataKey="incomeTax" stackId="a" fill="#0F766E" radius={[0, 0, 0, 0]} maxBarSize={52} />
-                <Bar dataKey="percentageTax" stackId="a" fill="#F59E0B" radius={[4, 4, 0, 0]} maxBarSize={52} />
-              </BarChart>
-            </ResponsiveContainer>
+            <SimpleBarChart
+              data={chartData}
+              xKey="name"
+              mode="stacked"
+              gridColor="#E2E8F0"
+              tickColor="#475569"
+              tickFontFamily="IBM Plex Mono, monospace"
+              tooltipBorderColor="#CBD5E1"
+              tooltipFontFamily="IBM Plex Mono, monospace"
+              yAxisWidth={60}
+              maxBarSize={52}
+              series={[
+                { key: 'incomeTax', label: 'Income Tax', color: '#0F766E', radiusTop: 0 },
+                { key: 'percentageTax', label: '3% Percentage Tax', color: '#F59E0B', radiusTop: 4 },
+              ]}
+              formatYTick={(v) => `₱${Math.round(v / 1000)}k`}
+              formatTooltipValue={(v) => formatPHP(v)}
+            />
           </div>
           <div className="mt-3 flex items-center gap-4 text-xs text-slate-600">
             <span className="inline-flex items-center gap-1.5">

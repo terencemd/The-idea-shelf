@@ -1,13 +1,5 @@
 import React, { useMemo } from 'react';
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { SimpleBarChart } from './SimpleBarChart';
 import { AlertTriangle, ArrowRight, CheckCircle2, Clock } from 'lucide-react';
 import { AppState, BirFormType, NavSection, PfPaymentStatus } from '../types/tax';
 import {
@@ -206,35 +198,24 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           </div>
 
           <div className="mt-5 h-60 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }} barGap={4}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E4E2DC" vertical={false} />
-                <XAxis
-                  dataKey="period"
-                  tick={{ fill: '#5A6270', fontSize: 12 }}
-                  axisLine={{ stroke: '#E4E2DC' }}
-                  tickLine={false}
-                />
-                <YAxis
-                  tick={{ fill: '#5A6270', fontSize: 11 }}
-                  axisLine={false}
-                  tickLine={false}
-                  tickFormatter={(v) => (v >= 1000 ? `₱${Math.round(v / 1000)}k` : `₱${v}`)}
-                />
-                <Tooltip
-                  formatter={(value) => formatPHP(Number(value) || 0, false)}
-                  contentStyle={{
-                    borderRadius: '10px',
-                    border: '1px solid #E4E2DC',
-                    fontSize: '12px',
-                    backgroundColor: '#FFFFFF',
-                  }}
-                />
-                <Bar dataKey="billed" name="Billed" fill="#0B4F4A" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="received" name="Received" fill="#2A9D8F" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="credits" name="2307 Credits" fill="#D4A373" radius={[4, 4, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
+            <SimpleBarChart
+              data={chartData}
+              xKey="period"
+              mode="grouped"
+              gridColor="#E4E2DC"
+              axisColor="#E4E2DC"
+              tickColor="#5A6270"
+              tooltipBorderColor="#E4E2DC"
+              barGap={4}
+              maxBarSize={28}
+              series={[
+                { key: 'billed', label: 'Billed', color: '#0B4F4A', radiusTop: 4 },
+                { key: 'received', label: 'Received', color: '#2A9D8F', radiusTop: 4 },
+                { key: 'credits', label: '2307 Credits', color: '#D4A373', radiusTop: 4 },
+              ]}
+              formatYTick={(v) => (v >= 1000 ? `₱${Math.round(v / 1000)}k` : `₱${Math.round(v)}`)}
+              formatTooltipValue={(v) => formatPHP(v, false)}
+            />
           </div>
         </section>
 
