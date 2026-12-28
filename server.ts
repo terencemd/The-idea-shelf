@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
 import fs from 'fs';
+import http from 'http';
 import path from 'path';
 import { z } from 'zod';
 import { APP_CONFIG, getIntegrationStatuses } from './server/config.ts';
@@ -813,10 +814,16 @@ ${urls.map((u) => `  <url><loc>${base}${u}</loc></url>`).join('\n')}
 const PORT = Number(process.env.PORT || 3000);
 
 async function startServer() {
+  const httpServer = http.createServer(app);
+
   if (process.env.NODE_ENV !== 'production') {
+    app.use(express.static(path.resolve(process.cwd(), 'public')));
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        ws: process.env.DISABLE_HMR === 'true' ? false : { server: httpServer },
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -828,7 +835,7 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`The Idea Shelf server listening on http://localhost:${PORT}`);
   });
 }
