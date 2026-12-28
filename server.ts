@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import fs from 'fs';
 import path from 'path';
 import { z } from 'zod';
 import { APP_CONFIG, getIntegrationStatuses } from './server/config.ts';
@@ -70,6 +71,10 @@ function setGuestCookie(res: express.Response, signedToken: string) {
     maxAge: 1000 * 60 * 60 * 24 * 90,
   });
 }
+
+// Block direct static access to private paid assets and internal scripts (dev & prod)
+app.use('/private', (_req, res) => res.status(404).end());
+app.use('/scripts', (_req, res) => res.status(404).end());
 
 // ============================================================
 // HEALTH & PLATFORM STATUS
@@ -583,7 +588,15 @@ app.post('/api/payments/qrph/reference', (req, res) => {
               ? 'Research Stats Pro license unlocks strictly after the owner verifies your QR Ph transfer in Admin.'
               : pkg.id === 'med-board-qbank'
                 ? 'Medical Board Exam Question Bank license unlocks strictly after the owner verifies your QR Ph transfer in Admin.'
-                : 'Credits are allocated strictly after the owner verifies your QR Ph transfer in Admin.',
+                : pkg.id === 'medledger'
+                  ? 'MedLedger license unlocks strictly after the owner verifies your QR Ph transfer in Admin.'
+                  : pkg.id === 'anatomy-sketchbook'
+                    ? 'The Radiology Sketchbook PDF download unlocks strictly after the owner verifies your QR Ph transfer in Admin.'
+                    : pkg.id === 'philippines-we-once-knew'
+                      ? 'Philippines in Photographs PDF download unlocks strictly after the owner verifies your QR Ph transfer in Admin.'
+                      : pkg.id === 'radiology-phrasebook'
+                        ? 'The Radiology Reporting Phrasebook PDF download unlocks strictly after the owner verifies your QR Ph transfer in Admin.'
+                        : 'Credits are allocated strictly after the owner verifies your QR Ph transfer in Admin.',
   });
 });
 
@@ -717,6 +730,63 @@ app.post('/api/stats-pro/download', async (req, res) => {
   res.setHeader('Content-Disposition', `attachment; filename="research-stats-licensed-${safeOrderRef || 'copy'}.html"`);
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
   return res.status(200).send(html);
+});
+
+// ============================================================
+// ENTITLEMENT-GATED PAID EBOOK PDF DOWNLOAD (PRIVATE STORAGE)
+// ============================================================
+const EBOOK_FILES: Record<'anatomy-sketchbook' | 'philippines-we-once-knew' | 'radiology-phrasebook', string> = {
+  'anatomy-sketchbook': 'The-Radiology-Sketchbook.pdf',
+  'philippines-we-once-knew': 'Philippines-in-Photographs.pdf',
+  'radiology-phrasebook': 'The-Radiology-Reporting-Phrasebook.pdf',
+};
+
+app.get('/api/ebooks/:productId/download', async (req, res) => {
+  const rawId = String(req.params.productId || '');
+  if (!Object.prototype.hasOwnProperty.call(EBOOK_FILES, rawId)) {
+    return res.status(404).json({ error: 'Ebook not found.' });
+  }
+  const productId = rawId as keyof typeof EBOOK_FILES;
+
+  const authHeader = req.headers.authorization || '';
+  const match = authHeader.match(/^Bearer\s+(.+)$/i);
+  const idToken = match?.[1]?.trim();
+  if (!idToken) {
+    return res.status(401).json({ error: 'Please sign in with your licensed Google account to download this PDF.' });
+  }
+
+  const check = await fetchProductEntitlement(idToken, productId);
+  if (!check.license) {
+    return res.status(check.statusCode).json({ error: check.error || 'Access denied.' });
+  }
+
+  const fileName = EBOOK_FILES[productId];
+  const baseDir = path.resolve(process.cwd(), 'private', 'books');
+  const resolvedPath = path.resolve(baseDir, fileName);
+  if (!resolvedPath.startsWith(baseDir + path.sep) || !fs.existsSync(resolvedPath)) {
+    return res.status(404).json({ error: 'The requested ebook file is temporarily unavailable.' });
+  }
+
+  try {
+    const stat = fs.statSync(resolvedPath);
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="${fileName}"`);
+    res.setHeader('Content-Length', String(stat.size));
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+
+    const stream = fs.createReadStream(resolvedPath);
+    stream.on('error', () => {
+      if (!res.headersSent) {
+        res.status(500).json({ error: 'Could not read the ebook file right now.' });
+      } else {
+        res.end();
+      }
+    });
+    stream.pipe(res);
+  } catch {
+    return res.status(500).json({ error: 'Could not prepare your download right now.' });
+  }
 });
 
 // ============================================================

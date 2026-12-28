@@ -52,6 +52,9 @@ interface IncomeViewProps {
   initialHospitalFilter?: string;
   initialHmoFilter?: string;
   initialStatusFilter?: 'ALL' | 'Outstanding' | 'Flagged' | PfPaymentStatus;
+  canCreateNew?: boolean;
+  canExport?: boolean;
+  onRequireUpgrade?: (reason: string) => void;
 }
 
 type StatusFilter = 'ALL' | 'Outstanding' | 'Flagged' | PfPaymentStatus;
@@ -108,6 +111,9 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
   initialHospitalFilter = '',
   initialHmoFilter = '',
   initialStatusFilter = 'ALL',
+  canCreateNew = true,
+  canExport = true,
+  onRequireUpgrade,
 }) => {
   const [search, setSearch] = useState('');
   const [quarterFilter, setQuarterFilter] = useState<'ALL' | Quarter>('ALL');
@@ -217,6 +223,12 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
   }, [filtered]);
 
   function openNew() {
+    if (!canCreateNew) {
+      onRequireUpgrade?.(
+        'Free trial includes up to 5 custom PF entries. Unlock MedLedger once via QR Ph (PHP 1,199) for unlimited hospital & HMO records.'
+      );
+      return;
+    }
     setEditingId(null);
     setDraft(emptyDraft(taxYear, profile));
     setError('');
@@ -303,6 +315,12 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
   }
 
   function handleExportCsv() {
+    if (!canExport) {
+      onRequireUpgrade?.(
+        'CSV ledger exports require a full MedLedger license (PHP 1,199 one-time via QR Ph).'
+      );
+      return;
+    }
     const header = [
       'Reference',
       'Service Date',

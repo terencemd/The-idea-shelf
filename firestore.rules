@@ -114,7 +114,11 @@ service cloud.firestore {
         || (packageId == 'rentfolio' && amountPhp == 1490 && credits == 0)
         || (packageId == 'ph-salary-payroll-pro' && amountPhp == 599 && credits == 0)
         || (packageId == 'research-stats-pro' && amountPhp == 499 && credits == 0)
-        || (packageId == 'med-board-qbank' && amountPhp == 990 && credits == 0);
+        || (packageId == 'med-board-qbank' && amountPhp == 990 && credits == 0)
+        || (packageId == 'medledger' && amountPhp == 1199 && credits == 0)
+        || (packageId == 'anatomy-sketchbook' && amountPhp == 349 && credits == 0)
+        || (packageId == 'philippines-we-once-knew' && amountPhp == 100 && credits == 0)
+        || (packageId == 'radiology-phrasebook' && amountPhp == 100 && credits == 0);
     }
 
     function isValidPaymentOrderCreate(data) {
@@ -123,7 +127,7 @@ service cloud.firestore {
         && data.orderRef is string && data.orderRef.matches('^TIS-[0-9]{4}-[A-Z0-9]{8}$')
         && data.userId is string && data.userId == request.auth.uid
         && data.userEmail is string && data.userEmail.size() <= 200
-        && data.packageId in ['starter', 'basic', 'plus', 'pro', 'business', 'shiftcraft', 'rentfolio', 'ph-salary-payroll-pro', 'research-stats-pro', 'med-board-qbank']
+        && data.packageId in ['starter', 'basic', 'plus', 'pro', 'business', 'shiftcraft', 'rentfolio', 'ph-salary-payroll-pro', 'research-stats-pro', 'med-board-qbank', 'medledger', 'anatomy-sketchbook', 'philippines-we-once-knew', 'radiology-phrasebook']
         && data.packageName is string && data.packageName.size() <= 40
         && data.amountPhp is number && data.credits is number
         && isValidPackageTuple(data.packageId, data.amountPhp, data.credits)
@@ -234,7 +238,7 @@ service cloud.firestore {
         && data.keys().hasOnly(['userId', 'userEmail', 'productId', 'orderId', 'orderRef', 'licenseId', 'amountPhp', 'status', 'issuedAt', 'issuedBy'])
         && data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 && data.userId.matches('^[a-zA-Z0-9_\\-]+$')
         && data.userEmail is string && data.userEmail.size() <= 200
-        && data.productId in ['shiftcraft', 'rentfolio', 'ph-salary-payroll-pro', 'research-stats-pro', 'med-board-qbank']
+        && data.productId in ['shiftcraft', 'rentfolio', 'ph-salary-payroll-pro', 'research-stats-pro', 'med-board-qbank', 'medledger', 'anatomy-sketchbook', 'philippines-we-once-knew', 'radiology-phrasebook']
         && entitlementId == data.userId + '_' + data.productId
         && data.orderId is string && data.orderId.size() >= 1 && data.orderId.size() <= 128
         && data.orderRef is string && data.orderRef.matches('^TIS-[0-9]{4}-[A-Z0-9]{8}$')
@@ -243,7 +247,11 @@ service cloud.firestore {
           (data.productId == 'rentfolio' && data.amountPhp == 1490 && data.licenseId is string && data.licenseId.matches('^RNT-[0-9]{4}-[A-Z0-9]{8}$')) ||
           (data.productId == 'ph-salary-payroll-pro' && data.amountPhp == 599 && data.licenseId is string && data.licenseId.matches('^PAY-[0-9]{4}-[A-Z0-9]{8}$')) ||
           (data.productId == 'research-stats-pro' && data.amountPhp == 499 && data.licenseId is string && data.licenseId.matches('^RST-[0-9]{4}-[A-Z0-9]{8}$')) ||
-          (data.productId == 'med-board-qbank' && data.amountPhp == 990 && data.licenseId is string && data.licenseId.matches('^MBQ-[0-9]{4}-[A-Z0-9]{8}$'))
+          (data.productId == 'med-board-qbank' && data.amountPhp == 990 && data.licenseId is string && data.licenseId.matches('^MBQ-[0-9]{4}-[A-Z0-9]{8}$')) ||
+          (data.productId == 'medledger' && data.amountPhp == 1199 && data.licenseId is string && data.licenseId.matches('^MDL-[0-9]{4}-[A-Z0-9]{8}$')) ||
+          (data.productId == 'anatomy-sketchbook' && data.amountPhp == 349 && data.licenseId is string && data.licenseId.matches('^RSK-[0-9]{4}-[A-Z0-9]{8}$')) ||
+          (data.productId == 'philippines-we-once-knew' && data.amountPhp == 100 && data.licenseId is string && data.licenseId.matches('^PIP-[0-9]{4}-[A-Z0-9]{8}$')) ||
+          (data.productId == 'radiology-phrasebook' && data.amountPhp == 100 && data.licenseId is string && data.licenseId.matches('^RPB-[0-9]{4}-[A-Z0-9]{8}$'))
         )
         && data.status in ['active', 'revoked']
         && data.issuedAt is string && data.issuedAt.size() <= 64
@@ -258,7 +266,7 @@ service cloud.firestore {
     function isValidProductReview(data, reviewId) {
       return data.keys().hasAll(['productId', 'userId', 'authorName', 'rating', 'comment', 'verifiedBuyer', 'createdAt', 'updatedAt'])
         && data.keys().hasOnly(['productId', 'userId', 'authorName', 'authorRole', 'rating', 'title', 'comment', 'verifiedBuyer', 'createdAt', 'updatedAt'])
-        && data.productId in ['shiftcraft', 'rentfolio', 'ph-salary-payroll-pro', 'research-stats-pro', 'med-board-qbank']
+        && data.productId in ['shiftcraft', 'rentfolio', 'ph-salary-payroll-pro', 'research-stats-pro', 'med-board-qbank', 'medledger', 'anatomy-sketchbook', 'philippines-we-once-knew', 'radiology-phrasebook']
         && data.userId is string && data.userId == request.auth.uid
         && reviewId == data.productId + '_' + request.auth.uid
         && data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 100
@@ -280,6 +288,10 @@ service cloud.firestore {
         entitlementId == request.auth.uid + '_ph-salary-payroll-pro' ||
         entitlementId == request.auth.uid + '_research-stats-pro' ||
         entitlementId == request.auth.uid + '_med-board-qbank' ||
+        entitlementId == request.auth.uid + '_medledger' ||
+        entitlementId == request.auth.uid + '_anatomy-sketchbook' ||
+        entitlementId == request.auth.uid + '_philippines-we-once-knew' ||
+        entitlementId == request.auth.uid + '_radiology-phrasebook' ||
         (resource != null && existing().userId == request.auth.uid)
       )));
       allow list: if isAdmin() || (isSignedIn() && existing().userId == request.auth.uid);

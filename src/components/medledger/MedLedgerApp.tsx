@@ -5,15 +5,20 @@ import {
   FileSpreadsheet,
   FileText,
   LayoutDashboard,
+  Lock,
   Menu,
   MoreHorizontal,
   Plus,
   Receipt,
   Scale,
   Settings,
+  ShieldCheck,
   Wallet,
   X,
 } from 'lucide-react';
+import { ADMIN_EMAIL, db, doc, getDoc, type User } from '../../lib/firebase';
+import type { ProductEntitlement } from '../../lib/types';
+import { SoftwareLicenseModal } from '../SoftwareLicenseModal';
 import {
   AppState,
   BirFormType,
@@ -70,12 +75,33 @@ const SECTION_TITLES: Record<NavSection, string> = {
 };
 
 const TAX_YEARS = [2025, 2026, 2027];
+export const MEDLEDGER_PRODUCT_ID = 'medledger' as const;
+export const MEDLEDGER_PRICE_PHP = 1199;
+const MAX_TRIAL_INCOME = 5;
+const MAX_TRIAL_EXPENSES = 5;
+const MAX_TRIAL_2307 = 3;
 
-export function MedLedgerApp({ onBack }: { onBack?: () => void }) {
+const isSampleIncomeId = (id: string) => /^inc_\d{1,2}$/.test(id);
+const isSampleExpenseId = (id: string) => /^exp_\d{1,2}$/.test(id);
+const isSampleCertId = (id: string) => /^c2307_\d{1,2}$/.test(id);
+
+export function MedLedgerApp({
+  user,
+  onSignIn,
+  onBack,
+}: {
+  user: User | null;
+  onSignIn: () => void;
+  onBack?: () => void;
+}) {
   const [state, setState] = useState<AppState>(() => loadAppState());
   const [activeNav, setActiveNav] = useState<NavSection>('overview');
   const [taxYear, setTaxYear] = useState<number>(() => state.profile.defaultTaxYear || 2026);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [entitlement, setEntitlement] = useState<ProductEntitlement | null>(null);
+  const [ownerPreviewTrial, setOwnerPreviewTrial] = useState(false);
+  const [licenseModalOpen, setLicenseModalOpen] = useState(false);
+  const [unlockReason, setUnlockReason] = useState<string | undefined>(undefined);
   const [incomeTrigger, setIncomeTrigger] = useState(0);
   const [ledgerPreset, setLedgerPreset] = useState<{
     hospital?: string;
@@ -90,6 +116,54 @@ export function MedLedgerApp({ onBack }: { onBack?: () => void }) {
   useEffect(() => {
     saveAppState(state);
   }, [state]);
+
+  useEffect(() => {
+    if (!user) {
+      setEntitlement(null);
+      return;
+    }
+    let cancelled = false;
+    getDoc(doc(db, 'productEntitlements', `${user.uid}_${MEDLEDGER_PRODUCT_ID}`))
+      .then((snap) => {
+        if (!cancelled) {
+          setEntitlement(snap.exists() ? (snap.data() as ProductEntitlement) : null);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setEntitlement(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
+
+  const isAdmin = Boolean(user && user.email?.toLowerCase() === ADMIN_EMAIL);
+  const isLicensed = !ownerPreviewTrial && (isAdmin || Boolean(entitlement && entitlement.status === 'active'));
+
+  const customIncomeCount = useMemo(
+    () => (state.isSampleData ? state.income.filter((i) => !isSampleIncomeId(i.id)).length : state.income.length),
+    [state.income, state.isSampleData]
+  );
+  const customExpenseCount = useMemo(
+    () => (state.isSampleData ? state.expenses.filter((e) => !isSampleExpenseId(e.id)).length : state.expenses.length),
+    [state.expenses, state.isSampleData]
+  );
+  const customCertCount = useMemo(
+    () =>
+      state.isSampleData
+        ? state.certificates2307.filter((c) => !isSampleCertId(c.id)).length
+        : state.certificates2307.length,
+    [state.certificates2307, state.isSampleData]
+  );
+
+  const canAddIncome = isLicensed || customIncomeCount < MAX_TRIAL_INCOME;
+  const canAddExpense = isLicensed || customExpenseCount < MAX_TRIAL_EXPENSES;
+  const canAddCert = isLicensed || customCertCount < MAX_TRIAL_2307;
+
+  function openUpgrade(reason?: string) {
+    setUnlockReason(reason);
+    setLicenseModalOpen(true);
+  }
 
   const annualSummary = useMemo(() => computeAnnualSummary(state, taxYear), [state, taxYear]);
 
@@ -120,6 +194,12 @@ export function MedLedgerApp({ onBack }: { onBack?: () => void }) {
   }
 
   function handleQuickLogIncome() {
+    if (!canAddIncome) {
+      openUpgrade(
+        'Free trial includes up to 5 custom PF entries. Unlock MedLedger once via QR Ph (PHP 1,199) for unlimited hospital & HMO records.'
+      );
+      return;
+    }
     setLedgerPreset({});
     setActiveNav('income');
     setMobileMenuOpen(false);
@@ -127,11 +207,18 @@ export function MedLedgerApp({ onBack }: { onBack?: () => void }) {
   }
 
   function handleSaveIncome(entry: IncomeEntry) {
+    const exists = state.income.some((i) => i.id === entry.id);
+    if (!exists && !canAddIncome) {
+      openUpgrade(
+        'Free trial includes up to 5 custom PF entries. Unlock MedLedger once via QR Ph (PHP 1,199) for unlimited hospital & HMO records.'
+      );
+      return;
+    }
     setState((prev) => {
-      const exists = prev.income.some((i) => i.id === entry.id);
+      const stillExists = prev.income.some((i) => i.id === entry.id);
       return {
         ...prev,
-        income: exists ? prev.income.map((i) => (i.id === entry.id ? entry : i)) : [entry, ...prev.income],
+        income: stillExists ? prev.income.map((i) => (i.id === entry.id ? entry : i)) : [entry, ...prev.income],
       };
     });
   }
@@ -141,11 +228,18 @@ export function MedLedgerApp({ onBack }: { onBack?: () => void }) {
   }
 
   function handleSaveExpense(entry: ExpenseEntry) {
+    const exists = state.expenses.some((e) => e.id === entry.id);
+    if (!exists && !canAddExpense) {
+      openUpgrade(
+        'Free trial includes up to 5 custom clinic expenses. Unlock MedLedger once via QR Ph (PHP 1,199) for unlimited deductions tracking.'
+      );
+      return;
+    }
     setState((prev) => {
-      const exists = prev.expenses.some((e) => e.id === entry.id);
+      const stillExists = prev.expenses.some((e) => e.id === entry.id);
       return {
         ...prev,
-        expenses: exists ? prev.expenses.map((e) => (e.id === entry.id ? entry : e)) : [entry, ...prev.expenses],
+        expenses: stillExists ? prev.expenses.map((e) => (e.id === entry.id ? entry : e)) : [entry, ...prev.expenses],
       };
     });
   }
@@ -155,11 +249,18 @@ export function MedLedgerApp({ onBack }: { onBack?: () => void }) {
   }
 
   function handleSave2307(cert: Withholding2307) {
+    const exists = state.certificates2307.some((c) => c.id === cert.id);
+    if (!exists && !canAddCert) {
+      openUpgrade(
+        'Free trial includes up to 3 custom Form 2307 certificates. Unlock MedLedger once via QR Ph (PHP 1,199) for unlimited SAWT & 2307 tracking.'
+      );
+      return;
+    }
     setState((prev) => {
-      const exists = prev.certificates2307.some((c) => c.id === cert.id);
+      const stillExists = prev.certificates2307.some((c) => c.id === cert.id);
       return {
         ...prev,
-        certificates2307: exists
+        certificates2307: stillExists
           ? prev.certificates2307.map((c) => (c.id === cert.id ? cert : c))
           : [cert, ...prev.certificates2307],
       };
@@ -372,6 +473,35 @@ export function MedLedgerApp({ onBack }: { onBack?: () => void }) {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={() => setOwnerPreviewTrial((v) => !v)}
+                className="hidden md:inline-flex items-center rounded-lg border border-[#E4E2DC] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#5A6270] hover:bg-[#FAF9F6] cursor-pointer"
+              >
+                {ownerPreviewTrial ? 'Viewing as Free Trial' : 'Owner Full Access'}
+              </button>
+            )}
+            {isLicensed ? (
+              <span className="hidden sm:inline-flex items-center gap-1 rounded-lg bg-[#EAF7F0] px-2.5 py-1.5 text-[11px] font-semibold text-[#136F46]">
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                Licensed
+              </span>
+            ) : (
+              <button
+                type="button"
+                onClick={() =>
+                  openUpgrade(
+                    'Unlock unlimited PF & expense entries, Form 2307 tracking, CSV/SAWT/XML Draft exports, JSON backups, and clean BIR printouts.'
+                  )
+                }
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#0B4F4A]/25 bg-[#EFF5F4] px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[#0B4F4A] hover:bg-[#E1EEEC] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">Unlock · PHP {MEDLEDGER_PRICE_PHP.toLocaleString()}</span>
+                <span className="sm:hidden">PHP {MEDLEDGER_PRICE_PHP.toLocaleString()}</span>
+              </button>
+            )}
             <select
               value={taxYear}
               onChange={(e) => setTaxYear(Number(e.target.value))}
@@ -385,7 +515,7 @@ export function MedLedgerApp({ onBack }: { onBack?: () => void }) {
               ))}
             </select>
 
-            <div className="hidden sm:block">
+            <div className="hidden xl:block">
               <PWAInstallButton variant="compact" />
             </div>
 
@@ -401,6 +531,29 @@ export function MedLedgerApp({ onBack }: { onBack?: () => void }) {
         </header>
 
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-24 lg:py-8">
+          {!isLicensed && (
+            <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#0B4F4A]/20 bg-[#EFF5F4] px-4 py-3 text-xs text-[#14191F]">
+              <div>
+                <span className="font-semibold text-[#0B4F4A]">Free Trial</span>
+                <span className="mx-1.5 text-[#8C93A0]">·</span>
+                <span>
+                  Explore the full sample ledger, regime calculator, and log up to <strong>{MAX_TRIAL_INCOME} PF entries</strong>, <strong>{MAX_TRIAL_EXPENSES} expenses</strong> &amp; <strong>{MAX_TRIAL_2307} Form 2307s</strong> ({customIncomeCount}/{MAX_TRIAL_INCOME} PF used).
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  openUpgrade(
+                    'Pay once via QR Ph (no subscription) to unlock unlimited entries, CSV/SAWT/XML Draft downloads, JSON backups, and unwatermarked BIR worksheets.'
+                  )
+                }
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B4F4A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#083D39] whitespace-nowrap cursor-pointer"
+              >
+                <Lock className="h-3 w-3" aria-hidden="true" />
+                Unlock Full App · PHP {MEDLEDGER_PRICE_PHP.toLocaleString()}
+              </button>
+            </div>
+          )}
           {activeNav === 'overview' && (
             <OverviewView
               state={state}
@@ -421,6 +574,9 @@ export function MedLedgerApp({ onBack }: { onBack?: () => void }) {
               initialHospitalFilter={ledgerPreset.hospital}
               initialHmoFilter={ledgerPreset.hmo}
               initialStatusFilter={ledgerPreset.status}
+              canCreateNew={canAddIncome}
+              canExport={isLicensed}
+              onRequireUpgrade={openUpgrade}
             />
           )}
 
@@ -440,6 +596,9 @@ export function MedLedgerApp({ onBack }: { onBack?: () => void }) {
               taxYear={taxYear}
               onSave={handleSaveExpense}
               onDelete={handleDeleteExpense}
+              canCreateNew={canAddExpense}
+              canExport={isLicensed}
+              onRequireUpgrade={openUpgrade}
             />
           )}
 
@@ -450,6 +609,9 @@ export function MedLedgerApp({ onBack }: { onBack?: () => void }) {
               taxYear={taxYear}
               onSave={handleSave2307}
               onDelete={handleDelete2307}
+              canCreateNew={canAddCert}
+              canExport={isLicensed}
+              onRequireUpgrade={openUpgrade}
             />
           )}
 
@@ -469,6 +631,8 @@ export function MedLedgerApp({ onBack }: { onBack?: () => void }) {
               selectedPeriod={returnSelection.period}
               onSelectForm={(form, period) => setReturnSelection({ form, period })}
               onSaveFiling={handleSaveFiling}
+              canExport={isLicensed}
+              onRequireUpgrade={openUpgrade}
             />
           )}
 
@@ -481,6 +645,8 @@ export function MedLedgerApp({ onBack }: { onBack?: () => void }) {
               onImportState={handleImportState}
               onLoadSample={handleLoadSample}
               onClearAll={handleClearAll}
+              canExport={isLicensed}
+              onRequireUpgrade={openUpgrade}
             />
           )}
 
@@ -536,6 +702,24 @@ export function MedLedgerApp({ onBack }: { onBack?: () => void }) {
       </nav>
 
       <OfflineIndicator />
+
+      <SoftwareLicenseModal
+        open={licenseModalOpen}
+        onClose={() => setLicenseModalOpen(false)}
+        user={user}
+        onSignIn={onSignIn}
+        productId={MEDLEDGER_PRODUCT_ID}
+        productTitle="MedLedger PH Full License"
+        packageName="MedLedger Full License"
+        pricePhp={MEDLEDGER_PRICE_PHP}
+        reason={unlockReason}
+        perks={[
+          'Unlimited hospital & HMO professional fee logs',
+          'Unlimited clinic expenses & Form 2307 withholding records',
+          'One-click CSV, SAWT CSV & eBIRForms XML Draft exports',
+          'JSON backup/restore & unwatermarked BIR return printouts',
+        ]}
+      />
     </div>
   );
 }

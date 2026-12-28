@@ -15,6 +15,8 @@ interface SettingsViewProps {
   onImportState: (newState: AppState) => void;
   onLoadSample: () => void;
   onClearAll: () => void;
+  canExport?: boolean;
+  onRequireUpgrade?: (reason: string) => void;
 }
 
 export const SettingsView: React.FC<SettingsViewProps> = ({
@@ -25,6 +27,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   onImportState,
   onLoadSample,
   onClearAll,
+  canExport = true,
+  onRequireUpgrade,
 }) => {
   const [profile, setProfile] = useState<DoctorProfile>(state.profile);
   const [profileSaved, setProfileSaved] = useState(false);
@@ -81,6 +85,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   }
 
   function handleExportBackup() {
+    if (!canExport) {
+      onRequireUpgrade?.(
+        'JSON backup export requires a full MedLedger license (PHP 1,199 one-time via QR Ph).'
+      );
+      return;
+    }
     const json = JSON.stringify(state, null, 2);
     downloadTextFile(`MedLedger_PH_Backup_${new Date().toISOString().slice(0, 10)}.json`, json, 'application/json');
   }

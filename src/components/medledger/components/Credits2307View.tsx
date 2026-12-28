@@ -18,6 +18,9 @@ interface Credits2307ViewProps {
   taxYear: number;
   onSave: (cert: Withholding2307) => void;
   onDelete: (id: string) => void;
+  canCreateNew?: boolean;
+  canExport?: boolean;
+  onRequireUpgrade?: (reason: string) => void;
 }
 
 const emptyDraft = (taxYear: number): Omit<Withholding2307, 'id'> => {
@@ -44,6 +47,9 @@ export const Credits2307View: React.FC<Credits2307ViewProps> = ({
   taxYear,
   onSave,
   onDelete,
+  canCreateNew = true,
+  canExport = true,
+  onRequireUpgrade,
 }) => {
   const [quarterFilter, setQuarterFilter] = useState<'ALL' | Quarter>('ALL');
   const [modalOpen, setModalOpen] = useState(false);
@@ -85,6 +91,12 @@ export const Credits2307View: React.FC<Credits2307ViewProps> = ({
   }, [filtered]);
 
   function openNew() {
+    if (!canCreateNew) {
+      onRequireUpgrade?.(
+        'Free trial includes up to 3 custom Form 2307 certificates. Unlock MedLedger once via QR Ph (PHP 1,199) for unlimited SAWT & 2307 tracking.'
+      );
+      return;
+    }
     setEditingId(null);
     setDraft(emptyDraft(taxYear));
     setError('');
@@ -158,6 +170,12 @@ export const Credits2307View: React.FC<Credits2307ViewProps> = ({
   }
 
   function handleExportSawt() {
+    if (!canExport) {
+      onRequireUpgrade?.(
+        'SAWT CSV exports require a full MedLedger license (PHP 1,199 one-time via QR Ph).'
+      );
+      return;
+    }
     const csv = generateSawtCsv(certificates, taxpayerTin, taxYear, quarterFilter);
     const qLabel = quarterFilter === 'ALL' ? 'Annual' : `Q${quarterFilter}`;
     downloadTextFile(`MedLedger_SAWT_2307_${taxYear}_${qLabel}.csv`, csv);

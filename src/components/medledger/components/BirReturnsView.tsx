@@ -19,6 +19,8 @@ interface BirReturnsViewProps {
   selectedPeriod: 'Q1' | 'Q2' | 'Q3' | 'Q4' | 'ANNUAL';
   onSelectForm: (form: BirFormType, period: 'Q1' | 'Q2' | 'Q3' | 'Q4' | 'ANNUAL') => void;
   onSaveFiling: (record: FilingRecord) => void;
+  canExport?: boolean;
+  onRequireUpgrade?: (reason: string) => void;
 }
 
 const EPAYMENT_CHANNELS = [
@@ -35,6 +37,8 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
   selectedPeriod,
   onSelectForm,
   onSaveFiling,
+  canExport = true,
+  onRequireUpgrade,
 }) => {
   const annual = useMemo(() => computeAnnualSummary(state, taxYear), [state, taxYear]);
   const quarterly = useMemo(() => computeYearQuarterlyBreakdown(state, taxYear), [state, taxYear]);
@@ -116,11 +120,23 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
   }
 
   function handleDownloadXml() {
+    if (!canExport) {
+      onRequireUpgrade?.(
+        'eBIRForms XML draft downloads require a full MedLedger license (PHP 1,199 one-time via QR Ph).'
+      );
+      return;
+    }
     const xml = generateDraftXml(state, taxYear, selectedForm, selectedPeriod);
     downloadTextFile(`MedLedger_${selectedForm}_${taxYear}_${selectedPeriod}_Draft.xml`, xml, 'application/xml;charset=utf-8;');
   }
 
   function handleDownloadSawt() {
+    if (!canExport) {
+      onRequireUpgrade?.(
+        'SAWT 2307 CSV exports require a full MedLedger license (PHP 1,199 one-time via QR Ph).'
+      );
+      return;
+    }
     const q: Quarter | 'ALL' = selectedPeriod === 'ANNUAL' ? 'ALL' : (Number(selectedPeriod.replace('Q', '')) as Quarter);
     const csv = generateSawtCsv(state.certificates2307, state.profile.tin, taxYear, q);
     downloadTextFile(`MedLedger_SAWT_2307_${taxYear}_${selectedPeriod}.csv`, csv);
@@ -303,6 +319,11 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
       {/* Main Split: Printable Box Sheet + Filing Log */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         <section className="print-sheet lg:col-span-2 rounded-xl border border-slate-200 bg-white overflow-hidden">
+          {!canExport && (
+            <div className="hidden print:block border-b border-amber-300 bg-amber-50 px-6 py-2 text-[11px] font-semibold uppercase tracking-wider text-amber-900">
+              MedLedger PH — Free Trial Print Preview · Unlock full license (PHP 1,199) at The Idea Shelf
+            </div>
+          )}
           <div className="px-6 py-4 border-b border-slate-200 flex flex-wrap items-baseline justify-between gap-2">
             <div>
               <h2 className="text-base font-semibold text-slate-900">

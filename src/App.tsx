@@ -1961,7 +1961,7 @@ export default function App() {
 
         {/* MEDLEDGER APP */}
         {view === 'medledger' && (
-          <MedLedgerApp onBack={() => navigate('businessshelf')} />
+          <MedLedgerApp user={user} onSignIn={handleSignIn} onBack={() => navigate('businessshelf')} />
         )}
 
         {/* WEBSITE TEMPLATE STUDIO */}

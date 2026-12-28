@@ -240,7 +240,8 @@ export function ToolRunner({
                     p.id === 'rentfolio' ||
                     p.id === 'ph-salary-payroll-pro' ||
                     p.id === 'research-stats-pro' ||
-                    p.id === 'med-board-qbank'
+                    p.id === 'med-board-qbank' ||
+                    p.id === 'medledger'
                       ? `PHP ${p.pricePhp.toLocaleString()}`
                       : 'In preparation'}
                   </span>

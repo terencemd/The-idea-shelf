@@ -21,6 +21,9 @@ interface ExpensesViewProps {
   taxYear: number;
   onSave: (entry: ExpenseEntry) => void;
   onDelete: (id: string) => void;
+  canCreateNew?: boolean;
+  canExport?: boolean;
+  onRequireUpgrade?: (reason: string) => void;
 }
 
 const emptyDraft = (taxYear: number): Omit<ExpenseEntry, 'id'> => ({
@@ -43,6 +46,9 @@ export const ExpensesView: React.FC<ExpensesViewProps> = ({
   taxYear,
   onSave,
   onDelete,
+  canCreateNew = true,
+  canExport = true,
+  onRequireUpgrade,
 }) => {
   const [search, setSearch] = useState('');
   const [quarterFilter, setQuarterFilter] = useState<'ALL' | Quarter>('ALL');
@@ -89,6 +95,12 @@ export const ExpensesView: React.FC<ExpensesViewProps> = ({
   const osdBenchmark = grossBusinessYear * OSD_RATE;
 
   function openNew() {
+    if (!canCreateNew) {
+      onRequireUpgrade?.(
+        'Free trial includes up to 5 custom clinic expenses. Unlock MedLedger once via QR Ph (PHP 1,199) for unlimited deductions tracking.'
+      );
+      return;
+    }
     setEditingId(null);
     setDraft(emptyDraft(taxYear));
     setError('');
@@ -132,6 +144,12 @@ export const ExpensesView: React.FC<ExpensesViewProps> = ({
   }
 
   function handleExportCsv() {
+    if (!canExport) {
+      onRequireUpgrade?.(
+        'Expense CSV exports require a full MedLedger license (PHP 1,199 one-time via QR Ph).'
+      );
+      return;
+    }
     const header = ['Date', 'Quarter', 'Invoice / Ref #', 'Vendor', 'Vendor TIN', 'Category', 'Description', 'Amount (PHP)', 'BIR Deductible'].join(',');
     const rows = filtered.map((e) =>
       [

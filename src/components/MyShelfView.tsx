@@ -35,6 +35,7 @@ interface MyShelfProps {
   onOpenPayrollPro?: () => void;
   onOpenStatsPro?: () => void;
   onOpenMedBoardQBank?: () => void;
+  onOpenMedLedger?: () => void;
 }
 
 export function MyShelfView({
@@ -56,6 +57,7 @@ export function MyShelfView({
   onOpenPayrollPro,
   onOpenStatsPro,
   onOpenMedBoardQBank,
+  onOpenMedLedger,
 }: MyShelfProps) {
   const [ticketSubject, setTicketSubject] = useState('');
   const [ticketMessage, setTicketMessage] = useState('');
@@ -68,6 +70,12 @@ export function MyShelfView({
   const [payrollLicense, setPayrollLicense] = useState<ProductEntitlement | null>(null);
   const [statsLicense, setStatsLicense] = useState<ProductEntitlement | null>(null);
   const [qbankLicense, setQbankLicense] = useState<ProductEntitlement | null>(null);
+  const [medledgerLicense, setMedledgerLicense] = useState<ProductEntitlement | null>(null);
+  const [radSketchLicense, setRadSketchLicense] = useState<ProductEntitlement | null>(null);
+  const [phPhotosLicense, setPhPhotosLicense] = useState<ProductEntitlement | null>(null);
+  const [phrasebookLicense, setPhrasebookLicense] = useState<ProductEntitlement | null>(null);
+  const [downloadingEbookId, setDownloadingEbookId] = useState<string | null>(null);
+  const [ebookDownloadMsg, setEbookDownloadMsg] = useState<string | null>(null);
 
   useEffect(() => {
     if (!user) {
@@ -77,6 +85,10 @@ export function MyShelfView({
       setPayrollLicense(null);
       setStatsLicense(null);
       setQbankLicense(null);
+      setMedledgerLicense(null);
+      setRadSketchLicense(null);
+      setPhPhotosLicense(null);
+      setPhrasebookLicense(null);
       return;
     }
     let cancelled = false;
@@ -94,8 +106,12 @@ export function MyShelfView({
       getDoc(doc(db, 'productEntitlements', `${user.uid}_ph-salary-payroll-pro`)).catch(() => null),
       getDoc(doc(db, 'productEntitlements', `${user.uid}_research-stats-pro`)).catch(() => null),
       getDoc(doc(db, 'productEntitlements', `${user.uid}_med-board-qbank`)).catch(() => null),
+      getDoc(doc(db, 'productEntitlements', `${user.uid}_medledger`)).catch(() => null),
+      getDoc(doc(db, 'productEntitlements', `${user.uid}_anatomy-sketchbook`)).catch(() => null),
+      getDoc(doc(db, 'productEntitlements', `${user.uid}_philippines-we-once-knew`)).catch(() => null),
+      getDoc(doc(db, 'productEntitlements', `${user.uid}_radiology-phrasebook`)).catch(() => null),
     ])
-      .then(([snap, shfSnap, rntSnap, paySnap, rstSnap, mbqSnap]) => {
+      .then(([snap, shfSnap, rntSnap, paySnap, rstSnap, mbqSnap, mdlSnap, rskSnap, pipSnap, rpbSnap]) => {
         if (cancelled) return;
         const rows: PaymentOrder[] = snap.docs.map((d) => ({
           id: d.id,
@@ -108,6 +124,10 @@ export function MyShelfView({
         setPayrollLicense(readActive(paySnap));
         setStatsLicense(readActive(rstSnap));
         setQbankLicense(readActive(mbqSnap));
+        setMedledgerLicense(readActive(mdlSnap));
+        setRadSketchLicense(readActive(rskSnap));
+        setPhPhotosLicense(readActive(pipSnap));
+        setPhrasebookLicense(readActive(rpbSnap));
       })
       .catch(() => {
         if (!cancelled) {
@@ -117,6 +137,10 @@ export function MyShelfView({
           setPayrollLicense(null);
           setStatsLicense(null);
           setQbankLicense(null);
+          setMedledgerLicense(null);
+          setRadSketchLicense(null);
+          setPhPhotosLicense(null);
+          setPhrasebookLicense(null);
         }
       })
       .finally(() => {
@@ -167,7 +191,39 @@ export function MyShelfView({
     (rentfolioLicense ? 1 : 0) +
     (payrollLicense ? 1 : 0) +
     (statsLicense ? 1 : 0) +
-    (qbankLicense ? 1 : 0);
+    (qbankLicense ? 1 : 0) +
+    (medledgerLicense ? 1 : 0) +
+    (radSketchLicense ? 1 : 0) +
+    (phPhotosLicense ? 1 : 0) +
+    (phrasebookLicense ? 1 : 0);
+
+  const handleDownloadEbook = async (productId: string, fileName: string) => {
+    setDownloadingEbookId(productId);
+    setEbookDownloadMsg(null);
+    try {
+      const idToken = await user.getIdToken();
+      const res = await fetch(`/api/ebooks/${encodeURIComponent(productId)}/download`, {
+        headers: { Authorization: `Bearer ${idToken}` },
+      });
+      if (!res.ok) {
+        const body = await res.json().catch(() => null);
+        throw new Error(body?.error || 'Could not download this PDF right now.');
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (err) {
+      setEbookDownloadMsg(err instanceof Error ? err.message : 'Download failed. Please try again.');
+    } finally {
+      setDownloadingEbookId(null);
+    }
+  };
 
   const submitTicket = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -240,6 +296,38 @@ export function MyShelfView({
       note: 'Open the full 1,935-question PLE bank, timed mock simulations, and printable study sheets.',
       action: onOpenMedBoardQBank,
       actionLabel: 'Open QBank',
+    },
+    medledgerLicense && {
+      key: 'medledger',
+      name: 'MedLedger',
+      license: medledgerLicense,
+      note: 'Open MedLedger for unlimited PF reconciliation, Form 2307 tracking, CSV/SAWT/XML exports, and clean BIR printouts.',
+      action: onOpenMedLedger,
+      actionLabel: 'Open MedLedger',
+    },
+    radSketchLicense && {
+      key: 'anatomy-sketchbook',
+      name: 'The Radiology Sketchbook',
+      license: radSketchLicense,
+      note: 'Full 150-page illustrated PDF edition (4.3 MB) prepared by a board-certified radiologist.',
+      action: () => handleDownloadEbook('anatomy-sketchbook', 'The-Radiology-Sketchbook.pdf'),
+      actionLabel: downloadingEbookId === 'anatomy-sketchbook' ? 'Downloading…' : 'Download PDF',
+    },
+    phPhotosLicense && {
+      key: 'philippines-we-once-knew',
+      name: 'Philippines in Photographs',
+      license: phPhotosLicense,
+      note: 'Full 49-page collector’s visual history PDF (6.4 MB).',
+      action: () => handleDownloadEbook('philippines-we-once-knew', 'Philippines-in-Photographs.pdf'),
+      actionLabel: downloadingEbookId === 'philippines-we-once-knew' ? 'Downloading…' : 'Download PDF',
+    },
+    phrasebookLicense && {
+      key: 'radiology-phrasebook',
+      name: 'The Radiology Reporting Phrasebook',
+      license: phrasebookLicense,
+      note: 'Full 13-page expanded clinical PDF (167 KB) prepared by a board-certified radiologist.',
+      action: () => handleDownloadEbook('radiology-phrasebook', 'The-Radiology-Reporting-Phrasebook.pdf'),
+      actionLabel: downloadingEbookId === 'radiology-phrasebook' ? 'Downloading…' : 'Download PDF',
     },
   ].filter(Boolean) as Array<{
     key: string;
@@ -393,11 +481,18 @@ export function MyShelfView({
                   <tr key={order.id}>
                     <td className="px-4 py-3 font-mono text-[#202339] dark:text-[#F4F5F8]">{order.orderRef}</td>
                     <td className="px-4 py-3 text-[#202339] dark:text-[#F4F5F8]">
-                      {order.packageId === 'shiftcraft' ||
+                      {order.packageId === 'anatomy-sketchbook' ||
+                      order.packageId === 'philippines-we-once-knew' ||
+                      order.packageId === 'radiology-phrasebook' ? (
+                        <span className="font-medium text-[#5146D8] dark:text-[#A7A2FF]">
+                          {order.packageName} (Full PDF)
+                        </span>
+                      ) : order.packageId === 'shiftcraft' ||
                       order.packageId === 'rentfolio' ||
                       order.packageId === 'ph-salary-payroll-pro' ||
                       order.packageId === 'research-stats-pro' ||
-                      order.packageId === 'med-board-qbank' ? (
+                      order.packageId === 'med-board-qbank' ||
+                      order.packageId === 'medledger' ? (
                         <span className="font-medium text-[#5146D8] dark:text-[#A7A2FF]">
                           {order.packageName} (Full License)
                         </span>
@@ -435,7 +530,12 @@ export function MyShelfView({
 
       {/* Licensed Software & Wishlist */}
       <section className="border-t border-[#E8E9F0] pt-8 dark:border-[#353842]">
-        <h2 className="text-[18px] font-bold text-[#202339] dark:text-[#F4F5F8]">Licensed software &amp; wishlist</h2>
+        <h2 className="text-[18px] font-bold text-[#202339] dark:text-[#F4F5F8]">Licensed software, ebooks &amp; wishlist</h2>
+        {ebookDownloadMsg && (
+          <p className="mt-2 rounded-[10px] border border-[#F2C6C2] bg-[#FDF2F2] px-3.5 py-2 text-[12px] font-medium text-[#B03931] dark:border-[#5C3130] dark:bg-[#331F20] dark:text-[#FFA39D]">
+            {ebookDownloadMsg}
+          </p>
+        )}
         {licensedRows.length > 0 ? (
           <div className="mt-4 space-y-3">
             {licensedRows.map((row) => (

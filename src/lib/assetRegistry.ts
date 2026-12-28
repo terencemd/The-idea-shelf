@@ -169,13 +169,13 @@ export const PRODUCT_ASSETS: Record<string, ShelfAssetEntry> = {
   },
   "philippines-we-once-knew": {
     "src": "/shelf/product-the-philippines-we-once-knew.webp",
-    "alt": "The Philippines We Once Knew illustration",
-    "title": "The Philippines We Once Knew"
+    "alt": "Philippines in Photographs illustration",
+    "title": "Philippines in Photographs"
   },
   "anatomy-sketchbook": {
     "src": "/shelf/product-the-anatomy-sketchbook.webp",
-    "alt": "The Anatomy Sketchbook illustration",
-    "title": "The Anatomy Sketchbook"
+    "alt": "The Radiology Sketchbook illustration",
+    "title": "The Radiology Sketchbook"
   },
   "med-board-qbank": {
     "src": "/shelf/product-medical-board-exam-question-bank.webp",

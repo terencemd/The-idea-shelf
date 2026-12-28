@@ -58,7 +58,11 @@ export type ServerLicensedProductId =
   | 'rentfolio'
   | 'ph-salary-payroll-pro'
   | 'research-stats-pro'
-  | 'med-board-qbank';
+  | 'med-board-qbank'
+  | 'medledger'
+  | 'anatomy-sketchbook'
+  | 'philippines-we-once-knew'
+  | 'radiology-phrasebook';
 
 const PRODUCT_META: Record<ServerLicensedProductId, { label: string; prefix: string }> = {
   shiftcraft: { label: 'ShiftCraft', prefix: 'SHF' },
@@ -66,6 +70,10 @@ const PRODUCT_META: Record<ServerLicensedProductId, { label: string; prefix: str
   'ph-salary-payroll-pro': { label: 'Payroll Calculator Pro', prefix: 'PAY' },
   'research-stats-pro': { label: 'Research Stats Pro', prefix: 'RST' },
   'med-board-qbank': { label: 'Medical Board Exam Question Bank', prefix: 'MBQ' },
+  medledger: { label: 'MedLedger', prefix: 'MDL' },
+  'anatomy-sketchbook': { label: 'The Radiology Sketchbook', prefix: 'RSK' },
+  'philippines-we-once-knew': { label: 'Philippines in Photographs', prefix: 'PIP' },
+  'radiology-phrasebook': { label: 'The Radiology Reporting Phrasebook', prefix: 'RPB' },
 };
 
 export async function fetchProductEntitlement(

@@ -60,6 +60,13 @@ export interface DigitalProduct {
   payhipUrl?: string;
   externalUrl?: string;
   hasAttachedFile: boolean;
+  fileUrl?: string;
+  fileName?: string;
+  fileSizeLabel?: string;
+  pageCount?: number;
+  previewUrl?: string;
+  previewLabel?: string;
+  editorialNote?: string;
   formats: string[];
   compatibility: string;
   image?: string;
@@ -126,6 +133,10 @@ export type LicensedProductId =
   | 'ph-salary-payroll-pro'
   | 'research-stats-pro'
   | 'med-board-qbank'
+  | 'medledger'
+  | 'anatomy-sketchbook'
+  | 'philippines-we-once-knew'
+  | 'radiology-phrasebook'
   | 'clinic-website-template'
   | 'airbnb-website-template'
   | 'dental-studio-template';
