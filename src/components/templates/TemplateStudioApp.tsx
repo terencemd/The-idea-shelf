@@ -156,16 +156,20 @@ export function TemplateStudioApp({
       .then((snap) => setQrConfig(snap.exists() ? (snap.data() as QrPhConfig) : null))
       .catch(() => setQrConfig(null));
 
-    fetch('/api/payments/qrph/reference', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ packageId: templateId }),
-    })
-      .then((r) => r.json())
-      .then((d) => {
-        if (d?.orderRef) setOrderRef(d.orderRef);
+    if (user) {
+      fetch('/api/payments/qrph/reference', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ packageId: templateId }),
       })
-      .catch(() => setOrderRef(`TIS-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`));
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d?.orderRef) setOrderRef(d.orderRef);
+        })
+        .catch(() => setOrderRef(`TIS-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`));
+    } else {
+      setOrderRef(`TIS-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`);
+    }
   }
 
   async function handleSubmitQrOrder(e: React.FormEvent) {
@@ -476,7 +480,7 @@ export function TemplateStudioApp({
 
       {/* One-Time QR Ph Unlock Modal */}
       {unlockOpen && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Unlock One-Time Template Download">
           <div className="w-full max-w-md rounded-2xl border border-[#E4DAC7] dark:border-slate-700 bg-white dark:bg-[#131C2D] p-6 shadow-xl">
             <div className="flex items-start justify-between gap-3">
               <div>

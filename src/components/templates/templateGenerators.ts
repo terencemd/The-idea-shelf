@@ -1150,7 +1150,7 @@ ${stampComment}
         <div class="faq-list">
           <details class="faq" open>
             <summary>What happens during a first-time visit? <span>+</span></summary>
-            <p>Your first visit includes a unhurried conversation about your goals, a digital intraoral scan/exam, and a written treatment plan with clear fees before any procedure begins.</p>
+            <p>Your first visit includes an unhurried conversation about your goals, a digital intraoral scan/exam, and a written treatment plan with clear fees before any procedure begins.</p>
           </details>
           <details class="faq">
             <summary>Do you accept HMOs or installment plans? <span>+</span></summary>
