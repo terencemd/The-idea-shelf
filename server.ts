@@ -5,6 +5,7 @@ import path from 'path';
 import { z } from 'zod';
 import { APP_CONFIG, getIntegrationStatuses } from './server/config.ts';
 import { getSpendSnapshot, runGeminiImageOcr, runGeminiText, updateSpendLimits } from './server/gemini.ts';
+import { runIntegrityCheckerAgent } from './server/agents/integrityCheckerAgent.ts';
 import {
   checkRateLimit,
   consumeGuestFreeUse,
@@ -452,6 +453,44 @@ app.post('/api/admin/spend-limits', (req, res) => {
   const parsed = schema.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: 'Invalid budget values.' });
   res.json({ spend: updateSpendLimits(parsed.data.dailyBudgetPhp, parsed.data.monthlyBudgetPhp) });
+});
+
+// ============================================================
+// INTEGRITY CHECKER AGENT (PLAGIARISM + AI CONTENT STYLOMETRY)
+// ============================================================
+const IntegrityCheckSchema = z.object({
+  text: z.string().trim().min(15, 'Enter at least 15 characters to check.').max(20000, 'Maximum 20,000 characters per check.'),
+  mode: z.enum(['both', 'plagiarism', 'ai']).default('both'),
+  referenceText: z.string().max(20000).optional(),
+  includeOpenSources: z.boolean().optional(),
+  includeAiReview: z.boolean().optional(),
+});
+
+app.post('/api/agents/integrity-check', async (req, res) => {
+  const ip = req.ip || 'unknown';
+  if (!checkRateLimit(`integrity:${ip}`, 15, 60_000)) {
+    return res.status(429).json({ error: 'Too many integrity checks. Please wait a minute and try again.' });
+  }
+
+  const parsed = IntegrityCheckSchema.safeParse(req.body);
+  if (!parsed.success) {
+    const firstIssue = parsed.error.issues[0]?.message || 'Please provide valid text to analyze (15–20,000 characters).';
+    return res.status(400).json({ error: firstIssue });
+  }
+
+  try {
+    const report = await runIntegrityCheckerAgent({
+      text: parsed.data.text,
+      mode: parsed.data.mode,
+      referenceText: parsed.data.referenceText,
+      includeOpenSources: parsed.data.includeOpenSources,
+      includeAiReview: parsed.data.includeAiReview,
+    });
+    res.json({ report });
+  } catch (err) {
+    console.error('[IntegrityCheckerAgent] error:', err);
+    res.status(500).json({ error: 'Unable to complete the integrity check right now. Please try again.' });
+  }
 });
 
 // ============================================================
