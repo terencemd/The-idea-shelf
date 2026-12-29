@@ -310,7 +310,7 @@ export const ALL_TOOLS: ToolDefinition[] = [
     permanentlyFree: true,
     outputFormat: 'Verified Similarity Report',
     status: 'working',
-    statusNote: 'Live hybrid Integrity Checker Agent (Crossref, arXiv, Wikipedia + local Document-vs-Document check). Does not access paywalled journals or Turnitin student repositories.',
+    statusNote: 'Currently checks open academic & knowledge indexes only (Crossref, arXiv, Wikipedia) plus local Document B comparison. Full Google web search activates automatically when SERPER_API_KEY is set.',
     estimatedCostPhp: 0.15,
     relatedToolIds: ['ai-writing-detection', 'reference-checker'],
   },

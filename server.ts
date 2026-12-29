@@ -5,7 +5,7 @@ import path from 'path';
 import { z } from 'zod';
 import { APP_CONFIG, getIntegrationStatuses } from './server/config.ts';
 import { getSpendSnapshot, runGeminiImageOcr, runGeminiText, updateSpendLimits } from './server/gemini.ts';
-import { runIntegrityCheckerAgent } from './server/agents/integrityCheckerAgent.ts';
+import { getIntegrityCheckerStatus, runIntegrityCheckerAgent } from './server/agents/integrityCheckerAgent.ts';
 import {
   checkRateLimit,
   consumeGuestFreeUse,
@@ -464,6 +464,10 @@ const IntegrityCheckSchema = z.object({
   referenceText: z.string().max(20000).optional(),
   includeOpenSources: z.boolean().optional(),
   includeAiReview: z.boolean().optional(),
+});
+
+app.get('/api/agents/integrity-check/status', (_req, res) => {
+  res.json(getIntegrityCheckerStatus());
 });
 
 app.post('/api/agents/integrity-check', async (req, res) => {

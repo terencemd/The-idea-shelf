@@ -33,6 +33,7 @@ export function getIntegrationStatuses(): IntegrationStatusItem[] {
   const hasGemini = Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY');
   const hasResend = Boolean(process.env.RESEND_API_KEY);
   const hasPayhip = Boolean(process.env.PAYHIP_STORE_URL);
+  const hasSerper = Boolean(process.env.SERPER_API_KEY && process.env.SERPER_API_KEY !== 'MY_SERPER_API_KEY');
   const hasPlagiarism = Boolean(process.env.PLAGIARISM_API_KEY);
   const hasAiDetect = Boolean(process.env.AI_DETECTION_API_KEY);
   const hasCurrency = Boolean(process.env.CURRENCY_API_KEY);
@@ -84,12 +85,14 @@ export function getIntegrationStatuses(): IntegrationStatusItem[] {
       id: 'plagiarism',
       name: 'Plagiarism & Similarity Agent',
       category: 'External Verification',
-      status: hasPlagiarism ? 'configured' : 'live_mode',
-      mode: hasPlagiarism ? 'licensed_provider' : 'open_hybrid_agent',
-      note: hasPlagiarism
-        ? 'External licensed similarity API connected alongside the Integrity Checker Agent.'
-        : 'Active via live Crossref, arXiv, Wikipedia, and local document comparison (no API key required). Optional PLAGIARISM_API_KEY adds paywalled/enterprise web indexing.',
-      requiredEnvVars: ['PLAGIARISM_API_KEY'],
+      status: hasPlagiarism || hasSerper ? 'configured' : 'live_mode',
+      mode: hasPlagiarism ? 'licensed_provider' : hasSerper ? 'serper_web_hybrid' : 'open_academic_only',
+      note: hasSerper
+        ? 'Live Google web search (Serper.dev) is active alongside Crossref, arXiv, Wikipedia, and local Document B comparison.'
+        : hasPlagiarism
+          ? 'External licensed similarity API connected alongside the Integrity Checker Agent.'
+          : 'Currently screening open academic & knowledge indexes only (Crossref, arXiv, Wikipedia + local Document B). Add SERPER_API_KEY to enable full Google web search.',
+      requiredEnvVars: ['SERPER_API_KEY', 'PLAGIARISM_API_KEY'],
     },
     {
       id: 'ai_detection',

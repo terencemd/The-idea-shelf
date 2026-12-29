@@ -1,4 +1,4 @@
-import { runGeminiText } from '../gemini.ts';
+import { getSpendSnapshot, runGeminiText } from '../gemini.ts';
 import { loadSkill } from './skillLoader.ts';
 import type { AgentTraceStep, AgentUsageSummary } from './types.ts';
 import {
@@ -6,8 +6,10 @@ import {
   compareReferenceDocument,
   computeAggregateMatchedCoverage,
   extractCheckableQueries,
+  isSerperConfigured,
   searchAcademicArxiv,
   searchAcademicCrossref,
+  searchWebSerper,
   searchWikipediaSources,
   type SimilarityMetrics,
   type SourceMatch,
@@ -40,6 +42,7 @@ export interface IntegrityCheckReport {
   trace: AgentTraceStep[];
   plagiarism: {
     enabled: boolean;
+    fullWebSearchEnabled: boolean;
     verifiedPhraseCoveragePct: number;
     highestSourceSimilarityPct: number;
     queriesUsed: string[];
@@ -51,6 +54,27 @@ export interface IntegrityCheckReport {
   aiContent: StylometryReport | null;
   synthesis: AgentForensicSynthesis;
   usage: AgentUsageSummary;
+}
+
+export function getIntegrityCheckerStatus() {
+  const serperConfigured = isSerperConfigured();
+  const geminiConfigured = getSpendSnapshot().configured;
+  const activeIndexes = [
+    ...(serperConfigured ? ['Live Google Web Search (Serper.dev)'] : []),
+    'Crossref Academic API',
+    'arXiv Preprint API',
+    'Wikipedia Open Knowledge',
+    'Document-vs-Document Local Comparison',
+  ];
+
+  return {
+    serperConfigured,
+    geminiConfigured,
+    activeIndexes,
+    scopeDisclaimer: serperConfigured
+      ? 'Plagiarism screening searches live Google web results (Serper.dev), Crossref academic records, arXiv preprints, Wikipedia, and optional Document B comparison. It does not scan paywalled publisher full text or private Turnitin student repositories.'
+      : 'Disclaimer: Currently, plagiarism checks search open academic & knowledge indexes only (Crossref, arXiv, and Wikipedia) plus your optional Document B comparison — not the entire public web, paywalled journals, or private institutional repositories like Turnitin.',
+  };
 }
 
 function buildDeterministicSynthesis(
@@ -213,9 +237,31 @@ export async function runIntegrityCheckerAgent(request: IntegrityCheckRequest): 
       }
     }
 
+    const serperEnabled = includeOpenSources && queries.length > 0 && isSerperConfigured();
+
     if (includeOpenSources && queries.length > 0) {
       sourcesChecked.push('Crossref Academic API', 'arXiv Preprint API', 'Wikipedia Open Knowledge');
-      const [crossrefMatches, arxivMatches, wikiMatches] = await Promise.all([
+      if (serperEnabled) {
+        sourcesChecked.unshift('Live Google Web Search (Serper.dev)');
+      } else {
+        stepCounter += 1;
+        trace.push({
+          step: stepCounter,
+          tool: 'search_web_serper',
+          status: 'skipped',
+          summary: 'SERPER_API_KEY not configured — currently checking Crossref, arXiv, and Wikipedia open indexes only.',
+          durationMs: 0,
+        });
+      }
+
+      const [webMatches, crossrefMatches, arxivMatches, wikiMatches] = await Promise.all([
+        serperEnabled
+          ? runStep(
+              'search_web_serper',
+              () => searchWebSerper(queries, request.text),
+              (hits) => `Serper.dev Google search returned ${hits.length} verified overlapping web page(s)`,
+            ).catch(() => [] as SourceMatch[])
+          : Promise.resolve([] as SourceMatch[]),
         runStep(
           'search_academic_crossref',
           () => searchAcademicCrossref(queries, request.text),
@@ -233,7 +279,7 @@ export async function runIntegrityCheckerAgent(request: IntegrityCheckRequest): 
         ).catch(() => [] as SourceMatch[]),
       ]);
 
-      allMatches.push(...crossrefMatches, ...arxivMatches, ...wikiMatches);
+      allMatches.push(...webMatches, ...crossrefMatches, ...arxivMatches, ...wikiMatches);
     }
 
     allMatches.sort((a, b) => b.matchedPhrases.length - a.matchedPhrases.length || b.similarityPct - a.similarityPct);
@@ -242,15 +288,18 @@ export async function runIntegrityCheckerAgent(request: IntegrityCheckRequest): 
 
     plagiarismReport = {
       enabled: true,
+      fullWebSearchEnabled: serperEnabled,
       verifiedPhraseCoveragePct,
       highestSourceSimilarityPct,
       queriesUsed: queries,
       sourcesChecked,
       matches: allMatches.slice(0, 12),
       referenceComparison,
-      scopeNote: includeOpenSources
-        ? 'Screened against live public Crossref, arXiv, and Wikipedia indexes (plus any pasted reference text). Does not access paywalled journal full text or private Turnitin student repositories.'
-        : 'Local document comparison only (open web/academic lookups were toggled off for this run).',
+      scopeNote: !includeOpenSources
+        ? 'Local document comparison only (open academic/web lookups were toggled off for this run).'
+        : serperEnabled
+          ? 'Screened against live Google web results (Serper.dev), Crossref academic records, arXiv preprints, and Wikipedia (plus any pasted reference text). Does not access paywalled journal full text or private institutional repositories like Turnitin.'
+          : 'Disclaimer: Currently, plagiarism screening checks open academic & knowledge indexes only (Crossref, arXiv, and Wikipedia) plus any pasted Document B comparison — not the entire public web, paywalled journals, or private institutional repositories like Turnitin.',
     };
   }
 
@@ -285,6 +334,7 @@ export async function runIntegrityCheckerAgent(request: IntegrityCheckRequest): 
         mode: request.mode,
         plagiarism: plagiarismReport
           ? {
+              fullWebSearchEnabled: plagiarismReport.fullWebSearchEnabled,
               verifiedPhraseCoveragePct: plagiarismReport.verifiedPhraseCoveragePct,
               sourcesChecked: plagiarismReport.sourcesChecked,
               matches: plagiarismReport.matches.slice(0, 6).map((m) => ({
