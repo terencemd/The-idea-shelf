@@ -9,7 +9,8 @@ import { CalculatorWorkspace } from './tools/CalculatorTools';
 import { DesignBusinessWorkspace } from './tools/DesignBusinessTools';
 import { AiAndOcrWorkspace } from './tools/AiAndOcrTools';
 import { FreeConverterWorkspace } from './tools/FreeConverterTools';
-import { LiveCurrencyConverter, LocalSimilarityWorkspace } from './tools/SimilarityAndFxTools';
+import { LiveCurrencyConverter } from './tools/SimilarityAndFxTools';
+import { IntegrityCheckerWorkspace } from './tools/IntegrityCheckerWorkspace';
 
 interface ToolRunnerProps {
   tool: ToolDefinition;
@@ -108,7 +109,8 @@ export function ToolRunner({
   const handleSuccess = () => onSuccessfulUse(tool);
 
   const renderWorkspace = () => {
-    if (tool.id === 'plagiarism-screening') return <LocalSimilarityWorkspace />;
+    if (tool.id === 'plagiarism-screening') return <IntegrityCheckerWorkspace defaultMode="plagiarism" />;
+    if (tool.id === 'ai-writing-detection') return <IntegrityCheckerWorkspace defaultMode="ai" />;
     if (tool.id === 'currency-converter') return <LiveCurrencyConverter />;
 
     if (tool.status === 'requires_provider') {

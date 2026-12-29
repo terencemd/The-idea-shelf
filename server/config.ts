@@ -82,22 +82,24 @@ export function getIntegrationStatuses(): IntegrationStatusItem[] {
     },
     {
       id: 'plagiarism',
-      name: 'Plagiarism & Similarity Provider',
+      name: 'Plagiarism & Similarity Agent',
       category: 'External Verification',
-      status: hasPlagiarism ? 'configured' : 'provider_approval_required',
+      status: hasPlagiarism ? 'configured' : 'live_mode',
+      mode: hasPlagiarism ? 'licensed_provider' : 'open_hybrid_agent',
       note: hasPlagiarism
-        ? 'External licensed similarity API connected.'
-        : 'Disabled by design to prevent fabricated scores. Requires a licensed similarity provider API key (e.g., Copyscape, Copyleaks, or Turnitin API).',
+        ? 'External licensed similarity API connected alongside the Integrity Checker Agent.'
+        : 'Active via live Crossref, arXiv, Wikipedia, and local document comparison (no API key required). Optional PLAGIARISM_API_KEY adds paywalled/enterprise web indexing.',
       requiredEnvVars: ['PLAGIARISM_API_KEY'],
     },
     {
       id: 'ai_detection',
-      name: 'AI Writing Detection Provider',
+      name: 'AI Content Stylometry Agent',
       category: 'External Verification',
-      status: hasAiDetect ? 'configured' : 'provider_approval_required',
+      status: hasAiDetect ? 'configured' : 'live_mode',
+      mode: hasAiDetect ? 'licensed_provider' : 'stylometry_hybrid_agent',
       note: hasAiDetect
-        ? 'External AI detection provider connected.'
-        : 'Disabled until a verified detection provider key is configured. Will display probability caveats when enabled.',
+        ? 'External AI detection provider connected alongside stylometric analysis.'
+        : 'Active via deterministic stylometric analysis (burstiness, MATTR, cliché density) + optional Gemini forensic review with explicit probabilistic caveats.',
       requiredEnvVars: ['AI_DETECTION_API_KEY'],
     },
     {
