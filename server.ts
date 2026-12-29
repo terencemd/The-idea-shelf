@@ -44,8 +44,10 @@ import {
   verifyAdminOrSchedulerAuth,
 } from './server/agents/adminOps.ts';
 import {
+  buildAdsTxt,
   buildRobotsTxt,
   buildSitemapXml,
+  injectMonetizationScripts,
   injectSeoIntoHtml,
   normalizeBaseUrl,
   resolveSeoMetadata,
@@ -923,6 +925,32 @@ app.get('/sitemap.xml', (req, res) => {
   res.type('application/xml').send(buildSitemapXml(base));
 });
 
+app.get('/ads.txt', (_req, res) => {
+  const content = buildAdsTxt(process.env.ADSENSE_CLIENT_ID);
+  if (!content) {
+    return res.status(404).type('text/plain').send('AdSense is not configured yet.\n');
+  }
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.type('text/plain').send(content);
+});
+
+const AD_FREE_ROUTE_PREFIXES = [
+  '/admin',
+  '/myshelf',
+  '/shiftcraft',
+  '/rentfolio',
+  '/payroll-pro',
+  '/stats-pro',
+  '/med-board-qbank',
+  '/medledger',
+  '/templates',
+];
+
+function isAdFreePathname(pathname: string): boolean {
+  const clean = (pathname || '/').replace(/\/+$/, '') || '/';
+  return AD_FREE_ROUTE_PREFIXES.some((prefix) => clean === prefix || clean.startsWith(`${prefix}/`));
+}
+
 // ============================================================
 // VITE MIDDLEWARE (DEV) / STATIC DIST (PROD)
 // ============================================================
@@ -947,7 +975,7 @@ async function startServer() {
     const indexHtmlPath = path.join(distPath, 'index.html');
     const baseIndexHtml = fs.existsSync(indexHtmlPath) ? fs.readFileSync(indexHtmlPath, 'utf8') : '';
 
-    // Disable automatic index.html serving so "/" also receives route-specific SEO tags
+    // Disable automatic index.html serving so "/" also receives route-specific SEO & GA4/AdSense tags
     app.use(express.static(distPath, { index: false }));
     app.get('*', (req, res) => {
       if (!baseIndexHtml) {
@@ -955,7 +983,14 @@ async function startServer() {
       }
       const base = getCanonicalBase(req);
       const seoMeta = resolveSeoMetadata(req.path, base);
-      const html = injectSeoIntoHtml(baseIndexHtml, seoMeta);
+      let html = injectSeoIntoHtml(baseIndexHtml, seoMeta);
+      html = injectMonetizationScripts(html, {
+        gaId: process.env.GOOGLE_ANALYTICS_ID,
+        adsenseClientId: process.env.ADSENSE_CLIENT_ID,
+        adsenseSlotFreeTool: process.env.ADSENSE_SLOT_FREE_TOOL,
+        adsenseSlotDirectory: process.env.ADSENSE_SLOT_DIRECTORY,
+        isAdFreeRoute: isAdFreePathname(req.path),
+      });
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       res.send(html);
     });

@@ -63,6 +63,8 @@ import { MedLedgerApp } from './components/medledger/MedLedgerApp';
 import { TemplateStudioApp } from './components/templates/TemplateStudioApp';
 import type { TemplateId } from './components/templates/types';
 import { ProductReviewsSection } from './components/ProductReviewsSection';
+import { AdSlot } from './components/AdSlot';
+import { trackEvent, trackPageView } from './lib/analytics';
 
 const HERO_SHORTCUTS: Array<{ label: string; toolId: string }> = [
   { label: 'Merge PDF', toolId: 'merge-pdf' },
@@ -471,6 +473,7 @@ export default function App() {
         // Ignore malformed canonical URL
       }
     }
+    trackPageView(canonicalPath, title);
   }, [view, selectedTool, selectedProduct, activeTemplateId, activePolicyKey]);
 
   const openTool = (tool: ToolDefinition) => {
@@ -1809,24 +1812,32 @@ export default function App() {
                 })}
               </div>
             )}
+            <AdSlot placement="directory" hideAds={isAdmin || creditBalance > 0} />
           </div>
         )}
 
         {/* TOOL WORKSPACE */}
         {view === 'tool-detail' && selectedTool && (
-          <ToolRunner
-            tool={selectedTool}
-            allTools={ALL_TOOLS}
-            products={INITIAL_PRODUCTS}
-            isFavorite={favorites.includes(selectedTool.id)}
-            freeUsesRemaining={freeUsesRemaining}
-            creditBalance={creditBalance}
-            onToggleFavorite={handleToggleFavorite}
-            onBack={() => navigate('tools')}
-            onOpenTool={openTool}
-            onOpenProduct={openProduct}
-            onSuccessfulUse={handleSuccessfulUse}
-          />
+          <>
+            <ToolRunner
+              tool={selectedTool}
+              allTools={ALL_TOOLS}
+              products={INITIAL_PRODUCTS}
+              isFavorite={favorites.includes(selectedTool.id)}
+              freeUsesRemaining={freeUsesRemaining}
+              creditBalance={creditBalance}
+              onToggleFavorite={handleToggleFavorite}
+              onBack={() => navigate('tools')}
+              onOpenTool={openTool}
+              onOpenProduct={openProduct}
+              onSuccessfulUse={handleSuccessfulUse}
+            />
+            {selectedTool.permanentlyFree && (
+              <div className="mx-auto max-w-[1120px] px-4 pb-10 sm:px-6">
+                <AdSlot placement="freeTool" hideAds={isAdmin || creditBalance > 0} />
+              </div>
+            )}
+          </>
         )}
 
         {/* DIGITAL STORE / STUDYSHELF / BUSINESSSHELF */}
@@ -2183,7 +2194,10 @@ export default function App() {
                         <button
                           type="button"
                           disabled={ebookDownloading}
-                          onClick={() => handleDownloadSelectedEbook(selectedProduct)}
+                          onClick={() => {
+                            trackEvent('ebook_download_started', { product_id: selectedProduct.id });
+                            handleDownloadSelectedEbook(selectedProduct);
+                          }}
                           className="inline-flex h-11 items-center gap-2 rounded-md bg-accent-fill px-5 text-[14px] font-semibold text-white hover:bg-accent-fill-hover disabled:opacity-50 dark:bg-[#FAFAFA] dark:text-[#09090B]"
                         >
                           <Download className="h-4 w-4" />
@@ -2192,7 +2206,13 @@ export default function App() {
                       ) : (
                         <button
                           type="button"
-                          onClick={() => setEbookLicenseModalOpen(true)}
+                          onClick={() => {
+                            trackEvent('qrph_checkout_opened', {
+                              product_id: selectedProduct.id,
+                              price_php: selectedProduct.pricePhp,
+                            });
+                            setEbookLicenseModalOpen(true);
+                          }}
                           className="inline-flex h-11 items-center gap-2 rounded-md bg-accent-fill px-5 text-[14px] font-semibold text-white hover:bg-accent-fill-hover dark:bg-[#FAFAFA] dark:text-[#09090B]"
                         >
                           <Lock className="h-4 w-4" />
@@ -2204,6 +2224,7 @@ export default function App() {
                           href={selectedProduct.previewUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() => trackEvent('sample_pdf_opened', { product_id: selectedProduct.id })}
                           className="inline-flex h-11 items-center gap-2 rounded-md border border-[#E5E7EB] bg-[#FFFFFF] px-4 text-[14px] font-medium text-[#111827] hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]"
                         >
                           <FileText className="h-4 w-4" />

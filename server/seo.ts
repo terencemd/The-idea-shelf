@@ -497,3 +497,85 @@ export function buildSitemapXml(baseUrl: string, lastmod = new Date().toISOStrin
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlsXml}\n</urlset>\n`;
 }
+
+// ============================================================
+// GOOGLE ANALYTICS 4 (GA4) & ADSENSE READINESS
+// ============================================================
+export function normalizeGaMeasurementId(raw?: string): string | null {
+  const trimmed = (raw || '').trim();
+  if (!trimmed || !/^G-[A-Z0-9]{6,20}$/i.test(trimmed)) return null;
+  return trimmed.toUpperCase();
+}
+
+export function normalizeAdsenseClientId(raw?: string): string | null {
+  const trimmed = (raw || '').trim().toLowerCase();
+  if (!trimmed) return null;
+  if (/^ca-pub-\d{10,20}$/.test(trimmed)) return trimmed;
+  if (/^pub-\d{10,20}$/.test(trimmed)) return `ca-${trimmed}`;
+  return null;
+}
+
+export function normalizeAdsenseSlotId(raw?: string): string | null {
+  const trimmed = (raw || '').trim();
+  if (!trimmed || !/^\d{6,20}$/.test(trimmed)) return null;
+  return trimmed;
+}
+
+export function buildAdsTxt(rawAdsenseClientId?: string): string | null {
+  const clientId = normalizeAdsenseClientId(rawAdsenseClientId);
+  if (!clientId) return null;
+  const pubId = clientId.replace(/^ca-/, '');
+  return `google.com, ${pubId}, DIRECT, f08c47fec0942fa0\n`;
+}
+
+export interface MonetizationRuntimeConfig {
+  gaId?: string;
+  adsenseClientId?: string;
+  adsenseSlotFreeTool?: string;
+  adsenseSlotDirectory?: string;
+  isAdFreeRoute?: boolean;
+}
+
+export function injectMonetizationScripts(
+  html: string,
+  config: MonetizationRuntimeConfig,
+): string {
+  const gaId = normalizeGaMeasurementId(config.gaId);
+  const adsenseClientId = normalizeAdsenseClientId(config.adsenseClientId);
+  const adsenseSlotFreeTool = normalizeAdsenseSlotId(config.adsenseSlotFreeTool);
+  const adsenseSlotDirectory = normalizeAdsenseSlotId(config.adsenseSlotDirectory);
+
+  const tags: string[] = [];
+
+  if (gaId || adsenseClientId) {
+    const runtimePayload = JSON.stringify({
+      gaId,
+      adsenseClientId: config.isAdFreeRoute ? null : adsenseClientId,
+      adsenseSlots: {
+        freeTool: adsenseSlotFreeTool,
+        directory: adsenseSlotDirectory,
+      },
+    }).replace(/</g, '\\u003c');
+    tags.push(`<script>window.__TIS_RUNTIME_CONFIG__=${runtimePayload};</script>`);
+  }
+
+  if (gaId) {
+    const safeGa = escapeHtmlAttr(gaId);
+    tags.push(`<script async src="https://www.googletagmanager.com/gtag/js?id=${safeGa}"></script>`);
+    tags.push(
+      `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','${safeGa}',{send_page_view:false});</script>`,
+    );
+  }
+
+  if (adsenseClientId && !config.isAdFreeRoute) {
+    const safeClient = escapeHtmlAttr(adsenseClientId);
+    tags.push(`<meta name="google-adsense-account" content="${safeClient}" />`);
+    tags.push(
+      `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${safeClient}" crossorigin="anonymous"></script>`,
+    );
+  }
+
+  if (tags.length === 0) return html;
+  return html.replace(/<\/head>/i, `    ${tags.join('\n    ')}\n  </head>`);
+}
+

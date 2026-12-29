@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'fs';
 import path from 'path';
 import {
+  buildAdsTxt,
   buildRobotsTxt,
   buildSitemapXml,
+  injectMonetizationScripts,
   injectSeoIntoHtml,
   normalizeBaseUrl,
   resolveSeoMetadata,
@@ -63,3 +65,47 @@ test('shouldNoIndexHost and buildRobotsTxt prevent duplicate indexing on .run.ap
   assert.match(primaryRobots, /Disallow: \/admin/);
   assert.match(primaryRobots, /Sitemap: https:\/\/the-idea-shelf\.ai\.studio\/sitemap\.xml/);
 });
+
+test('buildAdsTxt formats publisher ID and rejects invalid inputs', () => {
+  assert.equal(
+    buildAdsTxt('ca-pub-1234567890123456'),
+    'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n',
+  );
+  assert.equal(
+    buildAdsTxt('pub-1234567890123456'),
+    'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n',
+  );
+  assert.equal(buildAdsTxt(''), null);
+  assert.equal(buildAdsTxt('not-a-valid-id'), null);
+});
+
+test('injectMonetizationScripts injects GA4 and AdSense conditionally and keeps admin/myshelf ad-free', () => {
+  const baseHtml = '<html><head><title>Test</title></head><body></body></html>';
+
+  // Unconfigured: untouched
+  assert.equal(injectMonetizationScripts(baseHtml, {}), baseHtml);
+
+  // Configured public route
+  const publicHtml = injectMonetizationScripts(baseHtml, {
+    gaId: 'G-ABC1234567',
+    adsenseClientId: 'ca-pub-1234567890123456',
+    adsenseSlotFreeTool: '9876543210',
+    isAdFreeRoute: false,
+  });
+  assert.match(publicHtml, /googletagmanager\.com\/gtag\/js\?id=G-ABC1234567/);
+  assert.match(publicHtml, /send_page_view:false/);
+  assert.match(publicHtml, /google-adsense-account" content="ca-pub-1234567890123456"/);
+  assert.match(publicHtml, /adsbygoogle\.js\?client=ca-pub-1234567890123456/);
+  assert.match(publicHtml, /"freeTool":"9876543210"/);
+
+  // Ad-free route (/admin, /myshelf, paid apps): GA4 stays, AdSense omitted
+  const adFreeHtml = injectMonetizationScripts(baseHtml, {
+    gaId: 'G-ABC1234567',
+    adsenseClientId: 'ca-pub-1234567890123456',
+    isAdFreeRoute: true,
+  });
+  assert.match(adFreeHtml, /googletagmanager\.com\/gtag\/js\?id=G-ABC1234567/);
+  assert.doesNotMatch(adFreeHtml, /adsbygoogle\.js/);
+  assert.match(adFreeHtml, /"adsenseClientId":null/);
+});
+
