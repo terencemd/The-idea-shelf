@@ -60,22 +60,22 @@ export function LeavesPanel({ employees, leaves, onChange }: LeavesPanelProps) {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="font-serif text-xl font-semibold text-[#17243B] dark:text-white">Leave Tracker</h2>
-        <p className="text-xs text-[#5F6878] dark:text-slate-400">
+        <h2 className="font-serif text-xl font-semibold text-[#111827] dark:text-white">Leave Tracker</h2>
+        <p className="text-xs text-[#6B7280] dark:text-gray-400">
           Approved leaves automatically block rotation auto-fill and highlight conflicts on the roster grid.
         </p>
       </div>
 
       {/* Add Leave Form */}
-      <form onSubmit={addLeave} className="rounded-2xl border border-[#E4DAC7] dark:border-slate-700 bg-[#FCF8EF] dark:bg-[#131C2D] p-5 space-y-4">
-        <h3 className="text-sm font-semibold text-[#17243B] dark:text-white">Log Time Off / Leave</h3>
+      <form onSubmit={addLeave} className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-[#18181B] p-5 space-y-4">
+        <h3 className="text-sm font-semibold text-[#111827] dark:text-white">Log Time Off / Leave</h3>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
           <label className="text-xs lg:col-span-2">
             <span className="font-medium">Employee</span>
             <select
               value={employeeId || employees[0]?.id || ''}
               onChange={(e) => setEmployeeId(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm"
             >
               {employees.length === 0 && <option value="">No employees yet</option>}
               {employees.map((emp) => (
@@ -85,21 +85,21 @@ export function LeavesPanel({ employees, leaves, onChange }: LeavesPanelProps) {
           </label>
           <label className="text-xs">
             <span className="font-medium">Type</span>
-            <select value={type} onChange={(e) => setType(e.target.value as LeaveType)} className="mt-1 w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm">
+            <select value={type} onChange={(e) => setType(e.target.value as LeaveType)} className="mt-1 w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm">
               {LEAVE_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
             </select>
           </label>
           <label className="text-xs">
             <span className="font-medium">Start Date</span>
-            <input type="date" value={startDate} onChange={(e) => { setStartDate(e.target.value); if (endDate < e.target.value) setEndDate(e.target.value); }} className="mt-1 w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
+            <input type="date" value={startDate} onChange={(e) => { setStartDate(e.target.value); if (endDate < e.target.value) setEndDate(e.target.value); }} className="mt-1 w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
           </label>
           <label className="text-xs">
             <span className="font-medium">End Date</span>
-            <input type="date" value={endDate} min={startDate} onChange={(e) => setEndDate(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
+            <input type="date" value={endDate} min={startDate} onChange={(e) => setEndDate(e.target.value)} className="mt-1 w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
           </label>
           <label className="text-xs">
             <span className="font-medium">Status</span>
-            <select value={status} onChange={(e) => setStatus(e.target.value as LeaveStatus)} className="mt-1 w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm">
+            <select value={status} onChange={(e) => setStatus(e.target.value as LeaveStatus)} className="mt-1 w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm">
               <option value="approved">Approved</option>
               <option value="pending">Pending</option>
               <option value="declined">Declined</option>
@@ -111,12 +111,12 @@ export function LeavesPanel({ employees, leaves, onChange }: LeavesPanelProps) {
             value={reason}
             onChange={(e) => setReason(e.target.value)}
             placeholder="Optional note / reason"
-            className="min-w-[220px] flex-1 rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm"
+            className="min-w-[220px] flex-1 rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm"
           />
           <button
             type="submit"
             disabled={employees.length === 0}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#147D78] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F5C59] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-accent-fill px-4 py-2 text-xs font-semibold text-white hover:bg-accent-fill-hover disabled:opacity-50"
           >
             <Plus className="h-4 w-4" />
             Save Leave Entry
@@ -126,9 +126,9 @@ export function LeavesPanel({ employees, leaves, onChange }: LeavesPanelProps) {
       </form>
 
       {/* Requests Table */}
-      <div className="overflow-x-auto rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D]">
+      <div className="overflow-x-auto rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B]">
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#0E1522]/60 text-[#5F6878]">
+          <thead className="border-b border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#09090B]/60 text-[#6B7280]">
             <tr>
               <th className="px-4 py-3 font-semibold">Employee</th>
               <th className="px-4 py-3 font-semibold">Type</th>
@@ -139,22 +139,22 @@ export function LeavesPanel({ employees, leaves, onChange }: LeavesPanelProps) {
               <th className="px-4 py-3 text-right font-semibold">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#EFE8D9] dark:divide-slate-800">
+          <tbody className="divide-y divide-[#E5E7EB] dark:divide-gray-800">
             {leaves.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-6 text-center text-[#5F6878]">No leave requests recorded yet.</td>
+                <td colSpan={7} className="px-4 py-6 text-center text-[#6B7280]">No leave requests recorded yet.</td>
               </tr>
             ) : (
               leaves.map((l) => (
                 <tr key={l.id}>
-                  <td className="px-4 py-3 font-semibold text-[#17243B] dark:text-white">{empMap.get(l.employeeId)?.name || 'Removed staff'}</td>
+                  <td className="px-4 py-3 font-semibold text-[#111827] dark:text-white">{empMap.get(l.employeeId)?.name || 'Removed staff'}</td>
                   <td className="px-4 py-3">{l.type}</td>
                   <td className="px-4 py-3 font-mono tabular-nums">{l.startDate}{l.endDate !== l.startDate ? ` → ${l.endDate}` : ''}</td>
                   <td className="px-4 py-3 font-mono tabular-nums">{countDaysInclusive(l.startDate, l.endDate)}</td>
                   <td className="px-4 py-3 capitalize">
                     <span className={
                       l.status === 'approved'
-                        ? 'font-semibold text-[#147D78]'
+                        ? 'font-semibold text-accent-ink'
                         : l.status === 'declined'
                           ? 'font-medium text-rose-600 dark:text-rose-400'
                           : 'font-medium text-[#9A6820] dark:text-[#E9A84A]'
@@ -162,11 +162,11 @@ export function LeavesPanel({ employees, leaves, onChange }: LeavesPanelProps) {
                       {l.status}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-[#5F6878] dark:text-slate-400">{l.reason || '—'}</td>
+                  <td className="px-4 py-3 text-[#6B7280] dark:text-gray-400">{l.reason || '—'}</td>
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-1">
                       {l.status !== 'approved' && (
-                        <button type="button" onClick={() => setLeaveStatus(l.id, 'approved')} title="Approve" className="rounded p-1.5 text-[#147D78] hover:bg-[#E1F3F2] dark:hover:bg-[#147D78]/20">
+                        <button type="button" onClick={() => setLeaveStatus(l.id, 'approved')} title="Approve" className="rounded p-1.5 text-accent-ink hover:bg-[#F4F4F5] dark:hover:bg-[#27272A]">
                           <Check className="h-3.5 w-3.5" />
                         </button>
                       )}
@@ -175,7 +175,7 @@ export function LeavesPanel({ employees, leaves, onChange }: LeavesPanelProps) {
                           <X className="h-3.5 w-3.5" />
                         </button>
                       )}
-                      <button type="button" onClick={() => removeLeave(l.id)} title="Delete" className="rounded p-1.5 text-[#5F6878] hover:text-rose-600">
+                      <button type="button" onClick={() => removeLeave(l.id)} title="Delete" className="rounded p-1.5 text-[#6B7280] hover:text-rose-600">
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </div>
@@ -190,17 +190,17 @@ export function LeavesPanel({ employees, leaves, onChange }: LeavesPanelProps) {
       {/* Balances Summary */}
       {employees.length > 0 && (
         <section className="space-y-3">
-          <h3 className="text-sm font-semibold text-[#17243B] dark:text-white">Leave Balance Overview (Approved Entries)</h3>
+          <h3 className="text-sm font-semibold text-[#111827] dark:text-white">Leave Balance Overview (Approved Entries)</h3>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {employees.filter((e) => e.active).map((emp) => {
               const alUsed = getEmployeeLeaveUsed(leaves, emp.id, 'Annual');
               const slUsed = getEmployeeLeaveUsed(leaves, emp.id, 'Sick');
               return (
-                <div key={emp.id} className="rounded-xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-4 text-xs">
-                  <p className="font-semibold text-[#17243B] dark:text-white">{emp.name}</p>
-                  <div className="mt-2 flex justify-between text-[#5F6878] dark:text-slate-400">
-                    <span>Annual left: <strong className="font-mono text-[#17243B] dark:text-white tabular-nums">{emp.annualLeaveAllowance - alUsed}</strong> / {emp.annualLeaveAllowance}</span>
-                    <span>Sick left: <strong className="font-mono text-[#17243B] dark:text-white tabular-nums">{emp.sickLeaveAllowance - slUsed}</strong> / {emp.sickLeaveAllowance}</span>
+                <div key={emp.id} className="rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-4 text-xs">
+                  <p className="font-semibold text-[#111827] dark:text-white">{emp.name}</p>
+                  <div className="mt-2 flex justify-between text-[#6B7280] dark:text-gray-400">
+                    <span>Annual left: <strong className="font-mono text-[#111827] dark:text-white tabular-nums">{emp.annualLeaveAllowance - alUsed}</strong> / {emp.annualLeaveAllowance}</span>
+                    <span>Sick left: <strong className="font-mono text-[#111827] dark:text-white tabular-nums">{emp.sickLeaveAllowance - slUsed}</strong> / {emp.sickLeaveAllowance}</span>
                   </div>
                 </div>
               );

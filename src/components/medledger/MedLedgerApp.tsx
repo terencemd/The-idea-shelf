@@ -345,25 +345,25 @@ export function MedLedgerApp({
 
   const sidebarContent = (
     <div className="flex h-full flex-col bg-white">
-      <div className="flex h-14 items-center justify-between px-5 border-b border-[#E4E2DC] shrink-0">
+      <div className="flex h-14 items-center justify-between px-5 border-b border-[#E5E7EB] shrink-0">
         <button
           type="button"
           onClick={() => handleNavigate('overview')}
-          className="inline-flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B4F4A] rounded"
+          className="inline-flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink rounded"
         >
           <svg className="h-6 w-6 shrink-0" viewBox="0 0 512 512" aria-hidden="true">
             <rect width="512" height="512" rx="108" fill="#0B4F4A" />
             <rect x="116" y="102" width="280" height="308" rx="34" fill="#FFFFFF" />
             <path d="M256 202v108M202 256h108" stroke="#0B4F4A" strokeWidth="34" strokeLinecap="round" />
           </svg>
-          <span className="font-display text-base font-bold tracking-tight text-[#14191F]">
+          <span className="font-display text-base font-bold tracking-tight text-[#111827]">
             MedLedger PH
           </span>
         </button>
         <button
           type="button"
           onClick={() => setMobileMenuOpen(false)}
-          className="lg:hidden rounded-md p-1.5 text-[#5A6270] hover:bg-[#F6F5F1] cursor-pointer"
+          className="lg:hidden rounded-md p-1.5 text-[#6B7280] hover:bg-[#FAF9F6] cursor-pointer"
           aria-label="Close navigation menu"
         >
           <X className="h-4 w-4" />
@@ -375,9 +375,9 @@ export function MedLedgerApp({
           <button
             type="button"
             onClick={onBack}
-            className="w-full mb-2 flex items-center gap-2 rounded-lg border border-[#E4E2DC] bg-[#FAF9F6] px-3 py-2 text-xs font-semibold text-[#14191F] hover:bg-[#F6F5F1] cursor-pointer"
+            className="w-full mb-2 flex items-center gap-2 rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] px-3 py-2 text-xs font-semibold text-[#111827] hover:bg-[#FAF9F6] cursor-pointer"
           >
-            <ArrowLeft className="h-3.5 w-3.5 text-[#5A6270]" aria-hidden="true" />
+            <ArrowLeft className="h-3.5 w-3.5 text-[#6B7280]" aria-hidden="true" />
             <span>Back to BusinessShelf</span>
           </button>
         )}
@@ -389,18 +389,18 @@ export function MedLedgerApp({
               key={item.id}
               type="button"
               onClick={() => handleNavigate(item.id)}
-              className={`w-full flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B4F4A] ${
+              className={`w-full flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink ${
                 active
-                  ? 'bg-[#EFF5F4] font-semibold text-[#0B4F4A]'
-                  : 'font-medium text-[#5A6270] hover:bg-[#FAF9F6] hover:text-[#14191F]'
+                  ? 'bg-[#F4F4F5] font-semibold text-accent-ink'
+                  : 'font-medium text-[#6B7280] hover:bg-[#FAF9F6] hover:text-[#111827]'
               }`}
             >
               <span className="flex items-center gap-3 min-w-0">
-                <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-[#0B4F4A]' : 'text-[#8C93A0]'}`} aria-hidden="true" />
+                <Icon className={`h-4 w-4 shrink-0 ${active ? 'text-accent-ink' : 'text-[#8C93A0]'}`} aria-hidden="true" />
                 <span className="truncate">{item.label}</span>
               </span>
               {item.id === 'income' && flaggedCount > 0 && (
-                <span className="rounded-full bg-[#FEF0EE] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#B42318]">
+                <span className="rounded-[4px] bg-[#FEF0EE] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#B42318]">
                   {flaggedCount}
                 </span>
               )}
@@ -409,11 +409,11 @@ export function MedLedgerApp({
         })}
       </nav>
 
-      <div className="border-t border-[#E4E2DC] px-5 py-4 shrink-0">
-        <p className="text-xs font-semibold text-[#14191F] truncate">
+      <div className="border-t border-[#E5E7EB] px-5 py-4 shrink-0">
+        <p className="text-xs font-semibold text-[#111827] truncate">
           {state.profile.fullName || 'Practice Not Configured'}
         </p>
-        <p className="mt-0.5 text-xs text-[#5A6270] truncate">
+        <p className="mt-0.5 text-xs text-[#6B7280] truncate">
           {REGIME_SHORT_LABELS[state.profile.regime]}
           {state.profile.isVatRegistered ? ' · VAT 12%' : ''} · RDO {state.profile.rdoCode || '—'}
         </p>
@@ -424,9 +424,9 @@ export function MedLedgerApp({
   const mobileTabs: NavSection[] = ['overview', 'income', 'payers', 'credits'];
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#F6F5F1] text-[#14191F] flex">
+    <div className="min-h-[calc(100vh-4rem)] bg-[#FAF9F6] text-[#111827] flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:fixed lg:top-16 lg:bottom-0 lg:left-0 lg:z-30 lg:block lg:w-64 border-r border-[#E4E2DC] bg-white">
+      <aside className="hidden lg:fixed lg:top-16 lg:bottom-0 lg:left-0 lg:z-30 lg:block lg:w-64 border-r border-[#E5E7EB] bg-white">
         {sidebarContent}
       </aside>
 
@@ -434,11 +434,11 @@ export function MedLedgerApp({
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-[#14191F]/40"
+            className="fixed inset-0 bg-[#111827]/40"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 w-68 max-w-[84vw] h-full border-r border-[#E4E2DC] bg-white shadow-xl">
+          <aside className="relative z-10 w-68 max-w-[84vw] h-full border-r border-[#E5E7EB] bg-white shadow-sm">
             {sidebarContent}
           </aside>
         </div>
@@ -446,12 +446,12 @@ export function MedLedgerApp({
 
       {/* Main Content Shell */}
       <div className="flex-1 flex flex-col min-w-0 lg:pl-64">
-        <header className="sticky top-16 z-20 flex h-14 items-center justify-between gap-3 border-b border-[#E4E2DC] bg-white/95 backdrop-blur-sm px-4 sm:px-6 lg:px-8">
+        <header className="sticky top-16 z-20 flex h-14 items-center justify-between gap-3 border-b border-[#E5E7EB] bg-white px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden rounded-lg p-2 text-[#5A6270] hover:bg-[#F6F5F1] cursor-pointer"
+              className="lg:hidden rounded-lg p-2 text-[#6B7280] hover:bg-[#FAF9F6] cursor-pointer"
               aria-label="Open navigation menu"
             >
               <Menu className="h-5 w-5" />
@@ -460,14 +460,14 @@ export function MedLedgerApp({
               <button
                 type="button"
                 onClick={onBack}
-                className="lg:hidden rounded-lg p-1.5 text-[#5A6270] hover:bg-[#F6F5F1] cursor-pointer"
+                className="lg:hidden rounded-lg p-1.5 text-[#6B7280] hover:bg-[#FAF9F6] cursor-pointer"
                 aria-label="Back to BusinessShelf"
                 title="Back to BusinessShelf"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
             )}
-            <h1 className="text-base sm:text-lg font-bold text-[#14191F] truncate">
+            <h1 className="text-base sm:text-lg font-bold text-[#111827] truncate">
               {SECTION_TITLES[activeNav]}
             </h1>
           </div>
@@ -477,7 +477,7 @@ export function MedLedgerApp({
               <button
                 type="button"
                 onClick={() => setOwnerPreviewTrial((v) => !v)}
-                className="hidden md:inline-flex items-center rounded-lg border border-[#E4E2DC] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#5A6270] hover:bg-[#FAF9F6] cursor-pointer"
+                className="hidden md:inline-flex items-center rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#6B7280] hover:bg-[#FAF9F6] cursor-pointer"
               >
                 {ownerPreviewTrial ? 'Viewing as Free Trial' : 'Owner Full Access'}
               </button>
@@ -495,7 +495,7 @@ export function MedLedgerApp({
                     'Unlock unlimited PF & expense entries, Form 2307 tracking, CSV/SAWT/XML Draft exports, JSON backups, and clean BIR printouts.'
                   )
                 }
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#0B4F4A]/25 bg-[#EFF5F4] px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-[#0B4F4A] hover:bg-[#E1EEEC] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-line-hover bg-[#F4F4F5] px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-accent-ink hover:bg-[#E1EEEC] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">Unlock · PHP {MEDLEDGER_PRICE_PHP.toLocaleString()}</span>
@@ -506,7 +506,7 @@ export function MedLedgerApp({
               value={taxYear}
               onChange={(e) => setTaxYear(Number(e.target.value))}
               aria-label="Select tax year"
-              className="rounded-lg border border-[#E4E2DC] bg-white px-2.5 py-1.5 font-mono text-xs font-medium text-[#14191F] focus:border-[#0B4F4A] focus:outline-none cursor-pointer"
+              className="rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1.5 font-mono text-xs font-medium text-[#111827] focus:border-accent-ink focus:outline-none cursor-pointer"
             >
               {TAX_YEARS.map((y) => (
                 <option key={y} value={y}>
@@ -522,7 +522,7 @@ export function MedLedgerApp({
             <button
               type="button"
               onClick={handleQuickLogIncome}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B4F4A] px-3 sm:px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#083D39] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-accent-fill px-3 sm:px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#083D39] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Log PF</span>
@@ -532,9 +532,9 @@ export function MedLedgerApp({
 
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-24 lg:py-8">
           {!isLicensed && (
-            <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#0B4F4A]/20 bg-[#EFF5F4] px-4 py-3 text-xs text-[#14191F]">
+            <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3 rounded-md border border-line-hover bg-[#F4F4F5] px-4 py-3 text-xs text-[#111827]">
               <div>
-                <span className="font-semibold text-[#0B4F4A]">Free Trial</span>
+                <span className="font-semibold text-accent-ink">Free Trial</span>
                 <span className="mx-1.5 text-[#8C93A0]">·</span>
                 <span>
                   Explore the full sample ledger, regime calculator, and log up to <strong>{MAX_TRIAL_INCOME} PF entries</strong>, <strong>{MAX_TRIAL_EXPENSES} expenses</strong> &amp; <strong>{MAX_TRIAL_2307} Form 2307s</strong> ({customIncomeCount}/{MAX_TRIAL_INCOME} PF used).
@@ -547,7 +547,7 @@ export function MedLedgerApp({
                     'Pay once via QR Ph (no subscription) to unlock unlimited entries, CSV/SAWT/XML Draft downloads, JSON backups, and unwatermarked BIR worksheets.'
                   )
                 }
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B4F4A] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#083D39] whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-accent-fill px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#083D39] whitespace-nowrap cursor-pointer"
               >
                 <Lock className="h-3 w-3" aria-hidden="true" />
                 Unlock Full App · PHP {MEDLEDGER_PRICE_PHP.toLocaleString()}
@@ -650,7 +650,7 @@ export function MedLedgerApp({
             />
           )}
 
-          <footer className="no-print mt-12 pt-5 border-t border-[#E4E2DC] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#5A6270]">
+          <footer className="no-print mt-12 pt-5 border-t border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#6B7280]">
             <p>
               MedLedger PH · Physician PF Reconciliation &amp; BIR Tax Workspace (TRAIN Law RA 10963 &amp; EOPT Act RA 11976).
             </p>
@@ -664,7 +664,7 @@ export function MedLedgerApp({
       {/* Mobile Bottom Tab Bar (iPhone / Android native-style navigation) */}
       <nav
         aria-label="Mobile navigation"
-        className="lg:hidden no-print fixed bottom-0 inset-x-0 z-30 border-t border-[#E4E2DC] bg-white/95 backdrop-blur-md safe-bottom"
+        className="lg:hidden no-print fixed bottom-0 inset-x-0 z-30 border-t border-[#E5E7EB] bg-white safe-bottom"
       >
         <div className="grid grid-cols-5 h-16">
           {mobileTabs.map((id) => {
@@ -677,7 +677,7 @@ export function MedLedgerApp({
                 type="button"
                 onClick={() => handleNavigate(id)}
                 className={`relative flex flex-col items-center justify-center gap-1 text-[10px] font-semibold cursor-pointer ${
-                  active ? 'text-[#0B4F4A]' : 'text-[#5A6270]'
+                  active ? 'text-accent-ink' : 'text-[#6B7280]'
                 }`}
               >
                 <Icon className="h-5 w-5" aria-hidden="true" />
@@ -692,7 +692,7 @@ export function MedLedgerApp({
             type="button"
             onClick={() => setMobileMenuOpen(true)}
             className={`flex flex-col items-center justify-center gap-1 text-[10px] font-semibold cursor-pointer ${
-              !mobileTabs.includes(activeNav) ? 'text-[#0B4F4A]' : 'text-[#5A6270]'
+              !mobileTabs.includes(activeNav) ? 'text-accent-ink' : 'text-[#6B7280]'
             }`}
           >
             <MoreHorizontal className="h-5 w-5" aria-hidden="true" />

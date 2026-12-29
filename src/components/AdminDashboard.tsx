@@ -157,9 +157,9 @@ export function AdminDashboard({
   if (!user) {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center">
-        <h1 className="font-serif text-3xl font-semibold text-[#17243B] dark:text-white">AI Command Center</h1>
-        <p className="mt-3 text-sm text-[#667085]">Sign in with the verified owner account to access administration, autopilot controls, and integration diagnostics.</p>
-        <button type="button" onClick={onSignIn} className="mt-6 rounded-lg bg-[#17243B] px-5 py-2.5 text-sm font-semibold text-white">Sign in with Google</button>
+        <h1 className="font-serif text-3xl font-semibold text-[#111827] dark:text-white">AI Command Center</h1>
+        <p className="mt-3 text-sm text-[#6B7280]">Sign in with the verified owner account to access administration, autopilot controls, and integration diagnostics.</p>
+        <button type="button" onClick={onSignIn} className="mt-6 rounded-lg bg-[#111827] px-5 py-2.5 text-sm font-semibold text-white">Sign in with Google</button>
       </div>
     );
   }
@@ -167,8 +167,8 @@ export function AdminDashboard({
   if (!isAuthorizedAdmin) {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center">
-        <h1 className="font-serif text-2xl font-semibold text-[#17243B] dark:text-white">Administrator access required</h1>
-        <p className="mt-2 text-sm text-[#667085]">Signed in as {user.email}. This dashboard is restricted strictly to the verified platform owner.</p>
+        <h1 className="font-serif text-2xl font-semibold text-[#111827] dark:text-white">Administrator access required</h1>
+        <p className="mt-2 text-sm text-[#6B7280]">Signed in as {user.email}. This dashboard is restricted strictly to the verified platform owner.</p>
       </div>
     );
   }
@@ -395,16 +395,16 @@ export function AdminDashboard({
 
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5E7EB] dark:border-slate-800 pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5E7EB] dark:border-gray-800 pb-6">
         <div>
-          <p className="text-xs text-[#667085]">Private Administrator Console · Asia/Manila</p>
-          <h1 className="mt-1 font-serif text-3xl font-semibold text-[#17243B] dark:text-white">AI Command Center</h1>
+          <p className="text-xs text-[#6B7280]">Private Administrator Console · Asia/Manila</p>
+          <h1 className="mt-1 font-serif text-3xl font-semibold text-[#111827] dark:text-white">AI Command Center</h1>
         </div>
         <button
           type="button"
           onClick={() => setMasterAiPaused((p) => !p)}
           className={`rounded-lg px-4 py-2 text-xs font-semibold whitespace-nowrap ${
-            masterAiPaused ? 'bg-amber-600 text-white' : 'border border-[#E5E7EB] dark:border-slate-700 text-[#17243B] dark:text-white'
+            masterAiPaused ? 'bg-amber-600 text-white' : 'border border-[#E5E7EB] dark:border-gray-700 text-[#111827] dark:text-white'
           }`}
         >
           {masterAiPaused ? 'Discretionary AI Paused — Resume' : 'Pause Discretionary AI'}
@@ -429,8 +429,8 @@ export function AdminDashboard({
             onClick={() => setTab(id as typeof tab)}
             className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
               tab === id
-                ? 'bg-[#17243B] dark:bg-[#147D78] text-white'
-                : 'border border-[#E5E7EB] dark:border-slate-700 text-[#475467] dark:text-slate-300 hover:border-[#147D78]'
+                ? 'bg-[#111827] dark:bg-accent-fill text-white'
+                : 'border border-[#E5E7EB] dark:border-gray-700 text-[#6B7280] dark:text-gray-300 hover:border-line-hover'
             }`}
           >
             {label}
@@ -451,41 +451,41 @@ export function AdminDashboard({
                 'Interactive & linked apps active',
               ],
             ].map(([label, val, sub]) => (
-              <div key={label} className="rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-5">
-                <p className="text-xs text-[#667085]">{label}</p>
-                <p className="mt-1 font-mono text-2xl font-semibold text-[#17243B] dark:text-white tabular-nums">{val}</p>
-                <p className="mt-1 text-xs text-[#667085]">{sub}</p>
+              <div key={label} className="rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-5">
+                <p className="text-xs text-[#6B7280]">{label}</p>
+                <p className="mt-1 font-mono text-2xl font-semibold text-[#111827] dark:text-white tabular-nums">{val}</p>
+                <p className="mt-1 text-xs text-[#6B7280]">{sub}</p>
               </div>
             ))}
           </div>
 
-          <section className="rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-6">
-            <h2 className="font-serif text-xl font-semibold text-[#17243B] dark:text-white">Automatic API Spending Protection</h2>
-            <p className="mt-1 text-xs text-[#667085]">Initial safeguards: PHP 100/day · PHP 1,500/month. Never auto-upgrades capacity.</p>
+          <section className="rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-6">
+            <h2 className="font-serif text-xl font-semibold text-[#111827] dark:text-white">Automatic API Spending Protection</h2>
+            <p className="mt-1 text-xs text-[#6B7280]">Initial safeguards: PHP 100/day · PHP 1,500/month. Never auto-upgrades capacity.</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
               <div>
-                <p className="text-xs text-[#667085]">Today (Est. PHP)</p>
+                <p className="text-xs text-[#6B7280]">Today (Est. PHP)</p>
                 <p className="font-mono text-lg font-semibold tabular-nums">PHP {(spend?.dailyPhp || 0).toFixed(2)} / {spend?.dailyBudgetPhp || 100}</p>
               </div>
               <div>
-                <p className="text-xs text-[#667085]">This Month (Est. PHP)</p>
+                <p className="text-xs text-[#6B7280]">This Month (Est. PHP)</p>
                 <p className="font-mono text-lg font-semibold tabular-nums">PHP {(spend?.monthlyPhp || 0).toFixed(2)} / {spend?.monthlyBudgetPhp || 1500}</p>
               </div>
               <div>
-                <p className="text-xs text-[#667085]">AI Calls Today</p>
+                <p className="text-xs text-[#6B7280]">AI Calls Today</p>
                 <p className="font-mono text-lg font-semibold tabular-nums">{spend?.callsToday || 0}</p>
               </div>
             </div>
             <div className="mt-5 flex flex-wrap items-end gap-3">
               <div>
-                <label className="text-xs text-[#667085]">Daily Limit (PHP)</label>
-                <input type="number" value={dailyLimitInput} onChange={(e) => setDailyLimitInput(Number(e.target.value))} className="mt-1 block w-32 rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-transparent px-3 py-1.5 text-sm tabular-nums" />
+                <label className="text-xs text-[#6B7280]">Daily Limit (PHP)</label>
+                <input type="number" value={dailyLimitInput} onChange={(e) => setDailyLimitInput(Number(e.target.value))} className="mt-1 block w-32 rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-transparent px-3 py-1.5 text-sm tabular-nums" />
               </div>
               <div>
-                <label className="text-xs text-[#667085]">Monthly Limit (PHP)</label>
-                <input type="number" value={monthlyLimitInput} onChange={(e) => setMonthlyLimitInput(Number(e.target.value))} className="mt-1 block w-32 rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-transparent px-3 py-1.5 text-sm tabular-nums" />
+                <label className="text-xs text-[#6B7280]">Monthly Limit (PHP)</label>
+                <input type="number" value={monthlyLimitInput} onChange={(e) => setMonthlyLimitInput(Number(e.target.value))} className="mt-1 block w-32 rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-transparent px-3 py-1.5 text-sm tabular-nums" />
               </div>
-              <button type="button" onClick={saveBudget} className="rounded-lg bg-[#147D78] px-4 py-2 text-xs font-semibold text-white">Save Limits</button>
+              <button type="button" onClick={saveBudget} className="rounded-lg bg-accent-fill px-4 py-2 text-xs font-semibold text-white">Save Limits</button>
             </div>
           </section>
         </div>
@@ -495,51 +495,51 @@ export function AdminDashboard({
         <div className="space-y-8">
           <form
             onSubmit={handleSaveQrConfig}
-            className="grid gap-6 rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-6 lg:grid-cols-12"
+            className="grid gap-6 rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-6 lg:grid-cols-12"
           >
             <div className="space-y-4 lg:col-span-7">
               <div>
-                <h2 className="font-serif text-xl font-semibold text-[#17243B] dark:text-white">Your QR Ph Checkout Code</h2>
-                <p className="mt-1 text-xs text-[#667085]">
+                <h2 className="font-serif text-xl font-semibold text-[#111827] dark:text-white">Your QR Ph Checkout Code</h2>
+                <p className="mt-1 text-xs text-[#6B7280]">
                   Upload your QR Ph image from GCash, Maya, or your Philippine bank. Images are resized locally to fit securely in Firestore.
                 </p>
               </div>
 
-              <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-[#17243B] dark:text-white">
+              <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-[#111827] dark:text-white">
                 <input
                   type="checkbox"
                   checked={qrEnabled}
                   onChange={(e) => setQrEnabled(e.target.checked)}
-                  className="h-4 w-4 accent-[#147D78]"
+                  className="h-4 w-4 accent-accent-ink"
                 />
                 Enable QR Ph checkout on the site
               </label>
 
               <div>
-                <label className="text-xs font-medium text-[#667085]">Account / Merchant Display Name</label>
+                <label className="text-xs font-medium text-[#6B7280]">Account / Merchant Display Name</label>
                 <input
                   type="text"
                   maxLength={120}
                   value={qrAccountName}
                   onChange={(e) => setQrAccountName(e.target.value)}
                   placeholder="e.g. The Idea Shelf / Juan Dela Cruz"
-                  className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-medium text-[#667085]">Payment Instructions</label>
+                <label className="text-xs font-medium text-[#6B7280]">Payment Instructions</label>
                 <textarea
                   rows={3}
                   maxLength={1000}
                   value={qrInstructions}
                   onChange={(e) => setQrInstructions(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-3 text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] p-3 text-sm"
                 />
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#D0D5DD] dark:border-slate-700 px-4 py-2 text-xs font-semibold hover:border-[#147D78]">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#D4D4D8] dark:border-gray-700 px-4 py-2 text-xs font-semibold hover:border-line-hover">
                   <Upload className="h-3.5 w-3.5" />
                   {qrImageDataUrl ? 'Replace QR Ph Image' : 'Upload QR Ph Image'}
                   <input type="file" accept="image/png,image/jpeg,image/webp" onChange={handleQrFileChange} className="hidden" />
@@ -547,53 +547,53 @@ export function AdminDashboard({
                 <button
                   type="submit"
                   disabled={qrSaving}
-                  className="rounded-lg bg-[#147D78] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F5C59] disabled:opacity-50"
+                  className="rounded-lg bg-accent-fill px-4 py-2 text-xs font-semibold text-white hover:bg-accent-fill-hover disabled:opacity-50"
                 >
                   {qrSaving ? 'Saving…' : 'Save QR Ph Settings'}
                 </button>
               </div>
-              {qrSaveMsg && <p className="text-xs text-[#147D78]">{qrSaveMsg}</p>}
+              {qrSaveMsg && <p className="text-xs text-accent-ink">{qrSaveMsg}</p>}
             </div>
 
-            <div className="flex flex-col items-center justify-center rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-[#FAF9F6] dark:bg-[#0E1522] p-5 lg:col-span-5">
+            <div className="flex flex-col items-center justify-center rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#09090B] p-5 lg:col-span-5">
               {qrImageDataUrl ? (
                 <div className="w-full max-w-[230px] overflow-hidden rounded-lg border border-[#E5E7EB] bg-white p-2">
                   <img src={qrImageDataUrl} alt="Uploaded QR Ph preview" className="aspect-square w-full object-contain" />
                 </div>
               ) : (
-                <p className="text-center text-xs text-[#667085]">No QR Ph image uploaded yet.</p>
+                <p className="text-center text-xs text-[#6B7280]">No QR Ph image uploaded yet.</p>
               )}
-              {qrAccountName && <p className="mt-3 text-xs font-semibold text-[#17243B] dark:text-white">{qrAccountName}</p>}
+              {qrAccountName && <p className="mt-3 text-xs font-semibold text-[#111827] dark:text-white">{qrAccountName}</p>}
             </div>
           </form>
 
           <section className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="font-serif text-xl font-semibold text-[#17243B] dark:text-white">Payment Verification Queue</h2>
-                <p className="text-xs text-[#667085]">
+                <h2 className="font-serif text-xl font-semibold text-[#111827] dark:text-white">Payment Verification Queue</h2>
+                <p className="text-xs text-[#6B7280]">
                   Always confirm receipt in your GCash/Maya/bank app before clicking Approve. Approving atomically adds credits or issues a ShiftCraft / Rentfolio / Payroll Pro / Research Stats Pro Full License entitlement.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={loadQrPhAndOrders}
-                className="rounded-lg border border-[#E5E7EB] dark:border-slate-700 px-3 py-1.5 text-xs font-medium hover:border-[#147D78]"
+                className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 px-3 py-1.5 text-xs font-medium hover:border-line-hover"
               >
                 Refresh Queue
               </button>
             </div>
-            {orderActionMsg && <p className="text-xs font-medium text-[#147D78]">{orderActionMsg}</p>}
+            {orderActionMsg && <p className="text-xs font-medium text-accent-ink">{orderActionMsg}</p>}
             {ordersLoading ? (
-              <p className="text-sm text-[#667085]">Loading orders…</p>
+              <p className="text-sm text-[#6B7280]">Loading orders…</p>
             ) : orders.length === 0 ? (
-              <p className="rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-5 text-sm text-[#667085]">
+              <p className="rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-5 text-sm text-[#6B7280]">
                 No QR Ph payment submissions yet.
               </p>
             ) : (
-              <div className="overflow-x-auto rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-[#131C2D]">
+              <div className="overflow-x-auto rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B]">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-[#E5E7EB] dark:border-slate-800 text-[#667085]">
+                  <thead className="border-b border-[#E5E7EB] dark:border-gray-800 text-[#6B7280]">
                     <tr>
                       <th className="px-4 py-2.5">Order Ref</th>
                       <th className="px-4 py-2.5">Customer</th>
@@ -605,10 +605,10 @@ export function AdminDashboard({
                       <th className="px-4 py-2.5">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E5E7EB] dark:divide-slate-800">
+                  <tbody className="divide-y divide-[#E5E7EB] dark:divide-gray-800">
                     {orders.map((o) => (
                       <tr key={o.id}>
-                        <td className="px-4 py-2.5 font-mono text-[#17243B] dark:text-white">{o.orderRef}</td>
+                        <td className="px-4 py-2.5 font-mono text-[#111827] dark:text-white">{o.orderRef}</td>
                         <td className="px-4 py-2.5">{o.userEmail}</td>
                         <td className="px-4 py-2.5">
                           {o.packageId === 'shiftcraft' ||
@@ -616,19 +616,19 @@ export function AdminDashboard({
                           o.packageId === 'ph-salary-payroll-pro' ||
                           o.packageId === 'research-stats-pro' ||
                           o.packageId === 'med-board-qbank' ? (
-                            <span className="font-medium text-[#147D78]">{o.packageName} (Full License)</span>
+                            <span className="font-medium text-accent-ink">{o.packageName} (Full License)</span>
                           ) : (
                             `${o.packageName} (${o.credits} cr)`
                           )}
                         </td>
                         <td className="px-4 py-2.5 font-mono tabular-nums">PHP {o.amountPhp.toFixed(2)}</td>
                         <td className="px-4 py-2.5 font-mono">{o.referenceNumber}</td>
-                        <td className="px-4 py-2.5 text-[#667085]">{o.senderName || '—'}</td>
+                        <td className="px-4 py-2.5 text-[#6B7280]">{o.senderName || '—'}</td>
                         <td className="px-4 py-2.5 font-medium capitalize">
                           <span
                             className={
                               o.status === 'verified'
-                                ? 'text-[#147D78]'
+                                ? 'text-accent-ink'
                                 : o.status === 'rejected'
                                   ? 'text-rose-600 dark:text-rose-400'
                                   : 'text-[#8B5E1A] dark:text-[#E9A84A]'
@@ -644,7 +644,7 @@ export function AdminDashboard({
                                 type="button"
                                 disabled={actionOrderId === o.id}
                                 onClick={() => handleApproveOrder(o)}
-                                className="rounded bg-[#147D78] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#0F5C59] disabled:opacity-50"
+                                className="rounded bg-accent-fill px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-accent-fill-hover disabled:opacity-50"
                               >
                                 Approve
                               </button>
@@ -652,13 +652,13 @@ export function AdminDashboard({
                                 type="button"
                                 disabled={actionOrderId === o.id}
                                 onClick={() => handleRejectOrder(o)}
-                                className="rounded border border-[#D0D5DD] dark:border-slate-700 px-2.5 py-1 text-[11px] font-medium hover:text-rose-600 disabled:opacity-50"
+                                className="rounded border border-[#D4D4D8] dark:border-gray-700 px-2.5 py-1 text-[11px] font-medium hover:text-rose-600 disabled:opacity-50"
                               >
                                 Reject
                               </button>
                             </div>
                           ) : (
-                            <span className="text-[#667085]">Reviewed</span>
+                            <span className="text-[#6B7280]">Reviewed</span>
                           )}
                         </td>
                       </tr>
@@ -675,17 +675,17 @@ export function AdminDashboard({
         <div className="space-y-4">
           <div className="flex flex-wrap gap-2">
             {(['finance', 'marketing', 'seo', 'insights'] as const).map((m) => (
-              <button key={m} type="button" onClick={() => setAiModule(m)} className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold capitalize ${aiModule === m ? 'bg-[#147D78] text-white' : 'border border-[#E5E7EB] dark:border-slate-700'}`}>
+              <button key={m} type="button" onClick={() => setAiModule(m)} className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold capitalize ${aiModule === m ? 'bg-accent-fill text-white' : 'border border-[#E5E7EB] dark:border-gray-700'}`}>
                 Shelf {m}
               </button>
             ))}
           </div>
-          <textarea rows={4} value={aiPrompt} onChange={(e) => setAiPrompt(e.target.value)} className="w-full rounded-xl border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-3 text-sm" />
-          <button type="button" onClick={runAiBrief} disabled={aiBusy} className="rounded-lg bg-[#17243B] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
+          <textarea rows={4} value={aiPrompt} onChange={(e) => setAiPrompt(e.target.value)} className="w-full rounded-md border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] p-3 text-sm" />
+          <button type="button" onClick={runAiBrief} disabled={aiBusy} className="rounded-lg bg-[#111827] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
             {aiBusy ? 'Generating…' : `Generate Shelf ${aiModule} Brief`}
           </button>
           {aiOutput && (
-            <div className="whitespace-pre-wrap rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-5 text-sm leading-relaxed">
+            <div className="whitespace-pre-wrap rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-5 text-sm leading-relaxed">
               {aiOutput}
             </div>
           )}
@@ -693,11 +693,11 @@ export function AdminDashboard({
       )}
 
       {tab === 'autopilot' && (
-        <div className="divide-y divide-[#E5E7EB] dark:divide-slate-800 rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-[#131C2D]">
+        <div className="divide-y divide-[#E5E7EB] dark:divide-gray-800 rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B]">
           {AUTOPILOT_CONTROLS.map((name) => (
             <div key={name} className="flex items-center justify-between gap-4 px-5 py-3.5 text-sm">
-              <span className="font-medium text-[#17243B] dark:text-white">{name}</span>
-              <span className="text-xs font-medium text-[#667085]">
+              <span className="font-medium text-[#111827] dark:text-white">{name}</span>
+              <span className="text-xs font-medium text-[#6B7280]">
                 {name.includes('Payment') || name.includes('Email') || name.includes('report')
                   ? 'Configuration Required'
                   : masterAiPaused && name.includes('AI')
@@ -710,17 +710,17 @@ export function AdminDashboard({
       )}
 
       {tab === 'integrations' && (
-        <div className="divide-y divide-[#E5E7EB] dark:divide-slate-800 rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-[#131C2D]">
+        <div className="divide-y divide-[#E5E7EB] dark:divide-gray-800 rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B]">
           {integrations.map((it) => (
             <div key={it.id} className="flex flex-wrap items-start justify-between gap-3 px-5 py-4 text-sm">
               <div className="max-w-2xl">
-                <p className="font-semibold text-[#17243B] dark:text-white">{it.name}</p>
-                <p className="mt-0.5 text-xs text-[#667085]">{it.note}</p>
+                <p className="font-semibold text-[#111827] dark:text-white">{it.name}</p>
+                <p className="mt-0.5 text-xs text-[#6B7280]">{it.note}</p>
                 {it.requiredEnvVars.length > 0 && (
-                  <p className="mt-1 font-mono text-[11px] text-[#667085]">Env: {it.requiredEnvVars.join(', ')}</p>
+                  <p className="mt-1 font-mono text-[11px] text-[#6B7280]">Env: {it.requiredEnvVars.join(', ')}</p>
                 )}
               </div>
-              <span className="text-xs font-semibold capitalize text-[#147D78]">
+              <span className="text-xs font-semibold capitalize text-accent-ink">
                 {it.status.replace(/_/g, ' ')}
               </span>
             </div>
@@ -730,10 +730,10 @@ export function AdminDashboard({
 
       {tab === 'tools' && (
         <div className="space-y-4">
-          <input value={toolFilter} onChange={(e) => setToolFilter(e.target.value)} placeholder="Filter 111 tools…" className="w-full max-w-sm rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
-          <div className="overflow-x-auto rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-[#131C2D]">
+          <input value={toolFilter} onChange={(e) => setToolFilter(e.target.value)} placeholder="Filter 111 tools…" className="w-full max-w-sm rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
+          <div className="overflow-x-auto rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B]">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#E5E7EB] dark:border-slate-800 text-[#667085]">
+              <thead className="border-b border-[#E5E7EB] dark:border-gray-800 text-[#6B7280]">
                 <tr>
                   <th className="px-4 py-2.5">#</th>
                   <th className="px-4 py-2.5">Tool</th>
@@ -743,15 +743,15 @@ export function AdminDashboard({
                   <th className="px-4 py-2.5">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E7EB] dark:divide-slate-800">
+              <tbody className="divide-y divide-[#E5E7EB] dark:divide-gray-800">
                 {filteredTools.map((t) => (
                   <tr key={t.id}>
-                    <td className="px-4 py-2.5 tabular-nums text-[#667085]">{t.number}</td>
-                    <td className="px-4 py-2.5 font-medium text-[#17243B] dark:text-white">{t.name}</td>
-                    <td className="px-4 py-2.5 capitalize text-[#667085]">{t.category}</td>
-                    <td className="px-4 py-2.5 capitalize text-[#667085]">{t.processingMethod}</td>
+                    <td className="px-4 py-2.5 tabular-nums text-[#6B7280]">{t.number}</td>
+                    <td className="px-4 py-2.5 font-medium text-[#111827] dark:text-white">{t.name}</td>
+                    <td className="px-4 py-2.5 capitalize text-[#6B7280]">{t.category}</td>
+                    <td className="px-4 py-2.5 capitalize text-[#6B7280]">{t.processingMethod}</td>
                     <td className="px-4 py-2.5 tabular-nums">{t.permanentlyFree ? 'Free' : `${t.creditCost} cr`}</td>
-                    <td className="px-4 py-2.5 capitalize text-[#147D78]">{t.status.replace(/_/g, ' ')}</td>
+                    <td className="px-4 py-2.5 capitalize text-accent-ink">{t.status.replace(/_/g, ' ')}</td>
                   </tr>
                 ))}
               </tbody>
@@ -761,13 +761,13 @@ export function AdminDashboard({
       )}
 
       {tab === 'products' && (
-        <div className="divide-y divide-[#E8E9F0] rounded-[14px] border border-[#E8E9F0] bg-[#FFFFFF] dark:divide-[#353842] dark:border-[#353842] dark:bg-[#22242A]">
+        <div className="divide-y divide-[#E5E7EB] rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] dark:divide-[#27272A] dark:border-[#27272A] dark:bg-[#18181B]">
           {products.map((p) => {
             const img = getProductImage(p.id, p.name);
             return (
               <div key={p.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 text-sm">
                 <div className="flex min-w-0 items-center gap-3.5">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[10px] bg-[#F3F4F8] p-1 dark:bg-[#292C33]">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md bg-[#F4F4F5] p-1 dark:bg-[#1F1F23]">
                     <img
                       src={img.src}
                       alt={img.alt}
@@ -777,18 +777,18 @@ export function AdminDashboard({
                     />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-semibold text-[#202339] dark:text-[#F4F5F8]">{p.name}</p>
-                    <p className="text-xs text-[#62677A] dark:text-[#B8BDCA]">{p.category} · {p.division} · Sales mode: {p.salesMode}</p>
+                    <p className="font-semibold text-[#111827] dark:text-[#FAFAFA]">{p.name}</p>
+                    <p className="text-xs text-[#6B7280] dark:text-[#A1A1AA]">{p.category} · {p.division} · Sales mode: {p.salesMode}</p>
                   </div>
                 </div>
                 <div className="text-right text-xs">
-                  <p className="font-mono font-semibold text-[#202339] tabular-nums dark:text-[#F4F5F8]">PHP {p.pricePhp.toLocaleString()}</p>
+                  <p className="font-mono font-semibold text-[#111827] tabular-nums dark:text-[#FAFAFA]">PHP {p.pricePhp.toLocaleString()}</p>
                   {p.externalUrl ? (
                     <a
                       href={p.externalUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-medium text-[#147D78] hover:underline"
+                      className="font-medium text-accent-ink hover:underline"
                     >
                       Live linked app ↗
                     </a>
@@ -797,7 +797,7 @@ export function AdminDashboard({
                     p.id === 'ph-salary-payroll-pro' ||
                     p.id === 'research-stats-pro' ||
                     p.id === 'med-board-qbank' ? (
-                    <p className="font-medium text-[#147D78]">Interactive web app + QR Ph license</p>
+                    <p className="font-medium text-accent-ink">Interactive web app + QR Ph license</p>
                   ) : (
                     <p className="text-[#9A6820] dark:text-[#E9A84A]">Draft — upload real file to publish</p>
                   )}
@@ -811,14 +811,14 @@ export function AdminDashboard({
       {tab === 'rates' && (
         <div className="space-y-4">
           {rates.map((r) => (
-            <div key={r.id} className="rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-5 text-sm">
+            <div key={r.id} className="rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-5 text-sm">
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <p className="font-semibold text-[#17243B] dark:text-white">{r.name}</p>
+                <p className="font-semibold text-[#111827] dark:text-white">{r.name}</p>
                 <span className="text-xs font-medium text-[#8B5E1A] dark:text-[#E9A84A]">{r.status.replace(/_/g, ' ')}</span>
               </div>
-              <p className="mt-1 text-xs text-[#667085]">Effective: {r.effectiveDate} · Last verified: {r.dateVerified}</p>
-              <p className="mt-2 text-xs text-[#475467] dark:text-slate-300">{r.note}</p>
-              <a href={r.sourceUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs font-medium text-[#147D78] hover:underline">
+              <p className="mt-1 text-xs text-[#6B7280]">Effective: {r.effectiveDate} · Last verified: {r.dateVerified}</p>
+              <p className="mt-2 text-xs text-[#6B7280] dark:text-gray-300">{r.note}</p>
+              <a href={r.sourceUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs font-medium text-accent-ink hover:underline">
                 Official source link
               </a>
             </div>

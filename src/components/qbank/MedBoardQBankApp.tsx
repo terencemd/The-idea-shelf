@@ -17,7 +17,7 @@ import {
   RotateCcw,
   ShieldCheck,
   Shuffle,
-  Sparkles,
+  Lightbulb,
   Target,
   Upload,
   XCircle,
@@ -126,13 +126,13 @@ const DAY_LABELS: Record<1 | 2 | 3 | 4, string> = {
 
 const PATTERN_COLORS: Record<QBankPattern, string> = {
   'Clinical Vignette':
-    'bg-[#EEF1FF] text-[#4338CA] dark:bg-[#282B47] dark:text-[#B4B0FF]',
+    'bg-[#F4F4F5] text-[#374151] border border-[#E5E7EB] dark:bg-[#1F1F23] dark:text-[#D4D4D8] dark:border-[#27272A]',
   '1.5-Step Concept':
-    'bg-[#EAF7F2] text-[#17694A] dark:bg-[#1E332B] dark:text-[#86DFB9]',
+    'bg-[#F4F4F5] text-[#374151] border border-[#E5E7EB] dark:bg-[#1F1F23] dark:text-[#D4D4D8] dark:border-[#27272A]',
   'Recall Pattern':
-    'bg-[#F3F4F8] text-[#4B5063] dark:bg-[#2B2F38] dark:text-[#C5CAD6]',
+    'bg-[#F4F4F5] text-[#374151] border border-[#E5E7EB] dark:bg-[#1F1F23] dark:text-[#D4D4D8] dark:border-[#27272A]',
   'PH Guideline':
-    'bg-[#FFF3E9] text-[#A44A14] dark:bg-[#3A291F] dark:text-[#FFC092]',
+    'bg-[#F4F4F5] text-[#374151] border border-[#E5E7EB] dark:bg-[#1F1F23] dark:text-[#D4D4D8] dark:border-[#27272A]',
 };
 
 interface ActiveMockSession {
@@ -735,7 +735,7 @@ export function MedBoardQBankApp({
   h1 { font-size: 24px; margin: 0 0 4px; }
   .sub { color: #62677A; font-size: 13px; margin-bottom: 20px; }
   .q { border-top: 1px solid #E8E9F0; padding: 16px 0; page-break-inside: avoid; }
-  .meta { font-size: 11px; color: #5146D8; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .meta { font-size: 11px; color: #111827; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
   .stem { font-weight: 600; margin: 6px 0 8px; }
   ol { margin: 4px 0 8px 20px; padding: 0; font-size: 14px; }
   li.ans { font-weight: 700; color: #17694A; }
@@ -769,7 +769,7 @@ ${itemsHtml}
     { id: 'dashboard', label: 'Subjects', icon: Target },
     { id: 'practice', label: 'Tutor Mode', icon: BookOpen },
     { id: 'mock', label: 'Mock Exam', icon: Clock },
-    { id: 'pearls', label: 'Pearls', icon: Sparkles },
+    { id: 'pearls', label: 'Pearls', icon: Lightbulb },
     {
       id: 'review',
       label: 'Review',
@@ -781,13 +781,13 @@ ${itemsHtml}
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6">
       {/* Top Bar */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E8E9F0] pb-6 dark:border-[#353842]">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E5E7EB] pb-6 dark:border-[#27272A]">
         <div className="flex items-start gap-4">
           <button
             type="button"
             onClick={onBack}
             aria-label="Back to StudyShelf"
-            className="mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-[#E8E9F0] bg-[#FFFFFF] text-[#202339] hover:border-[#5146D8]/40 dark:border-[#353842] dark:bg-[#22242A] dark:text-[#F4F5F8]"
+            className="mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#E5E7EB] bg-[#FFFFFF] text-[#111827] hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]"
           >
             <ArrowLeft className="h-4 w-4" />
           </button>
@@ -795,17 +795,17 @@ ${itemsHtml}
             <img
               src={productImg.src}
               alt={productImg.alt}
-              className="hidden h-14 w-14 rounded-[14px] bg-[#F3F4F8] object-contain p-1.5 sm:block dark:bg-[#292C33]"
+              className="hidden h-14 w-14 rounded-lg bg-[#F4F4F5] object-contain p-1.5 sm:block dark:bg-[#1F1F23]"
             />
             <div>
-              <p className="text-[12px] font-semibold text-[#5146D8] dark:text-[#A7A2FF]">
+              <p className="text-[12px] font-semibold text-accent-ink dark:text-[#FAFAFA]">
                 StudyShelf · Philippine Physician Licensure Exam Prep
               </p>
-              <h1 className="mt-0.5 text-[24px] font-bold tracking-[-0.025em] text-[#202339] sm:text-[28px] dark:text-[#F4F5F8]">
+              <h1 className="mt-0.5 text-[24px] font-bold tracking-[-0.025em] text-[#111827] sm:text-[28px] dark:text-[#FAFAFA]">
                 Medical Board Exam Question Bank
               </h1>
-              <p className="mt-1 text-[13px] text-[#62677A] dark:text-[#B8BDCA]">
-                <span className="font-mono font-medium text-[#202339] tabular-nums dark:text-[#F4F5F8]">
+              <p className="mt-1 text-[13px] text-[#6B7280] dark:text-[#A1A1AA]">
+                <span className="font-mono font-medium text-[#111827] tabular-nums dark:text-[#FAFAFA]">
                   {QBANK_TOTAL_QUESTIONS.toLocaleString()}
                 </span>{' '}
                 original board-style questions across all 12 official PLE subjects (152–187 per subject).
@@ -819,13 +819,13 @@ ${itemsHtml}
             <button
               type="button"
               onClick={() => setOwnerPreviewTrial((v) => !v)}
-              className="h-9 rounded-[10px] border border-[#E8E9F0] bg-[#FFFFFF] px-3 text-[12px] font-medium text-[#62677A] hover:border-[#5146D8]/40 dark:border-[#353842] dark:bg-[#22242A] dark:text-[#B8BDCA]"
+              className="h-9 rounded-md border border-[#E5E7EB] bg-[#FFFFFF] px-3 text-[12px] font-medium text-[#6B7280] hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#A1A1AA]"
             >
               {ownerPreviewTrial ? 'Viewing as Free Trial' : 'Owner Full Access'}
             </button>
           )}
           {isLicensed ? (
-            <span className="inline-flex h-9 items-center gap-1.5 rounded-[10px] bg-[#EAF9F1] px-3 text-[12px] font-semibold text-[#1C7450] dark:bg-[#1E312A] dark:text-[#8EE0BA]">
+            <span className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#EAF9F1] px-3 text-[12px] font-semibold text-[#1C7450] dark:bg-[#1E312A] dark:text-[#8EE0BA]">
               <ShieldCheck className="h-4 w-4" />
               Full Bank Unlocked
             </span>
@@ -837,7 +837,7 @@ ${itemsHtml}
                   `Unlock all ${QBANK_TOTAL_QUESTIONS.toLocaleString()} questions, 25–100 item timed mock exams, offline printable study sheets, and progress backups.`,
                 )
               }
-              className="inline-flex h-9 items-center gap-1.5 rounded-[10px] bg-[#5146D8] px-4 text-[12px] font-semibold text-white hover:bg-[#4237C4] dark:bg-[#A7A2FF] dark:text-[#17181C]"
+              className="inline-flex h-9 items-center gap-1.5 rounded-md bg-accent-fill px-4 text-[12px] font-semibold text-white hover:bg-accent-fill-hover dark:bg-[#FAFAFA] dark:text-[#09090B]"
             >
               <Lock className="h-3.5 w-3.5" />
               Unlock Full Bank · PHP {QBANK_PRICE_PHP}
@@ -848,7 +848,7 @@ ${itemsHtml}
 
       {/* Navigation Tabs */}
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-1.5 rounded-[12px] border border-[#E8E9F0] bg-[#F3F4F8] p-1 dark:border-[#353842] dark:bg-[#22242A]">
+        <div className="flex flex-wrap gap-1.5 rounded-md border border-[#E5E7EB] bg-[#F4F4F5] p-1 dark:border-[#27272A] dark:bg-[#18181B]">
           {tabItems.map((item) => {
             const Icon = item.icon;
             const active = tab === item.id;
@@ -857,16 +857,16 @@ ${itemsHtml}
                 key={item.id}
                 type="button"
                 onClick={() => setTab(item.id)}
-                className={`inline-flex h-9 items-center gap-1.5 rounded-[9px] px-3.5 text-[13px] font-medium transition ${
+                className={`inline-flex h-9 items-center gap-1.5 rounded-md px-3.5 text-[13px] font-medium transition ${
                   active
-                    ? 'bg-[#FFFFFF] text-[#202339] shadow-xs dark:bg-[#2F333C] dark:text-[#F4F5F8]'
-                    : 'text-[#62677A] hover:text-[#202339] dark:text-[#B8BDCA] dark:hover:text-[#F4F5F8]'
+                    ? 'bg-[#FFFFFF] text-[#111827] dark:bg-[#2F333C] dark:text-[#FAFAFA]'
+                    : 'text-[#6B7280] hover:text-[#111827] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
                 {item.label}
                 {item.badge !== undefined && item.badge > 0 && (
-                  <span className="ml-0.5 font-mono text-[11px] font-semibold text-[#5146D8] tabular-nums dark:text-[#A7A2FF]">
+                  <span className="ml-0.5 font-mono text-[11px] font-semibold text-accent-ink tabular-nums dark:text-[#FAFAFA]">
                     {item.badge}
                   </span>
                 )}
@@ -875,7 +875,7 @@ ${itemsHtml}
           })}
         </div>
         {notice && (
-          <p className="rounded-[8px] bg-[#EEF1FF] px-3 py-1.5 text-[12px] font-medium text-[#4338CA] dark:bg-[#282B47] dark:text-[#C5C2FF]">
+          <p className="rounded-[8px] bg-[#F4F4F5] px-3 py-1.5 text-[12px] font-medium text-[#111827] dark:bg-[#27272A] dark:text-[#FAFAFA]">
             {notice}
           </p>
         )}
@@ -916,20 +916,20 @@ ${itemsHtml}
             ].map((kpi) => (
               <div
                 key={kpi.label}
-                className="rounded-[14px] border border-[#E8E9F0] bg-[#FFFFFF] p-4 dark:border-[#353842] dark:bg-[#22242A]"
+                className="rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-4 dark:border-[#27272A] dark:bg-[#18181B]"
               >
-                <p className="text-[12px] font-medium text-[#62677A] dark:text-[#B8BDCA]">{kpi.label}</p>
-                <p className="mt-1 font-mono text-[22px] font-semibold tracking-tight text-[#202339] tabular-nums dark:text-[#F4F5F8]">
+                <p className="text-[12px] font-medium text-[#6B7280] dark:text-[#A1A1AA]">{kpi.label}</p>
+                <p className="mt-1 font-mono text-[22px] font-semibold tracking-tight text-[#111827] tabular-nums dark:text-[#FAFAFA]">
                   {kpi.value}
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#62677A] dark:text-[#9CA3B3]">{kpi.sub}</p>
+                <p className="mt-0.5 text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">{kpi.sub}</p>
               </div>
             ))}
           </div>
 
           {/* Transparent sourcing & license note */}
-          <div className="rounded-[14px] border border-[#E8E9F0] bg-[#F6F7FB] px-4 py-3 text-[12.5px] leading-relaxed text-[#4F5468] dark:border-[#353842] dark:bg-[#1E2026] dark:text-[#B8BDCA]">
-            <strong className="text-[#202339] dark:text-[#F4F5F8]">About this bank:</strong> All{' '}
+          <div className="rounded-lg border border-[#E5E7EB] bg-[#F6F7FB] px-4 py-3 text-[12.5px] leading-relaxed text-[#4F5468] dark:border-[#27272A] dark:bg-[#1E2026] dark:text-[#A1A1AA]">
+            <strong className="text-[#111827] dark:text-[#FAFAFA]">About this bank:</strong> All{' '}
             {QBANK_TOTAL_QUESTIONS.toLocaleString()} MCQs are <em>original, clinically reviewed board-style questions</em> modeled on publicly discussed recurring PRC PLE recall themes, 1.5-step clinical vignettes, and Philippine guidelines (DOH NIP/EPI, NTP TB, Dengue, IMNCI, RA 2382, RA 9165, RA 11223) — not verbatim copyrighted exam leaks.
             {!isLicensed && (
               <span>
@@ -945,10 +945,10 @@ ${itemsHtml}
             return (
               <section key={day} className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-[15px] font-semibold text-[#202339] dark:text-[#F4F5F8]">
+                  <h2 className="text-[15px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
                     {DAY_LABELS[day]}
                   </h2>
-                  <span className="font-mono text-[12px] text-[#62677A] tabular-nums dark:text-[#9CA3B3]">
+                  <span className="font-mono text-[12px] text-[#6B7280] tabular-nums dark:text-[#9CA3AF]">
                     {subjects.reduce((acc, s) => acc + s.questionCount, 0)} questions
                   </span>
                 </div>
@@ -960,14 +960,14 @@ ${itemsHtml}
                     return (
                       <div
                         key={sub.id}
-                        className="flex flex-col rounded-[16px] border border-[#E8E9F0] bg-[#FFFFFF] p-4 transition hover:border-[#5146D8]/40 dark:border-[#353842] dark:bg-[#22242A]"
+                        className="flex flex-col rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-4 transition hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B]"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <h3 className="text-[15px] font-semibold text-[#202339] dark:text-[#F4F5F8]">
+                            <h3 className="text-[15px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
                               {sub.name}
                             </h3>
-                            <p className="mt-0.5 font-mono text-[11px] text-[#62677A] tabular-nums dark:text-[#9CA3B3]">
+                            <p className="mt-0.5 font-mono text-[11px] text-[#6B7280] tabular-nums dark:text-[#9CA3AF]">
                               {sub.questionCount} Qs · {sub.topics.length} topics
                             </p>
                           </div>
@@ -985,19 +985,19 @@ ${itemsHtml}
                             </span>
                           )}
                         </div>
-                        <p className="mt-2 line-clamp-2 flex-1 text-[12.5px] leading-relaxed text-[#62677A] dark:text-[#B8BDCA]">
+                        <p className="mt-2 line-clamp-2 flex-1 text-[12.5px] leading-relaxed text-[#6B7280] dark:text-[#A1A1AA]">
                           {sub.description}
                         </p>
                         <div className="mt-3">
-                          <div className="flex justify-between text-[11px] text-[#62677A] dark:text-[#9CA3B3]">
+                          <div className="flex justify-between text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
                             <span>
                               {st.answered} / {sub.questionCount} done
                             </span>
                             <span className="font-mono tabular-nums">{pctDone}%</span>
                           </div>
-                          <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#ECEEF5] dark:bg-[#30343E]">
+                          <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#F4F4F5] dark:bg-[#27272A]">
                             <div
-                              className="h-full rounded-full bg-[#5146D8] transition-all dark:bg-[#A7A2FF]"
+                              className="h-full rounded-full bg-accent-fill transition-all dark:bg-[#FAFAFA]"
                               style={{ width: `${Math.min(100, pctDone)}%` }}
                             />
                           </div>
@@ -1006,14 +1006,14 @@ ${itemsHtml}
                           <button
                             type="button"
                             onClick={() => openSubject(sub.id, 'practice')}
-                            className="flex-1 rounded-[9px] bg-[#5146D8] px-3 py-2 text-[12px] font-semibold text-white hover:bg-[#4237C4] dark:bg-[#A7A2FF] dark:text-[#17181C]"
+                            className="flex-1 rounded-md bg-accent-fill px-3 py-2 text-[12px] font-semibold text-white hover:bg-accent-fill-hover dark:bg-[#FAFAFA] dark:text-[#09090B]"
                           >
                             Practice
                           </button>
                           <button
                             type="button"
                             onClick={() => openSubject(sub.id, 'pearls')}
-                            className="rounded-[9px] border border-[#E8E9F0] bg-[#FAFAFC] px-3 py-2 text-[12px] font-medium text-[#202339] hover:border-[#5146D8]/40 dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
+                            className="rounded-md border border-[#E5E7EB] bg-[#FAF9F6] px-3 py-2 text-[12px] font-medium text-[#111827] hover:border-line-hover dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
                           >
                             Pearls
                           </button>
@@ -1025,7 +1025,7 @@ ${itemsHtml}
                               setMockSession(null);
                               setTab('mock');
                             }}
-                            className="rounded-[9px] border border-[#E8E9F0] bg-[#FAFAFC] px-3 py-2 text-[12px] font-medium text-[#202339] hover:border-[#5146D8]/40 dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
+                            className="rounded-md border border-[#E5E7EB] bg-[#FAF9F6] px-3 py-2 text-[12px] font-medium text-[#111827] hover:border-line-hover dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
                           >
                             Mock
                           </button>
@@ -1040,21 +1040,21 @@ ${itemsHtml}
 
           {/* Recent Mock Exams */}
           {progress.mockHistory.length > 0 && (
-            <section className="rounded-[16px] border border-[#E8E9F0] bg-[#FFFFFF] p-5 dark:border-[#353842] dark:bg-[#22242A]">
-              <h2 className="text-[15px] font-semibold text-[#202339] dark:text-[#F4F5F8]">
+            <section className="rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-5 dark:border-[#27272A] dark:bg-[#18181B]">
+              <h2 className="text-[15px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
                 Recent Mock Exam Results
               </h2>
-              <div className="mt-3 divide-y divide-[#E8E9F0] text-[13px] dark:divide-[#353842]">
+              <div className="mt-3 divide-y divide-[#E5E7EB] text-[13px] dark:divide-[#27272A]">
                 {progress.mockHistory.slice(0, 6).map((m) => (
                   <div key={m.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
                     <div>
-                      <p className="font-medium text-[#202339] dark:text-[#F4F5F8]">{m.title}</p>
-                      <p className="text-[11px] text-[#62677A] dark:text-[#9CA3B3]">
+                      <p className="font-medium text-[#111827] dark:text-[#FAFAFA]">{m.title}</p>
+                      <p className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
                         {new Date(m.completedAt).toLocaleString()} · {formatTimer(m.durationSec)} elapsed
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-[12px] text-[#62677A] tabular-nums dark:text-[#B8BDCA]">
+                      <span className="font-mono text-[12px] text-[#6B7280] tabular-nums dark:text-[#A1A1AA]">
                         {m.correct}/{m.total}
                       </span>
                       <span
@@ -1079,12 +1079,12 @@ ${itemsHtml}
       {tab === 'practice' && (
         <div className="mt-6 space-y-4">
           {/* Controls bar */}
-          <div className="grid gap-2.5 rounded-[14px] border border-[#E8E9F0] bg-[#FFFFFF] p-3.5 sm:grid-cols-2 lg:grid-cols-5 dark:border-[#353842] dark:bg-[#22242A]">
+          <div className="grid gap-2.5 rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-3.5 sm:grid-cols-2 lg:grid-cols-5 dark:border-[#27272A] dark:bg-[#18181B]">
             <select
               value={activeSubjectId}
               onChange={(e) => openSubject(e.target.value, 'practice')}
               aria-label="Subject"
-              className="h-9 rounded-[9px] border border-[#E8E9F0] bg-[#FAFAFC] px-2.5 text-[12.5px] font-medium text-[#202339] outline-none focus:border-[#5146D8] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
+              className="h-9 rounded-md border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 text-[12.5px] font-medium text-[#111827] outline-none focus:border-accent-ink dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
             >
               {QBANK_SUBJECTS.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -1096,7 +1096,7 @@ ${itemsHtml}
               value={topicFilter}
               onChange={(e) => setTopicFilter(e.target.value)}
               aria-label="Topic filter"
-              className="h-9 rounded-[9px] border border-[#E8E9F0] bg-[#FAFAFC] px-2.5 text-[12.5px] text-[#202339] outline-none focus:border-[#5146D8] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
+              className="h-9 rounded-md border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 text-[12.5px] text-[#111827] outline-none focus:border-accent-ink dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
             >
               <option value="all">All Topics ({activeSubjectMeta.topics.length})</option>
               {activeSubjectMeta.topics.map((t) => (
@@ -1109,7 +1109,7 @@ ${itemsHtml}
               value={patternFilter}
               onChange={(e) => setPatternFilter(e.target.value)}
               aria-label="Pattern filter"
-              className="h-9 rounded-[9px] border border-[#E8E9F0] bg-[#FAFAFC] px-2.5 text-[12.5px] text-[#202339] outline-none focus:border-[#5146D8] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
+              className="h-9 rounded-md border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 text-[12.5px] text-[#111827] outline-none focus:border-accent-ink dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
             >
               <option value="all">All Patterns</option>
               {(['Clinical Vignette', '1.5-Step Concept', 'Recall Pattern', 'PH Guideline'] as QBankPattern[]).map((p) => (
@@ -1122,7 +1122,7 @@ ${itemsHtml}
               value={difficultyFilter}
               onChange={(e) => setDifficultyFilter(e.target.value)}
               aria-label="Difficulty filter"
-              className="h-9 rounded-[9px] border border-[#E8E9F0] bg-[#FAFAFC] px-2.5 text-[12.5px] text-[#202339] outline-none focus:border-[#5146D8] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
+              className="h-9 rounded-md border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 text-[12.5px] text-[#111827] outline-none focus:border-accent-ink dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
             >
               <option value="all">All Difficulties</option>
               <option value="Foundational">Foundational</option>
@@ -1133,7 +1133,7 @@ ${itemsHtml}
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
               aria-label="Status filter"
-              className="h-9 rounded-[9px] border border-[#E8E9F0] bg-[#FAFAFC] px-2.5 text-[12.5px] text-[#202339] outline-none focus:border-[#5146D8] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
+              className="h-9 rounded-md border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 text-[12.5px] text-[#111827] outline-none focus:border-accent-ink dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
             >
               <option value="all">All Statuses</option>
               <option value="unanswered">Unanswered</option>
@@ -1143,16 +1143,16 @@ ${itemsHtml}
           </div>
 
           {loadingSubject && !activePayload ? (
-            <div className="rounded-[16px] border border-[#E8E9F0] bg-[#FFFFFF] p-12 text-center text-[13px] text-[#62677A] dark:border-[#353842] dark:bg-[#22242A] dark:text-[#B8BDCA]">
+            <div className="rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-12 text-center text-[13px] text-[#6B7280] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#A1A1AA]">
               Loading {activeSubjectMeta.name} question bank…
             </div>
           ) : loadError ? (
-            <div className="rounded-[16px] border border-[#F5CACA] bg-[#FDEEEE] p-8 text-center text-[13px] text-[#B03931]">
+            <div className="rounded-lg border border-[#F5CACA] bg-[#FDEEEE] p-8 text-center text-[13px] text-[#B03931]">
               {loadError}
             </div>
           ) : !currentQuestion ? (
-            <div className="rounded-[16px] border border-[#E8E9F0] bg-[#FFFFFF] p-10 text-center dark:border-[#353842] dark:bg-[#22242A]">
-              <p className="text-[14px] font-medium text-[#202339] dark:text-[#F4F5F8]">
+            <div className="rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-10 text-center dark:border-[#27272A] dark:bg-[#18181B]">
+              <p className="text-[14px] font-medium text-[#111827] dark:text-[#FAFAFA]">
                 No questions match the current filters.
               </p>
               <button
@@ -1163,7 +1163,7 @@ ${itemsHtml}
                   setPatternFilter('all');
                   setStatusFilter('all');
                 }}
-                className="mt-3 h-9 rounded-[9px] bg-[#5146D8] px-4 text-[12px] font-semibold text-white dark:bg-[#A7A2FF] dark:text-[#17181C]"
+                className="mt-3 h-9 rounded-md bg-accent-fill px-4 text-[12px] font-semibold text-white dark:bg-[#FAFAFA] dark:text-[#09090B]"
               >
                 Reset Filters
               </button>
@@ -1171,16 +1171,16 @@ ${itemsHtml}
           ) : (
             <div className="grid gap-5 lg:grid-cols-12">
               {/* Main question card */}
-              <div className="rounded-[18px] border border-[#E8E9F0] bg-[#FFFFFF] p-5 sm:p-7 lg:col-span-8 dark:border-[#353842] dark:bg-[#22242A]">
+              <div className="rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-5 sm:p-7 lg:col-span-8 dark:border-[#27272A] dark:bg-[#18181B]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[12px] font-semibold text-[#5146D8] tabular-nums dark:text-[#A7A2FF]">
+                    <span className="font-mono text-[12px] font-semibold text-accent-ink tabular-nums dark:text-[#FAFAFA]">
                       Q{currentIdx + 1} / {filteredQuestions.length}
                     </span>
                     <span className={`rounded-[6px] px-2 py-0.5 text-[11px] font-semibold ${PATTERN_COLORS[currentQuestion.pattern]}`}>
                       {currentQuestion.pattern}
                     </span>
-                    <span className="rounded-[6px] bg-[#F3F4F8] px-2 py-0.5 text-[11px] font-medium text-[#62677A] dark:bg-[#292C33] dark:text-[#B8BDCA]">
+                    <span className="rounded-[6px] bg-[#F4F4F5] px-2 py-0.5 text-[11px] font-medium text-[#6B7280] dark:bg-[#1F1F23] dark:text-[#A1A1AA]">
                       {currentQuestion.topic} · {currentQuestion.difficulty}
                     </span>
                   </div>
@@ -1189,10 +1189,10 @@ ${itemsHtml}
                       type="button"
                       onClick={() => toggleBookmark(currentQuestion.id)}
                       title="Bookmark question"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[#E8E9F0] bg-[#FAFAFC] text-[#62677A] hover:border-[#5146D8]/40 dark:border-[#353842] dark:bg-[#292C33] dark:text-[#B8BDCA]"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-[#E5E7EB] bg-[#FAF9F6] text-[#6B7280] hover:border-line-hover dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#A1A1AA]"
                     >
                       {progress.bookmarks.includes(currentQuestion.id) ? (
-                        <BookmarkCheck className="h-4 w-4 text-[#5146D8] dark:text-[#A7A2FF]" />
+                        <BookmarkCheck className="h-4 w-4 text-accent-ink dark:text-[#FAFAFA]" />
                       ) : (
                         <Bookmark className="h-4 w-4" />
                       )}
@@ -1201,27 +1201,27 @@ ${itemsHtml}
                 </div>
 
                 {isCurrentLocked ? (
-                  <div className="mt-6 rounded-[14px] border border-[#E8E9F0] bg-[#FAFAFC] p-8 text-center dark:border-[#353842] dark:bg-[#1E2026]">
-                    <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#EEF1FF] text-[#5146D8] dark:bg-[#2A2D45] dark:text-[#A7A2FF]">
+                  <div className="mt-6 rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] p-8 text-center dark:border-[#27272A] dark:bg-[#1E2026]">
+                    <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-md bg-[#F4F4F5] text-accent-ink dark:bg-[#27272A] dark:text-[#FAFAFA]">
                       <Lock className="h-5 w-5" />
                     </div>
-                    <h3 className="mt-3 text-[17px] font-semibold text-[#202339] dark:text-[#F4F5F8]">
+                    <h3 className="mt-3 text-[17px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
                       Item #{currentOriginalIndex + 1} is part of the Full Bank
                     </h3>
-                    <p className="mx-auto mt-1.5 max-w-md text-[13px] leading-relaxed text-[#62677A] dark:text-[#B8BDCA]">
+                    <p className="mx-auto mt-1.5 max-w-md text-[13px] leading-relaxed text-[#6B7280] dark:text-[#A1A1AA]">
                       Your free trial covers the first {FREE_QUESTIONS_PER_SUBJECT} questions in every subject (180 free). Unlock all {QBANK_TOTAL_QUESTIONS.toLocaleString()} MCQs, 25–100 item mock exams, and printable study sheets with a one-time license.
                     </p>
                     <button
                       type="button"
                       onClick={() => openUpgrade()}
-                      className="mt-4 inline-flex h-10 items-center gap-2 rounded-[10px] bg-[#5146D8] px-5 text-[13px] font-semibold text-white hover:bg-[#4237C4] dark:bg-[#A7A2FF] dark:text-[#17181C]"
+                      className="mt-4 inline-flex h-10 items-center gap-2 rounded-md bg-accent-fill px-5 text-[13px] font-semibold text-white hover:bg-accent-fill-hover dark:bg-[#FAFAFA] dark:text-[#09090B]"
                     >
                       Unlock Full Bank · PHP {QBANK_PRICE_PHP}
                     </button>
                   </div>
                 ) : (
                   <>
-                    <p className="mt-5 text-[16px] leading-[1.65] font-medium text-[#202339] sm:text-[17px] dark:text-[#F4F5F8]">
+                    <p className="mt-5 text-[16px] leading-[1.65] font-medium text-[#111827] sm:text-[17px] dark:text-[#FAFAFA]">
                       {currentQuestion.stem}
                     </p>
 
@@ -1237,7 +1237,7 @@ ${itemsHtml}
                         const isSelected = idx === revealedChoice;
 
                         let style =
-                          'border-[#E8E9F0] bg-[#FAFAFC] hover:border-[#5146D8]/50 text-[#202339] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]';
+                          'border-[#E5E7EB] bg-[#FAF9F6] hover:border-line-hover text-[#111827] dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]';
                         if (isAnswered) {
                           if (isCorrectChoice) {
                             style =
@@ -1247,7 +1247,7 @@ ${itemsHtml}
                               'border-[#D95B52] bg-[#FDEEEE] text-[#8E251F] dark:border-[#B94A43] dark:bg-[#3A2221] dark:text-[#FFB4AF]';
                           } else {
                             style =
-                              'border-[#E8E9F0] bg-[#FAFAFC] text-[#62677A] opacity-75 dark:border-[#353842] dark:bg-[#1E2026] dark:text-[#9CA3B3]';
+                              'border-[#E5E7EB] bg-[#FAF9F6] text-[#6B7280] opacity-75 dark:border-[#27272A] dark:bg-[#1E2026] dark:text-[#9CA3AF]';
                           }
                         }
 
@@ -1257,7 +1257,7 @@ ${itemsHtml}
                             type="button"
                             disabled={isAnswered}
                             onClick={() => handleAnswerTutor(currentQuestion, idx)}
-                            className={`flex w-full items-start gap-3 rounded-[12px] border px-4 py-3 text-left text-[14px] leading-snug transition ${style}`}
+                            className={`flex w-full items-start gap-3 rounded-md border px-4 py-3 text-left text-[14px] leading-snug transition ${style}`}
                           >
                             <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[7px] border border-current/25 font-mono text-[12px] font-semibold">
                               {CHOICE_LETTERS[idx]}
@@ -1279,7 +1279,7 @@ ${itemsHtml}
                       (statusFilter !== 'missed' &&
                         statusFilter !== 'bookmarked' &&
                         progress.answers[currentQuestion.id] !== undefined)) && (
-                      <div className="mt-5 space-y-3 rounded-[14px] border border-[#E8E9F0] bg-[#F6F7FB] p-4 dark:border-[#353842] dark:bg-[#1C1E24]">
+                      <div className="mt-5 space-y-3 rounded-lg border border-[#E5E7EB] bg-[#F6F7FB] p-4 dark:border-[#27272A] dark:bg-[#1C1E24]">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span
                             className={`inline-flex items-center gap-1.5 text-[12.5px] font-semibold ${
@@ -1304,8 +1304,8 @@ ${itemsHtml}
                                 onClick={() => setConfidence(currentQuestion.id, conf)}
                                 className={`rounded-[7px] border px-2 py-0.5 text-[11px] font-medium ${
                                   progress.answers[currentQuestion.id]?.confidence === conf
-                                    ? 'border-[#5146D8] bg-[#EEF1FF] text-[#4338CA] dark:border-[#A7A2FF] dark:bg-[#2B2E48] dark:text-[#C5C2FF]'
-                                    : 'border-[#E8E9F0] bg-[#FFFFFF] text-[#62677A] dark:border-[#353842] dark:bg-[#22242A] dark:text-[#9CA3B3]'
+                                    ? 'border-accent-ink bg-[#F4F4F5] text-[#111827] dark:border-[#FAFAFA] dark:bg-[#27272A] dark:text-[#FAFAFA]'
+                                    : 'border-[#E5E7EB] bg-[#FFFFFF] text-[#6B7280] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#9CA3AF]'
                                 }`}
                               >
                                 {conf === 'sure' ? 'Sure' : 'Guess'}
@@ -1314,7 +1314,7 @@ ${itemsHtml}
                             <button
                               type="button"
                               onClick={() => clearAnswerForQuestion(currentQuestion.id)}
-                              className="inline-flex items-center gap-1 rounded-[7px] border border-[#E8E9F0] bg-[#FFFFFF] px-2 py-0.5 text-[11px] text-[#62677A] hover:text-[#202339] dark:border-[#353842] dark:bg-[#22242A] dark:text-[#9CA3B3]"
+                              className="inline-flex items-center gap-1 rounded-[7px] border border-[#E5E7EB] bg-[#FFFFFF] px-2 py-0.5 text-[11px] text-[#6B7280] hover:text-[#111827] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#9CA3AF]"
                             >
                               <RotateCcw className="h-3 w-3" />
                               Retry
@@ -1325,12 +1325,12 @@ ${itemsHtml}
                           {currentQuestion.explanation}
                         </p>
                         {currentQuestion.pearl && (
-                          <div className="rounded-[10px] border border-[#DFE3FF] bg-[#EEF1FF] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-[#3730A3] dark:border-[#363B66] dark:bg-[#242742] dark:text-[#C9C6FF]">
+                          <div className="rounded-md border border-[#DFE3FF] bg-[#F4F4F5] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-[#3730A3] dark:border-[#363B66] dark:bg-[#242742] dark:text-[#C9C6FF]">
                             <strong className="font-semibold">High-yield pearl:</strong>{' '}
                             {currentQuestion.pearl}
                           </div>
                         )}
-                        <p className="text-[11px] text-[#62677A] dark:text-[#9CA3B3]">
+                        <p className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
                           Reference: {currentQuestion.reference}
                         </p>
                       </div>
@@ -1339,17 +1339,17 @@ ${itemsHtml}
                 )}
 
                 {/* Navigation footer */}
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[#E8E9F0] pt-4 dark:border-[#353842]">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E7EB] pt-4 dark:border-[#27272A]">
                   <button
                     type="button"
                     disabled={currentIdx <= 0}
                     onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-[9px] border border-[#E8E9F0] bg-[#FFFFFF] px-3.5 text-[12.5px] font-medium text-[#202339] disabled:opacity-40 dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#E5E7EB] bg-[#FFFFFF] px-3.5 text-[12.5px] font-medium text-[#111827] disabled:opacity-40 dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     Previous
                   </button>
-                  <p className="hidden text-[11px] text-[#62677A] sm:block dark:text-[#9CA3B3]">
+                  <p className="hidden text-[11px] text-[#6B7280] sm:block dark:text-[#9CA3AF]">
                     Keys: A–D answer · Enter/→ next · ← prev
                   </p>
                   <button
@@ -1358,7 +1358,7 @@ ${itemsHtml}
                     onClick={() =>
                       setCurrentIdx((i) => Math.min(filteredQuestions.length - 1, i + 1))
                     }
-                    className="inline-flex h-9 items-center gap-1.5 rounded-[9px] bg-[#5146D8] px-4 text-[12.5px] font-semibold text-white disabled:opacity-40 dark:bg-[#A7A2FF] dark:text-[#17181C]"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-md bg-accent-fill px-4 text-[12.5px] font-semibold text-white disabled:opacity-40 dark:bg-[#FAFAFA] dark:text-[#09090B]"
                   >
                     Next
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -1368,12 +1368,12 @@ ${itemsHtml}
 
               {/* Right sidebar navigator & actions */}
               <div className="space-y-4 lg:col-span-4">
-                <div className="rounded-[16px] border border-[#E8E9F0] bg-[#FFFFFF] p-4 dark:border-[#353842] dark:bg-[#22242A]">
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-4 dark:border-[#27272A] dark:bg-[#18181B]">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-[13px] font-semibold text-[#202339] dark:text-[#F4F5F8]">
+                    <h3 className="text-[13px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
                       {activeSubjectMeta.shortName} Navigator
                     </h3>
-                    <span className="font-mono text-[11px] text-[#62677A] tabular-nums dark:text-[#9CA3B3]">
+                    <span className="font-mono text-[11px] text-[#6B7280] tabular-nums dark:text-[#9CA3AF]">
                       {filteredQuestions.length} items
                     </span>
                   </div>
@@ -1384,9 +1384,9 @@ ${itemsHtml}
                       const rec = progress.answers[q.id];
                       const active = idx === currentIdx;
                       let cls =
-                        'bg-[#F3F4F8] text-[#4B5063] dark:bg-[#2B2F38] dark:text-[#B8BDCA]';
+                        'bg-[#F4F4F5] text-[#4B5063] dark:bg-[#2B2F38] dark:text-[#A1A1AA]';
                       if (locked) {
-                        cls = 'bg-[#F3F4F8] text-[#9CA3B3] opacity-60 dark:bg-[#22242A] dark:text-[#666C7A]';
+                        cls = 'bg-[#F4F4F5] text-[#9CA3AF] opacity-60 dark:bg-[#18181B] dark:text-[#666C7A]';
                       } else if (rec?.correct) {
                         cls = 'bg-[#EAF9F1] text-[#1C7450] dark:bg-[#1E312A] dark:text-[#8EE0BA]';
                       } else if (rec && !rec.correct) {
@@ -1398,7 +1398,7 @@ ${itemsHtml}
                           type="button"
                           onClick={() => setCurrentIdx(idx)}
                           className={`h-8 rounded-[7px] font-mono text-[11px] font-medium tabular-nums transition ${cls} ${
-                            active ? 'ring-2 ring-[#5146D8] dark:ring-[#A7A2FF]' : ''
+                            active ? 'ring-2 ring-accent-ink dark:ring-[#FAFAFA]' : ''
                           }`}
                         >
                           {locked ? '•' : idx + 1}
@@ -1406,11 +1406,11 @@ ${itemsHtml}
                       );
                     })}
                   </div>
-                  <div className="mt-4 flex flex-wrap gap-2 border-t border-[#E8E9F0] pt-3 dark:border-[#353842]">
+                  <div className="mt-4 flex flex-wrap gap-2 border-t border-[#E5E7EB] pt-3 dark:border-[#27272A]">
                     <button
                       type="button"
                       onClick={exportStudySheetHtml}
-                      className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-[8px] border border-[#E8E9F0] bg-[#FAFAFC] px-2.5 text-[11.5px] font-medium text-[#202339] hover:border-[#5146D8]/40 dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
+                      className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-[8px] border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 text-[11.5px] font-medium text-[#111827] hover:border-line-hover dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
                     >
                       <Printer className="h-3.5 w-3.5" />
                       Study Sheet
@@ -1418,7 +1418,7 @@ ${itemsHtml}
                     <button
                       type="button"
                       onClick={() => resetSubjectProgress(activeSubjectId)}
-                      className="inline-flex h-8 items-center justify-center gap-1 rounded-[8px] border border-[#E8E9F0] bg-[#FAFAFC] px-2.5 text-[11.5px] font-medium text-[#62677A] hover:text-[#B03931] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#B8BDCA]"
+                      className="inline-flex h-8 items-center justify-center gap-1 rounded-[8px] border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 text-[11.5px] font-medium text-[#6B7280] hover:text-[#B03931] dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#A1A1AA]"
                     >
                       <RotateCcw className="h-3 w-3" />
                       Reset
@@ -1426,19 +1426,19 @@ ${itemsHtml}
                   </div>
                 </div>
 
-                <div className="rounded-[16px] border border-[#E8E9F0] bg-[#FFFFFF] p-4 dark:border-[#353842] dark:bg-[#22242A]">
-                  <h3 className="text-[13px] font-semibold text-[#202339] dark:text-[#F4F5F8]">
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-4 dark:border-[#27272A] dark:bg-[#18181B]">
+                  <h3 className="text-[13px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
                     High-Yield Focus
                   </h3>
-                  <ul className="mt-2 space-y-1.5 text-[12px] leading-relaxed text-[#62677A] dark:text-[#B8BDCA]">
+                  <ul className="mt-2 space-y-1.5 text-[12px] leading-relaxed text-[#6B7280] dark:text-[#A1A1AA]">
                     {activeSubjectMeta.highYieldFocus.map((pt) => (
                       <li key={pt} className="flex gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#5146D8] dark:bg-[#A7A2FF]" />
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill dark:bg-[#FAFAFA]" />
                         <span>{pt}</span>
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-3 text-[11px] text-[#62677A] dark:text-[#9CA3B3]">
+                  <p className="mt-3 text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
                     Primary refs: {activeSubjectMeta.defaultRef}
                   </p>
                 </div>
@@ -1452,17 +1452,17 @@ ${itemsHtml}
       {tab === 'mock' && (
         <div className="mt-6">
           {!mockSession ? (
-            <div className="mx-auto max-w-2xl rounded-[18px] border border-[#E8E9F0] bg-[#FFFFFF] p-6 sm:p-8 dark:border-[#353842] dark:bg-[#22242A]">
-              <h2 className="text-[20px] font-bold tracking-tight text-[#202339] dark:text-[#F4F5F8]">
+            <div className="mx-auto max-w-2xl rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-6 sm:p-8 dark:border-[#27272A] dark:bg-[#18181B]">
+              <h2 className="text-[20px] font-bold tracking-tight text-[#111827] dark:text-[#FAFAFA]">
                 Configure Timed Mock Exam
               </h2>
-              <p className="mt-1 text-[13px] text-[#62677A] dark:text-[#B8BDCA]">
+              <p className="mt-1 text-[13px] text-[#6B7280] dark:text-[#A1A1AA]">
                 Standard PLE pacing (1.2 minutes per item — 2 hours per 100 items). Scores are saved to your dashboard automatically.
               </p>
 
               <div className="mt-6 space-y-5">
                 <div>
-                  <label className="text-[12px] font-semibold text-[#202339] dark:text-[#F4F5F8]">
+                  <label className="text-[12px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
                     Exam Scope
                   </label>
                   <div className="mt-2 grid grid-cols-2 gap-2.5">
@@ -1476,16 +1476,16 @@ ${itemsHtml}
                         key={opt.id}
                         type="button"
                         onClick={() => setMockScope(opt.id)}
-                        className={`rounded-[12px] border p-3.5 text-left transition ${
+                        className={`rounded-md border p-3.5 text-left transition ${
                           mockScope === opt.id
-                            ? 'border-[#5146D8] bg-[#EEF1FF]/70 dark:border-[#A7A2FF] dark:bg-[#2A2D45]'
-                            : 'border-[#E8E9F0] bg-[#FAFAFC] dark:border-[#353842] dark:bg-[#292C33]'
+                            ? 'border-accent-ink bg-[#F4F4F5]/70 dark:border-[#FAFAFA] dark:bg-[#27272A]'
+                            : 'border-[#E5E7EB] bg-[#FAF9F6] dark:border-[#27272A] dark:bg-[#1F1F23]'
                         }`}
                       >
-                        <p className="text-[13.5px] font-semibold text-[#202339] dark:text-[#F4F5F8]">
+                        <p className="text-[13.5px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
                           {opt.label}
                         </p>
-                        <p className="mt-0.5 text-[11.5px] text-[#62677A] dark:text-[#B8BDCA]">
+                        <p className="mt-0.5 text-[11.5px] text-[#6B7280] dark:text-[#A1A1AA]">
                           {opt.sub}
                         </p>
                       </button>
@@ -1495,13 +1495,13 @@ ${itemsHtml}
 
                 {mockScope === 'single' && (
                   <div>
-                    <label className="text-[12px] font-semibold text-[#202339] dark:text-[#F4F5F8]">
+                    <label className="text-[12px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
                       Subject
                     </label>
                     <select
                       value={mockSubjectId}
                       onChange={(e) => setMockSubjectId(e.target.value)}
-                      className="mt-1.5 h-10 w-full rounded-[10px] border border-[#E8E9F0] bg-[#FAFAFC] px-3 text-[13.5px] text-[#202339] outline-none focus:border-[#5146D8] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
+                      className="mt-1.5 h-10 w-full rounded-md border border-[#E5E7EB] bg-[#FAF9F6] px-3 text-[13.5px] text-[#111827] outline-none focus:border-accent-ink dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
                     >
                       {QBANK_SUBJECTS.map((s) => (
                         <option key={s.id} value={s.id}>
@@ -1513,7 +1513,7 @@ ${itemsHtml}
                 )}
 
                 <div>
-                  <label className="text-[12px] font-semibold text-[#202339] dark:text-[#F4F5F8]">
+                  <label className="text-[12px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
                     Number of Questions
                   </label>
                   <div className="mt-2 grid grid-cols-4 gap-2">
@@ -1532,12 +1532,12 @@ ${itemsHtml}
                               setMockCount(n);
                             }
                           }}
-                          className={`relative rounded-[10px] border py-2.5 font-mono text-[14px] font-semibold tabular-nums transition ${
+                          className={`relative rounded-md border py-2.5 font-mono text-[14px] font-semibold tabular-nums transition ${
                             mockCount === n && !locked
-                              ? 'border-[#5146D8] bg-[#EEF1FF] text-[#4338CA] dark:border-[#A7A2FF] dark:bg-[#2A2D45] dark:text-[#C5C2FF]'
+                              ? 'border-accent-ink bg-[#F4F4F5] text-[#111827] dark:border-[#FAFAFA] dark:bg-[#27272A] dark:text-[#FAFAFA]'
                               : locked
-                              ? 'border-[#E8E9F0] bg-[#FAFAFC] text-[#9CA3B3] dark:border-[#353842] dark:bg-[#1E2026]'
-                              : 'border-[#E8E9F0] bg-[#FAFAFC] text-[#202339] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]'
+                              ? 'border-[#E5E7EB] bg-[#FAF9F6] text-[#9CA3AF] dark:border-[#27272A] dark:bg-[#1E2026]'
+                              : 'border-[#E5E7EB] bg-[#FAF9F6] text-[#111827] dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]'
                           }`}
                         >
                           {n}
@@ -1546,7 +1546,7 @@ ${itemsHtml}
                       );
                     })}
                   </div>
-                  <p className="mt-2 text-[12px] text-[#62677A] dark:text-[#9CA3B3]">
+                  <p className="mt-2 text-[12px] text-[#6B7280] dark:text-[#9CA3AF]">
                     Duration: <span className="font-mono">{formatTimer(mockCount * 72)}</span>
                   </p>
                 </div>
@@ -1555,7 +1555,7 @@ ${itemsHtml}
                   type="button"
                   disabled={mockBuilding}
                   onClick={startMockExam}
-                  className="h-11 w-full rounded-[11px] bg-[#5146D8] text-[14px] font-semibold text-white hover:bg-[#4237C4] disabled:opacity-50 dark:bg-[#A7A2FF] dark:text-[#17181C]"
+                  className="h-11 w-full rounded-md bg-accent-fill text-[14px] font-semibold text-white hover:bg-accent-fill-hover disabled:opacity-50 dark:bg-[#FAFAFA] dark:text-[#09090B]"
                 >
                   {mockBuilding ? 'Assembling exam…' : `Start Timed Mock (${mockCount} items)`}
                 </button>
@@ -1564,21 +1564,21 @@ ${itemsHtml}
           ) : !mockSession.submitted ? (
             /* Active timed exam runner */
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[#E8E9F0] bg-[#FFFFFF] px-4 py-3 dark:border-[#353842] dark:bg-[#22242A]">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] px-4 py-3 dark:border-[#27272A] dark:bg-[#18181B]">
                 <div>
-                  <p className="text-[13.5px] font-semibold text-[#202339] dark:text-[#F4F5F8]">
+                  <p className="text-[13.5px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
                     {mockSession.title}
                   </p>
-                  <p className="text-[11.5px] text-[#62677A] dark:text-[#9CA3B3]">
+                  <p className="text-[11.5px] text-[#6B7280] dark:text-[#9CA3AF]">
                     {Object.keys(mockSession.responses).length} of {mockSession.questions.length} answered
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
                   <span
-                    className={`inline-flex h-9 items-center gap-1.5 rounded-[9px] px-3 font-mono text-[14px] font-semibold tabular-nums ${
+                    className={`inline-flex h-9 items-center gap-1.5 rounded-md px-3 font-mono text-[14px] font-semibold tabular-nums ${
                       mockSession.remainingSec < 300
                         ? 'bg-[#FDEEEE] text-[#B03931] dark:bg-[#3A2221] dark:text-[#FFA39D]'
-                        : 'bg-[#F3F4F8] text-[#202339] dark:bg-[#292C33] dark:text-[#F4F5F8]'
+                        : 'bg-[#F4F4F5] text-[#111827] dark:bg-[#1F1F23] dark:text-[#FAFAFA]'
                     }`}
                   >
                     <Clock className="h-4 w-4" />
@@ -1589,7 +1589,7 @@ ${itemsHtml}
                     onClick={() =>
                       setMockSession((prev) => (prev ? { ...prev, paused: !prev.paused } : prev))
                     }
-                    className="inline-flex h-9 items-center gap-1 rounded-[9px] border border-[#E8E9F0] bg-[#FAFAFC] px-3 text-[12px] font-medium text-[#202339] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
+                    className="inline-flex h-9 items-center gap-1 rounded-md border border-[#E5E7EB] bg-[#FAF9F6] px-3 text-[12px] font-medium text-[#111827] dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
                   >
                     {mockSession.paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
                     {mockSession.paused ? 'Resume' : 'Pause'}
@@ -1597,7 +1597,7 @@ ${itemsHtml}
                   <button
                     type="button"
                     onClick={submitMockExam}
-                    className="h-9 rounded-[9px] bg-[#5146D8] px-4 text-[12px] font-semibold text-white hover:bg-[#4237C4] dark:bg-[#A7A2FF] dark:text-[#17181C]"
+                    className="h-9 rounded-md bg-accent-fill px-4 text-[12px] font-semibold text-white hover:bg-accent-fill-hover dark:bg-[#FAFAFA] dark:text-[#09090B]"
                   >
                     Submit Exam
                   </button>
@@ -1605,8 +1605,8 @@ ${itemsHtml}
               </div>
 
               {mockSession.paused ? (
-                <div className="rounded-[18px] border border-[#E8E9F0] bg-[#FFFFFF] p-12 text-center dark:border-[#353842] dark:bg-[#22242A]">
-                  <p className="text-[16px] font-semibold text-[#202339] dark:text-[#F4F5F8]">
+                <div className="rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-12 text-center dark:border-[#27272A] dark:bg-[#18181B]">
+                  <p className="text-[16px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
                     Exam paused
                   </p>
                   <button
@@ -1614,7 +1614,7 @@ ${itemsHtml}
                     onClick={() =>
                       setMockSession((prev) => (prev ? { ...prev, paused: false } : prev))
                     }
-                    className="mt-4 h-10 rounded-[10px] bg-[#5146D8] px-5 text-[13px] font-semibold text-white dark:bg-[#A7A2FF] dark:text-[#17181C]"
+                    className="mt-4 h-10 rounded-md bg-accent-fill px-5 text-[13px] font-semibold text-white dark:bg-[#FAFAFA] dark:text-[#09090B]"
                   >
                     Resume Exam
                   </button>
@@ -1626,9 +1626,9 @@ ${itemsHtml}
                   const isFlagged = mockSession.flagged.includes(mq.id);
                   return (
                     <div className="grid gap-5 lg:grid-cols-12">
-                      <div className="rounded-[18px] border border-[#E8E9F0] bg-[#FFFFFF] p-5 sm:p-7 lg:col-span-8 dark:border-[#353842] dark:bg-[#22242A]">
+                      <div className="rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-5 sm:p-7 lg:col-span-8 dark:border-[#27272A] dark:bg-[#18181B]">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-mono text-[12px] font-semibold text-[#5146D8] tabular-nums dark:text-[#A7A2FF]">
+                          <span className="font-mono text-[12px] font-semibold text-accent-ink tabular-nums dark:text-[#FAFAFA]">
                             Item {mockSession.currentIndex + 1} / {mockSession.questions.length}
                           </span>
                           <button
@@ -1648,7 +1648,7 @@ ${itemsHtml}
                             className={`inline-flex h-8 items-center gap-1.5 rounded-[8px] border px-2.5 text-[12px] font-medium ${
                               isFlagged
                                 ? 'border-[#FFA568] bg-[#FFF3E9] text-[#A44A14] dark:border-[#7B4B28] dark:bg-[#3A291F] dark:text-[#FFC092]'
-                                : 'border-[#E8E9F0] bg-[#FAFAFC] text-[#62677A] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#B8BDCA]'
+                                : 'border-[#E5E7EB] bg-[#FAF9F6] text-[#6B7280] dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#A1A1AA]'
                             }`}
                           >
                             <Flag className="h-3.5 w-3.5" />
@@ -1656,7 +1656,7 @@ ${itemsHtml}
                           </button>
                         </div>
 
-                        <p className="mt-4 text-[16px] leading-[1.65] font-medium text-[#202339] dark:text-[#F4F5F8]">
+                        <p className="mt-4 text-[16px] leading-[1.65] font-medium text-[#111827] dark:text-[#FAFAFA]">
                           {mq.stem}
                         </p>
 
@@ -1675,10 +1675,10 @@ ${itemsHtml}
                                     : prev,
                                 )
                               }
-                              className={`flex w-full items-start gap-3 rounded-[12px] border px-4 py-3 text-left text-[14px] transition ${
+                              className={`flex w-full items-start gap-3 rounded-md border px-4 py-3 text-left text-[14px] transition ${
                                 selected === idx
-                                  ? 'border-[#5146D8] bg-[#EEF1FF] text-[#202339] dark:border-[#A7A2FF] dark:bg-[#2A2D45] dark:text-[#F4F5F8]'
-                                  : 'border-[#E8E9F0] bg-[#FAFAFC] text-[#202339] hover:border-[#5146D8]/40 dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]'
+                                  ? 'border-accent-ink bg-[#F4F4F5] text-[#111827] dark:border-[#FAFAFA] dark:bg-[#27272A] dark:text-[#FAFAFA]'
+                                  : 'border-[#E5E7EB] bg-[#FAF9F6] text-[#111827] hover:border-line-hover dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]'
                               }`}
                             >
                               <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[7px] border border-current/25 font-mono text-[12px] font-semibold">
@@ -1689,7 +1689,7 @@ ${itemsHtml}
                           ))}
                         </div>
 
-                        <div className="mt-6 flex justify-between border-t border-[#E8E9F0] pt-4 dark:border-[#353842]">
+                        <div className="mt-6 flex justify-between border-t border-[#E5E7EB] pt-4 dark:border-[#27272A]">
                           <button
                             type="button"
                             disabled={mockSession.currentIndex <= 0}
@@ -1700,7 +1700,7 @@ ${itemsHtml}
                                   : prev,
                               )
                             }
-                            className="inline-flex h-9 items-center gap-1.5 rounded-[9px] border border-[#E8E9F0] bg-[#FFFFFF] px-3.5 text-[12.5px] font-medium disabled:opacity-40 dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
+                            className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#E5E7EB] bg-[#FFFFFF] px-3.5 text-[12.5px] font-medium disabled:opacity-40 dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
                           >
                             <ArrowLeft className="h-3.5 w-3.5" />
                             Prev
@@ -1716,7 +1716,7 @@ ${itemsHtml}
                                 );
                               }
                             }}
-                            className="inline-flex h-9 items-center gap-1.5 rounded-[9px] bg-[#5146D8] px-4 text-[12.5px] font-semibold text-white dark:bg-[#A7A2FF] dark:text-[#17181C]"
+                            className="inline-flex h-9 items-center gap-1.5 rounded-md bg-accent-fill px-4 text-[12.5px] font-semibold text-white dark:bg-[#FAFAFA] dark:text-[#09090B]"
                           >
                             {mockSession.currentIndex >= mockSession.questions.length - 1
                               ? 'Finish & Submit'
@@ -1726,8 +1726,8 @@ ${itemsHtml}
                         </div>
                       </div>
 
-                      <div className="rounded-[16px] border border-[#E8E9F0] bg-[#FFFFFF] p-4 lg:col-span-4 dark:border-[#353842] dark:bg-[#22242A]">
-                        <h3 className="text-[13px] font-semibold text-[#202339] dark:text-[#F4F5F8]">
+                      <div className="rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-4 lg:col-span-4 dark:border-[#27272A] dark:bg-[#18181B]">
+                        <h3 className="text-[13px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
                           Answer Sheet
                         </h3>
                         <div className="mt-3 grid max-h-[340px] grid-cols-7 gap-1.5 overflow-y-auto pr-1">
@@ -1745,11 +1745,11 @@ ${itemsHtml}
                                   fl
                                     ? 'bg-[#FFF3E9] text-[#A44A14] dark:bg-[#3A291F] dark:text-[#FFC092]'
                                     : answered
-                                    ? 'bg-[#EEF1FF] text-[#4338CA] dark:bg-[#2A2D45] dark:text-[#C5C2FF]'
-                                    : 'bg-[#F3F4F8] text-[#62677A] dark:bg-[#292C33] dark:text-[#9CA3B3]'
+                                    ? 'bg-[#F4F4F5] text-[#111827] dark:bg-[#27272A] dark:text-[#FAFAFA]'
+                                    : 'bg-[#F4F4F5] text-[#6B7280] dark:bg-[#1F1F23] dark:text-[#9CA3AF]'
                                 } ${
                                   idx === mockSession.currentIndex
-                                    ? 'ring-2 ring-[#5146D8] dark:ring-[#A7A2FF]'
+                                    ? 'ring-2 ring-accent-ink dark:ring-[#FAFAFA]'
                                     : ''
                                 }`}
                               >
@@ -1767,16 +1767,16 @@ ${itemsHtml}
           ) : (
             /* Mock Exam Results & Review */
             <div className="space-y-5">
-              <div className="rounded-[18px] border border-[#E8E9F0] bg-[#FFFFFF] p-6 sm:p-8 dark:border-[#353842] dark:bg-[#22242A]">
+              <div className="rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-6 sm:p-8 dark:border-[#27272A] dark:bg-[#18181B]">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <p className="text-[12px] font-semibold text-[#5146D8] dark:text-[#A7A2FF]">
+                    <p className="text-[12px] font-semibold text-accent-ink dark:text-[#FAFAFA]">
                       Mock Exam Complete
                     </p>
-                    <h2 className="mt-0.5 text-[24px] font-bold text-[#202339] dark:text-[#F4F5F8]">
+                    <h2 className="mt-0.5 text-[24px] font-bold text-[#111827] dark:text-[#FAFAFA]">
                       {mockSession.result?.percent}% ({mockSession.result?.correct} / {mockSession.result?.total})
                     </h2>
-                    <p className="mt-1 text-[13px] text-[#62677A] dark:text-[#B8BDCA]">
+                    <p className="mt-1 text-[13px] text-[#6B7280] dark:text-[#A1A1AA]">
                       {(mockSession.result?.percent || 0) >= 75
                         ? 'Above the 75% PLE passing benchmark.'
                         : 'Below 75% — review the missed rationales below and drill weak topics.'}
@@ -1786,7 +1786,7 @@ ${itemsHtml}
                   <button
                     type="button"
                     onClick={() => setMockSession(null)}
-                    className="h-10 rounded-[10px] bg-[#5146D8] px-4 text-[13px] font-semibold text-white dark:bg-[#A7A2FF] dark:text-[#17181C]"
+                    className="h-10 rounded-md bg-accent-fill px-4 text-[13px] font-semibold text-white dark:bg-[#FAFAFA] dark:text-[#09090B]"
                   >
                     New Mock Exam
                   </button>
@@ -1799,17 +1799,17 @@ ${itemsHtml}
                       return (
                         <div
                           key={sid}
-                          className="rounded-[10px] border border-[#E8E9F0] bg-[#FAFAFC] p-3 dark:border-[#353842] dark:bg-[#292C33]"
+                          className="rounded-md border border-[#E5E7EB] bg-[#FAF9F6] p-3 dark:border-[#27272A] dark:bg-[#1F1F23]"
                         >
                           <div className="flex justify-between text-[12px]">
-                            <span className="font-medium text-[#202339] dark:text-[#F4F5F8]">
+                            <span className="font-medium text-[#111827] dark:text-[#FAFAFA]">
                               {QBANK_SUBJECTS.find((s) => s.id === sid)?.shortName || sid}
                             </span>
-                            <span className="font-mono text-[#62677A] tabular-nums dark:text-[#B8BDCA]">
+                            <span className="font-mono text-[#6B7280] tabular-nums dark:text-[#A1A1AA]">
                               {st.correct}/{st.total} ({pct}%)
                             </span>
                           </div>
-                          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#E8E9F0] dark:bg-[#353842]">
+                          <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#E5E7EB] dark:bg-[#27272A]">
                             <div
                               className={`h-full rounded-full ${
                                 pct >= 75 ? 'bg-[#2E9D6F]' : 'bg-[#D95B52]'
@@ -1832,10 +1832,10 @@ ${itemsHtml}
                     onClick={() =>
                       setMockSession((prev) => (prev ? { ...prev, reviewFilter: f } : prev))
                     }
-                    className={`h-9 rounded-[9px] border px-3.5 text-[12px] font-medium capitalize ${
+                    className={`h-9 rounded-md border px-3.5 text-[12px] font-medium capitalize ${
                       mockSession.reviewFilter === f
-                        ? 'border-[#5146D8] bg-[#EEF1FF] text-[#4338CA] dark:border-[#A7A2FF] dark:bg-[#2A2D45] dark:text-[#C5C2FF]'
-                        : 'border-[#E8E9F0] bg-[#FFFFFF] text-[#62677A] dark:border-[#353842] dark:bg-[#22242A] dark:text-[#B8BDCA]'
+                        ? 'border-accent-ink bg-[#F4F4F5] text-[#111827] dark:border-[#FAFAFA] dark:bg-[#27272A] dark:text-[#FAFAFA]'
+                        : 'border-[#E5E7EB] bg-[#FFFFFF] text-[#6B7280] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#A1A1AA]'
                     }`}
                   >
                     {f}
@@ -1857,10 +1857,10 @@ ${itemsHtml}
                     return (
                       <div
                         key={q.id}
-                        className="rounded-[14px] border border-[#E8E9F0] bg-[#FFFFFF] p-5 dark:border-[#353842] dark:bg-[#22242A]"
+                        className="rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-5 dark:border-[#27272A] dark:bg-[#18181B]"
                       >
                         <div className="flex items-center justify-between gap-2 text-[11.5px]">
-                          <span className="font-medium text-[#62677A] dark:text-[#9CA3B3]">
+                          <span className="font-medium text-[#6B7280] dark:text-[#9CA3AF]">
                             {QBANK_SUBJECTS.find((s) => s.id === q.subjectId)?.shortName} · {q.topic}
                           </span>
                           <span
@@ -1871,7 +1871,7 @@ ${itemsHtml}
                             {ok ? 'Correct' : sel === undefined ? 'Unanswered' : 'Incorrect'}
                           </span>
                         </div>
-                        <p className="mt-2 text-[14.5px] font-medium text-[#202339] dark:text-[#F4F5F8]">
+                        <p className="mt-2 text-[14.5px] font-medium text-[#111827] dark:text-[#FAFAFA]">
                           {q.stem}
                         </p>
                         <p className="mt-2 text-[13px] text-[#1C7450] dark:text-[#8EE0BA]">
@@ -1882,7 +1882,7 @@ ${itemsHtml}
                             <strong>Your answer:</strong> {CHOICE_LETTERS[sel]}. {q.choices[sel]}
                           </p>
                         )}
-                        <p className="mt-2 text-[12.5px] leading-relaxed text-[#62677A] dark:text-[#B8BDCA]">
+                        <p className="mt-2 text-[12.5px] leading-relaxed text-[#6B7280] dark:text-[#A1A1AA]">
                           {q.explanation}
                         </p>
                       </div>
@@ -1901,7 +1901,7 @@ ${itemsHtml}
             <select
               value={activeSubjectId}
               onChange={(e) => openSubject(e.target.value, 'pearls')}
-              className="h-9 rounded-[9px] border border-[#E8E9F0] bg-[#FFFFFF] px-3 text-[13px] font-medium text-[#202339] dark:border-[#353842] dark:bg-[#22242A] dark:text-[#F4F5F8]"
+              className="h-9 rounded-md border border-[#E5E7EB] bg-[#FFFFFF] px-3 text-[13px] font-medium text-[#111827] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]"
             >
               {QBANK_SUBJECTS.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -1918,31 +1918,31 @@ ${itemsHtml}
                   setPearlIdx(0);
                   setPearlFlipped(false);
                 }}
-                className="inline-flex h-9 items-center gap-1.5 rounded-[9px] border border-[#E8E9F0] bg-[#FFFFFF] px-3 text-[12px] font-medium text-[#202339] dark:border-[#353842] dark:bg-[#22242A] dark:text-[#F4F5F8]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#E5E7EB] bg-[#FFFFFF] px-3 text-[12px] font-medium text-[#111827] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]"
               >
                 <Shuffle className="h-3.5 w-3.5" />
                 Shuffle
               </button>
-              <span className="font-mono text-[12px] text-[#62677A] tabular-nums dark:text-[#9CA3B3]">
+              <span className="font-mono text-[12px] text-[#6B7280] tabular-nums dark:text-[#9CA3AF]">
                 {orderedPearls.length > 0 ? `${pearlIdx + 1} / ${orderedPearls.length}` : '0'}
               </span>
             </div>
           </div>
 
           {!currentPearl ? (
-            <div className="rounded-[18px] border border-[#E8E9F0] bg-[#FFFFFF] p-12 text-center text-[13px] text-[#62677A] dark:border-[#353842] dark:bg-[#22242A]">
+            <div className="rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-12 text-center text-[13px] text-[#6B7280] dark:border-[#27272A] dark:bg-[#18181B]">
               Loading high-yield pearls…
             </div>
           ) : isPearlLocked ? (
-            <div className="rounded-[18px] border border-[#E8E9F0] bg-[#FFFFFF] p-10 text-center dark:border-[#353842] dark:bg-[#22242A]">
-              <Lock className="mx-auto h-7 w-7 text-[#5146D8] dark:text-[#A7A2FF]" />
-              <p className="mt-3 text-[15px] font-semibold text-[#202339] dark:text-[#F4F5F8]">
+            <div className="rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-10 text-center dark:border-[#27272A] dark:bg-[#18181B]">
+              <Lock className="mx-auto h-7 w-7 text-accent-ink dark:text-[#FAFAFA]" />
+              <p className="mt-3 text-[15px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
                 Unlock all {activeSubjectMeta.shortName} high-yield pearls
               </p>
               <button
                 type="button"
                 onClick={() => openUpgrade('Full license unlocks all flashcard pearls across all 12 subjects.')}
-                className="mt-4 h-10 rounded-[10px] bg-[#5146D8] px-5 text-[13px] font-semibold text-white dark:bg-[#A7A2FF] dark:text-[#17181C]"
+                className="mt-4 h-10 rounded-md bg-accent-fill px-5 text-[13px] font-semibold text-white dark:bg-[#FAFAFA] dark:text-[#09090B]"
               >
                 Unlock · PHP {QBANK_PRICE_PHP}
               </button>
@@ -1952,18 +1952,18 @@ ${itemsHtml}
               <button
                 type="button"
                 onClick={() => setPearlFlipped((f) => !f)}
-                className="flex min-h-[260px] w-full flex-col justify-between rounded-[20px] border border-[#E8E9F0] bg-[#FFFFFF] p-6 text-left shadow-xs transition hover:border-[#5146D8]/45 sm:p-8 dark:border-[#353842] dark:bg-[#22242A]"
+                className="flex min-h-[260px] w-full flex-col justify-between rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-6 text-left transition hover:border-line-hover sm:p-8 dark:border-[#27272A] dark:bg-[#18181B]"
               >
-                <div className="flex w-full items-center justify-between text-[11.5px] font-semibold text-[#5146D8] dark:text-[#A7A2FF]">
+                <div className="flex w-full items-center justify-between text-[11.5px] font-semibold text-accent-ink dark:text-[#FAFAFA]">
                   <span>
                     {currentPearl.topic} · {pearlFlipped ? 'Answer & Pearl' : 'Prompt'}
                   </span>
-                  <span className="text-[#62677A] dark:text-[#9CA3B3]">Click card to flip</span>
+                  <span className="text-[#6B7280] dark:text-[#9CA3AF]">Click card to flip</span>
                 </div>
-                <p className="my-6 whitespace-pre-line text-[16px] leading-[1.6] font-medium text-[#202339] sm:text-[17px] dark:text-[#F4F5F8]">
+                <p className="my-6 whitespace-pre-line text-[16px] leading-[1.6] font-medium text-[#111827] sm:text-[17px] dark:text-[#FAFAFA]">
                   {pearlFlipped ? currentPearl.back : currentPearl.front}
                 </p>
-                <p className="text-[11px] text-[#62677A] dark:text-[#9CA3B3]">
+                <p className="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
                   {currentPearl.ref}
                 </p>
               </button>
@@ -1976,7 +1976,7 @@ ${itemsHtml}
                     setPearlIdx((i) => Math.max(0, i - 1));
                     setPearlFlipped(false);
                   }}
-                  className="h-9 rounded-[9px] border border-[#E8E9F0] bg-[#FFFFFF] px-4 text-[12.5px] font-medium disabled:opacity-40 dark:border-[#353842] dark:bg-[#22242A] dark:text-[#F4F5F8]"
+                  className="h-9 rounded-md border border-[#E5E7EB] bg-[#FFFFFF] px-4 text-[12.5px] font-medium disabled:opacity-40 dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]"
                 >
                   Previous
                 </button>
@@ -1993,10 +1993,10 @@ ${itemsHtml}
                       };
                     });
                   }}
-                  className={`h-9 rounded-[9px] border px-3.5 text-[12px] font-medium ${
+                  className={`h-9 rounded-md border px-3.5 text-[12px] font-medium ${
                     progress.masteredPearls.includes(currentPearl.id)
                       ? 'border-[#2E9D6F] bg-[#EAF9F1] text-[#1C7450] dark:border-[#3E9E75] dark:bg-[#1E312A] dark:text-[#8EE0BA]'
-                      : 'border-[#E8E9F0] bg-[#FFFFFF] text-[#202339] dark:border-[#353842] dark:bg-[#22242A] dark:text-[#F4F5F8]'
+                      : 'border-[#E5E7EB] bg-[#FFFFFF] text-[#111827] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]'
                   }`}
                 >
                   {progress.masteredPearls.includes(currentPearl.id) ? 'Mastered' : 'Mark Mastered'}
@@ -2008,7 +2008,7 @@ ${itemsHtml}
                     setPearlIdx((i) => Math.min(orderedPearls.length - 1, i + 1));
                     setPearlFlipped(false);
                   }}
-                  className="h-9 rounded-[9px] bg-[#5146D8] px-4 text-[12.5px] font-semibold text-white disabled:opacity-40 dark:bg-[#A7A2FF] dark:text-[#17181C]"
+                  className="h-9 rounded-md bg-accent-fill px-4 text-[12.5px] font-semibold text-white disabled:opacity-40 dark:bg-[#FAFAFA] dark:text-[#09090B]"
                 >
                   Next
                 </button>
@@ -2033,10 +2033,10 @@ ${itemsHtml}
                   key={opt.id}
                   type="button"
                   onClick={() => setReviewMode(opt.id)}
-                  className={`h-9 rounded-[9px] border px-3.5 text-[12.5px] font-medium ${
+                  className={`h-9 rounded-md border px-3.5 text-[12.5px] font-medium ${
                     reviewMode === opt.id
-                      ? 'border-[#5146D8] bg-[#EEF1FF] text-[#4338CA] dark:border-[#A7A2FF] dark:bg-[#2A2D45] dark:text-[#C5C2FF]'
-                      : 'border-[#E8E9F0] bg-[#FFFFFF] text-[#62677A] dark:border-[#353842] dark:bg-[#22242A] dark:text-[#B8BDCA]'
+                      ? 'border-accent-ink bg-[#F4F4F5] text-[#111827] dark:border-[#FAFAFA] dark:bg-[#27272A] dark:text-[#FAFAFA]'
+                      : 'border-[#E5E7EB] bg-[#FFFFFF] text-[#6B7280] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#A1A1AA]'
                   }`}
                 >
                   {opt.label}
@@ -2047,7 +2047,7 @@ ${itemsHtml}
               <button
                 type="button"
                 onClick={exportBackupJson}
-                className="inline-flex h-9 items-center gap-1.5 rounded-[9px] border border-[#E8E9F0] bg-[#FFFFFF] px-3 text-[12px] font-medium text-[#202339] hover:border-[#5146D8]/40 dark:border-[#353842] dark:bg-[#22242A] dark:text-[#F4F5F8]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#E5E7EB] bg-[#FFFFFF] px-3 text-[12px] font-medium text-[#111827] hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]"
               >
                 <Download className="h-3.5 w-3.5" />
                 Backup JSON
@@ -2055,7 +2055,7 @@ ${itemsHtml}
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="inline-flex h-9 items-center gap-1.5 rounded-[9px] border border-[#E8E9F0] bg-[#FFFFFF] px-3 text-[12px] font-medium text-[#202339] hover:border-[#5146D8]/40 dark:border-[#353842] dark:bg-[#22242A] dark:text-[#F4F5F8]"
+                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#E5E7EB] bg-[#FFFFFF] px-3 text-[12px] font-medium text-[#111827] hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]"
               >
                 <Upload className="h-3.5 w-3.5" />
                 Restore JSON
@@ -2075,7 +2075,7 @@ ${itemsHtml}
           </div>
 
           {reviewItems.length === 0 ? (
-            <div className="rounded-[16px] border border-[#E8E9F0] bg-[#FFFFFF] p-12 text-center text-[13px] text-[#62677A] dark:border-[#353842] dark:bg-[#22242A] dark:text-[#B8BDCA]">
+            <div className="rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-12 text-center text-[13px] text-[#6B7280] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#A1A1AA]">
               {reviewMode === 'missed'
                 ? 'No missed questions yet — keep practicing!'
                 : 'No bookmarked questions yet. Tap the bookmark icon during Tutor Mode to save tricky items.'}
@@ -2085,31 +2085,31 @@ ${itemsHtml}
               {reviewItems.map((q) => (
                 <div
                   key={q.id}
-                  className="rounded-[14px] border border-[#E8E9F0] bg-[#FFFFFF] p-5 dark:border-[#353842] dark:bg-[#22242A]"
+                  className="rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] p-5 dark:border-[#27272A] dark:bg-[#18181B]"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
-                    <span className="font-semibold text-[#5146D8] dark:text-[#A7A2FF]">
+                    <span className="font-semibold text-accent-ink dark:text-[#FAFAFA]">
                       {QBANK_SUBJECTS.find((s) => s.id === q.subjectId)?.shortName} · {q.topic}
                     </span>
                     <button
                       type="button"
                       onClick={() => openSubject(q.subjectId, 'practice')}
-                      className="font-medium text-[#62677A] hover:text-[#202339] dark:text-[#B8BDCA]"
+                      className="font-medium text-[#6B7280] hover:text-[#111827] dark:text-[#A1A1AA]"
                     >
                       Open in {QBANK_SUBJECTS.find((s) => s.id === q.subjectId)?.shortName} →
                     </button>
                   </div>
-                  <p className="mt-2 text-[14.5px] font-medium text-[#202339] dark:text-[#F4F5F8]">
+                  <p className="mt-2 text-[14.5px] font-medium text-[#111827] dark:text-[#FAFAFA]">
                     {q.stem}
                   </p>
                   <p className="mt-2 text-[13px] text-[#1C7450] dark:text-[#8EE0BA]">
                     <strong>Answer:</strong> {CHOICE_LETTERS[q.answerIndex]}. {q.choices[q.answerIndex]}
                   </p>
-                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#62677A] dark:text-[#B8BDCA]">
+                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#6B7280] dark:text-[#A1A1AA]">
                     {q.explanation}
                   </p>
                   {q.pearl && (
-                    <p className="mt-1.5 text-[12px] text-[#4338CA] dark:text-[#B4B0FF]">
+                    <p className="mt-1.5 text-[12px] text-[#111827] dark:text-[#FAFAFA]">
                       <strong>Pearl:</strong> {q.pearl}
                     </p>
                   )}

@@ -23,9 +23,9 @@ export const SHIFT_COLOR_STYLES: Record<
 > = {
   teal: {
     label: 'Teal',
-    cell: 'bg-[#E1F3F2] text-[#0F5C59] border-[#B6DFDC] dark:bg-[#147D78]/25 dark:text-[#7AD4CE] dark:border-[#147D78]/50',
-    badge: 'bg-[#147D78] text-white',
-    dot: 'bg-[#147D78]',
+    cell: 'bg-[#F4F4F5] text-[#111827] border-[#D4D4D8] dark:bg-[#27272A] dark:text-[#FAFAFA] dark:border-[#3F3F46]',
+    badge: 'bg-[#18181B] text-white dark:bg-[#3F3F46]',
+    dot: 'bg-[#18181B] dark:bg-[#FAFAFA]',
     excelArgb: 'FFE1F3F2',
     excelTextArgb: 'FF0F5C59',
   },
@@ -39,9 +39,9 @@ export const SHIFT_COLOR_STYLES: Record<
   },
   navy: {
     label: 'Navy',
-    cell: 'bg-[#E4E9F2] text-[#17243B] border-[#C1CCDF] dark:bg-[#3B527A]/35 dark:text-[#DCE5F4] dark:border-[#526E9C]/50',
-    badge: 'bg-[#17243B] text-white',
-    dot: 'bg-[#17243B]',
+    cell: 'bg-[#F1F5F9] text-[#334155] border-[#CBD5E1] dark:bg-[#334155]/35 dark:text-[#E2E8F0] dark:border-[#475569]/50',
+    badge: 'bg-[#334155] text-white',
+    dot: 'bg-[#334155]',
     excelArgb: 'FFE4E9F2',
     excelTextArgb: 'FF17243B',
   },

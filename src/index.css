@@ -1,71 +1,104 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * The Idea Shelf — editorial design tokens
+ * Monochrome, border-separated, one charcoal accent. No gradients, glows or blur.
+ */
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Brand & Neutrals derived from official illustration set */
-  --color-indigo-brand: #5146D8;
-  --color-indigo-brand-hover: #4237C4;
-  --color-indigo-soft: #A7A2FF;
-
-  --color-page: #FAFAFC;
+  /* Surfaces & text (light) */
+  --color-page: #FAF9F6;
   --color-surface: #FFFFFF;
-  --color-surface-secondary: #F3F4F8;
-  --color-ink: #202339;
-  --color-ink-secondary: #62677A;
-  --color-border-subtle: #E8E9F0;
+  --color-surface-secondary: #F4F4F5;
+  --color-ink: #111827;
+  --color-ink-secondary: #6B7280;
+  --color-border-subtle: #E5E7EB;
 
-  /* Dark mode palette */
-  --color-dark-page: #17181C;
-  --color-dark-surface: #22242A;
-  --color-dark-elevated: #292C33;
-  --color-dark-ink: #F4F5F8;
-  --color-dark-ink-secondary: #B8BDCA;
-  --color-dark-border: #353842;
+  /* Surfaces & text (dark) */
+  --color-dark-page: #09090B;
+  --color-dark-surface: #18181B;
+  --color-dark-elevated: #1F1F23;
+  --color-dark-ink: #FAFAFA;
+  --color-dark-ink-secondary: #A1A1AA;
+  --color-dark-border: #27272A;
 
-  /* Supporting accents matching illustration palette */
-  --color-accent-lavender: #B79AEF;
-  --color-accent-sky: #72B9F7;
-  --color-accent-mint: #72D5AB;
-  --color-accent-coral: #FF8178;
-  --color-accent-golden: #FFCA62;
-  --color-accent-peach: #FFA568;
-  --color-accent-rose: #F58FB2;
-  --color-accent-turquoise: #4DD3D1;
+  /* Single brand accent — adaptive (charcoal in light, near-white/zinc in dark) */
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-fill: var(--accent-fill);
+  --color-accent-fill-hover: var(--accent-fill-hover);
+  --color-line-hover: var(--line-hover);
 
-  /* Legacy aliases mapped softly so nested workspaces stay cohesive */
-  --color-navy: #202339;
-  --color-teal: #5146D8;
-  --color-teal-dark: #4237C4;
-  --color-ivory: #FAFAFC;
-  --color-cream: #F3F4F8;
-  --color-paper: #F3F4F8;
-  --color-charcoal: #202339;
-  --color-muted: #62677A;
-  --color-border-light: #E8E9F0;
-  --color-amber: #FFCA62;
+  /* Legacy brand names, now pointing at the charcoal accent */
+  --color-indigo-brand: #18181B;
+  --color-indigo-brand-hover: #27272A;
+  --color-indigo-soft: #FAFAFA;
+
+  /* Legacy decorative accents collapsed to neutrals */
+  --color-accent-lavender: #A1A1AA;
+  --color-accent-sky: #A1A1AA;
+  --color-accent-mint: #A1A1AA;
+  --color-accent-coral: #A1A1AA;
+  --color-accent-golden: #A1A1AA;
+  --color-accent-peach: #A1A1AA;
+  --color-accent-rose: #A1A1AA;
+  --color-accent-turquoise: #A1A1AA;
+
+  /* Legacy aliases mapped so nested workspaces stay cohesive */
+  --color-navy: #111827;
+  --color-teal: #18181B;
+  --color-teal-dark: #27272A;
+  --color-ivory: #FAF9F6;
+  --color-cream: #F4F4F5;
+  --color-paper: #F4F4F5;
+  --color-charcoal: #111827;
+  --color-muted: #6B7280;
+  --color-border-light: #E5E7EB;
+  --color-amber: #B45309;
+}
+
+:root {
+  color-scheme: light;
+  --accent-ink: #18181B;
+  --accent-fill: #18181B;
+  --accent-fill-hover: #27272A;
+  --line-hover: #D4D4D8;
+}
+
+.dark {
+  color-scheme: dark;
+  --accent-ink: #FAFAFA;
+  --accent-fill: #3F3F46;
+  --accent-fill-hover: #52525B;
+  --line-hover: #3F3F46;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #FAFAFC;
-    color: #202339;
+    background-color: #FAF9F6;
+    color: #111827;
+    line-height: 1.5;
   }
 
   .dark body {
-    background-color: #17181C;
-    color: #F4F5F8;
+    background-color: #09090B;
+    color: #FAFAFA;
+  }
+
+  h1, h2, h3 {
+    letter-spacing: -0.02em;
   }
 
   h1, h2 {
@@ -74,6 +107,21 @@
 
   button, a, input, select, textarea {
     font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--accent-ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: #E4E4E7;
+    color: #111827;
+  }
+
+  .dark ::selection {
+    background-color: #3F3F46;
+    color: #FAFAFA;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -88,35 +136,18 @@
   }
 }
 
-.tabular-nums {
+.tabular-nums,
+.font-mono {
   font-variant-numeric: tabular-nums;
 }
 
-/* Tactile miniature shelf card hover interaction */
+/* Shelf cards: border-color change only — no lift, no scale, no shadow */
 .shelf-card {
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 180ms ease,
-              box-shadow 180ms ease,
-              background-color 180ms ease;
-}
-
-.shelf-card:hover {
-  transform: translateY(-2px);
-}
-
-.shelf-card:hover .shelf-icon {
-  transform: scale(1.05);
+  transition: border-color 120ms ease, background-color 120ms ease;
 }
 
 .shelf-icon {
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .shelf-card:hover,
-  .shelf-card:hover .shelf-icon {
-    transform: none;
-  }
+  transition: none;
 }
 
 @media print {

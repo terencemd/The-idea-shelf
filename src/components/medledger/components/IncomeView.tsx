@@ -79,7 +79,7 @@ const emptyDraft = (taxYear: number, profile: DoctorProfile): Omit<IncomeEntry, 
 function StatusPill({ status }: { status: PfPaymentStatus }) {
   if (status === 'Paid') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-[#EAF7F0] px-2.5 py-0.5 text-[11px] font-semibold text-[#136F46] whitespace-nowrap">
+      <span className="inline-flex items-center gap-1 rounded-[4px] bg-[#EAF7F0] px-2.5 py-0.5 text-[11px] font-semibold text-[#136F46] whitespace-nowrap">
         <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
         Paid
       </span>
@@ -87,14 +87,14 @@ function StatusPill({ status }: { status: PfPaymentStatus }) {
   }
   if (status === 'Pending') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF5E7] px-2.5 py-0.5 text-[11px] font-semibold text-[#9A5B00] whitespace-nowrap">
+      <span className="inline-flex items-center gap-1 rounded-[4px] bg-[#FEF5E7] px-2.5 py-0.5 text-[11px] font-semibold text-[#9A5B00] whitespace-nowrap">
         <Clock3 className="h-3 w-3" aria-hidden="true" />
         Pending
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-[#FEF0EE] px-2.5 py-0.5 text-[11px] font-semibold text-[#B42318] whitespace-nowrap">
+    <span className="inline-flex items-center gap-1 rounded-[4px] bg-[#FEF0EE] px-2.5 py-0.5 text-[11px] font-semibold text-[#B42318] whitespace-nowrap">
       <AlertTriangle className="h-3 w-3" aria-hidden="true" />
       {status}
     </span>
@@ -366,39 +366,39 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Reconciliation KPI Strip */}
-      <section className="rounded-xl border border-[#E4E2DC] bg-white overflow-hidden">
-        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#E4E2DC]">
+      <section className="rounded-md border border-[#E5E7EB] bg-white overflow-hidden">
+        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#E5E7EB]">
           <div className="p-4 sm:p-5 min-w-0">
-            <p className="text-xs font-medium text-[#5A6270]">Net Received ({taxYear})</p>
+            <p className="text-xs font-medium text-[#6B7280]">Net Received ({taxYear})</p>
             <p className="mt-1.5 font-mono text-base sm:text-xl font-semibold text-[#136F46] tabular-nums truncate">
               {formatPHP(totals.received)}
             </p>
-            <p className="mt-1 text-xs text-[#5A6270] tabular-nums truncate">
+            <p className="mt-1 text-xs text-[#6B7280] tabular-nums truncate">
               of {formatPHP(totals.gross)} gross billed
             </p>
           </div>
-          <div className="p-4 sm:p-5 border-l border-[#E4E2DC] lg:border-l-0 min-w-0">
-            <p className="text-xs font-medium text-[#5A6270]">Outstanding / Unpaid</p>
+          <div className="p-4 sm:p-5 border-l border-[#E5E7EB] lg:border-l-0 min-w-0">
+            <p className="text-xs font-medium text-[#6B7280]">Outstanding / Unpaid</p>
             <p className="mt-1.5 font-mono text-base sm:text-xl font-semibold text-[#9A5B00] tabular-nums truncate">
               {formatPHP(totals.due)}
             </p>
-            <p className="mt-1 text-xs text-[#5A6270] tabular-nums truncate">
+            <p className="mt-1 text-xs text-[#6B7280] tabular-nums truncate">
               {filtered.filter((f) => getPfDue(f) > 0).length} open entries
             </p>
           </div>
           <div className="p-4 sm:p-5 min-w-0">
-            <p className="text-xs font-medium text-[#5A6270]">Tax &amp; Hospital Deductions</p>
-            <p className="mt-1.5 font-mono text-base sm:text-xl font-semibold text-[#14191F] tabular-nums truncate">
+            <p className="text-xs font-medium text-[#6B7280]">Tax &amp; Hospital Deductions</p>
+            <p className="mt-1.5 font-mono text-base sm:text-xl font-semibold text-[#111827] tabular-nums truncate">
               {formatPHP(totals.deductions)}
             </p>
-            <p className="mt-1 text-xs text-[#5A6270] truncate">EWT (2307) + admin fees</p>
+            <p className="mt-1 text-xs text-[#6B7280] truncate">EWT (2307) + admin fees</p>
           </div>
-          <div className="p-4 sm:p-5 border-l border-[#E4E2DC] lg:border-l-0 min-w-0">
-            <p className="text-xs font-medium text-[#5A6270]">Discrepancies</p>
+          <div className="p-4 sm:p-5 border-l border-[#E5E7EB] lg:border-l-0 min-w-0">
+            <p className="text-xs font-medium text-[#6B7280]">Discrepancies</p>
             <p className="mt-1.5 font-mono text-base sm:text-xl font-semibold text-[#B42318] tabular-nums truncate">
               {formatPHP(totals.discrepancies)}
             </p>
-            <p className="mt-1 text-xs text-[#5A6270] tabular-nums truncate">
+            <p className="mt-1 text-xs text-[#6B7280] tabular-nums truncate">
               {filtered.filter((f) => getPfDiscrepancy(f) > 0).length} flagged payments
             </p>
           </div>
@@ -417,7 +417,7 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search PF #, HMO, hospital, notes..."
                 aria-label="Search professional fees"
-                className="w-full rounded-lg border border-[#E4E2DC] bg-white pl-9 pr-3 py-2 text-sm text-[#14191F] placeholder:text-[#8C93A0] focus:border-[#0B4F4A] focus:outline-none focus:ring-2 focus:ring-[#0B4F4A]/15"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-white pl-9 pr-3 py-2 text-sm text-[#111827] placeholder:text-[#8C93A0] focus:border-accent-ink focus:outline-none focus:ring-2 focus:ring-line-hover"
               />
             </div>
 
@@ -425,7 +425,7 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
               value={hospitalFilter}
               onChange={(e) => setHospitalFilter(e.target.value)}
               aria-label="Filter by hospital"
-              className="rounded-lg border border-[#E4E2DC] bg-white px-3 py-2 text-xs font-medium text-[#14191F] focus:border-[#0B4F4A] focus:outline-none cursor-pointer max-w-[190px]"
+              className="rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-xs font-medium text-[#111827] focus:border-accent-ink focus:outline-none cursor-pointer max-w-[190px]"
             >
               <option value="">All hospitals</option>
               {hospitalOptions.map((h) => (
@@ -437,7 +437,7 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
               value={hmoFilter}
               onChange={(e) => setHmoFilter(e.target.value)}
               aria-label="Filter by HMO"
-              className="rounded-lg border border-[#E4E2DC] bg-white px-3 py-2 text-xs font-medium text-[#14191F] focus:border-[#0B4F4A] focus:outline-none cursor-pointer max-w-[190px]"
+              className="rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-xs font-medium text-[#111827] focus:border-accent-ink focus:outline-none cursor-pointer max-w-[190px]"
             >
               <option value="">All HMOs / payers</option>
               {hmoOptions.map((h) => (
@@ -449,7 +449,7 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
               value={quarterFilter}
               onChange={(e) => setQuarterFilter(e.target.value === 'ALL' ? 'ALL' : (Number(e.target.value) as Quarter))}
               aria-label="Filter by quarter"
-              className="rounded-lg border border-[#E4E2DC] bg-white px-3 py-2 text-xs font-medium text-[#14191F] focus:border-[#0B4F4A] focus:outline-none cursor-pointer"
+              className="rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-xs font-medium text-[#111827] focus:border-accent-ink focus:outline-none cursor-pointer"
             >
               <option value="ALL">All Quarters</option>
               <option value="1">Q1</option>
@@ -463,15 +463,15 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
             <button
               type="button"
               onClick={handleExportCsv}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E4E2DC] bg-white px-3 py-2 text-xs font-medium text-[#14191F] hover:bg-[#FAF9F6] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-xs font-medium text-[#111827] hover:bg-[#FAF9F6] transition-colors cursor-pointer"
             >
-              <Download className="h-3.5 w-3.5 text-[#5A6270]" aria-hidden="true" />
+              <Download className="h-3.5 w-3.5 text-[#6B7280]" aria-hidden="true" />
               CSV
             </button>
             <button
               type="button"
               onClick={openNew}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0B4F4A] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#083D39] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-accent-fill px-3.5 py-2 text-xs font-semibold text-white hover:bg-accent-fill-hover transition-colors cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               Add PF Entry
@@ -480,7 +480,7 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
         </div>
 
         {/* Status Tabs + Sort */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E2DC] pb-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] pb-2">
           <div className="flex items-center gap-1 overflow-x-auto">
             {(['ALL', 'Outstanding', 'Flagged', 'Paid', 'Pending'] as StatusFilter[]).map((tab) => (
               <button
@@ -489,8 +489,8 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
                 onClick={() => setStatusFilter(tab)}
                 className={`px-3 py-1.5 rounded-md text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   statusFilter === tab
-                    ? 'bg-[#0B4F4A]/10 text-[#0B4F4A]'
-                    : 'text-[#5A6270] hover:text-[#14191F]'
+                    ? 'bg-[#F4F4F5] text-accent-ink'
+                    : 'text-[#6B7280] hover:text-[#111827]'
                 }`}
               >
                 {tab === 'ALL' ? 'All entries' : tab === 'Flagged' ? 'Discrepancies' : tab}
@@ -517,7 +517,7 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
             value={sortOrder}
             onChange={(e) => setSortOrder(e.target.value as SortOrder)}
             aria-label="Sort entries"
-            className="rounded-md border border-[#E4E2DC] bg-white px-2.5 py-1 text-xs font-medium text-[#5A6270] focus:outline-none cursor-pointer"
+            className="rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1 text-xs font-medium text-[#6B7280] focus:outline-none cursor-pointer"
           >
             <option value="newest">Newest first</option>
             <option value="oldest">Oldest first</option>
@@ -529,16 +529,16 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
 
       {/* Main Split: Ledger List + Inspector */}
       <div className={`grid grid-cols-1 gap-6 items-start ${selectedEntry ? 'lg:grid-cols-[minmax(0,1fr)_340px]' : ''}`}>
-        <section className="rounded-xl border border-[#E4E2DC] bg-white overflow-hidden">
+        <section className="rounded-md border border-[#E5E7EB] bg-white overflow-hidden">
           {filtered.length === 0 ? (
-            <div className="p-10 text-center text-sm text-[#5A6270]">
+            <div className="p-10 text-center text-sm text-[#6B7280]">
               No professional fee entries match your filters for {taxYear}.
             </div>
           ) : (
-            <div className="divide-y divide-[#E4E2DC]">
+            <div className="divide-y divide-[#E5E7EB]">
               {/* Desktop Header */}
               <div
-                className={`hidden md:grid gap-3 px-5 py-2.5 bg-[#FAF9F6] text-[11px] font-semibold uppercase tracking-wider text-[#5A6270] ${
+                className={`hidden md:grid gap-3 px-5 py-2.5 bg-[#FAF9F6] text-[11px] font-semibold uppercase tracking-wider text-[#6B7280] ${
                   selectedEntry
                     ? 'md:grid-cols-[minmax(0,2fr)_96px_96px_96px]'
                     : 'md:grid-cols-[minmax(0,2fr)_110px_110px_110px_110px]'
@@ -567,14 +567,14 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
                         ? 'md:grid-cols-[minmax(0,2fr)_96px_96px_96px]'
                         : 'md:grid-cols-[minmax(0,2fr)_110px_110px_110px_110px]'
                     } ${
-                      isSelected ? 'bg-[#EFF5F4] ring-1 ring-inset ring-[#0B4F4A]/25' : 'hover:bg-[#FAF9F6]'
+                      isSelected ? 'bg-[#F4F4F5] ring-1 ring-inset ring-line-hover' : 'hover:bg-[#FAF9F6]'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <BrandLogo name={entry.payorName} size="md" />
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-[#14191F] truncate">{entry.payorName}</p>
-                        <p className="text-xs text-[#5A6270] truncate">
+                        <p className="text-sm font-semibold text-[#111827] truncate">{entry.payorName}</p>
+                        <p className="text-xs text-[#6B7280] truncate">
                           {entry.facilityName || INCOME_CATEGORY_LABELS[entry.category]}
                           {entry.description ? ` · ${entry.description}` : ''}
                         </p>
@@ -582,14 +582,14 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between md:block text-xs">
-                      <span className="font-medium text-[#14191F]">{formatDateShort(entry.date)}</span>
-                      <span className="md:block font-mono text-[11px] text-[#5A6270]">
+                      <span className="font-medium text-[#111827]">{formatDateShort(entry.date)}</span>
+                      <span className="md:block font-mono text-[11px] text-[#6B7280]">
                         {entry.invoiceNumber || '—'}
                       </span>
                     </div>
 
                     {!selectedEntry && (
-                      <div className="hidden md:block text-right font-mono text-sm text-[#14191F] tabular-nums">
+                      <div className="hidden md:block text-right font-mono text-sm text-[#111827] tabular-nums">
                         {formatPHP(expNet)}
                       </div>
                     )}
@@ -599,7 +599,7 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
                     </div>
 
                     <div className="flex items-center justify-between md:justify-end gap-2">
-                      <span className="md:hidden font-mono text-xs text-[#14191F] tabular-nums">
+                      <span className="md:hidden font-mono text-xs text-[#111827] tabular-nums">
                         Rec: <strong>{formatPHP(rec)}</strong> / {formatPHP(expNet)}
                       </span>
                       <StatusPill status={st} />
@@ -613,13 +613,13 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
 
         {/* Fee Breakdown Inspector */}
         {selectedEntry && (
-          <aside className="rounded-xl border border-[#E4E2DC] bg-white p-5 space-y-4 lg:sticky lg:top-20">
+          <aside className="rounded-md border border-[#E5E7EB] bg-white p-5 space-y-4 lg:sticky lg:top-20">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-3 min-w-0">
                 <BrandLogo name={selectedEntry.payorName} size="lg" />
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-[#14191F] truncate">{selectedEntry.payorName}</p>
-                  <p className="text-xs text-[#5A6270] truncate">
+                  <p className="text-sm font-bold text-[#111827] truncate">{selectedEntry.payorName}</p>
+                  <p className="text-xs text-[#6B7280] truncate">
                     {selectedEntry.facilityName || INCOME_CATEGORY_LABELS[selectedEntry.category]}
                   </p>
                 </div>
@@ -627,43 +627,43 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedId(null)}
-                className="rounded-md p-1 text-[#5A6270] hover:bg-[#F6F5F1] cursor-pointer"
+                className="rounded-md p-1 text-[#6B7280] hover:bg-[#F4F4F5] cursor-pointer"
                 aria-label="Close fee details"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="flex items-center justify-between text-xs text-[#5A6270]">
+            <div className="flex items-center justify-between text-xs text-[#6B7280]">
               <span className="font-mono">{selectedEntry.invoiceNumber} · {formatDateShort(selectedEntry.date)}</span>
               <StatusPill status={getPfStatus(selectedEntry)} />
             </div>
 
             {selectedEntry.description && (
-              <p className="text-xs text-[#14191F] bg-[#FAF9F6] rounded-lg px-3 py-2 border border-[#E4E2DC]">
+              <p className="text-xs text-[#111827] bg-[#FAF9F6] rounded-lg px-3 py-2 border border-[#E5E7EB]">
                 {selectedEntry.description}
               </p>
             )}
 
-            <div className="space-y-2 text-xs border-t border-[#E4E2DC] pt-3 tabular-nums">
+            <div className="space-y-2 text-xs border-t border-[#E5E7EB] pt-3 tabular-nums">
               <div className="flex justify-between">
-                <span className="text-[#5A6270]">Gross fee</span>
-                <span className="font-mono font-medium text-[#14191F]">{formatPHP(selectedEntry.grossAmount, true)}</span>
+                <span className="text-[#6B7280]">Gross fee</span>
+                <span className="font-mono font-medium text-[#111827]">{formatPHP(selectedEntry.grossAmount, true)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#5A6270]">Withholding tax (2307)</span>
-                <span className="font-mono text-[#5A6270]">−{formatPHP(selectedEntry.taxWithheldAtSource || 0, true)}</span>
+                <span className="text-[#6B7280]">Withholding tax (2307)</span>
+                <span className="font-mono text-[#6B7280]">−{formatPHP(selectedEntry.taxWithheldAtSource || 0, true)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#5A6270]">Hospital deduction</span>
-                <span className="font-mono text-[#5A6270]">−{formatPHP(selectedEntry.hospitalDeduction || 0, true)}</span>
+                <span className="text-[#6B7280]">Hospital deduction</span>
+                <span className="font-mono text-[#6B7280]">−{formatPHP(selectedEntry.hospitalDeduction || 0, true)}</span>
               </div>
-              <div className="flex justify-between border-t border-[#E4E2DC] pt-2 font-semibold">
-                <span className="text-[#14191F]">Expected net</span>
-                <span className="font-mono text-[#14191F]">{formatPHP(getExpectedNet(selectedEntry), true)}</span>
+              <div className="flex justify-between border-t border-[#E5E7EB] pt-2 font-semibold">
+                <span className="text-[#111827]">Expected net</span>
+                <span className="font-mono text-[#111827]">{formatPHP(getExpectedNet(selectedEntry), true)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#5A6270]">Received to date</span>
+                <span className="text-[#6B7280]">Received to date</span>
                 <span className="font-mono font-semibold text-[#136F46]">{formatPHP(getReceivedAmount(selectedEntry), true)}</span>
               </div>
             </div>
@@ -696,7 +696,7 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
                     setPaymentTarget(selectedEntry);
                     setPaymentAddAmount(Number(getPfDue(selectedEntry).toFixed(2)));
                   }}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0B4F4A] px-3 py-2 text-xs font-semibold text-white hover:bg-[#083D39] cursor-pointer"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-accent-fill px-3 py-2 text-xs font-semibold text-white hover:bg-accent-fill-hover cursor-pointer"
                 >
                   <HandCoins className="h-3.5 w-3.5" aria-hidden="true" />
                   Record Payment
@@ -705,7 +705,7 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
               <button
                 type="button"
                 onClick={() => openEdit(selectedEntry)}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E4E2DC] bg-white px-3 py-2 text-xs font-semibold text-[#14191F] hover:bg-[#FAF9F6] cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-xs font-semibold text-[#111827] hover:bg-[#FAF9F6] cursor-pointer"
               >
                 <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                 Edit
@@ -713,7 +713,7 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
               <button
                 type="button"
                 onClick={() => setDeleteTarget(selectedEntry)}
-                className="inline-flex items-center justify-center rounded-lg border border-[#E4E2DC] bg-white px-2.5 py-2 text-xs text-[#B42318] hover:bg-[#FEF0EE] cursor-pointer"
+                className="inline-flex items-center justify-center rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-2 text-xs text-[#B42318] hover:bg-[#FEF0EE] cursor-pointer"
                 aria-label="Delete entry"
               >
                 <Trash2 className="h-3.5 w-3.5" />
@@ -721,16 +721,16 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
             </div>
 
             {/* Follow-up Notes */}
-            <div className="border-t border-[#E4E2DC] pt-3 space-y-2.5">
-              <p className="text-xs font-semibold text-[#14191F]">
+            <div className="border-t border-[#E5E7EB] pt-3 space-y-2.5">
+              <p className="text-xs font-semibold text-[#111827]">
                 Follow-up History ({selectedEntry.followUps?.length || 0})
               </p>
               {selectedEntry.followUps && selectedEntry.followUps.length > 0 && (
                 <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
                   {[...selectedEntry.followUps].reverse().map((note) => (
-                    <div key={note.id} className="border-l-2 border-[#0B4F4A] pl-2.5 text-xs">
-                      <span className="font-mono text-[10px] text-[#5A6270]">{formatDateShort(note.date)}</span>
-                      <p className="text-[#14191F] mt-0.5">{note.body}</p>
+                    <div key={note.id} className="border-l-2 border-accent-ink pl-2.5 text-xs">
+                      <span className="font-mono text-[10px] text-[#6B7280]">{formatDateShort(note.date)}</span>
+                      <p className="text-[#111827] mt-0.5">{note.body}</p>
                     </div>
                   ))}
                 </div>
@@ -741,14 +741,14 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
                   value={followUpText}
                   onChange={(e) => setFollowUpText(e.target.value)}
                   placeholder="Add billing follow-up note..."
-                  className="flex-1 rounded-lg border border-[#E4E2DC] px-2.5 py-1.5 text-xs text-[#14191F] focus:border-[#0B4F4A] focus:outline-none"
+                  className="flex-1 rounded-lg border border-[#E5E7EB] px-2.5 py-1.5 text-xs text-[#111827] focus:border-accent-ink focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#E4E2DC] bg-[#FAF9F6] px-2.5 py-1.5 text-xs font-medium text-[#14191F] hover:bg-[#EFECE4] cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-1.5 text-xs font-medium text-[#111827] hover:bg-[#EFECE4] cursor-pointer"
                   aria-label="Save follow-up note"
                 >
-                  <MessageSquarePlus className="h-3.5 w-3.5 text-[#0B4F4A]" />
+                  <MessageSquarePlus className="h-3.5 w-3.5 text-accent-ink" />
                 </button>
               </form>
             </div>
@@ -758,16 +758,16 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
 
       {/* Add / Edit PF Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#14191F]/40 p-0 sm:p-4">
-          <div className="w-full max-w-xl rounded-t-2xl sm:rounded-2xl border border-[#E4E2DC] bg-white shadow-xl max-h-[92dvh] overflow-y-auto">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E4E2DC] sticky top-0 bg-white z-10">
-              <h2 className="text-base font-bold text-[#14191F]">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#111827]/40 p-0 sm:p-4">
+          <div className="w-full max-w-xl rounded-t-lg sm:rounded-lg border border-[#E5E7EB] bg-white shadow-sm max-h-[92dvh] overflow-y-auto">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E5E7EB] sticky top-0 bg-white z-10">
+              <h2 className="text-base font-bold text-[#111827]">
                 {editingId ? 'Edit Professional Fee' : 'Add Professional Fee'}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-md p-1.5 text-[#5A6270] hover:bg-[#F6F5F1] cursor-pointer"
+                className="rounded-md p-1.5 text-[#6B7280] hover:bg-[#F4F4F5] cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="h-4 w-4" />
@@ -782,29 +782,29 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <label className="block text-xs font-semibold text-[#14191F]">
+                <label className="block text-xs font-semibold text-[#111827]">
                   Service Date
                   <input
                     type="date"
                     value={draft.date}
                     onChange={(e) => setDraft({ ...draft, date: e.target.value })}
                     required
-                    className="mt-1 w-full rounded-lg border border-[#E4E2DC] px-3 py-2 text-sm font-normal focus:border-[#0B4F4A] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-3 py-2 text-sm font-normal focus:border-accent-ink focus:outline-none"
                   />
                 </label>
 
-                <label className="block text-xs font-semibold text-[#14191F]">
+                <label className="block text-xs font-semibold text-[#111827]">
                   Reference / Invoice #
                   <input
                     type="text"
                     value={draft.invoiceNumber}
                     onChange={(e) => setDraft({ ...draft, invoiceNumber: e.target.value })}
                     placeholder="e.g. PF-1044 or SI-00115"
-                    className="mt-1 w-full rounded-lg border border-[#E4E2DC] px-3 py-2 text-sm font-normal focus:border-[#0B4F4A] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-3 py-2 text-sm font-normal focus:border-accent-ink focus:outline-none"
                   />
                 </label>
 
-                <label className="block text-xs font-semibold text-[#14191F]">
+                <label className="block text-xs font-semibold text-[#111827]">
                   HMO / Payer
                   <input
                     list="hmo-datalist"
@@ -812,33 +812,33 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
                     onChange={(e) => setDraft({ ...draft, payorName: e.target.value })}
                     placeholder="e.g. Maxicare Healthcare Corp."
                     required
-                    className="mt-1 w-full rounded-lg border border-[#E4E2DC] px-3 py-2 text-sm font-normal focus:border-[#0B4F4A] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-3 py-2 text-sm font-normal focus:border-accent-ink focus:outline-none"
                   />
                   <datalist id="hmo-datalist">
                     {hmoOptions.map((h) => <option key={h} value={h} />)}
                   </datalist>
                 </label>
 
-                <label className="block text-xs font-semibold text-[#14191F]">
+                <label className="block text-xs font-semibold text-[#111827]">
                   Hospital / Clinic
                   <input
                     list="hospital-datalist"
                     value={draft.facilityName || ''}
                     onChange={(e) => setDraft({ ...draft, facilityName: e.target.value })}
                     placeholder="e.g. St. Luke’s Medical Center - Ermita"
-                    className="mt-1 w-full rounded-lg border border-[#E4E2DC] px-3 py-2 text-sm font-normal focus:border-[#0B4F4A] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-3 py-2 text-sm font-normal focus:border-accent-ink focus:outline-none"
                   />
                   <datalist id="hospital-datalist">
                     {hospitalOptions.map((h) => <option key={h} value={h} />)}
                   </datalist>
                 </label>
 
-                <label className="block text-xs font-semibold text-[#14191F]">
+                <label className="block text-xs font-semibold text-[#111827]">
                   Category (BIR Classification)
                   <select
                     value={draft.category}
                     onChange={(e) => setDraft({ ...draft, category: e.target.value as IncomeCategory })}
-                    className="mt-1 w-full rounded-lg border border-[#E4E2DC] px-3 py-2 text-sm font-normal focus:border-[#0B4F4A] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-3 py-2 text-sm font-normal focus:border-accent-ink focus:outline-none"
                   >
                     {Object.entries(INCOME_CATEGORY_LABELS).map(([k, label]) => (
                       <option key={k} value={k}>{label}</option>
@@ -846,18 +846,18 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
                   </select>
                 </label>
 
-                <label className="block text-xs font-semibold text-[#14191F]">
+                <label className="block text-xs font-semibold text-[#111827]">
                   Service / Procedure Description
                   <input
                     type="text"
                     value={draft.description}
                     onChange={(e) => setDraft({ ...draft, description: e.target.value })}
                     placeholder="e.g. CT reading fees"
-                    className="mt-1 w-full rounded-lg border border-[#E4E2DC] px-3 py-2 text-sm font-normal focus:border-[#0B4F4A] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-3 py-2 text-sm font-normal focus:border-accent-ink focus:outline-none"
                   />
                 </label>
 
-                <label className="block text-xs font-semibold text-[#14191F]">
+                <label className="block text-xs font-semibold text-[#111827]">
                   Gross Fee (₱)
                   <input
                     type="number"
@@ -866,25 +866,25 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
                     value={draft.grossAmount || ''}
                     onChange={(e) => setDraft({ ...draft, grossAmount: Number(e.target.value) })}
                     required
-                    className="mt-1 w-full rounded-lg border border-[#E4E2DC] px-3 py-2 font-mono text-sm font-normal focus:border-[#0B4F4A] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-3 py-2 font-mono text-sm font-normal focus:border-accent-ink focus:outline-none"
                   />
                 </label>
 
-                <div className="block text-xs font-semibold text-[#14191F]">
+                <div className="block text-xs font-semibold text-[#111827]">
                   <div className="flex items-center justify-between">
                     <span>Withholding Tax (₱)</span>
                     <span className="flex gap-1.5">
                       <button
                         type="button"
                         onClick={() => setDraft({ ...draft, taxWithheldAtSource: Math.round(draft.grossAmount * 0.05 * 100) / 100 })}
-                        className="text-[10px] font-mono text-[#0B4F4A] hover:underline cursor-pointer"
+                        className="text-[10px] font-mono text-accent-ink hover:underline cursor-pointer"
                       >
                         5%
                       </button>
                       <button
                         type="button"
                         onClick={() => setDraft({ ...draft, taxWithheldAtSource: Math.round(draft.grossAmount * 0.1 * 100) / 100 })}
-                        className="text-[10px] font-mono text-[#0B4F4A] hover:underline cursor-pointer"
+                        className="text-[10px] font-mono text-accent-ink hover:underline cursor-pointer"
                       >
                         10%
                       </button>
@@ -896,11 +896,11 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
                     min="0"
                     value={draft.taxWithheldAtSource || ''}
                     onChange={(e) => setDraft({ ...draft, taxWithheldAtSource: Number(e.target.value) })}
-                    className="mt-1 w-full rounded-lg border border-[#E4E2DC] px-3 py-2 font-mono text-sm font-normal focus:border-[#0B4F4A] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-3 py-2 font-mono text-sm font-normal focus:border-accent-ink focus:outline-none"
                   />
                 </div>
 
-                <label className="block text-xs font-semibold text-[#14191F]">
+                <label className="block text-xs font-semibold text-[#111827]">
                   Hospital Deduction (₱)
                   <input
                     type="number"
@@ -908,17 +908,17 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
                     min="0"
                     value={draft.hospitalDeduction || ''}
                     onChange={(e) => setDraft({ ...draft, hospitalDeduction: Number(e.target.value) })}
-                    className="mt-1 w-full rounded-lg border border-[#E4E2DC] px-3 py-2 font-mono text-sm font-normal focus:border-[#0B4F4A] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-3 py-2 font-mono text-sm font-normal focus:border-accent-ink focus:outline-none"
                   />
                 </label>
 
-                <div className="block text-xs font-semibold text-[#14191F]">
+                <div className="block text-xs font-semibold text-[#111827]">
                   <div className="flex items-center justify-between">
                     <span>Received to Date (₱)</span>
                     <button
                       type="button"
                       onClick={() => setDraft({ ...draft, receivedAmount: draftExpectedNet })}
-                      className="text-[10px] font-semibold text-[#0B4F4A] hover:underline cursor-pointer"
+                      className="text-[10px] font-semibold text-accent-ink hover:underline cursor-pointer"
                     >
                       Match Net
                     </button>
@@ -929,27 +929,27 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
                     min="0"
                     value={draft.receivedAmount ?? ''}
                     onChange={(e) => setDraft({ ...draft, receivedAmount: Number(e.target.value) })}
-                    className="mt-1 w-full rounded-lg border border-[#E4E2DC] px-3 py-2 font-mono text-sm font-normal focus:border-[#0B4F4A] focus:outline-none"
+                    className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-3 py-2 font-mono text-sm font-normal focus:border-accent-ink focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* Live Calculation Preview */}
-              <div className="rounded-lg bg-[#EFF5F4] border border-[#0B4F4A]/15 px-4 py-3 text-xs space-y-1 tabular-nums">
+              <div className="rounded-lg bg-[#F4F4F5] border border-line-hover px-4 py-3 text-xs space-y-1 tabular-nums">
                 <div className="flex justify-between">
-                  <span className="text-[#5A6270]">Expected Net</span>
-                  <span className="font-mono font-semibold text-[#14191F]">{formatPHP(draftExpectedNet, true)}</span>
+                  <span className="text-[#6B7280]">Expected Net</span>
+                  <span className="font-mono font-semibold text-[#111827]">{formatPHP(draftExpectedNet, true)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#5A6270]">
+                  <span className="text-[#6B7280]">
                     {draftBalance < 0 ? 'Overpayment' : (draft.receivedAmount || 0) > 0 && draftBalance > 0 ? 'Shortfall' : 'Outstanding'}
                   </span>
-                  <span className="font-mono font-bold text-[#0B4F4A]">{formatPHP(Math.abs(draftBalance), true)}</span>
+                  <span className="font-mono font-bold text-accent-ink">{formatPHP(Math.abs(draftBalance), true)}</span>
                 </div>
                 {profile.isVatRegistered && draft.category !== 'compensation_salary' && (
-                  <div className="flex justify-between border-t border-[#0B4F4A]/10 pt-1">
-                    <span className="text-[#5A6270]">Output VAT (12%)</span>
-                    <span className="font-mono text-[#14191F]">
+                  <div className="flex justify-between border-t border-line-hover pt-1">
+                    <span className="text-[#6B7280]">Output VAT (12%)</span>
+                    <span className="font-mono text-[#111827]">
                       {formatPHP(computeVatForIncome(draft, profile).outputVat, true)}
                     </span>
                   </div>
@@ -960,13 +960,13 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-lg border border-[#E4E2DC] bg-white px-4 py-2 text-xs font-semibold text-[#14191F] hover:bg-[#FAF9F6] cursor-pointer"
+                  className="rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-semibold text-[#111827] hover:bg-[#FAF9F6] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#0B4F4A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#083D39] cursor-pointer"
+                  className="rounded-lg bg-accent-fill px-4 py-2 text-xs font-semibold text-white hover:bg-accent-fill-hover cursor-pointer"
                 >
                   {editingId ? 'Save Changes' : 'Save PF Entry'}
                 </button>
@@ -978,14 +978,14 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
 
       {/* Record Payment Modal */}
       {paymentTarget && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#14191F]/40 p-0 sm:p-4">
-          <div className="w-full max-w-md rounded-t-2xl sm:rounded-2xl border border-[#E4E2DC] bg-white shadow-xl">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E4E2DC]">
-              <h2 className="text-base font-bold text-[#14191F]">Record Payment</h2>
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#111827]/40 p-0 sm:p-4">
+          <div className="w-full max-w-md rounded-t-lg sm:rounded-lg border border-[#E5E7EB] bg-white shadow-sm">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E5E7EB]">
+              <h2 className="text-base font-bold text-[#111827]">Record Payment</h2>
               <button
                 type="button"
                 onClick={() => setPaymentTarget(null)}
-                className="rounded-md p-1.5 text-[#5A6270] hover:bg-[#F6F5F1] cursor-pointer"
+                className="rounded-md p-1.5 text-[#6B7280] hover:bg-[#F4F4F5] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -994,14 +994,14 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
               <div className="flex items-center gap-3">
                 <BrandLogo name={paymentTarget.payorName} size="md" />
                 <div>
-                  <p className="text-sm font-semibold text-[#14191F]">{paymentTarget.payorName}</p>
-                  <p className="text-xs text-[#5A6270] font-mono">
+                  <p className="text-sm font-semibold text-[#111827]">{paymentTarget.payorName}</p>
+                  <p className="text-xs text-[#6B7280] font-mono">
                     {paymentTarget.invoiceNumber} · Expected Net {formatPHP(getExpectedNet(paymentTarget), true)}
                   </p>
                 </div>
               </div>
 
-              <label className="block text-xs font-semibold text-[#14191F]">
+              <label className="block text-xs font-semibold text-[#111827]">
                 Additional Amount Received (₱)
                 <input
                   type="number"
@@ -1010,14 +1010,14 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
                   value={paymentAddAmount || ''}
                   onChange={(e) => setPaymentAddAmount(Number(e.target.value))}
                   required
-                  className="mt-1 w-full rounded-lg border border-[#E4E2DC] px-3 py-2 font-mono text-sm focus:border-[#0B4F4A] focus:outline-none"
+                  className="mt-1 w-full rounded-lg border border-[#E5E7EB] px-3 py-2 font-mono text-sm focus:border-accent-ink focus:outline-none"
                 />
               </label>
 
               {(() => {
                 const nextBal = getPfBalance(paymentTarget) - (Number(paymentAddAmount) || 0);
                 return (
-                  <p className="text-xs text-[#5A6270] tabular-nums">
+                  <p className="text-xs text-[#6B7280] tabular-nums">
                     {Math.abs(nextBal) < 0.01
                       ? 'This payment will settle the fee in full.'
                       : nextBal < 0
@@ -1031,13 +1031,13 @@ export const IncomeView: React.FC<IncomeViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setPaymentTarget(null)}
-                  className="rounded-lg border border-[#E4E2DC] bg-white px-4 py-2 text-xs font-semibold text-[#14191F] cursor-pointer"
+                  className="rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-semibold text-[#111827] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#0B4F4A] px-4 py-2 text-xs font-semibold text-white hover:bg-[#083D39] cursor-pointer"
+                  className="rounded-lg bg-accent-fill px-4 py-2 text-xs font-semibold text-white hover:bg-accent-fill-hover cursor-pointer"
                 >
                   Save Payment
                 </button>

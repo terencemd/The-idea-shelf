@@ -195,10 +195,10 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Honest BIR Automatic Filing Transparency Notice */}
-      <section className="no-print rounded-xl border border-slate-200 bg-white p-5 flex items-start gap-3">
-        <Info className="h-4 w-4 text-teal-700 mt-0.5 shrink-0" aria-hidden="true" />
-        <div className="text-xs leading-relaxed text-slate-600">
-          <p className="font-semibold text-slate-900">About direct automatic filing to BIR</p>
+      <section className="no-print rounded-md border border-gray-200 bg-white p-5 flex items-start gap-3">
+        <Info className="h-4 w-4 text-zinc-900 mt-0.5 shrink-0" aria-hidden="true" />
+        <div className="text-xs leading-relaxed text-gray-600">
+          <p className="font-semibold text-gray-900">About direct automatic filing to BIR</p>
           <p className="mt-1">
             The BIR does not provide a public API for standalone or offline apps to auto-submit forms 1701Q, 2551Q, or 1701A/1701 directly — only accredited Tax Software Providers (TSPs) or the official Offline eBIRForms Package may transmit returns. MedLedger PH automates every step up to submission: cumulative math, exact BIR box mapping, one-click value copy, XML draft archiving, Form 2307 SAWT CSV export, and printable worksheets.
           </p>
@@ -208,12 +208,12 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
       {/* Form & Period Selector */}
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center rounded-lg bg-slate-100 p-1">
+          <div className="inline-flex items-center rounded-lg bg-gray-100 p-1">
             <button
               type="button"
               onClick={() => onSelectForm('1701Q', selectedPeriod === 'ANNUAL' || selectedPeriod === 'Q4' ? 'Q1' : selectedPeriod)}
               className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer ${
-                selectedForm === '1701Q' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                selectedForm === '1701Q' ? 'bg-white text-gray-900' : 'text-gray-600 hover:text-gray-900'
               }`}
             >
               1701Q (Quarterly IT)
@@ -228,8 +228,8 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
               }
               className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer ${
                 selectedForm === '2550Q' || selectedForm === '2551Q'
-                  ? 'bg-white text-slate-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-gray-900'
+                  : 'text-gray-600 hover:text-gray-900'
               }`}
             >
               {state.profile.isVatRegistered ? '2550Q (12% VAT)' : '2551Q (3% Pct.)'}
@@ -238,7 +238,7 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
               type="button"
               onClick={() => onSelectForm(annualFormChoice, 'ANNUAL')}
               className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer ${
-                selectedForm === '1701A' || selectedForm === '1701' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                selectedForm === '1701A' || selectedForm === '1701' ? 'bg-white text-gray-900' : 'text-gray-600 hover:text-gray-900'
               }`}
             >
               {annualFormChoice} (Annual)
@@ -246,14 +246,14 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
           </div>
 
           {selectedForm === '1701Q' && (
-            <div className="inline-flex items-center rounded-lg bg-slate-100 p-1">
+            <div className="inline-flex items-center rounded-lg bg-gray-100 p-1">
               {(['Q1', 'Q2', 'Q3'] as const).map((p) => (
                 <button
                   key={p}
                   type="button"
                   onClick={() => onSelectForm('1701Q', p)}
                   className={`rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer ${
-                    selectedPeriod === p ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                    selectedPeriod === p ? 'bg-white text-gray-900' : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
                   {p}
@@ -263,14 +263,14 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
           )}
 
           {(selectedForm === '2551Q' || selectedForm === '2550Q') && (
-            <div className="inline-flex items-center rounded-lg bg-slate-100 p-1">
+            <div className="inline-flex items-center rounded-lg bg-gray-100 p-1">
               {(['Q1', 'Q2', 'Q3', 'Q4'] as const).map((p) => (
                 <button
                   key={p}
                   type="button"
                   onClick={() => onSelectForm(selectedForm, p)}
                   className={`rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer ${
-                    selectedPeriod === p ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                    selectedPeriod === p ? 'bg-white text-gray-900' : 'text-gray-600 hover:text-gray-900'
                   }`}
                 >
                   {p}
@@ -284,7 +284,7 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
           <button
             type="button"
             onClick={handleCopyAll}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 whitespace-nowrap cursor-pointer"
           >
             {copiedKey === 'ALL' ? <Check className="h-3.5 w-3.5 text-emerald-700" /> : <Copy className="h-3.5 w-3.5" />}
             {copiedKey === 'ALL' ? 'Copied' : 'Copy All Fields'}
@@ -292,7 +292,7 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
           <button
             type="button"
             onClick={handleDownloadSawt}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 whitespace-nowrap cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" />
             SAWT CSV
@@ -300,7 +300,7 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
           <button
             type="button"
             onClick={handleDownloadXml}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 whitespace-nowrap cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" />
             XML Draft
@@ -308,7 +308,7 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-teal-800 whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-zinc-900 whitespace-nowrap cursor-pointer"
           >
             <Printer className="h-3.5 w-3.5" />
             Print / PDF
@@ -318,27 +318,27 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
 
       {/* Main Split: Printable Box Sheet + Filing Log */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-        <section className="print-sheet lg:col-span-2 rounded-xl border border-slate-200 bg-white overflow-hidden">
+        <section className="print-sheet lg:col-span-2 rounded-md border border-gray-200 bg-white overflow-hidden">
           {!canExport && (
             <div className="hidden print:block border-b border-amber-300 bg-amber-50 px-6 py-2 text-[11px] font-semibold uppercase tracking-wider text-amber-900">
               MedLedger PH — Free Trial Print Preview · Unlock full license (PHP 1,199) at The Idea Shelf
             </div>
           )}
-          <div className="px-6 py-4 border-b border-slate-200 flex flex-wrap items-baseline justify-between gap-2">
+          <div className="px-6 py-4 border-b border-gray-200 flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-gray-900">
                 BIR Form {selectedForm} Worksheet · {selectedPeriod} {taxYear}
               </h2>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-gray-500">
                 {REGIME_LABELS[state.profile.regime]} · Ready for entry into Offline eBIRForms Package
               </p>
             </div>
-            <span className="font-mono text-xs text-slate-500">TIN {state.profile.tin || 'Not configured'}</span>
+            <span className="font-mono text-xs text-gray-500">TIN {state.profile.tin || 'Not configured'}</span>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs font-medium text-slate-500 border-b border-slate-200">
+              <thead className="bg-gray-50 text-xs font-medium text-gray-500 border-b border-gray-200">
                 <tr>
                   <th className="px-6 py-2.5 w-36">BIR Box / Item</th>
                   <th className="px-4 py-2.5">Field Description</th>
@@ -346,19 +346,19 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
                   <th className="no-print px-5 py-2.5 text-right w-16">Copy</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-gray-100">
                 {boxes.map((box) => (
-                  <tr key={`${box.item}-${box.label}`} className={box.highlight ? 'bg-teal-50/60' : 'hover:bg-slate-50/60'}>
-                    <td className="px-6 py-3 font-mono text-xs text-slate-600 whitespace-nowrap">{box.item}</td>
+                  <tr key={`${box.item}-${box.label}`} className={box.highlight ? 'bg-zinc-100' : 'hover:bg-gray-50/60'}>
+                    <td className="px-6 py-3 font-mono text-xs text-gray-600 whitespace-nowrap">{box.item}</td>
                     <td className="px-4 py-3">
-                      <p className={`text-xs ${box.highlight ? 'font-semibold text-slate-900' : 'text-slate-700'}`}>
+                      <p className={`text-xs ${box.highlight ? 'font-semibold text-gray-900' : 'text-gray-700'}`}>
                         {box.label}
                       </p>
                       {box.note && <p className="text-[11px] text-amber-800 mt-0.5">{box.note}</p>}
                     </td>
                     <td
                       className={`px-4 py-3 text-right font-mono tabular-nums whitespace-nowrap ${
-                        box.highlight ? 'text-sm font-semibold text-teal-800' : 'text-xs text-slate-900'
+                        box.highlight ? 'text-sm font-semibold text-zinc-900' : 'text-xs text-gray-900'
                       }`}
                     >
                       {box.value}
@@ -367,7 +367,7 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
                       <button
                         type="button"
                         onClick={() => copyValue(box.item, box.copyValue)}
-                        className="inline-flex items-center justify-center rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
+                        className="inline-flex items-center justify-center rounded-md p-1.5 text-gray-500 hover:bg-gray-100 hover:text-gray-900 cursor-pointer"
                         aria-label={`Copy ${box.item}`}
                       >
                         {copiedKey === box.item ? (
@@ -386,11 +386,11 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
 
         {/* Right column: Filing Tracker + 3-Step Submission Guide */}
         <div className="no-print space-y-6">
-          <section className="rounded-xl border border-slate-200 bg-white p-5">
+          <section className="rounded-md border border-gray-200 bg-white p-5">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <h3 className="text-sm font-semibold text-slate-900">Record Filing &amp; Payment</h3>
-                <p className="mt-1 text-xs text-slate-500">
+                <h3 className="text-sm font-semibold text-gray-900">Record Filing &amp; Payment</h3>
+                <p className="mt-1 text-xs text-gray-500">
                   Logging paid 1701Q amounts automatically deducts them from later quarterly and annual returns.
                 </p>
               </div>
@@ -400,7 +400,7 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
                   setPasteOpen((o) => !o);
                   setParseFeedback('');
                 }}
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-teal-700 hover:bg-teal-50 whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-md border border-gray-200 bg-white px-2.5 py-1 text-[11px] font-medium text-zinc-900 hover:bg-zinc-100 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <ClipboardPaste className="h-3 w-3" aria-hidden="true" />
                 {pasteOpen ? 'Hide Paste' : 'Paste Email'}
@@ -408,8 +408,8 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
             </div>
 
             {pasteOpen && (
-              <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50/70 p-3 space-y-2">
-                <label htmlFor="bir-email-paste" className="block text-[11px] font-medium text-slate-700">
+              <div className="mt-3 rounded-lg border border-gray-200 bg-gray-50/70 p-3 space-y-2">
+                <label htmlFor="bir-email-paste" className="block text-[11px] font-medium text-gray-700">
                   Paste raw BIR confirmation email or GCash/Maya/LandBank receipt text
                 </label>
                 <textarea
@@ -418,14 +418,14 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
                   value={rawEmailText}
                   onChange={(e) => setRawEmailText(e.target.value)}
                   placeholder="Example: Your return (1701Q, Q4 2026) has been received. Confirmation #: TRRC-2026-Q4-48219. Amount Paid: PHP 10,431.00 via GCash. Ref #: GC-8841920."
-                  className="w-full rounded-md border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                  className="w-full rounded-md border border-gray-200 bg-white px-2.5 py-2 text-xs text-gray-900 placeholder:text-gray-400 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
                 />
                 <div className="flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={handleExtractEmail}
                     disabled={!rawEmailText.trim()}
-                    className="rounded-md bg-teal-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-teal-800 disabled:opacity-40 cursor-pointer"
+                    className="rounded-md bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-zinc-900 disabled:opacity-40 cursor-pointer"
                   >
                     Extract Details
                   </button>
@@ -435,13 +435,13 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
                       setRawEmailText('');
                       setParseFeedback('');
                     }}
-                    className="text-xs text-slate-500 hover:text-slate-800 cursor-pointer"
+                    className="text-xs text-gray-500 hover:text-gray-800 cursor-pointer"
                   >
                     Clear
                   </button>
                 </div>
                 {parseFeedback && (
-                  <p className="text-[11px] leading-snug text-teal-800">{parseFeedback}</p>
+                  <p className="text-[11px] leading-snug text-zinc-900">{parseFeedback}</p>
                 )}
               </div>
             )}
@@ -449,11 +449,11 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
             <form onSubmit={handleSaveRecord} className="mt-4 space-y-3">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Status</label>
+                  <label className="block text-xs font-medium text-gray-700 mb-1">Status</label>
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value as FilingStatus)}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                    className="w-full rounded-lg border border-gray-200 bg-white px-2.5 py-2 text-xs text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
                   >
                     <option value="upcoming">Upcoming</option>
                     <option value="prepared">Prepared</option>
@@ -462,76 +462,76 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Date Filed</label>
+                  <label className="block text-xs font-medium text-gray-700 mb-1">Date Filed</label>
                   <input
                     type="date"
                     value={dateFiled}
                     onChange={(e) => setDateFiled(e.target.value)}
-                    className="w-full rounded-lg border border-slate-200 px-2.5 py-2 text-xs text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                    className="w-full rounded-lg border border-gray-200 px-2.5 py-2 text-xs text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Actual Amount Paid (PHP)</label>
+                <label className="block text-xs font-medium text-gray-700 mb-1">Actual Amount Paid (PHP)</label>
                 <input
                   type="number"
                   min="0"
                   step="0.01"
                   value={amountPaid}
                   onChange={(e) => setAmountPaid(Number(e.target.value))}
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono tabular-nums text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-xs font-mono tabular-nums text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">BIR Email Confirmation #</label>
+                <label className="block text-xs font-medium text-gray-700 mb-1">BIR Email Confirmation #</label>
                 <input
                   type="text"
                   value={birConfirmationNo}
                   onChange={(e) => setBirConfirmationNo(e.target.value)}
                   placeholder="e.g. TRRC-2026-Q4-..."
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs font-mono text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-xs font-mono text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Payment Channel</label>
+                  <label className="block text-xs font-medium text-gray-700 mb-1">Payment Channel</label>
                   <input
                     type="text"
                     value={paymentChannel}
                     onChange={(e) => setPaymentChannel(e.target.value)}
                     placeholder="GCash / LandBank"
-                    className="w-full rounded-lg border border-slate-200 px-2.5 py-2 text-xs text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                    className="w-full rounded-lg border border-gray-200 px-2.5 py-2 text-xs text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Payment Ref #</label>
+                  <label className="block text-xs font-medium text-gray-700 mb-1">Payment Ref #</label>
                   <input
                     type="text"
                     value={paymentRef}
                     onChange={(e) => setPaymentRef(e.target.value)}
                     placeholder="Ref / OR #"
-                    className="w-full rounded-lg border border-slate-200 px-2.5 py-2 text-xs font-mono text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                    className="w-full rounded-lg border border-gray-200 px-2.5 py-2 text-xs font-mono text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Notes</label>
+                <label className="block text-xs font-medium text-gray-700 mb-1">Notes</label>
                 <input
                   type="text"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Optional filing remark"
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-xs text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full rounded-lg bg-slate-900 py-2 text-xs font-medium text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                className="w-full rounded-lg bg-gray-900 py-2 text-xs font-medium text-white hover:bg-gray-800 transition-colors cursor-pointer"
               >
                 Save Filing Record
               </button>
@@ -544,15 +544,15 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
             </form>
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-5">
-            <h3 className="text-sm font-semibold text-slate-900">3-Step eBIRForms Checklist</h3>
-            <ol className="mt-3 space-y-2 text-xs text-slate-600 list-decimal list-inside leading-relaxed">
+          <section className="rounded-md border border-gray-200 bg-white p-5">
+            <h3 className="text-sm font-semibold text-gray-900">3-Step eBIRForms Checklist</h3>
+            <ol className="mt-3 space-y-2 text-xs text-gray-600 list-decimal list-inside leading-relaxed">
               <li>Open the official <strong>Offline eBIRForms Package</strong> and select Form <strong>{selectedForm}</strong>.</li>
               <li>Copy each box value from the worksheet above, click <strong>Validate</strong>, then click <strong>Submit / Final Copy</strong>.</li>
               <li>Save the BIR email confirmation and pay tax due (if any) via an authorized ePayment channel below.</li>
             </ol>
 
-            <div className="mt-4 pt-4 border-t border-slate-100 space-y-2">
+            <div className="mt-4 pt-4 border-t border-gray-100 space-y-2">
               {EPAYMENT_CHANNELS.map((ch) => (
                 <a
                   key={ch.name}
@@ -562,10 +562,10 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
                   className="flex items-start justify-between gap-2 text-xs group"
                 >
                   <div>
-                    <span className="font-medium text-slate-800 group-hover:text-teal-700">{ch.name}</span>
-                    <span className="block text-[11px] text-slate-500">{ch.desc}</span>
+                    <span className="font-medium text-gray-800 group-hover:text-zinc-900">{ch.name}</span>
+                    <span className="block text-[11px] text-gray-500">{ch.desc}</span>
                   </div>
-                  <ExternalLink className="h-3.5 w-3.5 text-slate-400 group-hover:text-teal-700 shrink-0 mt-0.5" aria-hidden="true" />
+                  <ExternalLink className="h-3.5 w-3.5 text-gray-400 group-hover:text-zinc-900 shrink-0 mt-0.5" aria-hidden="true" />
                 </a>
               ))}
             </div>
@@ -575,13 +575,13 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
 
       {/* Saved Filing History */}
       {state.filings.filter((f) => f.taxYear === taxYear).length > 0 && (
-        <section className="no-print rounded-xl border border-slate-200 bg-white overflow-hidden">
-          <div className="px-6 py-3.5 border-b border-slate-200">
-            <h3 className="text-sm font-semibold text-slate-900">Logged Filing History ({taxYear})</h3>
+        <section className="no-print rounded-md border border-gray-200 bg-white overflow-hidden">
+          <div className="px-6 py-3.5 border-b border-gray-200">
+            <h3 className="text-sm font-semibold text-gray-900">Logged Filing History ({taxYear})</h3>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-slate-500 border-b border-slate-200">
+              <thead className="bg-gray-50 text-gray-500 border-b border-gray-200">
                 <tr>
                   <th className="px-6 py-2.5 font-medium">Return</th>
                   <th className="px-4 py-2.5 font-medium">Status</th>
@@ -591,19 +591,19 @@ export const BirReturnsView: React.FC<BirReturnsViewProps> = ({
                   <th className="px-6 py-2.5 font-medium text-right">Amount Paid</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-gray-100">
                 {state.filings
                   .filter((f) => f.taxYear === taxYear)
                   .map((f) => (
-                    <tr key={f.id} className="hover:bg-slate-50/60">
-                      <td className="px-6 py-3 font-mono font-medium text-slate-900">
+                    <tr key={f.id} className="hover:bg-gray-50/60">
+                      <td className="px-6 py-3 font-mono font-medium text-gray-900">
                         {f.form} · {f.period}
                       </td>
-                      <td className="px-4 py-3 capitalize font-medium text-slate-700">{f.status}</td>
-                      <td className="px-4 py-3 font-mono text-slate-600 tabular-nums">{f.dateFiled ? formatDateShort(f.dateFiled) : '—'}</td>
-                      <td className="px-4 py-3 font-mono text-slate-700">{f.birConfirmationNo || '—'}</td>
-                      <td className="px-4 py-3 text-slate-600">{f.paymentChannel || '—'}</td>
-                      <td className="px-6 py-3 text-right font-mono tabular-nums font-medium text-slate-900">{formatPHP(f.amountPaid)}</td>
+                      <td className="px-4 py-3 capitalize font-medium text-gray-700">{f.status}</td>
+                      <td className="px-4 py-3 font-mono text-gray-600 tabular-nums">{f.dateFiled ? formatDateShort(f.dateFiled) : '—'}</td>
+                      <td className="px-4 py-3 font-mono text-gray-700">{f.birConfirmationNo || '—'}</td>
+                      <td className="px-4 py-3 text-gray-600">{f.paymentChannel || '—'}</td>
+                      <td className="px-6 py-3 text-right font-mono tabular-nums font-medium text-gray-900">{formatPHP(f.amountPaid)}</td>
                     </tr>
                   ))}
               </tbody>

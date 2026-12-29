@@ -141,7 +141,7 @@ export function AiAndOcrWorkspace({
   return (
     <div className="space-y-5">
       {isOcr ? (
-        <div className="rounded-xl border border-dashed border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#131C2D] p-7 text-center">
+        <div className="rounded-md border border-dashed border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#18181B] p-7 text-center">
           <input
             id="ocr-file-input"
             type="file"
@@ -150,35 +150,35 @@ export function AiAndOcrWorkspace({
             className="hidden"
           />
           <label htmlFor="ocr-file-input" className="inline-flex cursor-pointer flex-col items-center gap-2 text-sm">
-            <Upload className="h-6 w-6 text-[#147D78]" />
-            <span className="font-semibold text-[#17243B] dark:text-white">
+            <Upload className="h-6 w-6 text-accent-ink" />
+            <span className="font-semibold text-[#111827] dark:text-white">
               {ocrFile ? ocrFile.name : 'Upload document image (PNG, JPG, WebP)'}
             </span>
-            <span className="text-xs text-[#667085]">Unreadable values are flagged [UNREADABLE] for your verification before export.</span>
+            <span className="text-xs text-[#6B7280]">Unreadable values are flagged [UNREADABLE] for your verification before export.</span>
           </label>
         </div>
       ) : (
         <>
           <div className="grid gap-3 sm:grid-cols-3">
             <div>
-              <label className="text-xs font-medium text-[#667085]">Tone</label>
-              <select value={tone} onChange={(e) => setTone(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm">
+              <label className="text-xs font-medium text-[#6B7280]">Tone</label>
+              <select value={tone} onChange={(e) => setTone(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm">
                 {['Professional', 'Formal', 'Friendly', 'Academic', 'Concise', 'Conversational'].map((t) => (
                   <option key={t}>{t}</option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="text-xs font-medium text-[#667085]">Language</label>
-              <select value={language} onChange={(e) => setLanguage(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm">
+              <label className="text-xs font-medium text-[#6B7280]">Language</label>
+              <select value={language} onChange={(e) => setLanguage(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm">
                 {['English', 'Filipino', 'Taglish'].map((l) => (
                   <option key={l}>{l}</option>
                 ))}
               </select>
             </div>
             <div>
-              <label className="text-xs font-medium text-[#667085]">Detail Level</label>
-              <select value={length} onChange={(e) => setLength(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm">
+              <label className="text-xs font-medium text-[#6B7280]">Detail Level</label>
+              <select value={length} onChange={(e) => setLength(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm">
                 {['Concise', 'Balanced', 'Detailed'].map((l) => (
                   <option key={l}>{l}</option>
                 ))}
@@ -191,7 +191,7 @@ export function AiAndOcrWorkspace({
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
             placeholder={`Paste your text or details for ${tool.name}…`}
-            className="w-full rounded-xl border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-4 text-sm leading-relaxed"
+            className="w-full rounded-md border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] p-4 text-sm leading-relaxed"
           />
         </>
       )}
@@ -207,41 +207,41 @@ export function AiAndOcrWorkspace({
           type="button"
           onClick={runAi}
           disabled={busy}
-          className="rounded-lg bg-[#147D78] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0F5C59] disabled:opacity-50 whitespace-nowrap"
+          className="rounded-lg bg-accent-fill px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-fill-hover disabled:opacity-50 whitespace-nowrap"
         >
           {busy ? 'Processing…' : `Run ${tool.name}`}
         </button>
         <button
           type="button"
           onClick={() => { setInputText(''); setOutput(''); setError(null); setOcrFile(null); setTableRows([]); setTableHeaders([]); }}
-          className="rounded-lg border border-[#E5E7EB] dark:border-slate-700 px-4 py-2.5 text-sm text-[#475467] dark:text-slate-300"
+          className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 px-4 py-2.5 text-sm text-[#6B7280] dark:text-gray-300"
         >
           Clear
         </button>
       </div>
 
       {tableRows.length > 0 && (
-        <div className="space-y-3 rounded-xl border border-[#147D78]/30 bg-white dark:bg-[#131C2D] p-5">
-          <p className="text-sm font-semibold text-[#17243B] dark:text-white">Review and edit extracted data before downloading</p>
+        <div className="space-y-3 rounded-md border border-line-hover bg-white dark:bg-[#18181B] p-5">
+          <p className="text-sm font-semibold text-[#111827] dark:text-white">Review and edit extracted data before downloading</p>
           {uncertainNotes.length > 0 && (
             <p className="text-xs text-amber-700 dark:text-amber-300">Flagged uncertain entries: {uncertainNotes.join(', ')}</p>
           )}
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#E5E7EB] dark:border-slate-800">
+                <tr className="border-b border-[#E5E7EB] dark:border-gray-800">
                   {tableHeaders.map((h, i) => <th key={i} className="p-2 font-semibold">{h}</th>)}
                 </tr>
               </thead>
               <tbody>
                 {tableRows.map((row, rIdx) => (
-                  <tr key={rIdx} className="border-b border-[#E5E7EB] dark:border-slate-800">
+                  <tr key={rIdx} className="border-b border-[#E5E7EB] dark:border-gray-800">
                     {row.map((cell, cIdx) => (
                       <td key={cIdx} className="p-1.5">
                         <input
                           value={cell}
                           onChange={(e) => setTableRows((prev) => prev.map((r, ri) => (ri === rIdx ? r.map((c, ci) => (ci === cIdx ? e.target.value : c)) : r)))}
-                          className={`w-full rounded border px-2 py-1 ${cell.includes('[UNREADABLE]') ? 'border-amber-400 bg-amber-50' : 'border-[#E5E7EB] dark:border-slate-700 bg-transparent'}`}
+                          className={`w-full rounded border px-2 py-1 ${cell.includes('[UNREADABLE]') ? 'border-amber-400 bg-amber-50' : 'border-[#E5E7EB] dark:border-gray-700 bg-transparent'}`}
                         />
                       </td>
                     ))}
@@ -250,24 +250,24 @@ export function AiAndOcrWorkspace({
               </tbody>
             </table>
           </div>
-          <button type="button" onClick={downloadVerifiedXlsx} className="inline-flex items-center gap-2 rounded-lg bg-[#17243B] px-4 py-2 text-xs font-semibold text-white"><Download className="h-4 w-4" /> Export Verified .XLSX</button>
+          <button type="button" onClick={downloadVerifiedXlsx} className="inline-flex items-center gap-2 rounded-lg bg-[#111827] px-4 py-2 text-xs font-semibold text-white"><Download className="h-4 w-4" /> Export Verified .XLSX</button>
         </div>
       )}
 
       {output && tableRows.length === 0 && (
-        <div className="space-y-3 rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-5">
+        <div className="space-y-3 rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#667085]">Output</span>
+            <span className="text-xs font-medium text-[#6B7280]">Output</span>
             <div className="flex gap-2">
-              <button type="button" onClick={() => { navigator.clipboard.writeText(output).catch(() => {}); setCopied(true); setTimeout(() => setCopied(false), 1500); }} className="inline-flex items-center gap-1.5 text-xs font-medium text-[#147D78] hover:underline">
+              <button type="button" onClick={() => { navigator.clipboard.writeText(output).catch(() => {}); setCopied(true); setTimeout(() => setCopied(false), 1500); }} className="inline-flex items-center gap-1.5 text-xs font-medium text-accent-ink hover:underline">
                 <Copy className="h-3.5 w-3.5" /> {copied ? 'Copied' : 'Copy'}
               </button>
-              <button type="button" onClick={() => { const b = new Blob([output], { type: 'text/plain' }); const u = URL.createObjectURL(b); const a = document.createElement('a'); a.href = u; a.download = `${tool.slug}.txt`; a.click(); URL.revokeObjectURL(u); }} className="inline-flex items-center gap-1.5 text-xs font-medium text-[#17243B] dark:text-slate-200 hover:underline">
+              <button type="button" onClick={() => { const b = new Blob([output], { type: 'text/plain' }); const u = URL.createObjectURL(b); const a = document.createElement('a'); a.href = u; a.download = `${tool.slug}.txt`; a.click(); URL.revokeObjectURL(u); }} className="inline-flex items-center gap-1.5 text-xs font-medium text-[#111827] dark:text-gray-200 hover:underline">
                 <Download className="h-3.5 w-3.5" /> TXT
               </button>
             </div>
           </div>
-          <div className="whitespace-pre-wrap text-sm leading-relaxed text-[#202936] dark:text-slate-100">{output}</div>
+          <div className="whitespace-pre-wrap text-sm leading-relaxed text-[#202936] dark:text-gray-100">{output}</div>
         </div>
       )}
     </div>

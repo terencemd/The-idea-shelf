@@ -115,16 +115,16 @@ export function ToolRunner({
 
     if (tool.status === 'requires_provider') {
       return (
-        <div className="rounded-[12px] border border-[#FBE3CE] bg-[#FFF3E9] p-5 dark:border-[#543B2E] dark:bg-[#392920]">
+        <div className="rounded-md border border-[#FBE3CE] bg-[#FFF3E9] p-5 dark:border-[#543B2E] dark:bg-[#392920]">
           <div className="flex items-start gap-3">
             <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#A4521C] dark:text-[#FFB783]" />
             <div className="space-y-1.5 text-[14px]">
-              <p className="font-semibold text-[#202339] dark:text-[#F4F5F8]">External provider required</p>
-              <p className="text-[#62677A] dark:text-[#B8BDCA]">
+              <p className="font-semibold text-[#111827] dark:text-[#FAFAFA]">External provider required</p>
+              <p className="text-[#6B7280] dark:text-[#A1A1AA]">
                 {tool.statusNote ||
                   'This tool requires a licensed external conversion or verification provider before it can be enabled for live use.'}
               </p>
-              <p className="text-[12px] text-[#62677A] dark:text-[#B8BDCA]">
+              <p className="text-[12px] text-[#6B7280] dark:text-[#A1A1AA]">
                 No credits or free uses are charged. We never simulate outputs or invent scores.
               </p>
             </div>
@@ -146,19 +146,19 @@ export function ToolRunner({
       <button
         type="button"
         onClick={onBack}
-        className="mb-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#62677A] transition-colors hover:text-[#202339] dark:text-[#B8BDCA] dark:hover:text-[#F4F5F8]"
+        className="mb-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#6B7280] transition-colors hover:text-[#111827] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Tools
       </button>
 
       {/* Tool Workspace Header with Custom Icon */}
-      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E8E9F0] pb-6 dark:border-[#353842]">
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E5E7EB] pb-6 dark:border-[#27272A]">
         <div className="flex items-start gap-4 max-w-2xl">
           <ToolIcon tool={tool} size={56} priority className="mt-0.5 hidden sm:block" />
           <ToolIcon tool={tool} size={44} priority className="mt-0.5 sm:hidden" />
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[#62677A] dark:text-[#B8BDCA]">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[#6B7280] dark:text-[#A1A1AA]">
               <span className={`font-semibold ${theme.textClass}`}>{category?.name}</span>
               <span aria-hidden="true">·</span>
               <span>
@@ -173,20 +173,20 @@ export function ToolRunner({
               <span aria-hidden="true">·</span>
               <span>Output: {tool.outputFormat}</span>
             </div>
-            <h1 className="mt-1 text-[26px] font-bold tracking-[-0.025em] text-[#202339] sm:text-[32px] dark:text-[#F4F5F8]">
+            <h1 className="mt-1 text-[24px] font-semibold tracking-[-0.02em] text-[#111827] sm:text-[28px] dark:text-[#FAFAFA]">
               {tool.name}
             </h1>
-            <p className="mt-1.5 text-[14px] leading-[1.55] text-[#62677A] dark:text-[#B8BDCA]">{tool.description}</p>
+            <p className="mt-1.5 text-[14px] leading-[1.55] text-[#6B7280] dark:text-[#A1A1AA]">{tool.description}</p>
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 sm:flex-col sm:items-end sm:gap-2">
-          <div className="text-[12px] text-[#62677A] dark:text-[#B8BDCA]">
+          <div className="text-[12px] text-[#6B7280] tabular-nums dark:text-[#A1A1AA]">
             {tool.permanentlyFree ? (
-              <span className="font-semibold text-[#1C7450] dark:text-[#8EE0BA]">Free to use</span>
+              <span className="font-semibold text-[#15803D] dark:text-[#4ADE80]">Free to use</span>
             ) : (
               <span>
-                <strong className="font-mono text-[#202339] tabular-nums dark:text-[#F4F5F8]">
+                <strong className="font-mono text-[#111827] tabular-nums dark:text-[#FAFAFA]">
                   {tool.creditCost} credit{tool.creditCost > 1 ? 's' : ''}
                 </strong>
                 {tool.freeTrialEligible && freeUsesRemaining > 0 && ` · ${freeUsesRemaining} free left`}
@@ -197,10 +197,10 @@ export function ToolRunner({
           <button
             type="button"
             onClick={() => onToggleFavorite(tool.id)}
-            className={`inline-flex h-9 items-center gap-1.5 rounded-[10px] border px-3 text-[13px] font-medium transition-colors ${
+            className={`inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-[13px] font-medium transition-colors ${
               isFavorite
-                ? 'border-[#5146D8]/40 bg-[#5146D8]/10 text-[#5146D8] dark:border-[#A7A2FF]/45 dark:bg-[#A7A2FF]/15 dark:text-[#A7A2FF]'
-                : 'border-[#E8E9F0] bg-[#FFFFFF] text-[#202339] hover:border-[#5146D8]/35 dark:border-[#353842] dark:bg-[#22242A] dark:text-[#F4F5F8]'
+                ? 'border-line-hover bg-[#F4F4F5] text-accent-ink dark:border-[#3F3F46] dark:bg-[#27272A] dark:text-[#FAFAFA]'
+                : 'border-[#E5E7EB] bg-[#FFFFFF] text-[#111827] hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]'
             }`}
           >
             {isFavorite ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
@@ -210,32 +210,30 @@ export function ToolRunner({
       </div>
 
       {tool.statusNote && tool.status !== 'requires_provider' && (
-        <div className="mt-4 text-[12px] text-[#62677A] dark:text-[#B8BDCA]">
+        <div className="mt-4 text-[12px] text-[#6B7280] dark:text-[#A1A1AA]">
           Note: {tool.statusNote}
         </div>
       )}
 
       {/* Primary Interactive Tool Workspace */}
-      <div className="mt-6 rounded-[16px] border border-[#E8E9F0] bg-[#FFFFFF] p-5 sm:p-7 dark:border-[#353842] dark:bg-[#22242A]">
+      <div className="mt-6 rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-5 sm:p-7 dark:border-[#27272A] dark:bg-[#18181B]">
         {renderWorkspace()}
       </div>
 
       {relatedProducts.length > 0 && (
-        <section className="mt-10 border-t border-[#E8E9F0] pt-8 dark:border-[#353842]">
-          <h2 className="text-[18px] font-bold text-[#202339] dark:text-[#F4F5F8]">Related on Digital Store</h2>
+        <section className="mt-10 border-t border-[#E5E7EB] pt-8 dark:border-[#27272A]">
+          <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-[#111827] dark:text-[#FAFAFA]">Related on Digital Store</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {relatedProducts.map((p) => (
               <button
                 key={p.id}
                 type="button"
                 onClick={() => onOpenProduct(p)}
-                className="shelf-card flex items-center gap-4 rounded-[14px] border border-[#E8E9F0] bg-[#FFFFFF] p-4 text-left hover:border-[#5146D8]/35 dark:border-[#353842] dark:bg-[#22242A] dark:hover:border-[#A7A2FF]/45"
+                className="shelf-card flex items-center gap-4 rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-4 text-left hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:hover:border-[#3F3F46]"
               >
-                <div className="flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-[10px] bg-[#F3F4F8] dark:bg-[#292C33]">
-                  <ProductIllustration product={p} size={60} className="shelf-icon" />
-                </div>
+                <ProductIllustration product={p} size={52} className="shelf-icon shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <span className="text-[12px] font-medium text-[#62677A] dark:text-[#B8BDCA]">
+                  <span className="text-[12px] font-medium text-[#6B7280] dark:text-[#A1A1AA]">
                     {p.category} ·{' '}
                     {p.externalUrl ||
                     p.id === 'shiftcraft' ||
@@ -247,8 +245,8 @@ export function ToolRunner({
                       ? `PHP ${p.pricePhp.toLocaleString()}`
                       : 'In preparation'}
                   </span>
-                  <p className="mt-0.5 text-[15px] font-semibold text-[#202339] dark:text-[#F4F5F8]">{p.name}</p>
-                  <p className="mt-0.5 line-clamp-2 text-[12px] text-[#62677A] dark:text-[#B8BDCA]">{p.tagline}</p>
+                  <p className="mt-0.5 text-[15px] font-semibold text-[#111827] dark:text-[#FAFAFA]">{p.name}</p>
+                  <p className="mt-0.5 line-clamp-2 text-[12px] text-[#6B7280] dark:text-[#A1A1AA]">{p.tagline}</p>
                 </div>
               </button>
             ))}
@@ -256,20 +254,20 @@ export function ToolRunner({
         </section>
       )}
 
-      <section className="mt-10 border-t border-[#E8E9F0] pt-8 dark:border-[#353842]">
-        <h2 className="text-[18px] font-bold text-[#202339] dark:text-[#F4F5F8]">Related tools</h2>
+      <section className="mt-10 border-t border-[#E5E7EB] pt-8 dark:border-[#27272A]">
+        <h2 className="text-[18px] font-bold text-[#111827] dark:text-[#FAFAFA]">Related tools</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {relatedTools.map((rt) => (
             <button
               key={rt.id}
               type="button"
               onClick={() => onOpenTool(rt)}
-              className="shelf-card flex items-center gap-3 rounded-[12px] border border-[#E8E9F0] bg-[#FFFFFF] p-3.5 text-left hover:border-[#5146D8]/35 dark:border-[#353842] dark:bg-[#22242A] dark:hover:border-[#A7A2FF]/45"
+              className="shelf-card flex items-center gap-3 rounded-md border border-[#E5E7EB] bg-[#FFFFFF] p-3.5 text-left hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:hover:border-[#3F3F46]"
             >
               <ToolIcon tool={rt} size={36} className="shelf-icon" />
               <div className="min-w-0">
-                <p className="truncate text-[13px] font-semibold text-[#202339] dark:text-[#F4F5F8]">{rt.name}</p>
-                <p className="font-mono text-[11px] text-[#62677A] tabular-nums dark:text-[#B8BDCA]">
+                <p className="truncate text-[13px] font-semibold text-[#111827] dark:text-[#FAFAFA]">{rt.name}</p>
+                <p className="font-mono text-[11px] text-[#6B7280] tabular-nums dark:text-[#A1A1AA]">
                   {rt.permanentlyFree ? 'Free' : `${rt.creditCost} cr`}
                 </p>
               </div>

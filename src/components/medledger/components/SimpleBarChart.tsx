@@ -250,22 +250,22 @@ export function SimpleBarChart<T extends Record<string, string | number>>({
 
       {hoveredRow && (
         <div
-          className="pointer-events-none absolute top-1 z-10 min-w-[168px] -translate-x-1/2 rounded-lg bg-white px-3 py-2 text-xs shadow-md"
+          className="pointer-events-none absolute top-1 z-10 min-w-[168px] -translate-x-1/2 rounded-lg bg-white px-3 py-2 text-xs shadow-sm"
           style={{
             left: tooltipLeft,
             border: `1px solid ${tooltipBorderColor}`,
             fontFamily: tooltipFontFamily,
           }}
         >
-          <p className="mb-1 font-semibold text-slate-900">{String(hoveredRow[xKey])}</p>
+          <p className="mb-1 font-semibold text-gray-900">{String(hoveredRow[xKey])}</p>
           <div className="space-y-1">
             {series.map((s) => (
               <div key={s.key} className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-1.5 text-slate-600">
+                <span className="inline-flex items-center gap-1.5 text-gray-600">
                   <span className="h-2 w-2 rounded-xs" style={{ backgroundColor: s.color }} />
                   {s.label}
                 </span>
-                <span className="font-mono font-medium text-slate-900 tabular-nums">
+                <span className="font-mono font-medium text-gray-900 tabular-nums">
                   {formatTooltipValue(Number(hoveredRow[s.key]) || 0, s)}
                 </span>
               </div>

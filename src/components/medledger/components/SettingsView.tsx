@@ -117,10 +117,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   return (
     <div className="space-y-6 max-w-4xl">
       {/* Taxpayer Profile */}
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="pb-4 border-b border-slate-100">
-          <h2 className="text-base font-semibold text-slate-900">Doctor &amp; BIR Registration Profile</h2>
-          <p className="mt-0.5 text-xs text-slate-500">
+      <section className="rounded-md border border-gray-200 bg-white p-6">
+        <div className="pb-4 border-b border-gray-100">
+          <h2 className="text-base font-semibold text-gray-900">Doctor &amp; BIR Registration Profile</h2>
+          <p className="mt-0.5 text-xs text-gray-500">
             Stored strictly in this browser. Used to auto-fill BIR Form 1701Q, 2551Q, and 1701A/1701 worksheets.
           </p>
         </div>
@@ -128,91 +128,91 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         <form onSubmit={handleSaveProfile} className="mt-5 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Full Registered Name</label>
+              <label className="block text-xs font-medium text-gray-700 mb-1">Full Registered Name</label>
               <input
                 type="text"
                 value={profile.fullName}
                 onChange={(e) => setProfile({ ...profile, fullName: e.target.value })}
                 placeholder="Dr. Juan Dela Cruz, MD"
-                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Medical Specialty</label>
+              <label className="block text-xs font-medium text-gray-700 mb-1">Medical Specialty</label>
               <input
                 type="text"
                 value={profile.specialty}
                 onChange={(e) => setProfile({ ...profile, specialty: e.target.value })}
                 placeholder="e.g. Pediatrics, Internal Medicine"
-                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">TIN</label>
+              <label className="block text-xs font-medium text-gray-700 mb-1">TIN</label>
               <input
                 type="text"
                 value={profile.tin}
                 onChange={(e) => setProfile({ ...profile, tin: formatTinInput(e.target.value) })}
                 placeholder="000-000-000-000"
-                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-mono text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-mono text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">RDO Code</label>
+              <label className="block text-xs font-medium text-gray-700 mb-1">RDO Code</label>
               <input
                 type="text"
                 maxLength={4}
                 value={profile.rdoCode}
                 onChange={(e) => setProfile({ ...profile, rdoCode: e.target.value.replace(/\D/g, '') })}
                 placeholder="e.g. 033"
-                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-mono text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-mono text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">ZIP Code</label>
+              <label className="block text-xs font-medium text-gray-700 mb-1">ZIP Code</label>
               <input
                 type="text"
                 maxLength={5}
                 value={profile.zipCode}
                 onChange={(e) => setProfile({ ...profile, zipCode: e.target.value })}
                 placeholder="1000"
-                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-mono text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-mono text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-700 mb-1">Registered Clinic Address</label>
+            <label className="block text-xs font-medium text-gray-700 mb-1">Registered Clinic Address</label>
             <input
               type="text"
               value={profile.clinicAddress}
               onChange={(e) => setProfile({ ...profile, clinicAddress: e.target.value })}
               placeholder="Room / Suite, Building, Street, City"
-              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+              className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Taxpayer Classification</label>
+              <label className="block text-xs font-medium text-gray-700 mb-1">Taxpayer Classification</label>
               <select
                 value={profile.taxpayerType}
                 onChange={(e) => setProfile({ ...profile, taxpayerType: e.target.value as TaxpayerType })}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
               >
                 <option value="purely_professional">Purely Self-Employed / Professional</option>
                 <option value="mixed_income">Mixed Income (Salary + Private Practice)</option>
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Active Tax Regime</label>
+              <label className="block text-xs font-medium text-gray-700 mb-1">Active Tax Regime</label>
               <select
                 value={profile.regime}
                 onChange={(e) => setProfile({ ...profile, regime: e.target.value as TaxRegime })}
-                className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
               >
                 {Object.entries(REGIME_LABELS).map(([k, label]) => (
                   <option key={k} value={k}>{label}</option>
@@ -221,9 +221,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
           </div>
 
-          <div className="space-y-4 pt-1 border-t border-slate-100">
+          <div className="space-y-4 pt-1 border-t border-gray-100">
             <div className="flex flex-wrap items-center gap-6 pt-3">
-              <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-900 cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-sm font-medium text-gray-900 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={profile.isVatRegistered}
@@ -236,18 +236,18 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       regime: checked && profile.regime === '8_percent' ? 'graduated_itemized' : profile.regime,
                     });
                   }}
-                  className="h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-700"
+                  className="h-4 w-4 rounded border-gray-300 text-zinc-900 focus:ring-zinc-400"
                 />
                 Already VAT-Registered (12%)
               </label>
 
               {!profile.isVatRegistered && (
-                <label className="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-sm text-gray-700 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={profile.has2551QExemption}
                     onChange={(e) => setProfile({ ...profile, has2551QExemption: e.target.checked })}
-                    className="h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-700"
+                    className="h-4 w-4 rounded border-gray-300 text-zinc-900 focus:ring-zinc-400"
                   />
                   Exempt from 2551Q Percentage Tax
                 </label>
@@ -255,22 +255,22 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
 
             {profile.isVatRegistered && (
-              <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+              <div className="rounded-lg border border-gray-200 bg-gray-50/70 p-4 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <p className="text-xs font-semibold text-slate-900">How are your logged Professional Fees entered?</p>
-                    <p className="text-[11px] text-slate-500 mt-0.5">
+                    <p className="text-xs font-semibold text-gray-900">How are your logged Professional Fees entered?</p>
+                    <p className="text-[11px] text-gray-500 mt-0.5">
                       VAT-registered doctors use Graduated Rates (OSD or Itemized) and file quarterly <strong>BIR Form 2550Q</strong> (monthly 2550M is abolished under TRAIN Law).
                     </p>
                   </div>
-                  <div className="inline-flex items-center rounded-lg bg-slate-200/70 p-1 shrink-0">
+                  <div className="inline-flex items-center rounded-lg bg-gray-200/70 p-1 shrink-0">
                     <button
                       type="button"
                       onClick={() => setProfile({ ...profile, vatPricingMode: 'inclusive' })}
                       className={`rounded-md px-3 py-1 text-xs font-medium whitespace-nowrap cursor-pointer ${
                         (profile.vatPricingMode || 'inclusive') === 'inclusive'
-                          ? 'bg-white text-slate-900 shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-white text-gray-900'
+                          : 'text-gray-600 hover:text-gray-900'
                       }`}
                     >
                       VAT-Inclusive
@@ -280,8 +280,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       onClick={() => setProfile({ ...profile, vatPricingMode: 'exclusive' })}
                       className={`rounded-md px-3 py-1 text-xs font-medium whitespace-nowrap cursor-pointer ${
                         profile.vatPricingMode === 'exclusive'
-                          ? 'bg-white text-slate-900 shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-white text-gray-900'
+                          : 'text-gray-600 hover:text-gray-900'
                       }`}
                     >
                       VAT-Exclusive
@@ -292,10 +292,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             )}
           </div>
 
-          <div className="flex items-center gap-3 pt-3 border-t border-slate-100">
+          <div className="flex items-center gap-3 pt-3 border-t border-gray-100">
             <button
               type="submit"
-              className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800 transition-colors cursor-pointer"
+              className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-900 transition-colors cursor-pointer"
             >
               Save Profile
             </button>
@@ -310,10 +310,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
       {/* Optional BIR Form 2316 Summary for Mixed-Income Doctors */}
       {profile.taxpayerType === 'mixed_income' && (
-        <section className="rounded-xl border border-slate-200 bg-white p-6">
-          <div className="pb-4 border-b border-slate-100">
-            <h2 className="text-base font-semibold text-slate-900">BIR Form 2316 Summary ({taxYear})</h2>
-            <p className="mt-0.5 text-xs text-slate-500">
+        <section className="rounded-md border border-gray-200 bg-white p-6">
+          <div className="pb-4 border-b border-gray-100">
+            <h2 className="text-base font-semibold text-gray-900">BIR Form 2316 Summary ({taxYear})</h2>
+            <p className="mt-0.5 text-xs text-gray-500">
               For hospital-employed doctors filing Annual Form 1701. Combines compensation income with your private practice.
             </p>
           </div>
@@ -321,70 +321,70 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <form onSubmit={handleSaveComp} className="mt-5 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Employer Name</label>
+                <label className="block text-xs font-medium text-gray-700 mb-1">Employer Name</label>
                 <input
                   type="text"
                   value={compDraft.employerName}
                   onChange={(e) => setCompDraft({ ...compDraft, employerName: e.target.value })}
                   placeholder="e.g. Philippine General Hospital"
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Employer TIN</label>
+                <label className="block text-xs font-medium text-gray-700 mb-1">Employer TIN</label>
                 <input
                   type="text"
                   value={compDraft.employerTin}
                   onChange={(e) => setCompDraft({ ...compDraft, employerTin: formatTinInput(e.target.value) })}
                   placeholder="000-000-000-000"
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-mono text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-mono text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Gross Compensation</label>
+                <label className="block text-xs font-medium text-gray-700 mb-1">Gross Compensation</label>
                 <input
                   type="number"
                   min="0"
                   step="0.01"
                   value={compDraft.grossCompensation || ''}
                   onChange={(e) => setCompDraft({ ...compDraft, grossCompensation: Number(e.target.value) })}
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-mono tabular-nums text-slate-900"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-mono tabular-nums text-gray-900"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Non-Taxable (13th Mo.)</label>
+                <label className="block text-xs font-medium text-gray-700 mb-1">Non-Taxable (13th Mo.)</label>
                 <input
                   type="number"
                   min="0"
                   step="0.01"
                   value={compDraft.nonTaxableBenefits || ''}
                   onChange={(e) => setCompDraft({ ...compDraft, nonTaxableBenefits: Number(e.target.value) })}
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-mono tabular-nums text-slate-900"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-mono tabular-nums text-gray-900"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">SSS / PhilHealth / HDMF</label>
+                <label className="block text-xs font-medium text-gray-700 mb-1">SSS / PhilHealth / HDMF</label>
                 <input
                   type="number"
                   min="0"
                   step="0.01"
                   value={compDraft.mandatoryContributions || ''}
                   onChange={(e) => setCompDraft({ ...compDraft, mandatoryContributions: Number(e.target.value) })}
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-mono tabular-nums text-slate-900"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-mono tabular-nums text-gray-900"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Tax Withheld (2316)</label>
+                <label className="block text-xs font-medium text-gray-700 mb-1">Tax Withheld (2316)</label>
                 <input
                   type="number"
                   min="0"
                   step="0.01"
                   value={compDraft.taxWithheld2316 || ''}
                   onChange={(e) => setCompDraft({ ...compDraft, taxWithheld2316: Number(e.target.value) })}
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-mono tabular-nums text-slate-900"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-mono tabular-nums text-gray-900"
                 />
               </div>
             </div>
@@ -392,7 +392,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <div className="flex items-center gap-3 pt-2">
               <button
                 type="submit"
-                className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 cursor-pointer"
+                className="rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 cursor-pointer"
               >
                 Save Form 2316
               </button>
@@ -407,11 +407,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       )}
 
       {/* Offline Install + Backup */}
-      <section className="rounded-xl border border-slate-200 bg-white p-6 space-y-6">
-        <div className="pb-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="rounded-md border border-gray-200 bg-white p-6 space-y-6">
+        <div className="pb-5 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">Install as Standalone Offline App</h2>
-            <p className="mt-0.5 text-xs text-slate-500">
+            <h2 className="text-base font-semibold text-gray-900">Install as Standalone Offline App</h2>
+            <p className="mt-0.5 text-xs text-gray-500">
               Works without internet access. All computations and tax records remain on this device.
             </p>
           </div>
@@ -419,8 +419,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
 
         <div>
-          <h3 className="text-sm font-semibold text-slate-900">Local Backup &amp; Data Management</h3>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <h3 className="text-sm font-semibold text-gray-900">Local Backup &amp; Data Management</h3>
+          <p className="mt-0.5 text-xs text-gray-500">
             Export a JSON snapshot regularly before clearing browser data or switching laptops.
           </p>
 
@@ -428,7 +428,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <button
               type="button"
               onClick={handleExportBackup}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-4 py-2 text-xs font-medium text-white hover:bg-teal-800 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-medium text-white hover:bg-zinc-900 cursor-pointer"
             >
               <Download className="h-3.5 w-3.5" />
               Export JSON Backup
@@ -437,7 +437,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 cursor-pointer"
             >
               <Upload className="h-3.5 w-3.5" />
               Import Backup
@@ -453,7 +453,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <button
               type="button"
               onClick={() => setConfirmAction('sample')}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 cursor-pointer"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Load Sample Ledger

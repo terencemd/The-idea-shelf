@@ -411,7 +411,7 @@ export function FreeConverterWorkspace({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-dashed border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#131C2D] p-8 text-center">
+      <div className="rounded-md border border-dashed border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#18181B] p-8 text-center">
         <input
           id={`free-conv-input-${tool.id}`}
           type="file"
@@ -428,22 +428,22 @@ export function FreeConverterWorkspace({
         />
         <label
           htmlFor={`free-conv-input-${tool.id}`}
-          className="inline-flex cursor-pointer flex-col items-center gap-2 text-sm text-[#475467] dark:text-slate-300"
+          className="inline-flex cursor-pointer flex-col items-center gap-2 text-sm text-[#6B7280] dark:text-gray-300"
         >
-          <Upload className="h-6 w-6 text-[#147D78]" />
-          <span className="font-semibold text-[#17243B] dark:text-white">
+          <Upload className="h-6 w-6 text-accent-ink" />
+          <span className="font-semibold text-[#111827] dark:text-white">
             {file ? file.name : 'Click to select a file'}
           </span>
-          <span className="max-w-md text-xs text-[#667085] dark:text-slate-400">
+          <span className="max-w-md text-xs text-[#6B7280] dark:text-gray-400">
             {hintMap[tool.id]} Runs 100% locally in your browser — files never leave your device.
           </span>
         </label>
       </div>
 
       {file && (
-        <div className="flex items-center gap-2 text-xs text-[#667085]">
-          <FileText className="h-4 w-4 text-[#147D78]" />
-          <span className="font-medium text-[#17243B] dark:text-white">{file.name}</span>
+        <div className="flex items-center gap-2 text-xs text-[#6B7280]">
+          <FileText className="h-4 w-4 text-accent-ink" />
+          <span className="font-medium text-[#111827] dark:text-white">{file.name}</span>
           <span className="tabular-nums">({Math.round(file.size / 1024)} KB)</span>
         </div>
       )}
@@ -451,7 +451,7 @@ export function FreeConverterWorkspace({
       {tool.id === 'pdf-to-jpg' && (
         <div className="flex flex-wrap items-center gap-6">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-[#475467] dark:text-slate-300">Format:</span>
+            <span className="text-xs font-medium text-[#6B7280] dark:text-gray-300">Format:</span>
             {(['jpeg', 'png'] as const).map((fmt) => (
               <button
                 key={fmt}
@@ -459,8 +459,8 @@ export function FreeConverterWorkspace({
                 onClick={() => setImgFormat(fmt)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold uppercase ${
                   imgFormat === fmt
-                    ? 'bg-[#17243B] text-white dark:bg-[#147D78]'
-                    : 'border border-[#E5E7EB] dark:border-slate-700'
+                    ? 'bg-[#111827] text-white dark:bg-accent-fill'
+                    : 'border border-[#E5E7EB] dark:border-gray-700'
                 }`}
               >
                 {fmt === 'jpeg' ? 'JPG' : 'PNG'}
@@ -468,7 +468,7 @@ export function FreeConverterWorkspace({
             ))}
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-[#475467] dark:text-slate-300">Resolution:</span>
+            <span className="text-xs font-medium text-[#6B7280] dark:text-gray-300">Resolution:</span>
             {[1, 1.5, 2].map((sc) => (
               <button
                 key={sc}
@@ -476,8 +476,8 @@ export function FreeConverterWorkspace({
                 onClick={() => setScale(sc)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums ${
                   scale === sc
-                    ? 'bg-[#17243B] text-white dark:bg-[#147D78]'
-                    : 'border border-[#E5E7EB] dark:border-slate-700'
+                    ? 'bg-[#111827] text-white dark:bg-accent-fill'
+                    : 'border border-[#E5E7EB] dark:border-gray-700'
                 }`}
               >
                 {sc}x
@@ -498,7 +498,7 @@ export function FreeConverterWorkspace({
           type="button"
           onClick={runConversion}
           disabled={busy}
-          className="rounded-lg bg-[#147D78] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0F5C59] disabled:opacity-50"
+          className="rounded-lg bg-accent-fill px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-fill-hover disabled:opacity-50"
         >
           {busy ? 'Converting locally…' : `Run ${tool.name}`}
         </button>
@@ -512,21 +512,21 @@ export function FreeConverterWorkspace({
             setExtractedText('');
             setResultBlob(null);
           }}
-          className="rounded-lg border border-[#E5E7EB] dark:border-slate-700 px-4 py-2.5 text-sm font-medium"
+          className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 px-4 py-2.5 text-sm font-medium"
         >
           Reset
         </button>
       </div>
 
-      {info && <p className="text-xs text-[#475467] dark:text-slate-300">{info}</p>}
+      {info && <p className="text-xs text-[#6B7280] dark:text-gray-300">{info}</p>}
 
       {resultBlob && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#147D78]/30 bg-[#147D78]/5 p-5">
-          <p className="text-sm font-semibold text-[#17243B] dark:text-white">{resultBlob.filename}</p>
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-line-hover bg-[#F4F4F5] p-5">
+          <p className="text-sm font-semibold text-[#111827] dark:text-white">{resultBlob.filename}</p>
           <button
             type="button"
             onClick={() => downloadBlob(resultBlob.blob, resultBlob.filename)}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#17243B] dark:bg-[#147D78] px-4 py-2 text-sm font-semibold text-white"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#111827] dark:bg-accent-fill px-4 py-2 text-sm font-semibold text-white"
           >
             <Download className="h-4 w-4" />
             {resultBlob.label}
@@ -540,7 +540,7 @@ export function FreeConverterWorkspace({
             <button
               type="button"
               onClick={downloadAllZip}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#17243B] dark:bg-[#147D78] px-4 py-2 text-xs font-semibold text-white"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#111827] dark:bg-accent-fill px-4 py-2 text-xs font-semibold text-white"
             >
               <Download className="h-3.5 w-3.5" />
               Download All ({renderedPages.length} pages ZIP)
@@ -548,14 +548,14 @@ export function FreeConverterWorkspace({
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {renderedPages.map((p) => (
-              <div key={p.pageNumber} className="overflow-hidden rounded-xl border border-[#E5E7EB] dark:border-slate-700 bg-[#FAF9F6] dark:bg-[#0E1522] p-3">
+              <div key={p.pageNumber} className="overflow-hidden rounded-md border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-[#09090B] p-3">
                 <img src={p.dataUrl} alt={`Page ${p.pageNumber}`} className="w-full rounded border border-[#E5E7EB] bg-white object-contain" />
                 <div className="mt-2.5 flex items-center justify-between text-xs">
-                  <span className="font-medium text-[#17243B] dark:text-white tabular-nums">Page {p.pageNumber}</span>
+                  <span className="font-medium text-[#111827] dark:text-white tabular-nums">Page {p.pageNumber}</span>
                   <button
                     type="button"
                     onClick={() => downloadBlob(p.blob, p.filename)}
-                    className="font-semibold text-[#147D78] hover:underline"
+                    className="font-semibold text-accent-ink hover:underline"
                   >
                     Download
                   </button>
@@ -572,7 +572,7 @@ export function FreeConverterWorkspace({
             <button
               type="button"
               onClick={copyExtracted}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-slate-700 px-3 py-1.5 text-xs font-semibold"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-700 px-3 py-1.5 text-xs font-semibold"
             >
               <Copy className="h-3.5 w-3.5" />
               {copied ? 'Copied' : 'Copy Text'}
@@ -580,7 +580,7 @@ export function FreeConverterWorkspace({
             <button
               type="button"
               onClick={() => downloadBlob(new Blob([extractedText], { type: 'text/plain;charset=utf-8' }), `${file ? baseName(file.name) : 'extracted'}.txt`)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#17243B] dark:bg-[#147D78] px-3 py-1.5 text-xs font-semibold text-white"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#111827] dark:bg-accent-fill px-3 py-1.5 text-xs font-semibold text-white"
             >
               <Download className="h-3.5 w-3.5" />
               Download .TXT
@@ -590,7 +590,7 @@ export function FreeConverterWorkspace({
             readOnly
             rows={14}
             value={extractedText}
-            className="w-full rounded-xl border border-[#D0D5DD] dark:border-slate-700 bg-[#FAF9F6] dark:bg-[#0E1522] p-4 font-mono text-xs leading-relaxed text-[#17243B] dark:text-slate-100"
+            className="w-full rounded-md border border-[#D4D4D8] dark:border-gray-700 bg-[#FAF9F6] dark:bg-[#09090B] p-4 font-mono text-xs leading-relaxed text-[#111827] dark:text-gray-100"
           />
         </div>
       )}

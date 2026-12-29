@@ -286,33 +286,33 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6">
       {/* Workspace Header */}
-      <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#E4DAC7] dark:border-slate-800 pb-5">
+      <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E7EB] dark:border-gray-800 pb-5">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="hidden h-[64px] w-[64px] shrink-0 items-center justify-center rounded-[12px] bg-[#F3F4F8] p-1.5 sm:flex dark:bg-[#292C33]">
+          <div className="hidden h-[64px] w-[64px] shrink-0 items-center justify-center rounded-md bg-[#F4F4F5] p-1.5 sm:flex dark:bg-[#1F1F23]">
             <img src={shiftcraftImg.src} alt={shiftcraftImg.alt} className="h-full w-full object-contain" />
           </div>
           <div className="min-w-0">
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#5F6878] hover:text-[#17243B] dark:text-slate-400 dark:hover:text-white"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#6B7280] hover:text-[#111827] dark:text-gray-400 dark:hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to The Idea Shelf
             </button>
             <div className="mt-1 flex flex-wrap items-center gap-2">
-              <span className="font-serif text-xs font-semibold tracking-wide text-[#147D78] uppercase">ShiftCraft</span>
-              <span className="text-[#D8CCB7]">·</span>
+              <span className="font-serif text-xs font-semibold tracking-wide text-accent-ink uppercase">ShiftCraft</span>
+              <span className="text-[#E5E7EB]">·</span>
               <input
                 type="text"
                 value={state.workspaceName}
                 onChange={(e) => setState((prev) => ({ ...prev, workspaceName: e.target.value }))}
                 aria-label="Workspace title"
-                className="min-w-[180px] rounded-md border border-transparent bg-transparent px-1 font-serif text-xl sm:text-2xl font-semibold text-[#17243B] dark:text-white hover:border-[#E4DAC7] focus:border-[#147D78] focus:bg-white dark:focus:bg-[#131C2D] focus:outline-none"
+                className="min-w-[180px] rounded-md border border-transparent bg-transparent px-1 font-serif text-xl sm:text-2xl font-semibold text-[#111827] dark:text-white hover:border-[#E5E7EB] focus:border-accent-ink focus:bg-white dark:focus:bg-[#18181B] focus:outline-none"
               />
             </div>
-            <p className="mt-0.5 inline-flex flex-wrap items-center gap-1.5 text-[11px] text-[#5F6878] dark:text-slate-400">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#147D78]" />
+            <p className="mt-0.5 inline-flex flex-wrap items-center gap-1.5 text-[11px] text-[#6B7280] dark:text-gray-400">
+              <ShieldCheck className="h-3.5 w-3.5 text-accent-ink" />
               {isLicensed ? (
                 <span>
                   {entitlement?.status === 'active'
@@ -331,7 +331,7 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
             <button
               type="button"
               onClick={() => setOwnerPreviewTrial((v) => !v)}
-              className="rounded-lg border border-dashed border-[#D8CCB7] dark:border-slate-700 px-2.5 py-1.5 text-[11px] font-medium text-[#5F6878] hover:text-[#17243B] dark:hover:text-white"
+              className="rounded-lg border border-dashed border-[#E5E7EB] dark:border-gray-700 px-2.5 py-1.5 text-[11px] font-medium text-[#6B7280] hover:text-[#111827] dark:hover:text-white"
             >
               {ownerPreviewTrial ? 'Exit Trial Preview' : 'Preview Trial Limits'}
             </button>
@@ -350,7 +350,7 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
             type="button"
             disabled={busyHtml}
             onClick={handleHeaderHtmlDownload}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#147D78]/60 bg-[#E1F3F2]/60 dark:bg-[#147D78]/20 px-3 py-2 text-xs font-semibold text-[#0F5C59] dark:text-[#7AD4CE] hover:border-[#147D78] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-line-hover bg-[#F4F4F5]/60 dark:bg-[#27272A] px-3 py-2 text-xs font-semibold text-accent-ink dark:text-[#7AD4CE] hover:border-line-hover disabled:opacity-50"
           >
             {isLicensed ? <FileCode className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5" />}
             {busyHtml ? 'Verifying…' : 'Save HTML'}
@@ -358,15 +358,15 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
           <button
             type="button"
             onClick={handleHeaderExcel}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#131C2D] px-3 py-2 text-xs font-semibold text-[#17243B] dark:text-white hover:border-[#147D78]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#18181B] px-3 py-2 text-xs font-semibold text-[#111827] dark:text-white hover:border-line-hover"
           >
-            {isLicensed ? <FileSpreadsheet className="h-3.5 w-3.5 text-[#147D78]" /> : <Lock className="h-3.5 w-3.5 text-[#9A6820]" />}
+            {isLicensed ? <FileSpreadsheet className="h-3.5 w-3.5 text-accent-ink" /> : <Lock className="h-3.5 w-3.5 text-[#9A6820]" />}
             Excel
           </button>
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#17243B] dark:bg-[#147D78] px-3.5 py-2 text-xs font-semibold text-white hover:opacity-90"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#111827] dark:bg-accent-fill px-3.5 py-2 text-xs font-semibold text-white hover:opacity-90"
           >
             <Printer className="h-3.5 w-3.5" />
             Print
@@ -389,7 +389,7 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
 
       {/* Navigation Tabs */}
       <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-1.5 rounded-xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-1">
+        <div className="flex flex-wrap gap-1.5 rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-1">
           {[
             { id: 'roster', label: 'Duty Roster' },
             { id: 'staff', label: `Staff (${state.employees.filter((e) => e.active).length})` },
@@ -403,8 +403,8 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
               onClick={() => setTab(item.id as ShiftCraftTab)}
               className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                 tab === item.id
-                  ? 'bg-[#17243B] text-white dark:bg-[#147D78]'
-                  : 'text-[#475467] dark:text-slate-300 hover:bg-[#FAF4E8] dark:hover:bg-slate-800'
+                  ? 'bg-[#111827] text-white dark:bg-accent-fill'
+                  : 'text-[#6B7280] dark:text-gray-300 hover:bg-[#F4F4F5] dark:hover:bg-gray-800'
               }`}
             >
               {item.label}
@@ -412,7 +412,7 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
           ))}
         </div>
         {notice && (
-          <p className="text-xs font-medium text-[#147D78]">{notice}</p>
+          <p className="text-xs font-medium text-accent-ink">{notice}</p>
         )}
       </div>
 
@@ -420,13 +420,13 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
       {tab === 'roster' && (
         <div className="space-y-4">
           {/* Controls Row */}
-          <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-3.5">
+          <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-3.5">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522]">
+              <div className="inline-flex items-center rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B]">
                 <button
                   type="button"
                   onClick={() => setState((p) => ({ ...p, anchorDate: shiftAnchorDate(p.anchorDate, p.viewMode, -1) }))}
-                  className="p-2 text-[#475467] hover:text-[#17243B] dark:text-slate-300"
+                  className="p-2 text-[#6B7280] hover:text-[#111827] dark:text-gray-300"
                   aria-label="Previous period"
                 >
                   <ChevronLeft className="h-4 w-4" />
@@ -434,25 +434,25 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
                 <button
                   type="button"
                   onClick={() => setState((p) => ({ ...p, anchorDate: todayKey }))}
-                  className="border-x border-[#E4DAC7] dark:border-slate-700 px-2.5 py-1.5 text-xs font-semibold text-[#17243B] dark:text-white"
+                  className="border-x border-[#E5E7EB] dark:border-gray-700 px-2.5 py-1.5 text-xs font-semibold text-[#111827] dark:text-white"
                 >
                   Today
                 </button>
                 <button
                   type="button"
                   onClick={() => setState((p) => ({ ...p, anchorDate: shiftAnchorDate(p.anchorDate, p.viewMode, 1) }))}
-                  className="p-2 text-[#475467] hover:text-[#17243B] dark:text-slate-300"
+                  className="p-2 text-[#6B7280] hover:text-[#111827] dark:text-gray-300"
                   aria-label="Next period"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
               </div>
-              <span className="inline-flex items-center gap-1.5 px-2 text-sm font-semibold text-[#17243B] dark:text-white">
-                <Calendar className="h-4 w-4 text-[#147D78]" />
+              <span className="inline-flex items-center gap-1.5 px-2 text-sm font-semibold text-[#111827] dark:text-white">
+                <Calendar className="h-4 w-4 text-accent-ink" />
                 {formatPeriodLabel(visibleDates, state.viewMode)}
               </span>
 
-              <div className="flex rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-0.5 text-xs">
+              <div className="flex rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] p-0.5 text-xs">
                 {(['week', 'fortnight', 'month'] as RosterViewMode[]).map((mode) => {
                   const locked = !isLicensed && mode !== 'week';
                   return (
@@ -467,7 +467,7 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
                         setState((p) => ({ ...p, viewMode: mode }));
                       }}
                       className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium capitalize ${
-                        state.viewMode === mode ? 'bg-[#147D78] text-white' : 'text-[#5F6878] dark:text-slate-300'
+                        state.viewMode === mode ? 'bg-accent-fill text-white' : 'text-[#6B7280] dark:text-gray-300'
                       }`}
                     >
                       {locked && <Lock className="h-3 w-3 text-[#9A6820]" />}
@@ -481,7 +481,7 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
                 <select
                   value={departmentFilter}
                   onChange={(e) => setDepartmentFilter(e.target.value)}
-                  className="rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-2.5 py-1.5 text-xs font-medium"
+                  className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-2.5 py-1.5 text-xs font-medium"
                 >
                   <option value="all">All Departments</option>
                   {departments.map((d) => <option key={d} value={d}>{d}</option>)}
@@ -490,19 +490,19 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <label className="inline-flex items-center gap-1.5 text-[11px] text-[#5F6878] dark:text-slate-400">
+              <label className="inline-flex items-center gap-1.5 text-[11px] text-[#6B7280] dark:text-gray-400">
                 <input
                   type="checkbox"
                   checked={overwriteOnRotate}
                   onChange={(e) => setOverwriteOnRotate(e.target.checked)}
-                  className="accent-[#147D78]"
+                  className="accent-accent-ink"
                 />
                 Overwrite
               </label>
               <button
                 type="button"
                 onClick={handleAutoRotate}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#147D78] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0F5C59]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-accent-fill px-3 py-1.5 text-xs font-semibold text-white hover:bg-accent-fill-hover"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 Auto-Rotate
@@ -510,7 +510,7 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
               <button
                 type="button"
                 onClick={handleCopyPreviousPeriod}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-1.5 text-xs font-semibold text-[#17243B] dark:text-white hover:border-[#147D78]"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-1.5 text-xs font-semibold text-[#111827] dark:text-white hover:border-line-hover"
               >
                 <Copy className="h-3.5 w-3.5" />
                 Copy Prev
@@ -519,7 +519,7 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
                 <button
                   type="button"
                   onClick={() => setConfirmClearPeriod(true)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#E4DAC7] dark:border-slate-700 px-2.5 py-1.5 text-xs font-medium text-[#5F6878] hover:text-rose-600"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] dark:border-gray-700 px-2.5 py-1.5 text-xs font-medium text-[#6B7280] hover:text-rose-600"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   Clear
@@ -528,7 +528,7 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
                 <div className="inline-flex items-center gap-1.5 rounded-lg border border-rose-300 bg-rose-50 dark:bg-rose-950/30 px-2 py-1 text-xs">
                   <span className="text-rose-700 dark:text-rose-300">Clear view?</span>
                   <button type="button" onClick={handleClearPeriod} className="font-bold text-rose-700 dark:text-rose-300 underline">Yes</button>
-                  <button type="button" onClick={() => setConfirmClearPeriod(false)} className="text-[#5F6878]">No</button>
+                  <button type="button" onClick={() => setConfirmClearPeriod(false)} className="text-[#6B7280]">No</button>
                 </div>
               )}
             </div>
@@ -537,7 +537,7 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
           {/* Paint Brush Bar */}
           <div className="no-print flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-xs font-medium text-[#5F6878] dark:text-slate-400">Shift brush:</span>
+              <span className="mr-1 text-xs font-medium text-[#6B7280] dark:text-gray-400">Shift brush:</span>
               {state.shiftTemplates.map((tpl) => {
                 const st = SHIFT_COLOR_STYLES[tpl.color];
                 const isActive = activeBrush === tpl.id;
@@ -547,7 +547,7 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
                     type="button"
                     onClick={() => setActiveBrush(tpl.id)}
                     className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-bold transition-all ${st.cell} ${
-                      isActive ? 'ring-2 ring-[#17243B] dark:ring-white ring-offset-1' : 'opacity-85 hover:opacity-100'
+                      isActive ? 'ring-2 ring-[#111827] dark:ring-white ring-offset-1' : 'opacity-85 hover:opacity-100'
                     }`}
                   >
                     <span>{tpl.code}</span>
@@ -562,8 +562,8 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
                 onClick={() => setActiveBrush('')}
                 className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold ${
                   activeBrush === ''
-                    ? 'border-[#17243B] bg-[#17243B] text-white dark:bg-white dark:text-[#17243B]'
-                    : 'border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#131C2D] text-[#5F6878]'
+                    ? 'border-[#111827] bg-[#111827] text-white dark:bg-white dark:text-[#111827]'
+                    : 'border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#18181B] text-[#6B7280]'
                 }`}
               >
                 <Eraser className="h-3.5 w-3.5" />
@@ -590,7 +590,7 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
 
           {/* Conflict Drawer */}
           {showConflicts && conflicts.length > 0 && (
-            <div className="no-print rounded-2xl border border-amber-200 dark:border-amber-900/60 bg-[#FDF7E8] dark:bg-amber-950/20 p-4 space-y-1.5 max-h-48 overflow-y-auto">
+            <div className="no-print rounded-lg border border-amber-200 dark:border-amber-900/60 bg-[#FDF7E8] dark:bg-amber-950/20 p-4 space-y-1.5 max-h-48 overflow-y-auto">
               {conflicts.map((c) => (
                 <p
                   key={c.id}
@@ -604,31 +604,31 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
 
           {/* Empty Team Callout */}
           {state.employees.filter((e) => e.active).length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#D8CCB7] dark:border-slate-700 bg-[#FCF8EF] dark:bg-[#131C2D] p-10 text-center">
-              <Users className="mx-auto h-8 w-8 text-[#147D78]" />
-              <h2 className="mt-3 font-serif text-2xl font-semibold text-[#17243B] dark:text-white">Start your duty roster</h2>
-              <p className="mx-auto mt-2 max-w-md text-sm text-[#5F6878] dark:text-slate-400">
+            <div className="rounded-lg border border-dashed border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-[#18181B] p-10 text-center">
+              <Users className="mx-auto h-8 w-8 text-accent-ink" />
+              <h2 className="mt-3 font-serif text-2xl font-semibold text-[#111827] dark:text-white">Start your duty roster</h2>
+              <p className="mx-auto mt-2 max-w-md text-sm text-[#6B7280] dark:text-gray-400">
                 Add your real staff under the <strong>Staff</strong> tab, or load a clearly labeled sample roster to explore rotating schedules, leave tracking, and Excel/HTML exports.
               </p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <button
                   type="button"
                   onClick={() => setTab('staff')}
-                  className="rounded-lg bg-[#17243B] dark:bg-[#147D78] px-4 py-2.5 text-xs font-semibold text-white"
+                  className="rounded-lg bg-[#111827] dark:bg-accent-fill px-4 py-2.5 text-xs font-semibold text-white"
                 >
                   Add First Employee
                 </button>
                 <button
                   type="button"
                   onClick={() => loadSample('clinic')}
-                  className="rounded-lg border border-[#147D78] px-4 py-2.5 text-xs font-semibold text-[#147D78] hover:bg-[#E1F3F2] dark:hover:bg-[#147D78]/20"
+                  className="rounded-lg border border-accent-ink px-4 py-2.5 text-xs font-semibold text-accent-ink hover:bg-[#F4F4F5] dark:hover:bg-[#27272A]"
                 >
                   Load Sample Clinic Roster (6 staff)
                 </button>
                 <button
                   type="button"
                   onClick={() => loadSample('retail')}
-                  className="rounded-lg border border-[#D8CCB7] dark:border-slate-700 px-4 py-2.5 text-xs font-semibold text-[#17243B] dark:text-white hover:border-[#147D78]"
+                  className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 px-4 py-2.5 text-xs font-semibold text-[#111827] dark:text-white hover:border-line-hover"
                 >
                   Load Sample Café Roster (4 staff)
                 </button>
@@ -636,11 +636,11 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
             </div>
           ) : (
             /* Roster Matrix */
-            <div className="overflow-x-auto rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D]">
+            <div className="overflow-x-auto rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B]">
               <table className="w-full border-collapse text-xs select-none">
                 <thead>
-                  <tr className="bg-[#17243B] text-white">
-                    <th className="sticky left-0 z-20 min-w-[190px] border-r border-[#2B3B58] bg-[#17243B] px-3.5 py-2.5 text-left font-semibold">
+                  <tr className="bg-[#111827] text-white">
+                    <th className="sticky left-0 z-20 min-w-[190px] border-r border-[#2B3B58] bg-[#111827] px-3.5 py-2.5 text-left font-semibold">
                       Employee
                     </th>
                     {visibleDates.map((dk) => {
@@ -655,7 +655,7 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
                           title="Click to add or view a daily note"
                           className={`cursor-pointer border-r border-[#2B3B58] px-1.5 py-2 text-center font-medium transition-colors hover:bg-[#223453] ${
                             visibleDates.length > 14 ? 'min-w-[38px]' : 'min-w-[68px]'
-                          } ${isToday ? 'bg-[#147D78]' : isWeekend ? 'bg-[#20304C]' : ''}`}
+                          } ${isToday ? 'bg-accent-fill' : isWeekend ? 'bg-[#20304C]' : ''}`}
                         >
                           <div className="text-[10px] opacity-80">{DAY_NAMES_SHORT[d.getDay()]}</div>
                           <div className="font-mono text-xs font-bold tabular-nums">{d.getDate()}</div>
@@ -666,15 +666,15 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
                     <th className="min-w-[82px] px-2.5 py-2 text-right font-semibold">Hours</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EFE8D9] dark:divide-slate-800">
+                <tbody className="divide-y divide-[#E5E7EB] dark:divide-gray-800">
                   {visibleEmployees.map((emp) => {
                     let totalHours = 0;
                     const target = emp.weeklyTargetHours * weeksMultiplier;
                     return (
-                      <tr key={emp.id} className="hover:bg-[#FAF4E8]/40 dark:hover:bg-slate-800/30">
-                        <td className="sticky left-0 z-10 border-r border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D] px-3.5 py-2">
-                          <p className="font-semibold text-[#17243B] dark:text-white leading-tight truncate max-w-[170px]" title={emp.name}>{emp.name}</p>
-                          <p className="text-[10px] text-[#5F6878] dark:text-slate-400 truncate max-w-[170px]">{emp.role} · {emp.department}</p>
+                      <tr key={emp.id} className="hover:bg-[#F4F4F5]/40 dark:hover:bg-gray-800/30">
+                        <td className="sticky left-0 z-10 border-r border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] px-3.5 py-2">
+                          <p className="font-semibold text-[#111827] dark:text-white leading-tight truncate max-w-[170px]" title={emp.name}>{emp.name}</p>
+                          <p className="text-[10px] text-[#6B7280] dark:text-gray-400 truncate max-w-[170px]">{emp.role} · {emp.department}</p>
                         </td>
                         {visibleDates.map((dk) => {
                           const key = assignmentKey(emp.id, dk);
@@ -688,7 +688,7 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
                               <td
                                 key={dk}
                                 title={`${emp.name}: Approved ${lv.type} leave (${lv.startDate} to ${lv.endDate})`}
-                                className={`border-r border-[#EFE8D9] dark:border-slate-800 px-1 py-1.5 text-center ${isConflict ? 'ring-2 ring-inset ring-rose-500' : ''}`}
+                                className={`border-r border-[#E5E7EB] dark:border-gray-800 px-1 py-1.5 text-center ${isConflict ? 'ring-2 ring-inset ring-rose-500' : ''}`}
                               >
                                 <span className="inline-flex w-full items-center justify-center rounded-md border border-[#E7C2BC] bg-[#F8E7E4] px-1 py-1 text-[10px] font-bold text-[#8A3B31] dark:bg-[#9E473D]/30 dark:text-[#F0B3AB]">
                                   {visibleDates.length > 14 ? lv.type[0] : lv.type.slice(0, 3).toUpperCase()}
@@ -707,7 +707,7 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
                               onPointerEnter={() => {
                                 if (isPainting) applyCell(emp.id, dk, false);
                               }}
-                              className={`cursor-pointer border-r border-[#EFE8D9] dark:border-slate-800 p-1 text-center transition-colors hover:bg-[#FAF4E8] dark:hover:bg-slate-800/70 ${
+                              className={`cursor-pointer border-r border-[#E5E7EB] dark:border-gray-800 p-1 text-center transition-colors hover:bg-[#F4F4F5] dark:hover:bg-gray-800/70 ${
                                 isConflict ? 'ring-2 ring-inset ring-rose-500' : ''
                               }`}
                             >
@@ -725,11 +725,11 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
                           );
                         })}
                         <td className="px-2.5 py-2 text-right font-mono tabular-nums">
-                          <div className={`font-semibold ${target > 0 && totalHours > target + 0.01 ? 'text-[#9A6820] dark:text-[#E9A84A]' : 'text-[#17243B] dark:text-white'}`}>
+                          <div className={`font-semibold ${target > 0 && totalHours > target + 0.01 ? 'text-[#9A6820] dark:text-[#E9A84A]' : 'text-[#111827] dark:text-white'}`}>
                             {totalHours.toFixed(1)}h
                           </div>
                           {target > 0 && (
-                            <div className="text-[10px] text-[#5F6878]">/ {target.toFixed(0)}h</div>
+                            <div className="text-[10px] text-[#6B7280]">/ {target.toFixed(0)}h</div>
                           )}
                         </td>
                       </tr>
@@ -738,8 +738,8 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
 
                   {/* Daily Coverage Footer Rows */}
                   {trackedShiftTemplates.map((tpl) => (
-                    <tr key={`cov_${tpl.id}`} className="bg-[#FCF8EF] dark:bg-[#0E1522]/60 text-[10px]">
-                      <td className="sticky left-0 z-10 border-r border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#0E1522] px-3.5 py-1.5 font-semibold text-[#5F6878] dark:text-slate-400">
+                    <tr key={`cov_${tpl.id}`} className="bg-[#FAF9F6] dark:bg-[#09090B]/60 text-[10px]">
+                      <td className="sticky left-0 z-10 border-r border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#09090B] px-3.5 py-1.5 font-semibold text-[#6B7280] dark:text-gray-400">
                         {tpl.code} coverage (min {tpl.minStaffPerDay})
                       </td>
                       {visibleDates.map((dk) => {
@@ -753,15 +753,15 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
                         return (
                           <td
                             key={dk}
-                            className={`border-r border-[#EFE8D9] dark:border-slate-800 py-1.5 text-center font-mono font-semibold tabular-nums ${
-                              low ? 'text-[#9A6820] dark:text-[#E9A84A]' : 'text-[#147D78]'
+                            className={`border-r border-[#E5E7EB] dark:border-gray-800 py-1.5 text-center font-mono font-semibold tabular-nums ${
+                              low ? 'text-[#9A6820] dark:text-[#E9A84A]' : 'text-accent-ink'
                             }`}
                           >
                             {count}
                           </td>
                         );
                       })}
-                      <td className="px-2.5 py-1.5 text-right text-[#5F6878]">headcount</td>
+                      <td className="px-2.5 py-1.5 text-right text-[#6B7280]">headcount</td>
                     </tr>
                   ))}
                 </tbody>
@@ -771,10 +771,10 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
 
           {/* Daily Note Drawer */}
           {selectedNoteDate && (
-            <div className="no-print rounded-2xl border border-[#E4DAC7] dark:border-slate-700 bg-[#FCF8EF] dark:bg-[#131C2D] p-4 space-y-2">
+            <div className="no-print rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-[#18181B] p-4 space-y-2">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-semibold text-[#17243B] dark:text-white">Daily Note — {selectedNoteDate}</p>
-                <button type="button" onClick={() => setSelectedNoteDate(null)} className="text-xs text-[#5F6878] hover:underline">Close</button>
+                <p className="text-xs font-semibold text-[#111827] dark:text-white">Daily Note — {selectedNoteDate}</p>
+                <button type="button" onClick={() => setSelectedNoteDate(null)} className="text-xs text-[#6B7280] hover:underline">Close</button>
               </div>
               <input
                 value={state.dailyNotes[selectedNoteDate] || ''}
@@ -785,7 +785,7 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
                   }))
                 }
                 placeholder="Endorsement reminder, holiday note, clinic event, or special coverage instruction…"
-                className="w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-xs"
+                className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-xs"
               />
             </div>
           )}
@@ -795,19 +795,19 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
             {state.shiftTemplates.map((tpl) => (
               <span
                 key={tpl.id}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] px-2.5 py-1 text-[11px] text-[#475467] dark:text-slate-300"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] px-2.5 py-1 text-[11px] text-[#6B7280] dark:text-gray-300"
               >
                 <span className={`rounded border px-1.5 py-0.5 text-[10px] font-bold ${SHIFT_COLOR_STYLES[tpl.color].cell}`}>{tpl.code}</span>
                 <span>{tpl.name}</span>
-                {!tpl.isOff && <span className="font-mono text-[#5F6878]">({tpl.startTime}–{tpl.endTime}, {tpl.paidHours}h)</span>}
+                {!tpl.isOff && <span className="font-mono text-[#6B7280]">({tpl.startTime}–{tpl.endTime}, {tpl.paidHours}h)</span>}
               </span>
             ))}
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] px-2.5 py-1 text-[11px] text-[#475467] dark:text-slate-300">
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] px-2.5 py-1 text-[11px] text-[#6B7280] dark:text-gray-300">
               <span className="rounded border border-[#E7C2BC] bg-[#F8E7E4] px-1.5 py-0.5 text-[10px] font-bold text-[#8A3B31]">LV</span>
               <span>Approved Leave</span>
             </span>
           </div>
-          <p className="no-print text-[11px] text-[#5F6878] dark:text-slate-400">
+          <p className="no-print text-[11px] text-[#6B7280] dark:text-gray-400">
             Tip: Pick a shift brush above, then click or drag across cells to paint quickly. Click any date column header to add a daily note.
           </p>
         </div>

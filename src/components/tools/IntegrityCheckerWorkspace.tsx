@@ -11,7 +11,7 @@ import {
   Info,
   Loader2,
   ShieldCheck,
-  Sparkles,
+  ClipboardList,
 } from 'lucide-react';
 
 type IntegrityMode = 'both' | 'plagiarism' | 'ai';
@@ -129,11 +129,11 @@ const SAMPLE_ACADEMIC_QUOTE = `Attention Is All You Need introduced the Transfor
 function sourceTypeBadge(type: SourceMatch['sourceType']) {
   switch (type) {
     case 'web':
-      return { label: 'Web Match', cls: 'bg-indigo-100 text-indigo-900 dark:bg-indigo-900/40 dark:text-indigo-200' };
+      return { label: 'Web Match', cls: 'bg-zinc-100 text-zinc-900 dark:bg-zinc-800/40 dark:text-zinc-200' };
     case 'crossref':
-      return { label: 'Crossref', cls: 'bg-sky-100 text-sky-900 dark:bg-sky-900/40 dark:text-sky-200' };
+      return { label: 'Crossref', cls: 'bg-zinc-100 text-zinc-900 dark:bg-zinc-800/40 dark:text-zinc-200' };
     case 'arxiv':
-      return { label: 'arXiv', cls: 'bg-purple-100 text-purple-900 dark:bg-purple-900/40 dark:text-purple-200' };
+      return { label: 'arXiv', cls: 'bg-zinc-100 text-zinc-900 dark:bg-zinc-800/40 dark:text-zinc-200' };
     case 'wikipedia':
       return { label: 'Wikipedia', cls: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-200' };
     case 'reference_text':
@@ -161,7 +161,7 @@ function bandBadge(band: StylometryReport['likelihoodBand']) {
     default:
       return {
         label: 'Too Short to Score (<45 words)',
-        cls: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700',
+        cls: 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300 border-gray-200 dark:border-gray-700',
       };
   }
 }
@@ -283,15 +283,15 @@ export function IntegrityCheckerWorkspace({
     <div className="space-y-6">
       {/* Honesty & Active Source Scope Disclaimer Banner */}
       <div
-        className={`rounded-xl border p-4 text-xs ${
+        className={`rounded-md border p-4 text-xs ${
           serperLive
-            ? 'border-teal-200/80 bg-teal-50/70 text-[#344054] dark:border-teal-900/60 dark:bg-teal-950/25 dark:text-slate-300'
-            : 'border-amber-200 bg-amber-50/80 text-[#475467] dark:border-amber-900/60 dark:bg-amber-950/25 dark:text-slate-200'
+            ? 'border-zinc-300/80 bg-zinc-100 text-[#374151] dark:border-zinc-800/60 dark:bg-zinc-800/25 dark:text-gray-300'
+            : 'border-amber-200 bg-amber-50/80 text-[#6B7280] dark:border-amber-900/60 dark:bg-amber-950/25 dark:text-gray-200'
         }`}
       >
         <div className="flex items-start gap-2.5">
           {serperLive ? (
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#147D78] dark:text-teal-400" />
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent-ink dark:text-zinc-200" />
           ) : (
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#8B5E1A] dark:text-amber-400" />
           )}
@@ -319,7 +319,7 @@ export function IntegrityCheckerWorkspace({
 
       {/* Mode Selector */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-[#E5E7EB] bg-[#FAF9F6] p-1 dark:border-slate-800 dark:bg-[#0E1522]">
+        <div className="inline-flex rounded-md border border-[#E5E7EB] bg-[#FAF9F6] p-1 dark:border-gray-800 dark:bg-[#09090B]">
           {(
             [
               { id: 'both', label: 'Combined (Plagiarism + AI)' },
@@ -333,8 +333,8 @@ export function IntegrityCheckerWorkspace({
               onClick={() => setMode(tab.id)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                 mode === tab.id
-                  ? 'bg-[#17243B] text-white dark:bg-teal-600'
-                  : 'text-[#475467] hover:text-[#17243B] dark:text-slate-300 dark:hover:text-white'
+                  ? 'bg-[#111827] text-white dark:bg-zinc-600'
+                  : 'text-[#6B7280] hover:text-[#111827] dark:text-gray-300 dark:hover:text-white'
               }`}
             >
               {tab.label}
@@ -343,14 +343,14 @@ export function IntegrityCheckerWorkspace({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-[#667085]">Try sample:</span>
+          <span className="text-[#6B7280]">Try sample:</span>
           <button
             type="button"
             onClick={() => {
               setText(SAMPLE_ACADEMIC_QUOTE);
               setMode('both');
             }}
-            className="rounded-lg border border-[#D0D5DD] px-2.5 py-1 font-medium text-[#344054] hover:bg-[#F3F4F8] dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="rounded-lg border border-[#D4D4D8] px-2.5 py-1 font-medium text-[#374151] hover:bg-[#F4F4F5] dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
           >
             Academic Excerpt
           </button>
@@ -360,7 +360,7 @@ export function IntegrityCheckerWorkspace({
               setText(SAMPLE_AI_STYLE);
               setMode('both');
             }}
-            className="rounded-lg border border-[#D0D5DD] px-2.5 py-1 font-medium text-[#344054] hover:bg-[#F3F4F8] dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="rounded-lg border border-[#D4D4D8] px-2.5 py-1 font-medium text-[#374151] hover:bg-[#F4F4F5] dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
           >
             AI-Style Prose
           </button>
@@ -370,10 +370,10 @@ export function IntegrityCheckerWorkspace({
       {/* Main Submission Textarea */}
       <div>
         <div className="flex items-center justify-between">
-          <label htmlFor="integrity-source-text" className="text-xs font-semibold text-[#17243B] dark:text-white">
+          <label htmlFor="integrity-source-text" className="text-xs font-semibold text-[#111827] dark:text-white">
             Submitted Text / Draft
           </label>
-          <span className="text-xs text-[#667085] tabular-nums">
+          <span className="text-xs text-[#6B7280] tabular-nums">
             {liveCounts.words} words · {liveCounts.chars.toLocaleString()} / 20,000 chars
           </span>
         </div>
@@ -383,13 +383,13 @@ export function IntegrityCheckerWorkspace({
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Paste an essay, thesis excerpt, blog post, or draft here (45+ words recommended for AI stylometry)…"
-          className="mt-1.5 w-full rounded-xl border border-[#D0D5DD] bg-white p-3.5 text-sm leading-relaxed text-[#17243B] focus:border-[#147D78] focus:outline-none dark:border-slate-700 dark:bg-[#0E1522] dark:text-slate-100"
+          className="mt-1.5 w-full rounded-md border border-[#D4D4D8] bg-white p-3.5 text-sm leading-relaxed text-[#111827] focus:border-accent-ink focus:outline-none dark:border-gray-700 dark:bg-[#09090B] dark:text-gray-100"
         />
       </div>
 
       {/* Options & Optional Document B */}
-      <div className="space-y-3 rounded-xl border border-[#E5E7EB] bg-[#FAF9F6] p-4 dark:border-slate-800 dark:bg-[#0E1522]">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#344054] dark:text-slate-300">
+      <div className="space-y-3 rounded-md border border-[#E5E7EB] bg-[#FAF9F6] p-4 dark:border-gray-800 dark:bg-[#09090B]">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#374151] dark:text-gray-300">
           {mode !== 'ai' && (
             <>
               <label className="inline-flex cursor-pointer items-center gap-2">
@@ -397,7 +397,7 @@ export function IntegrityCheckerWorkspace({
                   type="checkbox"
                   checked={includeOpenSources}
                   onChange={(e) => setIncludeOpenSources(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 accent-[#147D78]"
+                  className="h-4 w-4 rounded border-gray-300 accent-accent-ink"
                 />
                 <span>
                   {serperLive
@@ -410,7 +410,7 @@ export function IntegrityCheckerWorkspace({
                   type="checkbox"
                   checked={showReferenceBox}
                   onChange={(e) => setShowReferenceBox(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 accent-[#147D78]"
+                  className="h-4 w-4 rounded border-gray-300 accent-accent-ink"
                 />
                 <span>Compare against a second document (Document B)</span>
               </label>
@@ -421,7 +421,7 @@ export function IntegrityCheckerWorkspace({
               type="checkbox"
               checked={includeAiReview}
               onChange={(e) => setIncludeAiReview(e.target.checked)}
-              className="h-4 w-4 rounded border-slate-300 accent-[#147D78]"
+              className="h-4 w-4 rounded border-gray-300 accent-accent-ink"
             />
             <span>Include Gemini forensic synthesis (auto-falls back if key unset)</span>
           </label>
@@ -429,7 +429,7 @@ export function IntegrityCheckerWorkspace({
 
         {mode !== 'ai' && showReferenceBox && (
           <div className="pt-2">
-            <label htmlFor="integrity-ref-text" className="text-xs font-semibold text-[#17243B] dark:text-white">
+            <label htmlFor="integrity-ref-text" className="text-xs font-semibold text-[#111827] dark:text-white">
               Document B — Reference / Comparison Text (optional)
             </label>
             <textarea
@@ -438,7 +438,7 @@ export function IntegrityCheckerWorkspace({
               value={referenceText}
               onChange={(e) => setReferenceText(e.target.value)}
               placeholder="Paste a source article or second draft here to measure direct overlap…"
-              className="mt-1.5 w-full rounded-xl border border-[#D0D5DD] bg-white p-3 text-sm dark:border-slate-700 dark:bg-[#131C2D] dark:text-slate-100"
+              className="mt-1.5 w-full rounded-md border border-[#D4D4D8] bg-white p-3 text-sm dark:border-gray-700 dark:bg-[#18181B] dark:text-gray-100"
             />
           </div>
         )}
@@ -450,7 +450,7 @@ export function IntegrityCheckerWorkspace({
           type="button"
           onClick={runCheck}
           disabled={busy}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#17243B] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1f3150] disabled:opacity-60 dark:bg-teal-600 dark:hover:bg-teal-500"
+          className="inline-flex items-center gap-2 rounded-md bg-[#111827] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1f3150] disabled:opacity-60 dark:bg-zinc-600 dark:hover:bg-zinc-600"
         >
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Bot className="h-4 w-4" />}
           {busy ? 'Running Integrity Checker Agent…' : 'Run Integrity Checker Agent'}
@@ -460,7 +460,7 @@ export function IntegrityCheckerWorkspace({
           <button
             type="button"
             onClick={copySummaryReport}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#D0D5DD] px-3.5 py-2 text-xs font-semibold text-[#344054] hover:bg-[#F3F4F8] dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#D4D4D8] px-3.5 py-2 text-xs font-semibold text-[#374151] hover:bg-[#F4F4F5] dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800"
           >
             <Copy className="h-3.5 w-3.5" />
             {copied ? 'Copied Report!' : 'Copy Report'}
@@ -469,7 +469,7 @@ export function IntegrityCheckerWorkspace({
       </div>
 
       {error && (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-800 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-200">
+        <div className="rounded-md border border-rose-200 bg-rose-50 p-3.5 text-xs text-rose-800 dark:border-rose-900 dark:bg-rose-950/30 dark:text-rose-200">
           {error}
         </div>
       )}
@@ -478,36 +478,36 @@ export function IntegrityCheckerWorkspace({
       {report && (
         <div className="space-y-6 pt-2">
           {/* Executive Summary Card */}
-          <div className="rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-[#131C2D]">
+          <div className="rounded-md border border-[#E5E7EB] bg-white p-5 dark:border-gray-800 dark:bg-[#18181B]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-[#147D78]" />
-                <h3 className="text-sm font-semibold text-[#17243B] dark:text-white">Agent Forensic Summary</h3>
+                <ClipboardList className="h-4 w-4 text-accent-ink" />
+                <h3 className="text-sm font-semibold text-[#111827] dark:text-white">Agent Forensic Summary</h3>
               </div>
-              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+              <span className="rounded-[4px] bg-gray-100 px-2.5 py-0.5 text-[11px] font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300">
                 {report.synthesis.synthesisMode === 'gemini_agent'
                   ? 'Gemini Agent Synthesis'
                   : 'Deterministic Tool Report'}
               </span>
             </div>
 
-            <p className="mt-2.5 text-sm leading-relaxed text-[#344054] dark:text-slate-200">
+            <p className="mt-2.5 text-sm leading-relaxed text-[#374151] dark:text-gray-200">
               {report.synthesis.executiveSummary}
             </p>
 
             {report.usage.fallbackReason && (
-              <p className="mt-2 text-[11px] text-[#667085] dark:text-slate-400">
+              <p className="mt-2 text-[11px] text-[#6B7280] dark:text-gray-400">
                 Note: {report.usage.fallbackReason}
               </p>
             )}
 
             {report.synthesis.actionableRecommendations.length > 0 && (
-              <div className="mt-4 border-t border-[#EAECF0] pt-3 dark:border-slate-800">
-                <p className="text-xs font-semibold text-[#17243B] dark:text-white">Recommended Next Steps</p>
-                <ul className="mt-1.5 space-y-1 text-xs text-[#475467] dark:text-slate-300">
+              <div className="mt-4 border-t border-[#EAECF0] pt-3 dark:border-gray-800">
+                <p className="text-xs font-semibold text-[#111827] dark:text-white">Recommended Next Steps</p>
+                <ul className="mt-1.5 space-y-1 text-xs text-[#6B7280] dark:text-gray-300">
                   {report.synthesis.actionableRecommendations.map((rec, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#147D78]" />
+                      <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-ink" />
                       <span>{rec}</span>
                     </li>
                   ))}
@@ -520,21 +520,21 @@ export function IntegrityCheckerWorkspace({
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {report.plagiarism && (
               <>
-                <div className="rounded-xl border border-[#E5E7EB] bg-[#FAF9F6] p-4 dark:border-slate-800 dark:bg-[#0E1522]">
-                  <p className="text-xs text-[#667085]">Verified Exact-Phrase Overlap</p>
-                  <p className="mt-1 font-mono text-2xl font-semibold text-[#17243B] tabular-nums dark:text-white">
+                <div className="rounded-md border border-[#E5E7EB] bg-[#FAF9F6] p-4 dark:border-gray-800 dark:bg-[#09090B]">
+                  <p className="text-xs text-[#6B7280]">Verified Exact-Phrase Overlap</p>
+                  <p className="mt-1 font-mono text-2xl font-semibold text-[#111827] tabular-nums dark:text-white">
                     {report.plagiarism.verifiedPhraseCoveragePct.toFixed(1)}%
                   </p>
-                  <p className="mt-1 text-[11px] text-[#667085]">
+                  <p className="mt-1 text-[11px] text-[#6B7280]">
                     {report.plagiarism.matches.length} matched source(s)
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#E5E7EB] bg-[#FAF9F6] p-4 dark:border-slate-800 dark:bg-[#0E1522]">
-                  <p className="text-xs text-[#667085]">Strongest Single Source</p>
-                  <p className="mt-1 font-mono text-2xl font-semibold text-[#147D78] tabular-nums">
+                <div className="rounded-md border border-[#E5E7EB] bg-[#FAF9F6] p-4 dark:border-gray-800 dark:bg-[#09090B]">
+                  <p className="text-xs text-[#6B7280]">Strongest Single Source</p>
+                  <p className="mt-1 font-mono text-2xl font-semibold text-accent-ink tabular-nums">
                     {report.plagiarism.highestSourceSimilarityPct.toFixed(1)}%
                   </p>
-                  <p className="mt-1 text-[11px] text-[#667085]">
+                  <p className="mt-1 text-[11px] text-[#6B7280]">
                     Across {report.plagiarism.sourcesChecked.length} source index(es)
                   </p>
                 </div>
@@ -543,26 +543,26 @@ export function IntegrityCheckerWorkspace({
 
             {report.aiContent && (
               <>
-                <div className="rounded-xl border border-[#E5E7EB] bg-[#FAF9F6] p-4 dark:border-slate-800 dark:bg-[#0E1522]">
-                  <p className="text-xs text-[#667085]">AI Stylometric Index</p>
-                  <p className="mt-1 font-mono text-2xl font-semibold text-[#17243B] tabular-nums dark:text-white">
+                <div className="rounded-md border border-[#E5E7EB] bg-[#FAF9F6] p-4 dark:border-gray-800 dark:bg-[#09090B]">
+                  <p className="text-xs text-[#6B7280]">AI Stylometric Index</p>
+                  <p className="mt-1 font-mono text-2xl font-semibold text-[#111827] tabular-nums dark:text-white">
                     {report.aiContent.stylometricIndex !== null ? `${report.aiContent.stylometricIndex}/100` : 'N/A'}
                   </p>
                   <span
-                    className={`mt-1.5 inline-block rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
+                    className={`mt-1.5 inline-block rounded-[4px] border px-2 py-0.5 text-[10px] font-semibold ${
                       bandBadge(report.aiContent.likelihoodBand).cls
                     }`}
                   >
                     {bandBadge(report.aiContent.likelihoodBand).label}
                   </span>
                 </div>
-                <div className="rounded-xl border border-[#E5E7EB] bg-[#FAF9F6] p-4 dark:border-slate-800 dark:bg-[#0E1522]">
-                  <p className="text-xs text-[#667085]">Burstiness / MATTR-50</p>
-                  <p className="mt-1 font-mono text-2xl font-semibold text-[#17243B] tabular-nums dark:text-white">
+                <div className="rounded-md border border-[#E5E7EB] bg-[#FAF9F6] p-4 dark:border-gray-800 dark:bg-[#09090B]">
+                  <p className="text-xs text-[#6B7280]">Burstiness / MATTR-50</p>
+                  <p className="mt-1 font-mono text-2xl font-semibold text-[#111827] tabular-nums dark:text-white">
                     {report.aiContent.burstiness.toFixed(2)}{' '}
-                    <span className="text-base font-normal text-[#667085]">/ {report.aiContent.mattr.toFixed(2)}</span>
+                    <span className="text-base font-normal text-[#6B7280]">/ {report.aiContent.mattr.toFixed(2)}</span>
                   </p>
-                  <p className="mt-1 text-[11px] text-[#667085]">
+                  <p className="mt-1 text-[11px] text-[#6B7280]">
                     {report.aiContent.sentenceCount} sentences · avg {report.aiContent.avgSentenceLength} words
                   </p>
                 </div>
@@ -572,20 +572,20 @@ export function IntegrityCheckerWorkspace({
 
           {/* Plagiarism Section */}
           {report.plagiarism && (
-            <div className="space-y-4 rounded-xl border border-[#E5E7EB] bg-white p-5 dark:border-slate-800 dark:bg-[#131C2D]">
+            <div className="space-y-4 rounded-md border border-[#E5E7EB] bg-white p-5 dark:border-gray-800 dark:bg-[#18181B]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <FileSearch className="h-4 w-4 text-[#147D78]" />
-                  <h3 className="text-sm font-semibold text-[#17243B] dark:text-white">
+                  <FileSearch className="h-4 w-4 text-accent-ink" />
+                  <h3 className="text-sm font-semibold text-[#111827] dark:text-white">
                     Plagiarism & Open-Source Matches
                   </h3>
                 </div>
-                <span className="text-[11px] text-[#667085]">
+                <span className="text-[11px] text-[#6B7280]">
                   Checked: {report.plagiarism.sourcesChecked.join(' · ') || 'None'}
                 </span>
               </div>
 
-              <p className="text-xs leading-relaxed text-[#475467] dark:text-slate-300">
+              <p className="text-xs leading-relaxed text-[#6B7280] dark:text-gray-300">
                 {report.synthesis.plagiarismAssessment}
               </p>
 
@@ -600,7 +600,7 @@ export function IntegrityCheckerWorkspace({
                     return (
                       <div
                         key={m.id}
-                        className="rounded-xl border border-[#EAECF0] bg-[#FAF9F6] p-4 dark:border-slate-800 dark:bg-[#0E1522]"
+                        className="rounded-md border border-[#EAECF0] bg-[#FAF9F6] p-4 dark:border-gray-800 dark:bg-[#09090B]"
                       >
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div className="space-y-1">
@@ -608,10 +608,10 @@ export function IntegrityCheckerWorkspace({
                               <span className={`rounded px-2 py-0.5 text-[10px] font-semibold ${badge.cls}`}>
                                 {badge.label}
                               </span>
-                              <span className="text-xs font-semibold text-[#17243B] dark:text-white">{m.title}</span>
+                              <span className="text-xs font-semibold text-[#111827] dark:text-white">{m.title}</span>
                             </div>
                             {(m.authors || m.year || m.doi) && (
-                              <p className="text-[11px] text-[#667085]">
+                              <p className="text-[11px] text-[#6B7280]">
                                 {[m.authors, m.year, m.doi ? `DOI: ${m.doi}` : null].filter(Boolean).join(' · ')}
                               </p>
                             )}
@@ -625,7 +625,7 @@ export function IntegrityCheckerWorkspace({
                                 href={m.url}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-1 rounded-lg border border-[#D0D5DD] px-2.5 py-1 text-[11px] font-medium text-[#147D78] hover:bg-white dark:border-slate-700 dark:hover:bg-slate-800"
+                                className="inline-flex items-center gap-1 rounded-lg border border-[#D4D4D8] px-2.5 py-1 text-[11px] font-medium text-accent-ink hover:bg-white dark:border-gray-700 dark:hover:bg-gray-800"
                               >
                                 Source <ExternalLink className="h-3 w-3" />
                               </a>
@@ -634,7 +634,7 @@ export function IntegrityCheckerWorkspace({
                         </div>
 
                         {m.excerpt && (
-                          <p className="mt-2 text-xs text-[#667085] dark:text-slate-400">“{m.excerpt}…”</p>
+                          <p className="mt-2 text-xs text-[#6B7280] dark:text-gray-400">“{m.excerpt}…”</p>
                         )}
 
                         {m.matchedPhrases.length > 0 && (
@@ -642,7 +642,7 @@ export function IntegrityCheckerWorkspace({
                             {m.matchedPhrases.slice(0, 8).map((phrase) => (
                               <span
                                 key={phrase}
-                                className="rounded bg-amber-100/80 px-2 py-0.5 text-[11px] text-[#17243B] dark:bg-amber-900/40 dark:text-amber-100"
+                                className="rounded bg-amber-100/80 px-2 py-0.5 text-[11px] text-[#111827] dark:bg-amber-900/40 dark:text-amber-100"
                               >
                                 “{phrase}”
                               </span>
@@ -655,7 +655,7 @@ export function IntegrityCheckerWorkspace({
                 </div>
               )}
 
-              <p className="flex items-start gap-2 text-[11px] text-[#667085] dark:text-slate-400">
+              <p className="flex items-start gap-2 text-[11px] text-[#6B7280] dark:text-gray-400">
                 <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 <span>{report.plagiarism.scopeNote}</span>
               </p>
@@ -664,18 +664,18 @@ export function IntegrityCheckerWorkspace({
 
           {/* AI Stylometry Section */}
           {report.aiContent && (
-            <div className="space-y-4 rounded-xl border border-[#E5E7EB] bg-white p-5 dark:border-slate-800 dark:bg-[#131C2D]">
+            <div className="space-y-4 rounded-md border border-[#E5E7EB] bg-white p-5 dark:border-gray-800 dark:bg-[#18181B]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Bot className="h-4 w-4 text-[#147D78]" />
-                  <h3 className="text-sm font-semibold text-[#17243B] dark:text-white">
+                  <Bot className="h-4 w-4 text-accent-ink" />
+                  <h3 className="text-sm font-semibold text-[#111827] dark:text-white">
                     AI Content Stylometry & Signal Breakdown
                   </h3>
                 </div>
-                <span className="text-[11px] text-[#667085]">Probabilistic indicator — not definitive proof</span>
+                <span className="text-[11px] text-[#6B7280]">Probabilistic indicator — not definitive proof</span>
               </div>
 
-              <p className="text-xs leading-relaxed text-[#475467] dark:text-slate-300">
+              <p className="text-xs leading-relaxed text-[#6B7280] dark:text-gray-300">
                 {report.synthesis.aiStyleAssessment}
               </p>
 
@@ -684,12 +684,12 @@ export function IntegrityCheckerWorkspace({
                 {report.aiContent.signalBreakdown.map((sig) => (
                   <div
                     key={sig.metric}
-                    className="rounded-xl border border-[#EAECF0] bg-[#FAF9F6] p-3.5 dark:border-slate-800 dark:bg-[#0E1522]"
+                    className="rounded-md border border-[#EAECF0] bg-[#FAF9F6] p-3.5 dark:border-gray-800 dark:bg-[#09090B]"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-[#17243B] dark:text-white">{sig.metric}</span>
+                      <span className="text-xs font-semibold text-[#111827] dark:text-white">{sig.metric}</span>
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                        className={`rounded-[4px] px-2 py-0.5 text-[10px] font-semibold ${
                           sig.interpretation === 'ai-leaning'
                             ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-200'
                             : sig.interpretation === 'mixed'
@@ -700,8 +700,8 @@ export function IntegrityCheckerWorkspace({
                         {sig.interpretation}
                       </span>
                     </div>
-                    <p className="mt-1 font-mono text-xs font-medium text-[#147D78]">{sig.value}</p>
-                    <p className="mt-1 text-[11px] text-[#667085] dark:text-slate-400">{sig.detail}</p>
+                    <p className="mt-1 font-mono text-xs font-medium text-accent-ink">{sig.value}</p>
+                    <p className="mt-1 text-[11px] text-[#6B7280] dark:text-gray-400">{sig.detail}</p>
                   </div>
                 ))}
               </div>
@@ -709,7 +709,7 @@ export function IntegrityCheckerWorkspace({
               {/* Matched AI Stock Phrases */}
               {report.aiContent.aiClicheMatches.length > 0 && (
                 <div>
-                  <p className="text-xs font-semibold text-[#17243B] dark:text-white">
+                  <p className="text-xs font-semibold text-[#111827] dark:text-white">
                     Detected Formulaic / Stock LLM Phrases
                   </p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
@@ -728,7 +728,7 @@ export function IntegrityCheckerWorkspace({
               {/* Flagged Sentences */}
               {report.aiContent.flaggedSentences.length > 0 && (
                 <div className="space-y-2">
-                  <p className="text-xs font-semibold text-[#17243B] dark:text-white">
+                  <p className="text-xs font-semibold text-[#111827] dark:text-white">
                     Sentences Flagged for Stylistic Review ({report.aiContent.flaggedSentences.length})
                   </p>
                   {report.aiContent.flaggedSentences.map((fs) => (
@@ -736,7 +736,7 @@ export function IntegrityCheckerWorkspace({
                       key={fs.index}
                       className="rounded-lg border border-amber-200/80 bg-amber-50/50 p-3 text-xs dark:border-amber-900/50 dark:bg-amber-950/20"
                     >
-                      <p className="text-[#17243B] dark:text-slate-100">“{fs.text}”</p>
+                      <p className="text-[#111827] dark:text-gray-100">“{fs.text}”</p>
                       <p className="mt-1 text-[11px] text-[#8B5E1A] dark:text-amber-300">
                         Why flagged: {fs.reasons.join(' · ')}
                       </p>
@@ -746,7 +746,7 @@ export function IntegrityCheckerWorkspace({
               )}
 
               {/* Caveats */}
-              <div className="rounded-lg border border-amber-200/80 bg-amber-50/60 p-3.5 text-[11px] text-[#475467] dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-slate-300">
+              <div className="rounded-lg border border-amber-200/80 bg-amber-50/60 p-3.5 text-[11px] text-[#6B7280] dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-gray-300">
                 <div className="flex items-start gap-2">
                   <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8B5E1A] dark:text-amber-400" />
                   <ul className="space-y-1">
@@ -760,11 +760,11 @@ export function IntegrityCheckerWorkspace({
           )}
 
           {/* Collapsible Agent Execution Trace */}
-          <div className="rounded-xl border border-[#E5E7EB] bg-[#FAF9F6] dark:border-slate-800 dark:bg-[#0E1522]">
+          <div className="rounded-md border border-[#E5E7EB] bg-[#FAF9F6] dark:border-gray-800 dark:bg-[#09090B]">
             <button
               type="button"
               onClick={() => setShowTrace((v) => !v)}
-              className="flex w-full items-center justify-between px-4 py-3 text-left text-xs font-semibold text-[#17243B] dark:text-white"
+              className="flex w-full items-center justify-between px-4 py-3 text-left text-xs font-semibold text-[#111827] dark:text-white"
             >
               <span>
                 Agent Tool Execution Trace ({report.trace.length} steps · skills: {report.skillsLoaded.join(', ') || 'none'})
@@ -773,32 +773,32 @@ export function IntegrityCheckerWorkspace({
             </button>
 
             {showTrace && (
-              <div className="space-y-2 border-t border-[#EAECF0] px-4 py-3 dark:border-slate-800">
+              <div className="space-y-2 border-t border-[#EAECF0] px-4 py-3 dark:border-gray-800">
                 {report.trace.map((step) => (
                   <div
                     key={`${step.step}-${step.tool}`}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white px-3 py-2 text-xs dark:bg-[#131C2D]"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white px-3 py-2 text-xs dark:bg-[#18181B]"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] text-[#667085]">#{step.step}</span>
-                      <code className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] font-semibold text-[#17243B] dark:bg-slate-800 dark:text-slate-200">
+                      <span className="font-mono text-[11px] text-[#6B7280]">#{step.step}</span>
+                      <code className="rounded bg-gray-100 px-1.5 py-0.5 text-[11px] font-semibold text-[#111827] dark:bg-gray-800 dark:text-gray-200">
                         {step.tool}
                       </code>
-                      <span className="text-[#475467] dark:text-slate-300">{step.summary}</span>
+                      <span className="text-[#6B7280] dark:text-gray-300">{step.summary}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                        className={`rounded-[4px] px-2 py-0.5 text-[10px] font-semibold ${
                           step.status === 'ok'
                             ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200'
                             : step.status === 'skipped'
-                              ? 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                              ? 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300'
                               : 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-200'
                         }`}
                       >
                         {step.status}
                       </span>
-                      <span className="font-mono text-[11px] text-[#667085] tabular-nums">{step.durationMs}ms</span>
+                      <span className="font-mono text-[11px] text-[#6B7280] tabular-nums">{step.durationMs}ms</span>
                     </div>
                   </div>
                 ))}

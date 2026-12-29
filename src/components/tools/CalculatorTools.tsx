@@ -197,29 +197,29 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
       <div className="space-y-6">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label className="text-xs font-medium text-[#667085]">Total Master Bill (PHP)</label>
-            <input type="number" value={masterBill} onChange={(e) => setMasterBill(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm tabular-nums" />
+            <label className="text-xs font-medium text-[#6B7280]">Total Master Bill (PHP)</label>
+            <input type="number" value={masterBill} onChange={(e) => setMasterBill(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm tabular-nums" />
           </div>
           <div>
-            <label className="text-xs font-medium text-[#667085]">Master Consumption ({unitLabel})</label>
-            <input type="number" value={masterUsage} onChange={(e) => setMasterUsage(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm tabular-nums" />
+            <label className="text-xs font-medium text-[#6B7280]">Master Consumption ({unitLabel})</label>
+            <input type="number" value={masterUsage} onChange={(e) => setMasterUsage(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm tabular-nums" />
           </div>
           <div>
-            <label className="text-xs font-medium text-[#667085]">Fixed / Shared Fee (PHP)</label>
-            <input type="number" value={fixedFee} onChange={(e) => setFixedFee(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm tabular-nums" />
+            <label className="text-xs font-medium text-[#6B7280]">Fixed / Shared Fee (PHP)</label>
+            <input type="number" value={fixedFee} onChange={(e) => setFixedFee(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm tabular-nums" />
           </div>
           <div>
-            <label className="text-xs font-medium text-[#667085]">Allocation Method</label>
-            <select value={allocationMode} onChange={(e) => setAllocationMode(e.target.value as 'proportional' | 'rate')} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm">
+            <label className="text-xs font-medium text-[#6B7280]">Allocation Method</label>
+            <select value={allocationMode} onChange={(e) => setAllocationMode(e.target.value as 'proportional' | 'rate')} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm">
               <option value="proportional">Proportional + Equal Shared</option>
               <option value="rate">Master Rate per {unitLabel}</option>
             </select>
           </div>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-[#131C2D]">
+        <div className="overflow-x-auto rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B]">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-[#E5E7EB] dark:border-slate-800 text-xs text-[#667085]">
+            <thead className="border-b border-[#E5E7EB] dark:border-gray-800 text-xs text-[#6B7280]">
               <tr>
                 <th className="px-3 py-2.5">Tenant / Unit</th>
                 <th className="px-3 py-2.5">Previous</th>
@@ -230,25 +230,25 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
                 <th className="px-3 py-2.5" />
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5E7EB] dark:divide-slate-800">
+            <tbody className="divide-y divide-[#E5E7EB] dark:divide-gray-800">
               {tenants.map((t, i) => (
                 <tr key={i}>
                   <td className="px-3 py-2">
-                    <input value={t.name} onChange={(e) => setTenants((p) => p.map((x, idx) => (idx === i ? { ...x, name: e.target.value } : x)))} className="w-28 rounded border border-[#E5E7EB] dark:border-slate-700 bg-transparent px-2 py-1 text-sm" />
+                    <input value={t.name} onChange={(e) => setTenants((p) => p.map((x, idx) => (idx === i ? { ...x, name: e.target.value } : x)))} className="w-28 rounded border border-[#E5E7EB] dark:border-gray-700 bg-transparent px-2 py-1 text-sm" />
                   </td>
                   <td className="px-3 py-2">
-                    <input type="number" value={t.prev} onChange={(e) => setTenants((p) => p.map((x, idx) => (idx === i ? { ...x, prev: Number(e.target.value) } : x)))} className="w-24 rounded border border-[#E5E7EB] dark:border-slate-700 bg-transparent px-2 py-1 text-sm tabular-nums" />
+                    <input type="number" value={t.prev} onChange={(e) => setTenants((p) => p.map((x, idx) => (idx === i ? { ...x, prev: Number(e.target.value) } : x)))} className="w-24 rounded border border-[#E5E7EB] dark:border-gray-700 bg-transparent px-2 py-1 text-sm tabular-nums" />
                   </td>
                   <td className="px-3 py-2">
-                    <input type="number" value={t.curr} onChange={(e) => setTenants((p) => p.map((x, idx) => (idx === i ? { ...x, curr: Number(e.target.value) } : x)))} className="w-24 rounded border border-[#E5E7EB] dark:border-slate-700 bg-transparent px-2 py-1 text-sm tabular-nums" />
+                    <input type="number" value={t.curr} onChange={(e) => setTenants((p) => p.map((x, idx) => (idx === i ? { ...x, curr: Number(e.target.value) } : x)))} className="w-24 rounded border border-[#E5E7EB] dark:border-gray-700 bg-transparent px-2 py-1 text-sm tabular-nums" />
                   </td>
                   <td className="px-3 py-2 text-right font-mono text-xs tabular-nums">{submeterCalc.rows[i]?.usage.toFixed(1)} {unitLabel}</td>
                   <td className="px-3 py-2">
-                    <input type="number" value={t.extra} onChange={(e) => setTenants((p) => p.map((x, idx) => (idx === i ? { ...x, extra: Number(e.target.value) } : x)))} className="w-24 rounded border border-[#E5E7EB] dark:border-slate-700 bg-transparent px-2 py-1 text-sm tabular-nums" />
+                    <input type="number" value={t.extra} onChange={(e) => setTenants((p) => p.map((x, idx) => (idx === i ? { ...x, extra: Number(e.target.value) } : x)))} className="w-24 rounded border border-[#E5E7EB] dark:border-gray-700 bg-transparent px-2 py-1 text-sm tabular-nums" />
                   </td>
-                  <td className="px-3 py-2 text-right font-semibold text-[#17243B] dark:text-white tabular-nums">{php(submeterCalc.rows[i]?.total || 0)}</td>
+                  <td className="px-3 py-2 text-right font-semibold text-[#111827] dark:text-white tabular-nums">{php(submeterCalc.rows[i]?.total || 0)}</td>
                   <td className="px-3 py-2 text-right">
-                    <button type="button" onClick={() => setTenants((p) => p.filter((_, idx) => idx !== i))} className="text-[#667085] hover:text-red-600" aria-label="Remove tenant">
+                    <button type="button" onClick={() => setTenants((p) => p.filter((_, idx) => idx !== i))} className="text-[#6B7280] hover:text-red-600" aria-label="Remove tenant">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </td>
@@ -259,16 +259,16 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="text-xs text-[#667085] tabular-nums">
-            Computed rate: <strong className="text-[#17243B] dark:text-white">{php(submeterCalc.rate)}/{unitLabel}</strong>
+          <div className="text-xs text-[#6B7280] tabular-nums">
+            Computed rate: <strong className="text-[#111827] dark:text-white">{php(submeterCalc.rate)}/{unitLabel}</strong>
             {' · '}Total submeter usage: {submeterCalc.totalSub.toFixed(1)} {unitLabel}
             {' · '}Shared/unmetered difference: {php(submeterCalc.sharedDiff)}
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => setTenants((p) => [...p, { name: `Unit ${String.fromCharCode(65 + p.length)}`, prev: 0, curr: 0, extra: 0 }])} className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-slate-700 px-3.5 py-2 text-sm font-medium">
+            <button type="button" onClick={() => setTenants((p) => [...p, { name: `Unit ${String.fromCharCode(65 + p.length)}`, prev: 0, curr: 0, extra: 0 }])} className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-700 px-3.5 py-2 text-sm font-medium">
               <Plus className="h-4 w-4" /> Add Tenant
             </button>
-            <button type="button" onClick={exportSubmeterPdf} className="inline-flex items-center gap-1.5 rounded-lg bg-[#147D78] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0F5C59]">
+            <button type="button" onClick={exportSubmeterPdf} className="inline-flex items-center gap-1.5 rounded-lg bg-accent-fill px-4 py-2 text-sm font-semibold text-white hover:bg-accent-fill-hover">
               <Download className="h-4 w-4" /> Download PDF Statement
             </button>
           </div>
@@ -304,19 +304,19 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
         <div className="grid gap-4 md:grid-cols-2">
           <div>
             <label className="text-sm font-medium">Dataset X (comma or space separated)</label>
-            <textarea rows={3} value={statInput} onChange={(e) => setStatInput(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-3 font-mono text-xs" />
+            <textarea rows={3} value={statInput} onChange={(e) => setStatInput(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] p-3 font-mono text-xs" />
           </div>
           <div>
             <label className="text-sm font-medium">Dataset Y (optional, for correlation / regression / t-test)</label>
-            <textarea rows={3} value={statYInput} onChange={(e) => setStatYInput(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-3 font-mono text-xs" />
+            <textarea rows={3} value={statYInput} onChange={(e) => setStatYInput(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] p-3 font-mono text-xs" />
           </div>
         </div>
-        <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-[#147D78] hover:underline">
+        <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-accent-ink hover:underline">
           <Upload className="h-3.5 w-3.5" /> Import CSV columns (numeric)
           <input type="file" accept=".csv,.txt" onChange={handleCsvUpload} className="hidden" />
         </label>
         {stats && (
-          <div className="grid gap-4 border-t border-[#E5E7EB] dark:border-slate-800 pt-5 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="grid gap-4 border-t border-[#E5E7EB] dark:border-gray-800 pt-5 sm:grid-cols-3 lg:grid-cols-4">
             {[
               ['Sample Size (n)', stats.n],
               ['Mean (X)', stats.mean.toFixed(4)],
@@ -330,14 +330,14 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
               ...(stats.slope !== null ? [['Linear Regression', `y = ${stats.slope.toFixed(3)}x + ${stats.intercept?.toFixed(3)}`]] : []),
               ...(stats.tStat !== null ? [['Welch t-statistic', stats.tStat.toFixed(4)]] : []),
             ].map(([label, val]) => (
-              <div key={String(label)} className="border-b border-[#E5E7EB] dark:border-slate-800 pb-3">
-                <p className="text-xs text-[#667085]">{label}</p>
-                <p className="mt-1 font-mono text-sm font-medium text-[#17243B] dark:text-white tabular-nums">{val}</p>
+              <div key={String(label)} className="border-b border-[#E5E7EB] dark:border-gray-800 pb-3">
+                <p className="text-xs text-[#6B7280]">{label}</p>
+                <p className="mt-1 font-mono text-sm font-medium text-[#111827] dark:text-white tabular-nums">{val}</p>
               </div>
             ))}
           </div>
         )}
-        <p className="text-xs text-[#667085]">
+        <p className="text-xs text-[#6B7280]">
           Deterministic client-side calculation. Note: 95% CI uses normal approximation (z = 1.96); for small samples (n &lt; 30) verify critical t-values and normality assumptions before academic publication.
         </p>
       </div>
@@ -351,23 +351,23 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
     const gwa = totalUnits > 0 ? weighted / totalUnits : 0;
     return (
       <div className="space-y-4">
-        <div className="divide-y divide-[#E5E7EB] dark:divide-slate-800 rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-[#131C2D]">
+        <div className="divide-y divide-[#E5E7EB] dark:divide-gray-800 rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B]">
           {courses.map((row, i) => (
             <div key={i} className="grid grid-cols-12 items-center gap-3 p-3">
-              <input value={row.name} onChange={(e) => setCourses((p) => p.map((x, idx) => (idx === i ? { ...x, name: e.target.value } : x)))} className="col-span-5 rounded border border-[#E5E7EB] dark:border-slate-700 bg-transparent px-2.5 py-1.5 text-sm" />
-              <input type="number" min={0.5} step={0.5} value={row.units} onChange={(e) => setCourses((p) => p.map((x, idx) => (idx === i ? { ...x, units: Number(e.target.value) } : x)))} className="col-span-3 rounded border border-[#E5E7EB] dark:border-slate-700 bg-transparent px-2.5 py-1.5 text-sm tabular-nums" placeholder="Units" />
-              <input type="number" step={0.05} value={row.grade} onChange={(e) => setCourses((p) => p.map((x, idx) => (idx === i ? { ...x, grade: Number(e.target.value) } : x)))} className="col-span-3 rounded border border-[#E5E7EB] dark:border-slate-700 bg-transparent px-2.5 py-1.5 text-sm tabular-nums" placeholder="Grade" />
-              <button type="button" onClick={() => setCourses((p) => p.filter((_, idx) => idx !== i))} className="col-span-1 flex justify-center text-[#667085] hover:text-red-600"><Trash2 className="h-4 w-4" /></button>
+              <input value={row.name} onChange={(e) => setCourses((p) => p.map((x, idx) => (idx === i ? { ...x, name: e.target.value } : x)))} className="col-span-5 rounded border border-[#E5E7EB] dark:border-gray-700 bg-transparent px-2.5 py-1.5 text-sm" />
+              <input type="number" min={0.5} step={0.5} value={row.units} onChange={(e) => setCourses((p) => p.map((x, idx) => (idx === i ? { ...x, units: Number(e.target.value) } : x)))} className="col-span-3 rounded border border-[#E5E7EB] dark:border-gray-700 bg-transparent px-2.5 py-1.5 text-sm tabular-nums" placeholder="Units" />
+              <input type="number" step={0.05} value={row.grade} onChange={(e) => setCourses((p) => p.map((x, idx) => (idx === i ? { ...x, grade: Number(e.target.value) } : x)))} className="col-span-3 rounded border border-[#E5E7EB] dark:border-gray-700 bg-transparent px-2.5 py-1.5 text-sm tabular-nums" placeholder="Grade" />
+              <button type="button" onClick={() => setCourses((p) => p.filter((_, idx) => idx !== i))} className="col-span-1 flex justify-center text-[#6B7280] hover:text-red-600"><Trash2 className="h-4 w-4" /></button>
             </div>
           ))}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <button type="button" onClick={() => setCourses((p) => [...p, { name: `Subject ${p.length + 1}`, units: 3, grade: 1.5 }])} className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-slate-700 px-3.5 py-2 text-sm font-medium">
+          <button type="button" onClick={() => setCourses((p) => [...p, { name: `Subject ${p.length + 1}`, units: 3, grade: 1.5 }])} className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-700 px-3.5 py-2 text-sm font-medium">
             <Plus className="h-4 w-4" /> Add Subject
           </button>
           <div className="text-right">
-            <p className="text-xs text-[#667085]">General Weighted Average ({totalUnits} units)</p>
-            <p className="font-mono text-2xl font-semibold text-[#147D78] tabular-nums">{gwa.toFixed(4)}</p>
+            <p className="text-xs text-[#6B7280]">General Weighted Average ({totalUnits} units)</p>
+            <p className="font-mono text-2xl font-semibold text-accent-ink tabular-nums">{gwa.toFixed(4)}</p>
           </div>
         </div>
       </div>
@@ -389,10 +389,10 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
     return (
       <div className="space-y-6">
         <div className="max-w-xs">
-          <label className="text-sm font-medium text-[#17243B] dark:text-white">Monthly Gross Basic Salary (PHP)</label>
-          <input type="number" min={0} step={500} value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2.5 text-base font-mono tabular-nums" />
+          <label className="text-sm font-medium text-[#111827] dark:text-white">Monthly Gross Basic Salary (PHP)</label>
+          <input type="number" min={0} step={500} value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2.5 text-base font-mono tabular-nums" />
         </div>
-        <div className="grid gap-4 border-t border-[#E5E7EB] dark:border-slate-800 pt-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 border-t border-[#E5E7EB] dark:border-gray-800 pt-5 sm:grid-cols-2 lg:grid-cols-3">
           {[
             ['Estimated Net Monthly Pay', php(netPay), true],
             ['BIR Withholding Tax (Monthly)', php(monthlyTax)],
@@ -401,13 +401,13 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
             ['Pag-IBIG Employee Share (max 200)', php(hd.empShare)],
             ['Total Deductions', php(nonTax + monthlyTax)],
           ].map(([label, val, highlight]) => (
-            <div key={String(label)} className="border-b border-[#E5E7EB] dark:border-slate-800 pb-3">
-              <p className="text-xs text-[#667085]">{label}</p>
-              <p className={`mt-1 font-mono text-lg font-semibold tabular-nums ${highlight ? 'text-[#147D78]' : 'text-[#17243B] dark:text-white'}`}>{val}</p>
+            <div key={String(label)} className="border-b border-[#E5E7EB] dark:border-gray-800 pb-3">
+              <p className="text-xs text-[#6B7280]">{label}</p>
+              <p className={`mt-1 font-mono text-lg font-semibold tabular-nums ${highlight ? 'text-accent-ink' : 'text-[#111827] dark:text-white'}`}>{val}</p>
             </div>
           ))}
         </div>
-        <p className="text-xs text-[#667085]">
+        <p className="text-xs text-[#6B7280]">
           Reference schedule notice: uses BIR TRAIN Law (RA 10963), Pag-IBIG Circular 460 (PHP 10k cap), PhilHealth 5% schedule, and SSS 15% RA 11199 schedule. Always confirm the latest agency circular before official payroll remittances.
         </p>
       </div>
@@ -423,8 +423,8 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
     const taxable = Math.max(0, res - 90000);
     inputs = (
       <div className="grid gap-4 sm:grid-cols-2">
-        <div><label className="text-sm font-medium">Basic Monthly Salary (PHP)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-        <div><label className="text-sm font-medium">Months Worked This Year</label><input type="number" max={12} min={1} value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Basic Monthly Salary (PHP)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Months Worked This Year</label><input type="number" max={12} min={1} value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
       </div>
     );
     rows = [['Estimated 13th Month Pay', php(res)], ['Tax-Exempt Portion (up to PHP 90,000)', php(Math.min(res, 90000))], ['Taxable Excess', php(taxable)]];
@@ -433,9 +433,9 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
     const total = hourly * Number(otType) * b;
     inputs = (
       <div className="grid gap-4 sm:grid-cols-3">
-        <div><label className="text-sm font-medium">Monthly Basic (PHP)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-        <div><label className="text-sm font-medium">Overtime Hours</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-        <div><label className="text-sm font-medium">Day Type</label><select value={otType} onChange={(e) => setOtType(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2"><option value="1.25">Ordinary Day (125%)</option><option value="1.69">Rest Day / Special Holiday (169%)</option><option value="2.6">Regular Holiday (260%)</option></select></div>
+        <div><label className="text-sm font-medium">Monthly Basic (PHP)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Overtime Hours</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Day Type</label><select value={otType} onChange={(e) => setOtType(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2"><option value="1.25">Ordinary Day (125%)</option><option value="1.69">Rest Day / Special Holiday (169%)</option><option value="2.6">Regular Holiday (260%)</option></select></div>
       </div>
     );
     rows = [['Hourly Rate (22 days × 8 hrs)', php(hourly)], ['Multiplier', `${Math.round(Number(otType) * 100)}%`], ['Estimated Overtime Pay', php(total)]];
@@ -447,9 +447,9 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
     const totalPaid = monthly * n;
     inputs = (
       <div className="grid gap-4 sm:grid-cols-3">
-        <div><label className="text-sm font-medium">Loan Amount (PHP)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-        <div><label className="text-sm font-medium">Annual Interest Rate (%)</label><input type="number" step={0.1} value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-        <div><label className="text-sm font-medium">Term (Years)</label><input type="number" min={1} max={35} value={c} onChange={(e) => setC(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Loan Amount (PHP)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Annual Interest Rate (%)</label><input type="number" step={0.1} value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Term (Years)</label><input type="number" min={1} max={35} value={c} onChange={(e) => setC(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
       </div>
     );
     rows = [['Monthly Payment', php(monthly)], ['Total Payments', php(totalPaid)], ['Total Interest Cost', php(totalPaid - principal)]];
@@ -461,10 +461,10 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
     const total = fvPrincipal + fvContrib;
     inputs = (
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div><label className="text-sm font-medium">Starting Amount (PHP)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-        <div><label className="text-sm font-medium">Monthly Deposit (PHP)</label><input type="number" value={d} onChange={(e) => setD(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-        <div><label className="text-sm font-medium">Years</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-        <div><label className="text-sm font-medium">Annual Rate (%)</label><input type="number" step={0.1} value={c} onChange={(e) => setC(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Starting Amount (PHP)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Monthly Deposit (PHP)</label><input type="number" value={d} onChange={(e) => setD(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Years</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Annual Rate (%)</label><input type="number" step={0.1} value={c} onChange={(e) => setC(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
       </div>
     );
     const contributed = a + d * n;
@@ -472,9 +472,9 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
   } else if (tool.id === 'currency-converter') {
     inputs = (
       <div className="grid gap-4 sm:grid-cols-3">
-        <div><label className="text-sm font-medium">Amount</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-        <div><label className="text-sm font-medium">Pair</label><input value={fxPair} onChange={(e) => setFxPair(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2" /></div>
-        <div><label className="text-sm font-medium">Manual Exchange Rate</label><input type="number" step={0.01} value={fxRate} onChange={(e) => setFxRate(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Amount</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Pair</label><input value={fxPair} onChange={(e) => setFxPair(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2" /></div>
+        <div><label className="text-sm font-medium">Manual Exchange Rate</label><input type="number" step={0.01} value={fxRate} onChange={(e) => setFxRate(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
       </div>
     );
     rows = [['Converted Value', (a * fxRate).toLocaleString('en-PH', { maximumFractionDigits: 2 })], ['Note', 'User-entered rate (live FX API optional via CURRENCY_API_KEY)']];
@@ -484,8 +484,8 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
     const markup = a > 0 ? (profit / a) * 100 : 0;
     inputs = (
       <div className="grid gap-4 sm:grid-cols-2">
-        <div><label className="text-sm font-medium">Cost Price (PHP)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-        <div><label className="text-sm font-medium">Selling Price (PHP)</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Cost Price (PHP)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Selling Price (PHP)</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
       </div>
     );
     rows = [['Gross Profit', php(profit)], ['Profit Margin', `${margin.toFixed(2)}%`], ['Markup', `${markup.toFixed(2)}%`]];
@@ -494,9 +494,9 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
     const units = contrib > 0 ? Math.ceil(a / contrib) : 0;
     inputs = (
       <div className="grid gap-4 sm:grid-cols-3">
-        <div><label className="text-sm font-medium">Fixed Costs (PHP)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-        <div><label className="text-sm font-medium">Variable Cost / Unit</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-        <div><label className="text-sm font-medium">Selling Price / Unit</label><input type="number" value={c} onChange={(e) => setC(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Fixed Costs (PHP)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Variable Cost / Unit</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Selling Price / Unit</label><input type="number" value={c} onChange={(e) => setC(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
       </div>
     );
     rows = [['Break-even Units', units > 0 ? `${units.toLocaleString()} units` : 'Price must exceed variable cost'], ['Break-even Revenue', php(units * c)], ['Contribution Margin / Unit', php(contrib)]];
@@ -505,8 +505,8 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
     const slovin = a / (1 + a * eVal * eVal);
     inputs = (
       <div className="grid gap-4 sm:grid-cols-2">
-        <div><label className="text-sm font-medium">Population Size (N)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-        <div><label className="text-sm font-medium">Margin of Error (%)</label><input type="number" step={0.5} value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Population Size (N)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Margin of Error (%)</label><input type="number" step={0.5} value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
       </div>
     );
     rows = [["Slovin's Sample Size", `${Math.ceil(slovin).toLocaleString()} respondents`], ['Exact Formula Value', slovin.toFixed(2)]];
@@ -519,7 +519,7 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
     if (days < 0) { mos -= 1; days += 30; }
     if (mos < 0) { yrs -= 1; mos += 12; }
     inputs = (
-      <div className="max-w-xs"><label className="text-sm font-medium">Date of Birth</label><input type="date" value={textA} onChange={(e) => setTextA(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2" /></div>
+      <div className="max-w-xs"><label className="text-sm font-medium">Date of Birth</label><input type="date" value={textA} onChange={(e) => setTextA(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2" /></div>
     );
     rows = [['Exact Age', isNaN(yrs) ? 'Select date' : `${yrs} years, ${mos} months, ${days} days`]];
   } else if (tool.id === 'date-calculator') {
@@ -528,8 +528,8 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
     const diffDays = isNaN(d1) || isNaN(d2) ? 0 : Math.round(Math.abs(d2 - d1) / 86400000);
     inputs = (
       <div className="grid gap-4 sm:grid-cols-2">
-        <div><label className="text-sm font-medium">Start Date</label><input type="date" value={textA} onChange={(e) => setTextA(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2" /></div>
-        <div><label className="text-sm font-medium">End Date</label><input type="date" value={textB} onChange={(e) => setTextB(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2" /></div>
+        <div><label className="text-sm font-medium">Start Date</label><input type="date" value={textA} onChange={(e) => setTextA(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2" /></div>
+        <div><label className="text-sm font-medium">End Date</label><input type="date" value={textB} onChange={(e) => setTextB(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2" /></div>
       </div>
     );
     rows = [['Days Between', `${diffDays.toLocaleString()} days`], ['Weeks Equivalent', `${(diffDays / 7).toFixed(2)} weeks`]];
@@ -542,8 +542,8 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
     };
     inputs = (
       <div className="grid gap-4 sm:grid-cols-2">
-        <div><label className="text-sm font-medium">Value</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-        <div><label className="text-sm font-medium">Category</label><select value={unitType} onChange={(e) => setUnitType(e.target.value as typeof unitType)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2"><option value="length">Length</option><option value="weight">Weight</option><option value="temp">Temperature</option><option value="volume">Volume</option></select></div>
+        <div><label className="text-sm font-medium">Value</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+        <div><label className="text-sm font-medium">Category</label><select value={unitType} onChange={(e) => setUnitType(e.target.value as typeof unitType)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2"><option value="length">Length</option><option value="weight">Weight</option><option value="temp">Temperature</option><option value="volume">Volume</option></select></div>
       </div>
     );
     rows = conversions[unitType];
@@ -560,9 +560,9 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
       const kwhDay = (a / 1000) * b;
       inputs = (
         <div className="grid gap-4 sm:grid-cols-3">
-          <div><label className="text-sm font-medium">Wattage (W)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-          <div><label className="text-sm font-medium">Hours / Day</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-          <div><label className="text-sm font-medium">Rate (PHP / kWh)</label><input type="number" step={0.1} value={c} onChange={(e) => setC(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
+          <div><label className="text-sm font-medium">Wattage (W)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+          <div><label className="text-sm font-medium">Hours / Day</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+          <div><label className="text-sm font-medium">Rate (PHP / kWh)</label><input type="number" step={0.1} value={c} onChange={(e) => setC(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
         </div>
       );
       rows = [['Daily Energy', `${kwhDay.toFixed(2)} kWh`], ['Monthly (30 days)', `${(kwhDay * 30).toFixed(2)} kWh`], ['Estimated Monthly Cost', php(kwhDay * 30 * c)]];
@@ -570,9 +570,9 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
       const liters = b > 0 ? a / b : 0;
       inputs = (
         <div className="grid gap-4 sm:grid-cols-3">
-          <div><label className="text-sm font-medium">Distance (km)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-          <div><label className="text-sm font-medium">Efficiency (km/L)</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-          <div><label className="text-sm font-medium">Fuel Price (PHP/L)</label><input type="number" step={0.5} value={c} onChange={(e) => setC(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
+          <div><label className="text-sm font-medium">Distance (km)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+          <div><label className="text-sm font-medium">Efficiency (km/L)</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+          <div><label className="text-sm font-medium">Fuel Price (PHP/L)</label><input type="number" step={0.5} value={c} onChange={(e) => setC(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
         </div>
       );
       rows = [['Fuel Required', `${liters.toFixed(2)} L`], ['Estimated Trip Cost', php(liters * c)]];
@@ -580,9 +580,9 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
       const total = a * (1 + b / 100);
       inputs = (
         <div className="grid gap-4 sm:grid-cols-3">
-          <div><label className="text-sm font-medium">Subtotal (PHP)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-          <div><label className="text-sm font-medium">Service Charge / Tip (%)</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-          <div><label className="text-sm font-medium">People</label><input type="number" min={1} value={c} onChange={(e) => setC(Math.max(1, Number(e.target.value)))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
+          <div><label className="text-sm font-medium">Subtotal (PHP)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+          <div><label className="text-sm font-medium">Service Charge / Tip (%)</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+          <div><label className="text-sm font-medium">People</label><input type="number" min={1} value={c} onChange={(e) => setC(Math.max(1, Number(e.target.value)))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
         </div>
       );
       rows = [['Total Bill', php(total)], ['Share Per Person', php(total / Math.max(1, c))]];
@@ -592,9 +592,9 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
       const netYield = a > 0 ? ((annualRent - d) / a) * 100 : 0;
       inputs = (
         <div className="grid gap-4 sm:grid-cols-3">
-          <div><label className="text-sm font-medium">Property Price (PHP)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-          <div><label className="text-sm font-medium">Monthly Rent (PHP)</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-          <div><label className="text-sm font-medium">Annual Expenses (PHP)</label><input type="number" value={d} onChange={(e) => setD(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
+          <div><label className="text-sm font-medium">Property Price (PHP)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+          <div><label className="text-sm font-medium">Monthly Rent (PHP)</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+          <div><label className="text-sm font-medium">Annual Expenses (PHP)</label><input type="number" value={d} onChange={(e) => setD(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
         </div>
       );
       rows = [['Gross Annual Yield', `${grossYield.toFixed(2)}%`], ['Net Annual Yield', `${netYield.toFixed(2)}%`], ['Annual Net Cashflow', php(annualRent - d)]];
@@ -602,8 +602,8 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
       const liters = ((a * b) / 25) * 3.785;
       inputs = (
         <div className="grid gap-4 sm:grid-cols-2">
-          <div><label className="text-sm font-medium">Wall Area (sqm)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-          <div><label className="text-sm font-medium">Number of Coats</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
+          <div><label className="text-sm font-medium">Wall Area (sqm)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+          <div><label className="text-sm font-medium">Number of Coats</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
         </div>
       );
       rows = [['Estimated Gallons (25 sqm/gal)', `${((a * b) / 25).toFixed(2)} gal`], ['Liters Equivalent', `${liters.toFixed(1)} L`]];
@@ -612,9 +612,9 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
       const qty = Math.ceil((a / tileArea) * 1.1);
       inputs = (
         <div className="grid gap-4 sm:grid-cols-3">
-          <div><label className="text-sm font-medium">Floor Area (sqm)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-          <div><label className="text-sm font-medium">Tile Width (cm)</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-          <div><label className="text-sm font-medium">Tile Length (cm)</label><input type="number" value={c} onChange={(e) => setC(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
+          <div><label className="text-sm font-medium">Floor Area (sqm)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+          <div><label className="text-sm font-medium">Tile Width (cm)</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+          <div><label className="text-sm font-medium">Tile Length (cm)</label><input type="number" value={c} onChange={(e) => setC(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
         </div>
       );
       rows = [['Recommended Tiles (+10% wastage)', `${qty} pcs`], ['Base Count (exact)', `${Math.ceil(a / tileArea)} pcs`]];
@@ -634,9 +634,9 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
         }
         inputs = (
           <div className="grid gap-4 sm:grid-cols-3">
-            <div><label className="text-sm font-medium">Balance (PHP)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-            <div><label className="text-sm font-medium">Annual APR (%)</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
-            <div><label className="text-sm font-medium">Monthly Payment (PHP)</label><input type="number" value={c} onChange={(e) => setC(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
+            <div><label className="text-sm font-medium">Balance (PHP)</label><input type="number" value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+            <div><label className="text-sm font-medium">Annual APR (%)</label><input type="number" value={b} onChange={(e) => setB(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
+            <div><label className="text-sm font-medium">Monthly Payment (PHP)</label><input type="number" value={c} onChange={(e) => setC(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
           </div>
         );
         rows = [['Months to Payoff', months > 0 && bal <= 0 ? `${months} months` : 'Increase monthly payment'], ['Estimated Interest', php(interest)]];
@@ -646,7 +646,7 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
         const sandCuM = (a * 0.5).toFixed(2);
         const gravelCuM = (a * 1.0).toFixed(2);
         inputs = (
-          <div className="max-w-xs"><label className="text-sm font-medium">Concrete Volume (m³)</label><input type="number" step={0.5} value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 tabular-nums" /></div>
+          <div className="max-w-xs"><label className="text-sm font-medium">Concrete Volume (m³)</label><input type="number" step={0.5} value={a} onChange={(e) => setA(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 tabular-nums" /></div>
         );
         rows = [['Portland Cement (40kg bags, Class A)', `${cementBags} bags`], ['Washed Sand', `${sandCuM} m³`], ['Gravel (3/4")', `${gravelCuM} m³`]];
       }
@@ -656,11 +656,11 @@ export function CalculatorWorkspace({ tool }: { tool: ToolDefinition }) {
   return (
     <div className="space-y-6">
       {inputs}
-      <div className="grid gap-4 border-t border-[#E5E7EB] dark:border-slate-800 pt-5 sm:grid-cols-3">
+      <div className="grid gap-4 border-t border-[#E5E7EB] dark:border-gray-800 pt-5 sm:grid-cols-3">
         {rows.map(([label, val]) => (
-          <div key={label} className="border-b border-[#E5E7EB] dark:border-slate-800 pb-3">
-            <p className="text-xs text-[#667085]">{label}</p>
-            <p className="mt-1 font-mono text-lg font-semibold text-[#17243B] dark:text-white tabular-nums">{val}</p>
+          <div key={label} className="border-b border-[#E5E7EB] dark:border-gray-800 pb-3">
+            <p className="text-xs text-[#6B7280]">{label}</p>
+            <p className="mt-1 font-mono text-lg font-semibold text-[#111827] dark:text-white tabular-nums">{val}</p>
           </div>
         ))}
       </div>

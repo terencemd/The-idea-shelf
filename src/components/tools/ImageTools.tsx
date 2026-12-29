@@ -410,7 +410,7 @@ export function ImageToolWorkspace({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-dashed border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#131C2D] p-7 text-center">
+      <div className="rounded-md border border-dashed border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#18181B] p-7 text-center">
         <input
           id="img-tool-input"
           type="file"
@@ -420,11 +420,11 @@ export function ImageToolWorkspace({
           className="hidden"
         />
         <label htmlFor="img-tool-input" className="inline-flex cursor-pointer flex-col items-center gap-2 text-sm">
-          <Upload className="h-6 w-6 text-[#147D78]" />
-          <span className="font-semibold text-[#17243B] dark:text-white">
+          <Upload className="h-6 w-6 text-accent-ink" />
+          <span className="font-semibold text-[#111827] dark:text-white">
             {files.length > 0 ? `${files.length} image(s) loaded — click to replace` : 'Upload photo (JPG, PNG, or WebP)'}
           </span>
-          <span className="text-xs text-[#667085] dark:text-slate-400">
+          <span className="text-xs text-[#6B7280] dark:text-gray-400">
             Local browser processing — no images are stored on our servers.
           </span>
         </label>
@@ -433,11 +433,11 @@ export function ImageToolWorkspace({
       {(tool.id === 'id-picture-maker' || tool.id === 'passport-photo-formatter') && (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div>
-            <label className="text-sm font-medium text-[#17243B] dark:text-white">Photo Size</label>
+            <label className="text-sm font-medium text-[#111827] dark:text-white">Photo Size</label>
             <select
               value={idPreset}
               onChange={(e) => setIdPreset(e.target.value as keyof typeof ID_PRESETS)}
-              className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm"
             >
               {Object.entries(ID_PRESETS).map(([k, v]) => (
                 <option key={k} value={k}>{v.label}</option>
@@ -445,11 +445,11 @@ export function ImageToolWorkspace({
             </select>
           </div>
           <div>
-            <label className="text-sm font-medium text-[#17243B] dark:text-white">Print Sheet Layout</label>
+            <label className="text-sm font-medium text-[#111827] dark:text-white">Print Sheet Layout</label>
             <select
               value={sheetSize}
               onChange={(e) => setSheetSize(e.target.value as keyof typeof SHEET_SIZES)}
-              className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm"
             >
               {Object.entries(SHEET_SIZES).map(([k, v]) => (
                 <option key={k} value={k}>{v.label}</option>
@@ -457,37 +457,37 @@ export function ImageToolWorkspace({
             </select>
           </div>
           <div>
-            <label className="text-sm font-medium text-[#17243B] dark:text-white">Copies</label>
+            <label className="text-sm font-medium text-[#111827] dark:text-white">Copies</label>
             <input
               type="number"
               min={1}
               max={24}
               value={copies}
               onChange={(e) => setCopies(Math.max(1, Math.min(24, Number(e.target.value))))}
-              className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm tabular-nums"
+              className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm tabular-nums"
             />
           </div>
           {idPreset === 'custom' && (
             <>
               <div>
                 <label className="text-sm font-medium">Custom Width (in)</label>
-                <input type="number" step="0.1" value={customW} onChange={(e) => setCustomW(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm tabular-nums" />
+                <input type="number" step="0.1" value={customW} onChange={(e) => setCustomW(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm tabular-nums" />
               </div>
               <div>
                 <label className="text-sm font-medium">Custom Height (in)</label>
-                <input type="number" step="0.1" value={customH} onChange={(e) => setCustomH(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm tabular-nums" />
+                <input type="number" step="0.1" value={customH} onChange={(e) => setCustomH(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm tabular-nums" />
               </div>
             </>
           )}
           <div>
-            <label className="text-sm font-medium text-[#17243B] dark:text-white">Background Color</label>
+            <label className="text-sm font-medium text-[#111827] dark:text-white">Background Color</label>
             <div className="mt-1 flex items-center gap-2">
               {['#FFFFFF', '#2563EB', '#1D4ED8', '#E5E7EB'].map((c) => (
                 <button
                   key={c}
                   type="button"
                   onClick={() => setBgColor(c)}
-                  className={`h-8 w-8 rounded-md border ${bgColor === c ? 'ring-2 ring-[#147D78]' : 'border-slate-300'}`}
+                  className={`h-8 w-8 rounded-md border ${bgColor === c ? 'ring-2 ring-accent-ink' : 'border-gray-300'}`}
                   style={{ backgroundColor: c }}
                   aria-label={`Color ${c}`}
                 />
@@ -496,13 +496,13 @@ export function ImageToolWorkspace({
             </div>
           </div>
           <div className="sm:col-span-2">
-            <label className="text-sm font-medium text-[#17243B] dark:text-white">Optional Name Tag</label>
+            <label className="text-sm font-medium text-[#111827] dark:text-white">Optional Name Tag</label>
             <input
               type="text"
               placeholder="e.g. DELA CRUZ, JUAN"
               value={nameTag}
               onChange={(e) => setNameTag(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm"
             />
           </div>
         </div>
@@ -511,11 +511,11 @@ export function ImageToolWorkspace({
       {(tool.id === 'image-compressor' || tool.id === 'image-format-converter') && (
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="text-sm font-medium text-[#17243B] dark:text-white">Output Format</label>
+            <label className="text-sm font-medium text-[#111827] dark:text-white">Output Format</label>
             <select
               value={format}
               onChange={(e) => setFormat(e.target.value as 'image/jpeg' | 'image/png' | 'image/webp')}
-              className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm"
             >
               <option value="image/jpeg">JPG</option>
               <option value="image/webp">WebP (Smallest)</option>
@@ -523,8 +523,8 @@ export function ImageToolWorkspace({
             </select>
           </div>
           <div>
-            <label className="text-sm font-medium text-[#17243B] dark:text-white">Quality ({Math.round(quality * 100)}%)</label>
-            <input type="range" min={0.1} max={1} step={0.05} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="mt-3 w-full accent-[#147D78]" />
+            <label className="text-sm font-medium text-[#111827] dark:text-white">Quality ({Math.round(quality * 100)}%)</label>
+            <input type="range" min={0.1} max={1} step={0.05} value={quality} onChange={(e) => setQuality(Number(e.target.value))} className="mt-3 w-full accent-accent-ink" />
           </div>
         </div>
       )}
@@ -541,7 +541,7 @@ export function ImageToolWorkspace({
                 setTargetWidth(w);
                 if (lockAspect && images[0]) setTargetHeight(Math.round((w * images[0].naturalHeight) / images[0].naturalWidth));
               }}
-              className="mt-1 w-32 rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm tabular-nums"
+              className="mt-1 w-32 rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm tabular-nums"
             />
           </div>
           <div>
@@ -550,11 +550,11 @@ export function ImageToolWorkspace({
               type="number"
               value={targetHeight}
               onChange={(e) => setTargetHeight(Number(e.target.value))}
-              className="mt-1 w-32 rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm tabular-nums"
+              className="mt-1 w-32 rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm tabular-nums"
             />
           </div>
           <label className="flex items-center gap-2 pb-2 text-sm">
-            <input type="checkbox" checked={lockAspect} onChange={(e) => setLockAspect(e.target.checked)} className="accent-[#147D78]" />
+            <input type="checkbox" checked={lockAspect} onChange={(e) => setLockAspect(e.target.checked)} className="accent-accent-ink" />
             Lock aspect ratio
           </label>
         </div>
@@ -563,7 +563,7 @@ export function ImageToolWorkspace({
       {(tool.id === 'signature-extractor' || tool.id === 'background-remover') && (
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="text-sm font-medium text-[#17243B] dark:text-white">
+            <label className="text-sm font-medium text-[#111827] dark:text-white">
               {tool.id === 'signature-extractor' ? `Paper Brightness Threshold (${threshold})` : `Color Tolerance (${threshold})`}
             </label>
             <input
@@ -572,17 +572,17 @@ export function ImageToolWorkspace({
               max={tool.id === 'signature-extractor' ? 240 : 160}
               value={threshold}
               onChange={(e) => setThreshold(Number(e.target.value))}
-              className="mt-3 w-full accent-[#147D78]"
+              className="mt-3 w-full accent-accent-ink"
             />
           </div>
           {tool.id === 'background-remover' && (
             <div>
-              <label className="text-sm font-medium text-[#17243B] dark:text-white">Background Color to Remove</label>
+              <label className="text-sm font-medium text-[#111827] dark:text-white">Background Color to Remove</label>
               <div className="mt-1 flex items-center gap-2">
                 <input type="color" value={keyColor} onChange={(e) => setKeyColor(e.target.value)} className="h-9 w-12 rounded" />
-                <span className="text-xs font-mono text-[#667085]">{keyColor}</span>
+                <span className="text-xs font-mono text-[#6B7280]">{keyColor}</span>
               </div>
-              <p className="mt-1 text-xs text-[#667085]">Works best on solid/studio backgrounds.</p>
+              <p className="mt-1 text-xs text-[#6B7280]">Works best on solid/studio backgrounds.</p>
             </div>
           )}
         </div>
@@ -592,15 +592,15 @@ export function ImageToolWorkspace({
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
             <label className="text-sm font-medium">Brightness ({brightness}%)</label>
-            <input type="range" min={50} max={180} value={brightness} onChange={(e) => setBrightness(Number(e.target.value))} className="mt-2 w-full accent-[#147D78]" />
+            <input type="range" min={50} max={180} value={brightness} onChange={(e) => setBrightness(Number(e.target.value))} className="mt-2 w-full accent-accent-ink" />
           </div>
           <div>
             <label className="text-sm font-medium">Contrast ({contrast}%)</label>
-            <input type="range" min={50} max={180} value={contrast} onChange={(e) => setContrast(Number(e.target.value))} className="mt-2 w-full accent-[#147D78]" />
+            <input type="range" min={50} max={180} value={contrast} onChange={(e) => setContrast(Number(e.target.value))} className="mt-2 w-full accent-accent-ink" />
           </div>
           <div>
             <label className="text-sm font-medium">Saturation ({saturation}%)</label>
-            <input type="range" min={0} max={200} value={saturation} onChange={(e) => setSaturation(Number(e.target.value))} className="mt-2 w-full accent-[#147D78]" />
+            <input type="range" min={0} max={200} value={saturation} onChange={(e) => setSaturation(Number(e.target.value))} className="mt-2 w-full accent-accent-ink" />
           </div>
         </div>
       )}
@@ -609,11 +609,11 @@ export function ImageToolWorkspace({
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="text-sm font-medium">Watermark Text</label>
-            <input type="text" value={watermarkText} onChange={(e) => setWatermarkText(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
+            <input type="text" value={watermarkText} onChange={(e) => setWatermarkText(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
           </div>
           <div>
             <label className="text-sm font-medium">Opacity ({Math.round(wmOpacity * 100)}%)</label>
-            <input type="range" min={0.1} max={0.9} step={0.05} value={wmOpacity} onChange={(e) => setWmOpacity(Number(e.target.value))} className="mt-3 w-full accent-[#147D78]" />
+            <input type="range" min={0.1} max={0.9} step={0.05} value={wmOpacity} onChange={(e) => setWmOpacity(Number(e.target.value))} className="mt-3 w-full accent-accent-ink" />
           </div>
         </div>
       )}
@@ -622,15 +622,15 @@ export function ImageToolWorkspace({
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
             <label className="text-sm font-medium">Columns</label>
-            <input type="number" min={1} max={6} value={tileCols} onChange={(e) => setTileCols(Math.max(1, Math.min(6, Number(e.target.value))))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm tabular-nums" />
+            <input type="number" min={1} max={6} value={tileCols} onChange={(e) => setTileCols(Math.max(1, Math.min(6, Number(e.target.value))))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm tabular-nums" />
           </div>
           <div>
             <label className="text-sm font-medium">Rows</label>
-            <input type="number" min={1} max={6} value={tileRows} onChange={(e) => setTileRows(Math.max(1, Math.min(6, Number(e.target.value))))} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm tabular-nums" />
+            <input type="number" min={1} max={6} value={tileRows} onChange={(e) => setTileRows(Math.max(1, Math.min(6, Number(e.target.value))))} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm tabular-nums" />
           </div>
           <div>
             <label className="text-sm font-medium">Paper Size</label>
-            <select value={tilePaper} onChange={(e) => setTilePaper(e.target.value as 'a4' | 'letter')} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm">
+            <select value={tilePaper} onChange={(e) => setTilePaper(e.target.value as 'a4' | 'letter')} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm">
               <option value="a4">A4</option>
               <option value="letter">Letter</option>
             </select>
@@ -640,10 +640,10 @@ export function ImageToolWorkspace({
 
       {tool.id === 'face-blur-tool' && images[0] && (
         <div className="space-y-2">
-          <p className="text-xs text-[#667085]">Click anywhere on the image below to pixelate/blur sensitive areas.</p>
+          <p className="text-xs text-[#6B7280]">Click anywhere on the image below to pixelate/blur sensitive areas.</p>
           <canvas ref={blurCanvasRef} onClick={handleBlurClick} className="max-w-full cursor-crosshair rounded-lg border border-[#E5E7EB]" />
           {blurBoxes.length > 0 && (
-            <button type="button" onClick={() => setBlurBoxes([])} className="text-xs font-medium text-[#147D78] hover:underline">
+            <button type="button" onClick={() => setBlurBoxes([])} className="text-xs font-medium text-accent-ink hover:underline">
               Clear blur regions
             </button>
           )}
@@ -660,7 +660,7 @@ export function ImageToolWorkspace({
         <button
           type="button"
           onClick={runProcess}
-          className="rounded-lg bg-[#147D78] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0F5C59] whitespace-nowrap"
+          className="rounded-lg bg-accent-fill px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-fill-hover whitespace-nowrap"
         >
           Generate Output
         </button>
@@ -674,25 +674,25 @@ export function ImageToolWorkspace({
             setResultMeta(null);
             setBlurBoxes([]);
           }}
-          className="rounded-lg border border-[#E5E7EB] dark:border-slate-700 px-4 py-2.5 text-sm font-medium text-[#475467] dark:text-slate-300"
+          className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 px-4 py-2.5 text-sm font-medium text-[#6B7280] dark:text-gray-300"
         >
           Reset
         </button>
       </div>
 
       {(resultUrl || resultPdfBytes) && (
-        <div className="space-y-4 rounded-xl border border-[#147D78]/30 bg-[#147D78]/5 p-5">
+        <div className="space-y-4 rounded-md border border-line-hover bg-[#F4F4F5] p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-semibold text-[#17243B] dark:text-white">Result ready</p>
-              <p className="text-xs text-[#475467] dark:text-slate-300">{resultMeta}</p>
+              <p className="text-sm font-semibold text-[#111827] dark:text-white">Result ready</p>
+              <p className="text-xs text-[#6B7280] dark:text-gray-300">{resultMeta}</p>
             </div>
             <div className="flex flex-wrap gap-2">
               {resultUrl && (
                 <button
                   type="button"
                   onClick={() => downloadDataUrl(resultUrl, `${tool.slug}.${tool.id === 'image-compressor' || tool.id === 'image-format-converter' ? format.split('/')[1] : 'png'}`)}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#17243B] dark:bg-[#147D78] px-4 py-2 text-sm font-semibold text-white"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#111827] dark:bg-accent-fill px-4 py-2 text-sm font-semibold text-white"
                 >
                   <Download className="h-4 w-4" />
                   Download Image
@@ -706,7 +706,7 @@ export function ImageToolWorkspace({
                     const blob = new Blob([ab], { type: 'application/pdf' });
                     downloadDataUrl(URL.createObjectURL(blob), `${tool.slug}-print.pdf`);
                   }}
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#17243B] dark:border-slate-500 px-4 py-2 text-sm font-semibold text-[#17243B] dark:text-white"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#111827] dark:border-gray-500 px-4 py-2 text-sm font-semibold text-[#111827] dark:text-white"
                 >
                   <Download className="h-4 w-4" />
                   Download Print PDF
@@ -715,7 +715,7 @@ export function ImageToolWorkspace({
             </div>
           </div>
           {resultUrl && (
-            <div className="overflow-hidden rounded-lg border border-[#E5E7EB] dark:border-slate-700 bg-white p-3">
+            <div className="overflow-hidden rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white p-3">
               <img src={resultUrl} alt={`${tool.name} preview`} className="mx-auto max-h-96 object-contain" />
             </div>
           )}

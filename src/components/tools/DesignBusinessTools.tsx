@@ -122,12 +122,12 @@ export function DesignBusinessWorkspace({
     const readMin = Math.max(1, Math.ceil(words / 220));
     return (
       <div className="space-y-4">
-        <textarea rows={7} value={text === 'https://theideashelf.ph' ? '' : text} onChange={(e) => setText(e.target.value)} placeholder="Paste or type your text here…" className="w-full rounded-xl border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-4 text-sm leading-relaxed" />
-        <div className="grid grid-cols-2 gap-4 border-t border-[#E5E7EB] dark:border-slate-800 pt-4 sm:grid-cols-5">
+        <textarea rows={7} value={text === 'https://theideashelf.ph' ? '' : text} onChange={(e) => setText(e.target.value)} placeholder="Paste or type your text here…" className="w-full rounded-md border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] p-4 text-sm leading-relaxed" />
+        <div className="grid grid-cols-2 gap-4 border-t border-[#E5E7EB] dark:border-gray-800 pt-4 sm:grid-cols-5">
           {[['Words', words], ['Characters', chars], ['Sentences', sentences], ['Paragraphs', paragraphs], ['Read Time', words ? `~${readMin} min` : '0 min']].map(([k, v]) => (
             <div key={String(k)}>
-              <p className="text-xs text-[#667085]">{k}</p>
-              <p className="mt-1 font-mono text-xl font-semibold text-[#17243B] dark:text-white tabular-nums">{v}</p>
+              <p className="text-xs text-[#6B7280]">{k}</p>
+              <p className="mt-1 font-mono text-xl font-semibold text-[#111827] dark:text-white tabular-nums">{v}</p>
             </div>
           ))}
         </div>
@@ -145,10 +145,10 @@ export function DesignBusinessWorkspace({
     };
     return (
       <div className="space-y-4">
-        <textarea rows={5} value={text === 'https://theideashelf.ph' ? '' : text} onChange={(e) => setText(e.target.value)} placeholder="Enter text to listen aloud…" className="w-full rounded-xl border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-4 text-sm" />
+        <textarea rows={5} value={text === 'https://theideashelf.ph' ? '' : text} onChange={(e) => setText(e.target.value)} placeholder="Enter text to listen aloud…" className="w-full rounded-md border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] p-4 text-sm" />
         <div className="flex gap-2">
-          <button type="button" onClick={speak} className="inline-flex items-center gap-2 rounded-lg bg-[#147D78] px-4 py-2 text-sm font-semibold text-white"><Volume2 className="h-4 w-4" /> Speak</button>
-          <button type="button" onClick={() => window.speechSynthesis?.cancel()} className="rounded-lg border border-[#E5E7EB] dark:border-slate-700 px-4 py-2 text-sm">Stop</button>
+          <button type="button" onClick={speak} className="inline-flex items-center gap-2 rounded-lg bg-accent-fill px-4 py-2 text-sm font-semibold text-white"><Volume2 className="h-4 w-4" /> Speak</button>
+          <button type="button" onClick={() => window.speechSynthesis?.cancel()} className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 px-4 py-2 text-sm">Stop</button>
         </div>
       </div>
     );
@@ -161,7 +161,7 @@ export function DesignBusinessWorkspace({
     const toCamel = (s: string) => s.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (_, c: string) => c.toUpperCase());
     return (
       <div className="space-y-4">
-        <textarea rows={5} value={src} onChange={(e) => setText(e.target.value)} placeholder="Type or paste text to transform…" className="w-full rounded-xl border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-4 text-sm" />
+        <textarea rows={5} value={src} onChange={(e) => setText(e.target.value)} placeholder="Type or paste text to transform…" className="w-full rounded-md border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] p-4 text-sm" />
         <div className="flex flex-wrap gap-2">
           {[
             ['UPPERCASE', () => setText(src.toUpperCase())],
@@ -170,9 +170,9 @@ export function DesignBusinessWorkspace({
             ['camelCase', () => setText(toCamel(src))],
             ['kebab-case', () => setText(src.toLowerCase().trim().replace(/\s+/g, '-'))],
           ].map(([label, fn]) => (
-            <button key={String(label)} type="button" onClick={fn as () => void} className="rounded-lg border border-[#E5E7EB] dark:border-slate-700 px-3.5 py-2 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800">{label as string}</button>
+            <button key={String(label)} type="button" onClick={fn as () => void} className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 px-3.5 py-2 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-800">{label as string}</button>
           ))}
-          <button type="button" onClick={() => copyText(src)} className="inline-flex items-center gap-1.5 rounded-lg bg-[#147D78] px-3.5 py-2 text-sm font-semibold text-white"><Copy className="h-4 w-4" />{copied ? 'Copied' : 'Copy'}</button>
+          <button type="button" onClick={() => copyText(src)} className="inline-flex items-center gap-1.5 rounded-lg bg-accent-fill px-3.5 py-2 text-sm font-semibold text-white"><Copy className="h-4 w-4" />{copied ? 'Copied' : 'Copy'}</button>
         </div>
       </div>
     );
@@ -182,18 +182,18 @@ export function DesignBusinessWorkspace({
   if (tool.id === 'password-generator') {
     return (
       <div className="space-y-5">
-        <div className="flex items-center gap-3 rounded-xl border border-[#E5E7EB] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-4">
-          <code className="min-w-0 flex-1 break-all font-mono text-lg text-[#17243B] dark:text-white">{password}</code>
-          <button type="button" onClick={genPassword} className="rounded-lg border border-[#E5E7EB] dark:border-slate-700 p-2 hover:bg-slate-50 dark:hover:bg-slate-800" aria-label="Regenerate"><RefreshCw className="h-4 w-4" /></button>
-          <button type="button" onClick={() => copyText(password)} className="rounded-lg bg-[#147D78] px-3.5 py-2 text-sm font-semibold text-white whitespace-nowrap">{copied ? 'Copied' : 'Copy'}</button>
+        <div className="flex items-center gap-3 rounded-md border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] p-4">
+          <code className="min-w-0 flex-1 break-all font-mono text-lg text-[#111827] dark:text-white">{password}</code>
+          <button type="button" onClick={genPassword} className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 p-2 hover:bg-gray-50 dark:hover:bg-gray-800" aria-label="Regenerate"><RefreshCw className="h-4 w-4" /></button>
+          <button type="button" onClick={() => copyText(password)} className="rounded-lg bg-accent-fill px-3.5 py-2 text-sm font-semibold text-white whitespace-nowrap">{copied ? 'Copied' : 'Copy'}</button>
         </div>
         <div className="flex flex-wrap items-center gap-6 text-sm">
-          <label className="flex items-center gap-2">Length: <strong className="tabular-nums">{pwLen}</strong> <input type="range" min={8} max={48} value={pwLen} onChange={(e) => setPwLen(Number(e.target.value))} className="accent-[#147D78]" /></label>
-          <label className="flex items-center gap-2"><input type="checkbox" checked={pwUpper} onChange={(e) => setPwUpper(e.target.checked)} className="accent-[#147D78]" /> Uppercase</label>
-          <label className="flex items-center gap-2"><input type="checkbox" checked={pwNums} onChange={(e) => setPwNums(e.target.checked)} className="accent-[#147D78]" /> Numbers</label>
-          <label className="flex items-center gap-2"><input type="checkbox" checked={pwSyms} onChange={(e) => setPwSyms(e.target.checked)} className="accent-[#147D78]" /> Symbols</label>
+          <label className="flex items-center gap-2">Length: <strong className="tabular-nums">{pwLen}</strong> <input type="range" min={8} max={48} value={pwLen} onChange={(e) => setPwLen(Number(e.target.value))} className="accent-accent-ink" /></label>
+          <label className="flex items-center gap-2"><input type="checkbox" checked={pwUpper} onChange={(e) => setPwUpper(e.target.checked)} className="accent-accent-ink" /> Uppercase</label>
+          <label className="flex items-center gap-2"><input type="checkbox" checked={pwNums} onChange={(e) => setPwNums(e.target.checked)} className="accent-accent-ink" /> Numbers</label>
+          <label className="flex items-center gap-2"><input type="checkbox" checked={pwSyms} onChange={(e) => setPwSyms(e.target.checked)} className="accent-accent-ink" /> Symbols</label>
         </div>
-        <p className="text-xs text-[#667085]">Generated locally using browser Web Crypto randomness. Passwords are never transmitted or stored.</p>
+        <p className="text-xs text-[#6B7280]">Generated locally using browser Web Crypto randomness. Passwords are never transmitted or stored.</p>
       </div>
     );
   }
@@ -209,10 +209,10 @@ export function DesignBusinessWorkspace({
     };
     return (
       <div className="space-y-4">
-        <textarea rows={6} value={namesList} onChange={(e) => setNamesList(e.target.value)} className="w-full rounded-xl border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-4 text-sm" placeholder="Enter one name per line…" />
+        <textarea rows={6} value={namesList} onChange={(e) => setNamesList(e.target.value)} className="w-full rounded-md border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] p-4 text-sm" placeholder="Enter one name per line…" />
         <div className="flex flex-wrap items-center gap-4">
-          <button type="button" onClick={draw} className="rounded-lg bg-[#147D78] px-5 py-2.5 text-sm font-semibold text-white">Pick Random Name</button>
-          {pickedName && <p className="font-serif text-2xl font-semibold text-[#17243B] dark:text-white">Selected: {pickedName}</p>}
+          <button type="button" onClick={draw} className="rounded-lg bg-accent-fill px-5 py-2.5 text-sm font-semibold text-white">Pick Random Name</button>
+          {pickedName && <p className="font-serif text-2xl font-semibold text-[#111827] dark:text-white">Selected: {pickedName}</p>}
         </div>
       </div>
     );
@@ -223,17 +223,17 @@ export function DesignBusinessWorkspace({
     return (
       <div className="grid gap-6 md:grid-cols-2">
         <div className="space-y-4">
-          <div><label className="text-sm font-medium">URL, Text, or Contact Info</label><textarea rows={3} value={text} onChange={(e) => setText(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-3 text-sm" /></div>
+          <div><label className="text-sm font-medium">URL, Text, or Contact Info</label><textarea rows={3} value={text} onChange={(e) => setText(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] p-3 text-sm" /></div>
           <div className="flex items-center gap-3">
             <label className="text-sm font-medium">QR Color</label>
             <input type="color" value={qrColor} onChange={(e) => setQrColor(e.target.value)} className="h-9 w-12 rounded" />
           </div>
           {qrDataUrl && (
-            <button type="button" onClick={() => { const a = document.createElement('a'); a.href = qrDataUrl; a.download = 'idea-shelf-qr.png'; a.click(); }} className="inline-flex items-center gap-2 rounded-lg bg-[#147D78] px-4 py-2.5 text-sm font-semibold text-white"><Download className="h-4 w-4" /> Download PNG</button>
+            <button type="button" onClick={() => { const a = document.createElement('a'); a.href = qrDataUrl; a.download = 'idea-shelf-qr.png'; a.click(); }} className="inline-flex items-center gap-2 rounded-lg bg-accent-fill px-4 py-2.5 text-sm font-semibold text-white"><Download className="h-4 w-4" /> Download PNG</button>
           )}
         </div>
-        <div className="flex items-center justify-center rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-white p-6">
-          {qrDataUrl ? <img src={qrDataUrl} alt="Generated QR code" className="h-56 w-56" /> : <span className="text-sm text-[#667085]">Enter text to generate QR</span>}
+        <div className="flex items-center justify-center rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white p-6">
+          {qrDataUrl ? <img src={qrDataUrl} alt="Generated QR code" className="h-56 w-56" /> : <span className="text-sm text-[#6B7280]">Enter text to generate QR</span>}
         </div>
       </div>
     );
@@ -249,11 +249,11 @@ export function DesignBusinessWorkspace({
     return (
       <div className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
-          <div><label className="text-sm font-medium">Value / SKU</label><input value={text === 'https://theideashelf.ph' ? 'TIS-2026-001' : text} onChange={(e) => setText(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 font-mono text-sm" /></div>
-          <div><label className="text-sm font-medium">Format</label><select value={barcodeFormat} onChange={(e) => setBarcodeFormat(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm"><option value="CODE128">CODE128</option><option value="CODE39">CODE39</option><option value="EAN13">EAN13 (12-13 digits)</option></select></div>
+          <div><label className="text-sm font-medium">Value / SKU</label><input value={text === 'https://theideashelf.ph' ? 'TIS-2026-001' : text} onChange={(e) => setText(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 font-mono text-sm" /></div>
+          <div><label className="text-sm font-medium">Format</label><select value={barcodeFormat} onChange={(e) => setBarcodeFormat(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm"><option value="CODE128">CODE128</option><option value="CODE39">CODE39</option><option value="EAN13">EAN13 (12-13 digits)</option></select></div>
         </div>
-        <div className="flex items-center justify-center rounded-xl border border-[#E5E7EB] bg-white p-6"><svg ref={barcodeRef} /></div>
-        <button type="button" onClick={dlSvg} className="inline-flex items-center gap-2 rounded-lg bg-[#147D78] px-4 py-2 text-sm font-semibold text-white"><Download className="h-4 w-4" /> Download SVG</button>
+        <div className="flex items-center justify-center rounded-md border border-[#E5E7EB] bg-white p-6"><svg ref={barcodeRef} /></div>
+        <button type="button" onClick={dlSvg} className="inline-flex items-center gap-2 rounded-lg bg-accent-fill px-4 py-2 text-sm font-semibold text-white"><Download className="h-4 w-4" /> Download SVG</button>
       </div>
     );
   }
@@ -279,13 +279,13 @@ export function DesignBusinessWorkspace({
           {palette.map((hex, i) => (
             <button key={i} type="button" onClick={() => copyText(hex)} className="group flex flex-col items-start text-left">
               <div className="h-28 w-full rounded-lg border border-black/10" style={{ backgroundColor: hex }} />
-              <span className="mt-2 font-mono text-xs font-medium text-[#17243B] dark:text-white">{hex}</span>
+              <span className="mt-2 font-mono text-xs font-medium text-[#111827] dark:text-white">{hex}</span>
             </button>
           ))}
         </div>
         <div className="flex gap-3">
-          <button type="button" onClick={randomize} className="rounded-lg bg-[#147D78] px-4 py-2 text-sm font-semibold text-white">Generate Harmony</button>
-          <button type="button" onClick={() => copyText(palette.join(', '))} className="rounded-lg border border-[#E5E7EB] dark:border-slate-700 px-4 py-2 text-sm">{copied ? 'Copied!' : 'Copy All HEX'}</button>
+          <button type="button" onClick={randomize} className="rounded-lg bg-accent-fill px-4 py-2 text-sm font-semibold text-white">Generate Harmony</button>
+          <button type="button" onClick={() => copyText(palette.join(', '))} className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 px-4 py-2 text-sm">{copied ? 'Copied!' : 'Copy All HEX'}</button>
         </div>
       </div>
     );
@@ -301,10 +301,10 @@ export function DesignBusinessWorkspace({
     return (
       <div className="space-y-5">
         {pairs.map((p) => (
-          <div key={p.name} className="border-b border-[#E5E7EB] dark:border-slate-800 pb-5">
-            <p className="text-xs text-[#667085]">{p.name} · {p.display} + {p.body}</p>
-            <h4 className="mt-2 text-2xl font-semibold text-[#17243B] dark:text-white" style={{ fontFamily: p.display }}>Useful tools, thoughtfully organized.</h4>
-            <p className="mt-1.5 text-sm text-[#475467] dark:text-slate-300" style={{ fontFamily: p.body }}>Readable body prose designed for comfortable long-form guides, invoices, and documentation.</p>
+          <div key={p.name} className="border-b border-[#E5E7EB] dark:border-gray-800 pb-5">
+            <p className="text-xs text-[#6B7280]">{p.name} · {p.display} + {p.body}</p>
+            <h4 className="mt-2 text-2xl font-semibold text-[#111827] dark:text-white" style={{ fontFamily: p.display }}>Useful tools, thoughtfully organized.</h4>
+            <p className="mt-1.5 text-sm text-[#6B7280] dark:text-gray-300" style={{ fontFamily: p.body }}>Readable body prose designed for comfortable long-form guides, invoices, and documentation.</p>
           </div>
         ))}
       </div>
@@ -317,13 +317,13 @@ export function DesignBusinessWorkspace({
     return (
       <div className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
-          <div><label className="text-sm font-medium">Author(s)</label><input value={apaAuthor} onChange={(e) => setApaAuthor(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" /></div>
-          <div><label className="text-sm font-medium">Year</label><input value={apaYear} onChange={(e) => setApaYear(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" /></div>
-          <div className="sm:col-span-2"><label className="text-sm font-medium">Title</label><input value={apaTitle} onChange={(e) => setApaTitle(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" /></div>
-          <div className="sm:col-span-2"><label className="text-sm font-medium">Journal / Publisher / Site</label><input value={apaSource} onChange={(e) => setApaSource(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" /></div>
+          <div><label className="text-sm font-medium">Author(s)</label><input value={apaAuthor} onChange={(e) => setApaAuthor(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" /></div>
+          <div><label className="text-sm font-medium">Year</label><input value={apaYear} onChange={(e) => setApaYear(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" /></div>
+          <div className="sm:col-span-2"><label className="text-sm font-medium">Title</label><input value={apaTitle} onChange={(e) => setApaTitle(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" /></div>
+          <div className="sm:col-span-2"><label className="text-sm font-medium">Journal / Publisher / Site</label><input value={apaSource} onChange={(e) => setApaSource(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" /></div>
         </div>
-        <div className="rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-[#0E1522] p-4 text-sm">{citation}</div>
-        <button type="button" onClick={() => copyText(citation)} className="rounded-lg bg-[#147D78] px-4 py-2 text-sm font-semibold text-white">{copied ? 'Copied' : 'Copy APA 7 Citation'}</button>
+        <div className="rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#09090B] p-4 text-sm">{citation}</div>
+        <button type="button" onClick={() => copyText(citation)} className="rounded-lg bg-accent-fill px-4 py-2 text-sm font-semibold text-white">{copied ? 'Copied' : 'Copy APA 7 Citation'}</button>
       </div>
     );
   }
@@ -349,20 +349,20 @@ export function DesignBusinessWorkspace({
     return (
       <div className="space-y-4">
         <div className="flex gap-2">
-          <input value={xrefQuery} onChange={(e) => setXrefQuery(e.target.value)} placeholder="Enter DOI (e.g. 10.1038/nature12373) or article title…" className="flex-1 rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2.5 text-sm" />
-          <button type="button" onClick={checkCrossref} disabled={xrefBusy} className="inline-flex items-center gap-2 rounded-lg bg-[#147D78] px-4 py-2.5 text-sm font-semibold text-white whitespace-nowrap"><Search className="h-4 w-4" />{xrefBusy ? 'Checking…' : 'Verify via Crossref'}</button>
+          <input value={xrefQuery} onChange={(e) => setXrefQuery(e.target.value)} placeholder="Enter DOI (e.g. 10.1038/nature12373) or article title…" className="flex-1 rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2.5 text-sm" />
+          <button type="button" onClick={checkCrossref} disabled={xrefBusy} className="inline-flex items-center gap-2 rounded-lg bg-accent-fill px-4 py-2.5 text-sm font-semibold text-white whitespace-nowrap"><Search className="h-4 w-4" />{xrefBusy ? 'Checking…' : 'Verify via Crossref'}</button>
         </div>
         {xrefError && <p className="text-sm text-red-600">{xrefError}</p>}
-        <div className="divide-y divide-[#E5E7EB] dark:divide-slate-800">
+        <div className="divide-y divide-[#E5E7EB] dark:divide-gray-800">
           {xrefResults.map((r, i) => (
             <div key={i} className="py-3 text-sm">
-              <p className="font-semibold text-[#17243B] dark:text-white">{r.title?.[0] || 'Untitled work'}</p>
-              <p className="mt-0.5 text-xs text-[#667085]">
+              <p className="font-semibold text-[#111827] dark:text-white">{r.title?.[0] || 'Untitled work'}</p>
+              <p className="mt-0.5 text-xs text-[#6B7280]">
                 {(r.author || []).map((a) => `${a.family || ''} ${a.given || ''}`.trim()).slice(0, 4).join(', ')}
                 {r.issued?.['date-parts']?.[0]?.[0] ? ` · ${r.issued['date-parts'][0][0]}` : ''}
                 {r['container-title']?.[0] ? ` · ${r['container-title'][0]}` : ''}
               </p>
-              {r.DOI && <p className="mt-1 font-mono text-xs text-[#147D78]">DOI: {r.DOI}</p>}
+              {r.DOI && <p className="mt-1 font-mono text-xs text-accent-ink">DOI: {r.DOI}</p>}
             </div>
           ))}
         </div>
@@ -394,8 +394,8 @@ export function DesignBusinessWorkspace({
     };
     return (
       <div className="space-y-4">
-        <p className="text-sm text-[#475467] dark:text-slate-300">Download a clean, formula-ready Excel (.xlsx) inventory tracker preconfigured with SKU, stock level, reorder alerts, and total value formulas.</p>
-        <button type="button" onClick={generateXlsx} className="inline-flex items-center gap-2 rounded-lg bg-[#147D78] px-5 py-2.5 text-sm font-semibold text-white"><Download className="h-4 w-4" /> Download .XLSX Template</button>
+        <p className="text-sm text-[#6B7280] dark:text-gray-300">Download a clean, formula-ready Excel (.xlsx) inventory tracker preconfigured with SKU, stock level, reorder alerts, and total value formulas.</p>
+        <button type="button" onClick={generateXlsx} className="inline-flex items-center gap-2 rounded-lg bg-accent-fill px-5 py-2.5 text-sm font-semibold text-white"><Download className="h-4 w-4" /> Download .XLSX Template</button>
       </div>
     );
   }
@@ -431,25 +431,25 @@ export function DesignBusinessWorkspace({
     return (
       <div className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-3">
-          <div><label className="text-xs font-medium text-[#667085]">From / Employer</label><input value={docFrom} onChange={(e) => setDocFrom(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" /></div>
-          <div><label className="text-xs font-medium text-[#667085]">To / Recipient</label><input value={docTo} onChange={(e) => setDocTo(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" /></div>
-          <div><label className="text-xs font-medium text-[#667085]">Reference No.</label><input value={docRef} onChange={(e) => setDocRef(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 font-mono text-sm" /></div>
+          <div><label className="text-xs font-medium text-[#6B7280]">From / Employer</label><input value={docFrom} onChange={(e) => setDocFrom(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" /></div>
+          <div><label className="text-xs font-medium text-[#6B7280]">To / Recipient</label><input value={docTo} onChange={(e) => setDocTo(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" /></div>
+          <div><label className="text-xs font-medium text-[#6B7280]">Reference No.</label><input value={docRef} onChange={(e) => setDocRef(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 font-mono text-sm" /></div>
         </div>
-        <div className="divide-y divide-[#E5E7EB] dark:divide-slate-800 rounded-xl border border-[#E5E7EB] dark:border-slate-800">
+        <div className="divide-y divide-[#E5E7EB] dark:divide-gray-800 rounded-md border border-[#E5E7EB] dark:border-gray-800">
           {lineItems.map((it, i) => (
             <div key={i} className="grid grid-cols-12 items-center gap-2 p-3">
-              <input value={it.desc} onChange={(e) => setLineItems((p) => p.map((x, idx) => (idx === i ? { ...x, desc: e.target.value } : x)))} className="col-span-6 rounded border border-[#E5E7EB] dark:border-slate-700 bg-transparent px-2.5 py-1.5 text-sm" />
-              <input type="number" value={it.qty} onChange={(e) => setLineItems((p) => p.map((x, idx) => (idx === i ? { ...x, qty: Number(e.target.value) } : x)))} className="col-span-2 rounded border border-[#E5E7EB] dark:border-slate-700 bg-transparent px-2.5 py-1.5 text-sm tabular-nums" />
-              <input type="number" value={it.price} onChange={(e) => setLineItems((p) => p.map((x, idx) => (idx === i ? { ...x, price: Number(e.target.value) } : x)))} className="col-span-3 rounded border border-[#E5E7EB] dark:border-slate-700 bg-transparent px-2.5 py-1.5 text-sm tabular-nums" />
-              <button type="button" onClick={() => setLineItems((p) => p.filter((_, idx) => idx !== i))} className="col-span-1 flex justify-center text-[#667085] hover:text-red-600"><Trash2 className="h-4 w-4" /></button>
+              <input value={it.desc} onChange={(e) => setLineItems((p) => p.map((x, idx) => (idx === i ? { ...x, desc: e.target.value } : x)))} className="col-span-6 rounded border border-[#E5E7EB] dark:border-gray-700 bg-transparent px-2.5 py-1.5 text-sm" />
+              <input type="number" value={it.qty} onChange={(e) => setLineItems((p) => p.map((x, idx) => (idx === i ? { ...x, qty: Number(e.target.value) } : x)))} className="col-span-2 rounded border border-[#E5E7EB] dark:border-gray-700 bg-transparent px-2.5 py-1.5 text-sm tabular-nums" />
+              <input type="number" value={it.price} onChange={(e) => setLineItems((p) => p.map((x, idx) => (idx === i ? { ...x, price: Number(e.target.value) } : x)))} className="col-span-3 rounded border border-[#E5E7EB] dark:border-gray-700 bg-transparent px-2.5 py-1.5 text-sm tabular-nums" />
+              <button type="button" onClick={() => setLineItems((p) => p.filter((_, idx) => idx !== i))} className="col-span-1 flex justify-center text-[#6B7280] hover:text-red-600"><Trash2 className="h-4 w-4" /></button>
             </div>
           ))}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <button type="button" onClick={() => setLineItems((p) => [...p, { desc: 'Line item', qty: 1, price: 0 }])} className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-slate-700 px-3 py-2 text-sm"><Plus className="h-4 w-4" /> Add Item</button>
+          <button type="button" onClick={() => setLineItems((p) => [...p, { desc: 'Line item', qty: 1, price: 0 }])} className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-700 px-3 py-2 text-sm"><Plus className="h-4 w-4" /> Add Item</button>
           <div className="flex items-center gap-4">
             <span className="font-mono text-lg font-semibold tabular-nums">PHP {subtotal.toLocaleString('en-PH', { minimumFractionDigits: 2 })}</span>
-            <button type="button" onClick={exportPdf} className="inline-flex items-center gap-2 rounded-lg bg-[#147D78] px-4 py-2 text-sm font-semibold text-white"><Download className="h-4 w-4" /> Export PDF</button>
+            <button type="button" onClick={exportPdf} className="inline-flex items-center gap-2 rounded-lg bg-accent-fill px-4 py-2 text-sm font-semibold text-white"><Download className="h-4 w-4" /> Export PDF</button>
           </div>
         </div>
       </div>
@@ -499,16 +499,16 @@ export function DesignBusinessWorkspace({
   return (
     <div className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        <div><label className="text-sm font-medium">Heading / Name</label><input value={cardTitle} onChange={(e) => setCardTitle(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" /></div>
-        <div><label className="text-sm font-medium">Subtitle / Role</label><input value={cardSub} onChange={(e) => setCardSub(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" /></div>
-        <div className="sm:col-span-2"><label className="text-sm font-medium">Recipient / Details</label><input value={cardBody} onChange={(e) => setCardBody(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" /></div>
+        <div><label className="text-sm font-medium">Heading / Name</label><input value={cardTitle} onChange={(e) => setCardTitle(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" /></div>
+        <div><label className="text-sm font-medium">Subtitle / Role</label><input value={cardSub} onChange={(e) => setCardSub(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" /></div>
+        <div className="sm:col-span-2"><label className="text-sm font-medium">Recipient / Details</label><input value={cardBody} onChange={(e) => setCardBody(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" /></div>
       </div>
-      <div className="rounded-xl bg-[#17243B] p-8 text-[#FAF9F6]">
+      <div className="rounded-md bg-[#111827] p-8 text-[#FAF9F6]">
         <p className="font-serif text-3xl">{cardTitle}</p>
         <p className="mt-2 text-sm text-[#9CB3D8]">{cardSub}</p>
         <p className="mt-6 text-sm text-[#E5E7EB]">{cardBody}</p>
       </div>
-      <button type="button" onClick={exportVisual} className="inline-flex items-center gap-2 rounded-lg bg-[#147D78] px-5 py-2.5 text-sm font-semibold text-white"><Download className="h-4 w-4" /> Download {tool.id === 'certificate-template-maker' ? 'PDF' : 'PNG'}</button>
+      <button type="button" onClick={exportVisual} className="inline-flex items-center gap-2 rounded-lg bg-accent-fill px-5 py-2.5 text-sm font-semibold text-white"><Download className="h-4 w-4" /> Download {tool.id === 'certificate-template-maker' ? 'PDF' : 'PNG'}</button>
     </div>
   );
 }

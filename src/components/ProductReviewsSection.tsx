@@ -161,21 +161,21 @@ export function ProductReviewsSection({ productId, productName, user, onSignIn }
     : null;
 
   return (
-    <section className="mt-12 border-t border-[#E8E9F0] pt-8 dark:border-[#353842]">
+    <section className="mt-12 border-t border-[#E5E7EB] pt-8 dark:border-[#27272A]">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-[22px] font-bold tracking-[-0.02em] text-[#202339] dark:text-[#F4F5F8]">
+          <h2 className="text-[22px] font-bold tracking-[-0.02em] text-[#111827] dark:text-[#FAFAFA]">
             Reviews
           </h2>
-          <p className="mt-1 text-[13px] text-[#62677A] dark:text-[#B8BDCA]">
+          <p className="mt-1 text-[13px] text-[#6B7280] dark:text-[#A1A1AA]">
             Feedback from people using {productName}. Verified buyers are badged from active licenses.
           </p>
         </div>
         {averageRating && (
-          <div className="flex items-center gap-1.5 text-[14px] font-semibold text-[#202339] dark:text-[#F4F5F8]">
-            <Star className="h-4 w-4 fill-[#FFCA62] text-[#FFCA62]" />
+          <div className="flex items-center gap-1.5 text-[14px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
+            <Star className="h-4 w-4 fill-[#111827] text-[#111827] dark:fill-[#FAFAFA] dark:text-[#FAFAFA]" />
             <span className="font-mono tabular-nums">{averageRating}</span>
-            <span className="text-[12px] font-normal text-[#62677A] dark:text-[#B8BDCA]">
+            <span className="text-[12px] font-normal text-[#6B7280] tabular-nums dark:text-[#A1A1AA]">
               ({reviews.length} review{reviews.length === 1 ? '' : 's'})
             </span>
           </div>
@@ -184,17 +184,17 @@ export function ProductReviewsSection({ productId, productName, user, onSignIn }
 
       <div className="mt-6 grid gap-6 lg:grid-cols-12">
         {/* Review Form */}
-        <div className="rounded-[16px] border border-[#E8E9F0] bg-[#FFFFFF] p-5 lg:col-span-5 dark:border-[#353842] dark:bg-[#22242A]">
-          <h3 className="text-[14px] font-semibold text-[#202339] dark:text-[#F4F5F8]">Leave a review</h3>
+        <div className="rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-5 lg:col-span-5 dark:border-[#27272A] dark:bg-[#18181B]">
+          <h3 className="text-[14px] font-semibold text-[#111827] dark:text-[#FAFAFA]">Leave a review</h3>
           {!user ? (
             <div className="mt-3 space-y-3">
-              <p className="text-[13px] leading-relaxed text-[#62677A] dark:text-[#B8BDCA]">
+              <p className="text-[13px] leading-relaxed text-[#6B7280] dark:text-[#A1A1AA]">
                 Sign in with Google to rate and review {productName}. One editable review per account.
               </p>
               <button
                 type="button"
                 onClick={onSignIn}
-                className="h-10 rounded-[10px] bg-[#5146D8] px-4 text-[13px] font-semibold text-white hover:bg-[#4237C4] dark:bg-[#A7A2FF] dark:text-[#17181C]"
+                className="h-10 rounded-md bg-accent-fill px-4 text-[13px] font-semibold text-white hover:bg-accent-fill-hover dark:bg-[#FAFAFA] dark:text-[#09090B]"
               >
                 Sign in to Review
               </button>
@@ -202,7 +202,7 @@ export function ProductReviewsSection({ productId, productName, user, onSignIn }
           ) : (
             <form onSubmit={handleSubmit} className="mt-3 space-y-3">
               <div>
-                <p className="mb-1 text-[12px] font-medium text-[#62677A] dark:text-[#B8BDCA]">Your rating</p>
+                <p className="mb-1 text-[12px] font-medium text-[#6B7280] dark:text-[#A1A1AA]">Your rating</p>
                 <div className="flex items-center gap-1">
                   {[1, 2, 3, 4, 5].map((n) => (
                     <button
@@ -210,15 +210,15 @@ export function ProductReviewsSection({ productId, productName, user, onSignIn }
                       type="button"
                       onClick={() => setRating(n)}
                       aria-label={`Rate ${n} stars`}
-                      className="rounded-[8px] p-1 hover:bg-[#F3F4F8] dark:hover:bg-[#292C33]"
+                      className="rounded-[4px] p-1 hover:bg-[#F4F4F5] dark:hover:bg-[#1F1F23]"
                     >
                       <Star
-                        className={`h-5 w-5 ${n <= rating ? 'fill-[#FFCA62] text-[#FFCA62]' : 'text-[#E8E9F0] dark:text-[#353842]'}`}
+                        className={`h-5 w-5 ${n <= rating ? 'fill-[#111827] text-[#111827] dark:fill-[#FAFAFA] dark:text-[#FAFAFA]' : 'text-[#E5E7EB] dark:text-[#27272A]'}`}
                       />
                     </button>
                   ))}
                   {hasLicense && (
-                    <span className="ml-auto inline-flex items-center gap-1 rounded-[6px] bg-[#EAF9F1] px-2 py-0.5 text-[11px] font-semibold text-[#1A6A49] dark:bg-[#1E312A] dark:text-[#A9EBC9]">
+                    <span className="ml-auto inline-flex items-center gap-1 rounded-[4px] bg-[#EAF9F1] px-2 py-0.5 text-[11px] font-semibold text-[#1A6A49] dark:bg-[#1E312A] dark:text-[#A9EBC9]">
                       <ShieldCheck className="h-3 w-3" />
                       Verified buyer
                     </span>
@@ -231,21 +231,21 @@ export function ProductReviewsSection({ productId, productName, user, onSignIn }
                 value={authorName}
                 onChange={(e) => setAuthorName(e.target.value)}
                 placeholder="Your name *"
-                className="h-10 w-full rounded-[10px] border border-[#E8E9F0] bg-[#FAFAFC] px-3 text-[13px] text-[#202339] outline-none focus:border-[#5146D8] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
+                className="h-10 w-full rounded-md border border-[#E5E7EB] bg-[#FAF9F6] px-3 text-[13px] text-[#111827] outline-none focus:border-accent-ink dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
               />
               <input
                 maxLength={100}
                 value={authorRole}
                 onChange={(e) => setAuthorRole(e.target.value)}
                 placeholder="Role or business (optional)"
-                className="h-10 w-full rounded-[10px] border border-[#E8E9F0] bg-[#FAFAFC] px-3 text-[13px] text-[#202339] outline-none focus:border-[#5146D8] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
+                className="h-10 w-full rounded-md border border-[#E5E7EB] bg-[#FAF9F6] px-3 text-[13px] text-[#111827] outline-none focus:border-accent-ink dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
               />
               <input
                 maxLength={120}
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Short headline (optional)"
-                className="h-10 w-full rounded-[10px] border border-[#E8E9F0] bg-[#FAFAFC] px-3 text-[13px] text-[#202339] outline-none focus:border-[#5146D8] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
+                className="h-10 w-full rounded-md border border-[#E5E7EB] bg-[#FAF9F6] px-3 text-[13px] text-[#111827] outline-none focus:border-accent-ink dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
               />
               <textarea
                 required
@@ -254,14 +254,14 @@ export function ProductReviewsSection({ productId, productName, user, onSignIn }
                 value={comment}
                 onChange={(e) => setComment(e.target.value)}
                 placeholder={`Share how you use ${productName}…`}
-                className="w-full rounded-[10px] border border-[#E8E9F0] bg-[#FAFAFC] p-3 text-[13px] text-[#202339] outline-none focus:border-[#5146D8] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
+                className="w-full rounded-md border border-[#E5E7EB] bg-[#FAF9F6] p-3 text-[13px] text-[#111827] outline-none focus:border-accent-ink dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
               />
               {errorMsg && <p className="text-[12px] text-[#B03931] dark:text-[#FFA39D]">{errorMsg}</p>}
-              {statusMsg && <p className="text-[12px] text-[#5146D8] dark:text-[#A7A2FF]">{statusMsg}</p>}
+              {statusMsg && <p className="text-[12px] text-accent-ink dark:text-[#FAFAFA]">{statusMsg}</p>}
               <button
                 type="submit"
                 disabled={busy}
-                className="h-10 w-full rounded-[10px] bg-[#5146D8] px-4 text-[13px] font-semibold text-white hover:bg-[#4237C4] disabled:opacity-50 dark:bg-[#A7A2FF] dark:text-[#17181C]"
+                className="h-10 w-full rounded-md bg-accent-fill px-4 text-[13px] font-semibold text-white hover:bg-accent-fill-hover disabled:opacity-50 dark:bg-[#FAFAFA] dark:text-[#09090B]"
               >
                 {busy ? 'Publishing…' : reviews.some((r) => r.userId === user.uid) ? 'Update My Review' : 'Submit Review'}
               </button>
@@ -272,34 +272,34 @@ export function ProductReviewsSection({ productId, productName, user, onSignIn }
         {/* Review List */}
         <div className="space-y-3 lg:col-span-7">
           {loading ? (
-            <p className="text-[13px] text-[#62677A] dark:text-[#B8BDCA]">Loading reviews…</p>
+            <p className="text-[13px] text-[#6B7280] dark:text-[#A1A1AA]">Loading reviews…</p>
           ) : reviews.length === 0 ? (
-            <div className="rounded-[16px] border border-dashed border-[#E8E9F0] p-8 text-center text-[13px] text-[#62677A] dark:border-[#353842] dark:text-[#B8BDCA]">
+            <div className="rounded-[6px] border border-dashed border-[#E5E7EB] p-8 text-center text-[13px] text-[#6B7280] dark:border-[#27272A] dark:text-[#A1A1AA]">
               No reviews yet for {productName}.
             </div>
           ) : (
             reviews.map((rev) => (
               <article
                 key={rev.id}
-                className="rounded-[14px] border border-[#E8E9F0] bg-[#FFFFFF] p-5 dark:border-[#353842] dark:bg-[#22242A]"
+                className="rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-5 dark:border-[#27272A] dark:bg-[#18181B]"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="flex items-center gap-1">
                     {[1, 2, 3, 4, 5].map((n) => (
                       <Star
                         key={n}
-                        className={`h-3.5 w-3.5 ${n <= rev.rating ? 'fill-[#FFCA62] text-[#FFCA62]' : 'text-[#E8E9F0] dark:text-[#353842]'}`}
+                        className={`h-3.5 w-3.5 ${n <= rev.rating ? 'fill-[#111827] text-[#111827] dark:fill-[#FAFAFA] dark:text-[#FAFAFA]' : 'text-[#E5E7EB] dark:text-[#27272A]'}`}
                       />
                     ))}
                     {rev.verifiedBuyer && (
-                      <span className="ml-2 inline-flex items-center gap-1 rounded-[6px] bg-[#EAF9F1] px-2 py-0.5 text-[11px] font-semibold text-[#1A6A49] dark:bg-[#1E312A] dark:text-[#A9EBC9]">
+                      <span className="ml-2 inline-flex items-center gap-1 rounded-[4px] bg-[#EAF9F1] px-2 py-0.5 text-[11px] font-semibold text-[#1A6A49] dark:bg-[#1E312A] dark:text-[#A9EBC9]">
                         <ShieldCheck className="h-3 w-3" />
                         Verified buyer
                       </span>
                     )}
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] text-[#62677A] dark:text-[#B8BDCA]">
+                    <span className="text-[11px] text-[#6B7280] tabular-nums dark:text-[#A1A1AA]">
                       {rev.updatedAt ? new Date(rev.updatedAt).toLocaleDateString() : ''}
                     </span>
                     {(isAdmin || (user && user.uid === rev.userId)) && (
@@ -307,20 +307,20 @@ export function ProductReviewsSection({ productId, productName, user, onSignIn }
                         type="button"
                         onClick={() => handleDelete(rev.id)}
                         aria-label="Delete review"
-                        className="rounded-[6px] p-1 text-[#62677A] hover:text-[#B03931] dark:text-[#B8BDCA]"
+                        className="rounded-[4px] p-1 text-[#6B7280] hover:text-[#B03931] dark:text-[#A1A1AA]"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     )}
                   </div>
                 </div>
-                {rev.title && <h4 className="mt-2 text-[14px] font-semibold text-[#202339] dark:text-[#F4F5F8]">{rev.title}</h4>}
-                <p className="mt-1.5 whitespace-pre-wrap text-[13px] leading-[1.6] text-[#62677A] dark:text-[#B8BDCA]">
+                {rev.title && <h4 className="mt-2 text-[14px] font-semibold text-[#111827] dark:text-[#FAFAFA]">{rev.title}</h4>}
+                <p className="mt-1.5 whitespace-pre-wrap text-[13px] leading-[1.6] text-[#6B7280] dark:text-[#A1A1AA]">
                   {rev.comment}
                 </p>
-                <p className="mt-3 text-[12px] font-medium text-[#202339] dark:text-[#F4F5F8]">
+                <p className="mt-3 text-[12px] font-medium text-[#111827] dark:text-[#FAFAFA]">
                   {rev.authorName}
-                  {rev.authorRole && <span className="font-normal text-[#62677A] dark:text-[#B8BDCA]"> · {rev.authorRole}</span>}
+                  {rev.authorRole && <span className="font-normal text-[#6B7280] dark:text-[#A1A1AA]"> · {rev.authorRole}</span>}
                 </p>
               </article>
             ))

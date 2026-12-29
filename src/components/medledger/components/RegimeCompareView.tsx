@@ -93,12 +93,12 @@ export const RegimeCompareView: React.FC<RegimeCompareViewProps> = ({
       {/* Mode Switch + Quick VAT Status Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center rounded-lg bg-slate-100 p-1">
+          <div className="inline-flex items-center rounded-lg bg-gray-100 p-1">
             <button
               type="button"
               onClick={() => setMode('ledger')}
               className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                mode === 'ledger' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                mode === 'ledger' ? 'bg-white text-gray-900' : 'text-gray-600 hover:text-gray-900'
               }`}
             >
               Use My {taxYear} Ledger
@@ -107,14 +107,14 @@ export const RegimeCompareView: React.FC<RegimeCompareViewProps> = ({
               type="button"
               onClick={() => setMode('simulator')}
               className={`rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                mode === 'simulator' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                mode === 'simulator' ? 'bg-white text-gray-900' : 'text-gray-600 hover:text-gray-900'
               }`}
             >
               What-If Simulator
             </button>
           </div>
 
-          <div className="inline-flex items-center rounded-lg bg-slate-100 p-1">
+          <div className="inline-flex items-center rounded-lg bg-gray-100 p-1">
             <button
               type="button"
               onClick={() => {
@@ -125,7 +125,7 @@ export const RegimeCompareView: React.FC<RegimeCompareViewProps> = ({
                 }
               }}
               className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer ${
-                !isVatActive ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                !isVatActive ? 'bg-white text-gray-900' : 'text-gray-600 hover:text-gray-900'
               }`}
             >
               Non-VAT
@@ -142,7 +142,7 @@ export const RegimeCompareView: React.FC<RegimeCompareViewProps> = ({
                 }
               }}
               className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer ${
-                isVatActive ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                isVatActive ? 'bg-white text-gray-900' : 'text-gray-600 hover:text-gray-900'
               }`}
             >
               VAT-Registered (12%)
@@ -160,18 +160,18 @@ export const RegimeCompareView: React.FC<RegimeCompareViewProps> = ({
 
       {/* Simulator Controls */}
       {mode === 'simulator' && (
-        <section className="rounded-xl border border-slate-200 bg-white p-6 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <section className="rounded-md border border-gray-200 bg-white p-6 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gray-100">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">Adjust Practice Projections</h2>
-              <p className="text-xs text-slate-500 mt-0.5">Slide to test break-even points between 8% Flat, 40% OSD, and Itemized Deductions.</p>
+              <h2 className="text-sm font-semibold text-gray-900">Adjust Practice Projections</h2>
+              <p className="text-xs text-gray-500 mt-0.5">Slide to test break-even points between 8% Flat, 40% OSD, and Itemized Deductions.</p>
             </div>
-            <div className="inline-flex items-center rounded-lg bg-slate-100 p-1">
+            <div className="inline-flex items-center rounded-lg bg-gray-100 p-1">
               <button
                 type="button"
                 onClick={() => setSimType('purely_professional')}
                 className={`rounded-md px-3 py-1 text-xs font-medium whitespace-nowrap cursor-pointer ${
-                  simType === 'purely_professional' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+                  simType === 'purely_professional' ? 'bg-white text-gray-900' : 'text-gray-600'
                 }`}
               >
                 Purely Professional
@@ -180,7 +180,7 @@ export const RegimeCompareView: React.FC<RegimeCompareViewProps> = ({
                 type="button"
                 onClick={() => setSimType('mixed_income')}
                 className={`rounded-md px-3 py-1 text-xs font-medium whitespace-nowrap cursor-pointer ${
-                  simType === 'mixed_income' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
+                  simType === 'mixed_income' ? 'bg-white text-gray-900' : 'text-gray-600'
                 }`}
               >
                 Mixed Income
@@ -191,8 +191,8 @@ export const RegimeCompareView: React.FC<RegimeCompareViewProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div>
               <div className="flex justify-between text-xs mb-2">
-                <label htmlFor="sim-gross" className="font-medium text-slate-700">Annual Gross PF</label>
-                <span className="font-mono text-slate-900 tabular-nums">{formatPHP(simGross, false)}</span>
+                <label htmlFor="sim-gross" className="font-medium text-gray-700">Annual Gross PF</label>
+                <span className="font-mono text-gray-900 tabular-nums">{formatPHP(simGross, false)}</span>
               </div>
               <input
                 id="sim-gross"
@@ -202,17 +202,17 @@ export const RegimeCompareView: React.FC<RegimeCompareViewProps> = ({
                 step={25_000}
                 value={simGross}
                 onChange={(e) => setSimGross(Number(e.target.value))}
-                className="w-full accent-teal-700 cursor-pointer"
+                className="w-full accent-zinc-900 cursor-pointer"
               />
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-gray-500">
                 {simGross > VAT_THRESHOLD ? 'Exceeds ₱3M VAT threshold' : 'Within Non-VAT ₱3M limit'}
               </p>
             </div>
 
             <div>
               <div className="flex justify-between text-xs mb-2">
-                <label htmlFor="sim-exp" className="font-medium text-slate-700">Actual Clinic Expenses</label>
-                <span className="font-mono text-slate-900 tabular-nums">{formatPHP(simExpenses, false)}</span>
+                <label htmlFor="sim-exp" className="font-medium text-gray-700">Actual Clinic Expenses</label>
+                <span className="font-mono text-gray-900 tabular-nums">{formatPHP(simExpenses, false)}</span>
               </div>
               <input
                 id="sim-exp"
@@ -222,19 +222,19 @@ export const RegimeCompareView: React.FC<RegimeCompareViewProps> = ({
                 step={10_000}
                 value={Math.min(simExpenses, Math.max(1_000_000, simGross))}
                 onChange={(e) => setSimExpenses(Number(e.target.value))}
-                className="w-full accent-teal-700 cursor-pointer"
+                className="w-full accent-zinc-900 cursor-pointer"
               />
-              <p className="mt-1 text-[11px] text-slate-500 tabular-nums">
+              <p className="mt-1 text-[11px] text-gray-500 tabular-nums">
                 {simGross > 0 ? `${Math.round((simExpenses / simGross) * 100)}% of gross PF` : '0%'}
               </p>
             </div>
 
             <div>
               <div className="flex justify-between text-xs mb-2">
-                <label htmlFor="sim-comp" className="font-medium text-slate-700">
+                <label htmlFor="sim-comp" className="font-medium text-gray-700">
                   Taxable Hospital Salary
                 </label>
-                <span className="font-mono text-slate-900 tabular-nums">
+                <span className="font-mono text-gray-900 tabular-nums">
                   {simType === 'mixed_income' ? formatPHP(simComp, false) : '—'}
                 </span>
               </div>
@@ -247,17 +247,17 @@ export const RegimeCompareView: React.FC<RegimeCompareViewProps> = ({
                 disabled={simType !== 'mixed_income'}
                 value={simComp}
                 onChange={(e) => setSimComp(Number(e.target.value))}
-                className="w-full accent-teal-700 disabled:opacity-40 cursor-pointer"
+                className="w-full accent-zinc-900 disabled:opacity-40 cursor-pointer"
               />
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-gray-500">
                 {simType === 'mixed_income' ? '₱250k shield applies to salary' : 'Switch to Mixed Income to model'}
               </p>
             </div>
 
             <div>
               <div className="flex justify-between text-xs mb-2">
-                <label htmlFor="sim-cwt" className="font-medium text-slate-700">Avg. 2307 Withholding</label>
-                <span className="font-mono text-slate-900 tabular-nums">{Math.round(simCreditRate * 100)}%</span>
+                <label htmlFor="sim-cwt" className="font-medium text-gray-700">Avg. 2307 Withholding</label>
+                <span className="font-mono text-gray-900 tabular-nums">{Math.round(simCreditRate * 100)}%</span>
               </div>
               <input
                 id="sim-cwt"
@@ -267,9 +267,9 @@ export const RegimeCompareView: React.FC<RegimeCompareViewProps> = ({
                 step={0.01}
                 value={simCreditRate}
                 onChange={(e) => setSimCreditRate(Number(e.target.value))}
-                className="w-full accent-teal-700 cursor-pointer"
+                className="w-full accent-zinc-900 cursor-pointer"
               />
-              <p className="mt-1 text-[11px] text-slate-500 tabular-nums">
+              <p className="mt-1 text-[11px] text-gray-500 tabular-nums">
                 Est. credits: {formatPHP(simGross * simCreditRate, false)}
               </p>
             </div>
@@ -278,29 +278,29 @@ export const RegimeCompareView: React.FC<RegimeCompareViewProps> = ({
       )}
 
       {/* Comparison Matrix */}
-      <section className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 flex flex-wrap items-baseline justify-between gap-2">
+      <section className="rounded-md border border-gray-200 bg-white overflow-hidden">
+        <div className="px-6 py-4 border-b border-gray-200 flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">Side-by-Side Tax Regime Comparison</h2>
-            <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+            <h2 className="text-base font-semibold text-gray-900">Side-by-Side Tax Regime Comparison</h2>
+            <p className="text-xs text-gray-500 mt-0.5 tabular-nums">
               Based on {formatPHP(gross, false)} gross PF · {formatPHP(expenses, false)} clinic expenses ·{' '}
               {taxpayerType === 'mixed_income' ? `Mixed Income (${formatPHP(taxableComp, false)} salary)` : 'Purely Professional'}
             </p>
           </div>
-          <span className="text-xs font-medium text-teal-700">
+          <span className="text-xs font-medium text-zinc-900">
             Lowest tax: {REGIME_LABELS[bestScenario.regime]}
           </span>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 text-xs font-medium text-slate-500 border-b border-slate-200">
+            <thead className="bg-gray-50 text-xs font-medium text-gray-500 border-b border-gray-200">
               <tr>
                 <th className="px-6 py-3">Computation Line</th>
                 {scenarios.map((s) => (
                   <th key={s.regime} className="px-5 py-3 text-right whitespace-nowrap">
-                    <span className="block text-slate-900 font-semibold">{REGIME_SHORT_LABELS[s.regime]}</span>
-                    <span className="font-normal text-[11px] text-slate-500">
+                    <span className="block text-gray-900 font-semibold">{REGIME_SHORT_LABELS[s.regime]}</span>
+                    <span className="font-normal text-[11px] text-gray-500">
                       {!s.eligible
                         ? 'Ineligible (> ₱3M)'
                         : s.regime === bestScenario.regime
@@ -313,64 +313,64 @@ export const RegimeCompareView: React.FC<RegimeCompareViewProps> = ({
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-gray-100">
               <tr>
-                <td className="px-6 py-3 text-slate-700">Gross Professional Receipts</td>
+                <td className="px-6 py-3 text-gray-700">Gross Professional Receipts</td>
                 {scenarios.map((s) => (
-                  <td key={s.regime} className="px-5 py-3 text-right font-mono text-xs tabular-nums text-slate-900">
+                  <td key={s.regime} className="px-5 py-3 text-right font-mono text-xs tabular-nums text-gray-900">
                     {formatPHP(s.grossBusiness)}
                   </td>
                 ))}
               </tr>
               <tr>
-                <td className="px-6 py-3 text-slate-700">Allowable Reduction / Deduction</td>
+                <td className="px-6 py-3 text-gray-700">Allowable Reduction / Deduction</td>
                 {scenarios.map((s) => (
-                  <td key={s.regime} className="px-5 py-3 text-right font-mono text-xs tabular-nums text-slate-600">
+                  <td key={s.regime} className="px-5 py-3 text-right font-mono text-xs tabular-nums text-gray-600">
                     {s.eligible ? `(${formatPHP(s.deductionAmount)})` : '—'}
                   </td>
                 ))}
               </tr>
               <tr>
-                <td className="px-6 py-3 text-slate-700">Taxable Business Income</td>
+                <td className="px-6 py-3 text-gray-700">Taxable Business Income</td>
                 {scenarios.map((s) => (
-                  <td key={s.regime} className="px-5 py-3 text-right font-mono text-xs tabular-nums text-slate-900">
+                  <td key={s.regime} className="px-5 py-3 text-right font-mono text-xs tabular-nums text-gray-900">
                     {s.eligible ? formatPHP(s.taxableBusiness) : '—'}
                   </td>
                 ))}
               </tr>
               {taxpayerType === 'mixed_income' && (
                 <tr>
-                  <td className="px-6 py-3 text-slate-700">Taxable Compensation (Salary)</td>
+                  <td className="px-6 py-3 text-gray-700">Taxable Compensation (Salary)</td>
                   {scenarios.map((s) => (
-                    <td key={s.regime} className="px-5 py-3 text-right font-mono text-xs tabular-nums text-slate-900">
+                    <td key={s.regime} className="px-5 py-3 text-right font-mono text-xs tabular-nums text-gray-900">
                       {s.eligible ? formatPHP(s.taxableCompensation) : '—'}
                     </td>
                   ))}
                 </tr>
               )}
               <tr>
-                <td className="px-6 py-3 text-slate-700">Annual Income Tax Due</td>
+                <td className="px-6 py-3 text-gray-700">Annual Income Tax Due</td>
                 {scenarios.map((s) => (
-                  <td key={s.regime} className="px-5 py-3 text-right font-mono text-xs tabular-nums text-slate-900">
+                  <td key={s.regime} className="px-5 py-3 text-right font-mono text-xs tabular-nums text-gray-900">
                     {s.eligible ? formatPHP(s.totalIncomeTaxDue) : '—'}
                   </td>
                 ))}
               </tr>
               <tr>
-                <td className="px-6 py-3 text-slate-700">3% Percentage Tax (BIR Form 2551Q)</td>
+                <td className="px-6 py-3 text-gray-700">3% Percentage Tax (BIR Form 2551Q)</td>
                 {scenarios.map((s) => (
-                  <td key={s.regime} className="px-5 py-3 text-right font-mono text-xs tabular-nums text-slate-900">
+                  <td key={s.regime} className="px-5 py-3 text-right font-mono text-xs tabular-nums text-gray-900">
                     {s.eligible ? (s.percentageTax2551Q > 0 ? formatPHP(s.percentageTax2551Q) : '₱0.00 (Waived)') : '—'}
                   </td>
                 ))}
               </tr>
-              <tr className="bg-slate-50/70 font-semibold">
-                <td className="px-6 py-3.5 text-slate-900">Total Tax Liability (IT + 2551Q)</td>
+              <tr className="bg-gray-50/70 font-semibold">
+                <td className="px-6 py-3.5 text-gray-900">Total Tax Liability (IT + 2551Q)</td>
                 {scenarios.map((s) => (
                   <td
                     key={s.regime}
                     className={`px-5 py-3.5 text-right font-mono text-sm tabular-nums ${
-                      s.eligible && s.regime === bestScenario.regime ? 'text-teal-700' : 'text-slate-900'
+                      s.eligible && s.regime === bestScenario.regime ? 'text-zinc-900' : 'text-gray-900'
                     }`}
                   >
                     {s.eligible ? formatPHP(s.totalTaxLiability) : 'Ineligible'}
@@ -378,23 +378,23 @@ export const RegimeCompareView: React.FC<RegimeCompareViewProps> = ({
                 ))}
               </tr>
               <tr>
-                <td className="px-6 py-3 text-slate-700">Effective Tax Rate</td>
+                <td className="px-6 py-3 text-gray-700">Effective Tax Rate</td>
                 {scenarios.map((s) => (
-                  <td key={s.regime} className="px-5 py-3 text-right font-mono text-xs tabular-nums text-slate-700">
+                  <td key={s.regime} className="px-5 py-3 text-right font-mono text-xs tabular-nums text-gray-700">
                     {s.eligible ? formatPercent(s.effectiveRate) : '—'}
                   </td>
                 ))}
               </tr>
               <tr>
-                <td className="px-6 py-3 text-slate-700">Net Take-Home (After Expenses &amp; Tax)</td>
+                <td className="px-6 py-3 text-gray-700">Net Take-Home (After Expenses &amp; Tax)</td>
                 {scenarios.map((s) => (
-                  <td key={s.regime} className="px-5 py-3 text-right font-mono text-xs font-medium tabular-nums text-slate-900">
+                  <td key={s.regime} className="px-5 py-3 text-right font-mono text-xs font-medium tabular-nums text-gray-900">
                     {s.eligible ? formatPHP(s.takeHomeAfterTax) : '—'}
                   </td>
                 ))}
               </tr>
               <tr>
-                <td className="px-6 py-3.5 text-xs text-slate-500">Election Lock-in: 1st Quarter 1701Q</td>
+                <td className="px-6 py-3.5 text-xs text-gray-500">Election Lock-in: 1st Quarter 1701Q</td>
                 {scenarios.map((s) => {
                   const isCurrent = s.regime === state.profile.regime && taxpayerType === state.profile.taxpayerType;
                   return (
@@ -405,10 +405,10 @@ export const RegimeCompareView: React.FC<RegimeCompareViewProps> = ({
                         onClick={() => handleApply(s.regime)}
                         className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer disabled:cursor-default ${
                           isCurrent
-                            ? 'bg-slate-100 text-slate-500'
+                            ? 'bg-gray-100 text-gray-500'
                             : s.eligible && s.regime === bestScenario.regime
-                              ? 'bg-teal-700 text-white hover:bg-teal-800'
-                              : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40'
+                              ? 'bg-zinc-900 text-white hover:bg-zinc-900'
+                              : 'border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 disabled:opacity-40'
                         }`}
                       >
                         {isCurrent ? 'Active' : s.eligible ? 'Apply Regime' : 'Unavailable'}
@@ -424,9 +424,9 @@ export const RegimeCompareView: React.FC<RegimeCompareViewProps> = ({
 
       {/* Chart + TRAIN Brackets */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-        <section className="rounded-xl border border-slate-200 bg-white p-6">
-          <h2 className="text-base font-semibold text-slate-900">Tax Breakdown by Regime</h2>
-          <p className="mt-0.5 text-xs text-slate-500">Income tax vs 3% quarterly percentage tax (Form 2551Q)</p>
+        <section className="rounded-md border border-gray-200 bg-white p-6">
+          <h2 className="text-base font-semibold text-gray-900">Tax Breakdown by Regime</h2>
+          <p className="mt-0.5 text-xs text-gray-500">Income tax vs 3% quarterly percentage tax (Form 2551Q)</p>
           <div className="mt-5 h-60 w-full">
             <SimpleBarChart
               data={chartData}
@@ -447,9 +447,9 @@ export const RegimeCompareView: React.FC<RegimeCompareViewProps> = ({
               formatTooltipValue={(v) => formatPHP(v)}
             />
           </div>
-          <div className="mt-3 flex items-center gap-4 text-xs text-slate-600">
+          <div className="mt-3 flex items-center gap-4 text-xs text-gray-600">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-xs bg-teal-700" aria-hidden="true" />
+              <span className="h-2.5 w-2.5 rounded-xs bg-zinc-900" aria-hidden="true" />
               Income Tax
             </span>
             <span className="inline-flex items-center gap-1.5">
@@ -459,31 +459,31 @@ export const RegimeCompareView: React.FC<RegimeCompareViewProps> = ({
           </div>
         </section>
 
-        <section className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-          <div className="px-6 py-4 border-b border-slate-200">
-            <h2 className="text-base font-semibold text-slate-900">TRAIN Law Graduated Tax Table (2023+)</h2>
-            <p className="mt-0.5 text-xs text-slate-500">
+        <section className="rounded-md border border-gray-200 bg-white overflow-hidden">
+          <div className="px-6 py-4 border-b border-gray-200">
+            <h2 className="text-base font-semibold text-gray-900">TRAIN Law Graduated Tax Table (2023+)</h2>
+            <p className="mt-0.5 text-xs text-gray-500">
               Current OSD taxable base ({formatPHP(refTaxable, false)}) falls in the{' '}
-              <strong className="font-medium text-slate-900">{Math.round(bracketInfo.marginalRate * 100)}%</strong> marginal bracket.
+              <strong className="font-medium text-gray-900">{Math.round(bracketInfo.marginalRate * 100)}%</strong> marginal bracket.
             </p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 text-slate-500 border-b border-slate-200">
+              <thead className="bg-gray-50 text-gray-500 border-b border-gray-200">
                 <tr>
                   <th className="px-5 py-2.5 font-medium">Annual Taxable Income</th>
                   <th className="px-3 py-2.5 font-medium text-right">Rate</th>
                   <th className="px-5 py-2.5 font-medium">Computation</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-gray-100">
                 {TRAIN_BRACKETS.map((b) => {
                   const active = refTaxable >= b.min && refTaxable <= b.max;
                   return (
-                    <tr key={b.range} className={active ? 'bg-teal-50/70' : ''}>
-                      <td className="px-5 py-2.5 font-medium text-slate-900">{b.range}</td>
-                      <td className="px-3 py-2.5 text-right font-mono tabular-nums font-semibold text-slate-900">{b.rate}</td>
-                      <td className="px-5 py-2.5 text-slate-600">{b.rule}</td>
+                    <tr key={b.range} className={active ? 'bg-zinc-100' : ''}>
+                      <td className="px-5 py-2.5 font-medium text-gray-900">{b.range}</td>
+                      <td className="px-3 py-2.5 text-right font-mono tabular-nums font-semibold text-gray-900">{b.rate}</td>
+                      <td className="px-5 py-2.5 text-gray-600">{b.rule}</td>
                     </tr>
                   );
                 })}

@@ -90,10 +90,10 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
   return (
     <div className="space-y-6">
       {state.isSampleData && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E2DC] pb-3 text-xs text-[#5A6270]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-3 text-xs text-[#6B7280]">
           <span>
             Sample practice ledger for{' '}
-            <strong className="font-semibold text-[#14191F]">
+            <strong className="font-semibold text-[#111827]">
               {state.profile.fullName || 'Physician'}
             </strong>
             . Edit entries or start blank in Settings.
@@ -101,7 +101,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('settings')}
-            className="font-semibold text-[#0B4F4A] hover:underline cursor-pointer"
+            className="font-semibold text-accent-ink hover:underline cursor-pointer"
           >
             Manage data
           </button>
@@ -109,18 +109,18 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
       )}
 
       {/* Primary KPI Strip */}
-      <section aria-label="Practice and tax summary" className="rounded-xl border border-[#E4E2DC] bg-white overflow-hidden">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E4E2DC]">
+      <section aria-label="Practice and tax summary" className="rounded-md border border-[#E5E7EB] bg-white overflow-hidden">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E5E7EB]">
           <button
             type="button"
             onClick={() => onNavigate('income')}
             className="p-5 text-left hover:bg-[#FAF9F6] transition-colors cursor-pointer"
           >
-            <p className="text-xs font-medium text-[#5A6270]">Net PF Received ({taxYear})</p>
+            <p className="text-xs font-medium text-[#6B7280]">Net PF Received ({taxYear})</p>
             <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#136F46] tabular-nums">
               {formatPHP(pfSummary.received)}
             </p>
-            <p className="mt-1.5 text-xs text-[#5A6270] tabular-nums">
+            <p className="mt-1.5 text-xs text-[#6B7280] tabular-nums">
               of {formatPHP(pfSummary.gross, false)} gross billed
             </p>
           </button>
@@ -130,11 +130,11 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             onClick={() => onNavigate('income', { status: 'Outstanding' })}
             className="p-5 text-left hover:bg-[#FAF9F6] transition-colors cursor-pointer"
           >
-            <p className="text-xs font-medium text-[#5A6270]">Outstanding &amp; Discrepancies</p>
+            <p className="text-xs font-medium text-[#6B7280]">Outstanding &amp; Discrepancies</p>
             <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#B42318] tabular-nums">
               {formatPHP(pfSummary.due)}
             </p>
-            <p className="mt-1.5 text-xs text-[#5A6270] tabular-nums">
+            <p className="mt-1.5 text-xs text-[#6B7280] tabular-nums">
               {pfSummary.openCount} open · {pfSummary.flaggedCount} flagged
             </p>
           </button>
@@ -144,11 +144,11 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             onClick={() => onNavigate('credits')}
             className="p-5 text-left hover:bg-[#FAF9F6] transition-colors cursor-pointer"
           >
-            <p className="text-xs font-medium text-[#5A6270]">Form 2307 Credits</p>
-            <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#0B4F4A] tabular-nums">
+            <p className="text-xs font-medium text-[#6B7280]">Form 2307 Credits</p>
+            <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-accent-ink tabular-nums">
               {formatPHP(annual.totalCredits2307)}
             </p>
-            <p className="mt-1.5 text-xs text-[#5A6270] tabular-nums">
+            <p className="mt-1.5 text-xs text-[#6B7280] tabular-nums">
               {state.certificates2307.filter((c) => c.taxYear === taxYear).length} certs · {formatPHP(annual.prior1701QPayments, false)} 1701Q paid
             </p>
           </button>
@@ -158,13 +158,13 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             onClick={() => onNavigate('returns')}
             className="p-5 text-left hover:bg-[#FAF9F6] transition-colors cursor-pointer"
           >
-            <p className="text-xs font-medium text-[#5A6270]">
+            <p className="text-xs font-medium text-[#6B7280]">
               Est. Payable ({annual.recommendedAnnualForm})
             </p>
-            <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#14191F] tabular-nums">
+            <p className="mt-2 font-mono text-2xl font-semibold tracking-tight text-[#111827] tabular-nums">
               {formatPHP(annual.finalAnnualIncomeTaxPayable)}
             </p>
-            <p className="mt-1.5 text-xs text-[#5A6270] tabular-nums">
+            <p className="mt-1.5 text-xs text-[#6B7280] tabular-nums">
               {REGIME_LABELS[state.profile.regime]} · {formatPercent(annual.activeRegimeResult.effectiveRate)}
             </p>
           </button>
@@ -173,17 +173,17 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
 
       {/* Chart + Hospital Rollup */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-        <section className="lg:col-span-2 rounded-xl border border-[#E4E2DC] bg-white p-5 sm:p-6 flex flex-col">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-[#E4E2DC]">
+        <section className="lg:col-span-2 rounded-md border border-[#E5E7EB] bg-white p-5 sm:p-6 flex flex-col">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-[#E5E7EB]">
             <div>
-              <h2 className="text-base font-semibold text-[#14191F]">Quarterly Billed vs. Received</h2>
-              <p className="mt-0.5 text-xs text-[#5A6270]">
+              <h2 className="text-base font-semibold text-[#111827]">Quarterly Billed vs. Received</h2>
+              <p className="mt-0.5 text-xs text-[#6B7280]">
                 Gross professional fees, cash received, and Form 2307 tax credits for {taxYear}
               </p>
             </div>
-            <div className="flex items-center gap-4 text-xs text-[#5A6270]">
+            <div className="flex items-center gap-4 text-xs text-[#6B7280]">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-xs bg-[#0B4F4A]" aria-hidden="true" />
+                <span className="h-2.5 w-2.5 rounded-xs bg-accent-fill" aria-hidden="true" />
                 Billed
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -220,21 +220,21 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         </section>
 
         {/* Hospital & Facility Earnings */}
-        <section className="rounded-xl border border-[#E4E2DC] bg-white p-5 sm:p-6 flex flex-col">
-          <div className="flex items-center justify-between pb-3 border-b border-[#E4E2DC]">
-            <h2 className="text-base font-semibold text-[#14191F]">Hospital Earnings</h2>
+        <section className="rounded-md border border-[#E5E7EB] bg-white p-5 sm:p-6 flex flex-col">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
+            <h2 className="text-base font-semibold text-[#111827]">Hospital Earnings</h2>
             <button
               type="button"
               onClick={() => onNavigate('payers')}
-              className="text-xs font-semibold text-[#0B4F4A] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-accent-ink hover:underline cursor-pointer"
             >
               View all
             </button>
           </div>
 
-          <div className="mt-3 flex-1 divide-y divide-[#E4E2DC]">
+          <div className="mt-3 flex-1 divide-y divide-[#E5E7EB]">
             {topFacilities.length === 0 ? (
-              <p className="py-8 text-center text-xs text-[#5A6270]">No facility earnings yet.</p>
+              <p className="py-8 text-center text-xs text-[#6B7280]">No facility earnings yet.</p>
             ) : (
               topFacilities.map((f) => (
                 <button
@@ -246,11 +246,11 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                   <div className="flex items-center gap-2.5 min-w-0">
                     <BrandLogo name={f.name} size="sm" />
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-[#14191F] truncate">{f.name}</p>
-                      <p className="text-[11px] text-[#5A6270]">{f.items.length} entries</p>
+                      <p className="text-xs font-semibold text-[#111827] truncate">{f.name}</p>
+                      <p className="text-[11px] text-[#6B7280]">{f.items.length} entries</p>
                     </div>
                   </div>
-                  <span className="font-mono text-xs font-semibold text-[#14191F] tabular-nums shrink-0">
+                  <span className="font-mono text-xs font-semibold text-[#111827] tabular-nums shrink-0">
                     {formatPHP(f.received)}
                   </span>
                 </button>
@@ -261,28 +261,28 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('compare')}
-            className="mt-4 w-full inline-flex items-center justify-between rounded-lg border border-[#E4E2DC] bg-[#FAF9F6] px-3.5 py-2.5 text-xs font-semibold text-[#14191F] hover:bg-[#EFECE4] transition-colors cursor-pointer"
+            className="mt-4 w-full inline-flex items-center justify-between rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] px-3.5 py-2.5 text-xs font-semibold text-[#111827] hover:bg-[#EFECE4] transition-colors cursor-pointer"
           >
             <span>Compare Tax Regimes (8% vs OSD vs Itemized)</span>
-            <ArrowRight className="h-3.5 w-3.5 text-[#0B4F4A]" aria-hidden="true" />
+            <ArrowRight className="h-3.5 w-3.5 text-accent-ink" aria-hidden="true" />
           </button>
         </section>
       </div>
 
       {/* Bottom Split: Recent HMO/Hospital PFs + BIR Deadlines */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <section className="lg:col-span-2 rounded-xl border border-[#E4E2DC] bg-white overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#E4E2DC] flex items-center justify-between">
-            <h2 className="text-base font-semibold text-[#14191F]">Recent HMO &amp; Hospital Fees</h2>
+        <section className="lg:col-span-2 rounded-md border border-[#E5E7EB] bg-white overflow-hidden">
+          <div className="px-5 py-4 border-b border-[#E5E7EB] flex items-center justify-between">
+            <h2 className="text-base font-semibold text-[#111827]">Recent HMO &amp; Hospital Fees</h2>
             <button
               type="button"
               onClick={() => onNavigate('income')}
-              className="text-xs font-semibold text-[#0B4F4A] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-accent-ink hover:underline cursor-pointer"
             >
               Open ledger
             </button>
           </div>
-          <div className="divide-y divide-[#E4E2DC]">
+          <div className="divide-y divide-[#E5E7EB]">
             {yearIncome.slice(0, 5).map((entry) => {
               const st = getPfStatus(entry);
               const exp = getExpectedNet(entry);
@@ -297,14 +297,14 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                   <div className="flex items-center gap-3 min-w-0">
                     <BrandLogo name={entry.payorName} size="md" />
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[#14191F] truncate">{entry.payorName}</p>
-                      <p className="text-xs text-[#5A6270] truncate">
+                      <p className="text-sm font-semibold text-[#111827] truncate">{entry.payorName}</p>
+                      <p className="text-xs text-[#6B7280] truncate">
                         {formatDateShort(entry.date)} · {entry.facilityName || entry.description}
                       </p>
                     </div>
                   </div>
                   <div className="text-right shrink-0">
-                    <p className="font-mono text-sm font-semibold text-[#14191F] tabular-nums">
+                    <p className="font-mono text-sm font-semibold text-[#111827] tabular-nums">
                       {formatPHP(rec)}
                     </p>
                     <p
@@ -325,18 +325,18 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           </div>
         </section>
 
-        <section className="rounded-xl border border-[#E4E2DC] bg-white overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#E4E2DC] flex items-center justify-between">
-            <h2 className="text-base font-semibold text-[#14191F]">BIR Filing Calendar</h2>
+        <section className="rounded-md border border-[#E5E7EB] bg-white overflow-hidden">
+          <div className="px-5 py-4 border-b border-[#E5E7EB] flex items-center justify-between">
+            <h2 className="text-base font-semibold text-[#111827]">BIR Filing Calendar</h2>
             <button
               type="button"
               onClick={() => onNavigate('returns')}
-              className="text-xs font-semibold text-[#0B4F4A] hover:underline cursor-pointer"
+              className="text-xs font-semibold text-accent-ink hover:underline cursor-pointer"
             >
               All returns
             </button>
           </div>
-          <div className="divide-y divide-[#E4E2DC]">
+          <div className="divide-y divide-[#E5E7EB]">
             {upcomingDeadlines.map((d) => (
               <button
                 key={d.id}
@@ -345,13 +345,13 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                 className="w-full px-5 py-3 flex items-center justify-between gap-3 text-left hover:bg-[#FAF9F6] transition-colors cursor-pointer"
               >
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-[#14191F]">
+                  <p className="text-xs font-semibold text-[#111827]">
                     BIR {d.form} · {d.period}
                   </p>
-                  <p className="text-[11px] text-[#5A6270] truncate">Due {formatDateShort(d.dueDate)}</p>
+                  <p className="text-[11px] text-[#6B7280] truncate">Due {formatDateShort(d.dueDate)}</p>
                 </div>
                 <span
-                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                  className={`inline-flex items-center gap-1 rounded-[4px] px-2 py-0.5 text-[11px] font-semibold ${
                     d.status === 'paid' || d.status === 'filed'
                       ? 'bg-[#EAF7F0] text-[#136F46]'
                       : d.isOverdue

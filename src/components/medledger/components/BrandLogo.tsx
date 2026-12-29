@@ -55,12 +55,12 @@ interface BrandLogoProps {
 const SIZE_MAP = {
   sm: 'h-7 w-7 rounded-md',
   md: 'h-9 w-9 rounded-lg',
-  lg: 'h-11 w-11 rounded-xl',
+  lg: 'h-11 w-11 rounded-md',
 };
 
 export const BrandLogo: React.FC<BrandLogoProps> = ({ name, size = 'md', className = '' }) => {
   const kind = detectBrand(name);
-  const box = `${SIZE_MAP[size]} shrink-0 overflow-hidden inline-flex items-center justify-center border border-[#E4E2DC] bg-white ${className}`;
+  const box = `${SIZE_MAP[size]} shrink-0 overflow-hidden inline-flex items-center justify-center border border-[#E5E7EB] bg-white ${className}`;
 
   if (kind === 'maxicare') {
     return (
@@ -173,13 +173,13 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ name, size = 'md', classNa
   }
   if (kind === 'generic_hospital') {
     return (
-      <span className={`${box} bg-[#EFF5F4] text-[#0B4F4A]`} title={name}>
+      <span className={`${box} bg-[#F4F4F5] text-accent-ink`} title={name}>
         <Building2 className="h-4 w-4" aria-hidden="true" />
       </span>
     );
   }
   return (
-    <span className={`${box} bg-[#F3F2EE] text-[#4B5563]`} title={name}>
+    <span className={`${box} bg-[#F4F4F5] text-[#6B7280]`} title={name}>
       <ShieldCheck className="h-4 w-4" aria-hidden="true" />
     </span>
   );

@@ -13,7 +13,7 @@ function AssetFallback({ size, label }: { size: number; label: string }) {
     <span
       style={{ width: size, height: size }}
       aria-hidden="true"
-      className="inline-flex shrink-0 items-center justify-center rounded-xl bg-[#F3F4F8] text-xs font-semibold text-[#62677A] dark:bg-[#292C33] dark:text-[#B8BDCA]"
+      className="inline-flex shrink-0 items-center justify-center rounded-md bg-[#F4F4F5] text-xs font-semibold text-[#6B7280] dark:bg-[#1F1F23] dark:text-[#A1A1AA]"
     >
       {initial}
     </span>

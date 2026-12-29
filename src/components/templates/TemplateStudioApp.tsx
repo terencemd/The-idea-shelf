@@ -10,7 +10,7 @@ import {
   QrCode,
   RotateCcw,
   Smartphone,
-  Sparkles,
+  SlidersHorizontal,
   X,
 } from 'lucide-react';
 import {
@@ -247,15 +247,15 @@ export function TemplateStudioApp({
   }
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#FBF9F4] dark:bg-[#0D1420] text-[#17243B] dark:text-slate-100">
+    <div className="min-h-[calc(100vh-4rem)] bg-[#FAF9F6] dark:bg-[#0D1420] text-[#111827] dark:text-gray-100">
       {/* Studio Top Bar */}
-      <div className="border-b border-[#E4DAC7] dark:border-slate-800 bg-white/95 dark:bg-[#111928]/95 backdrop-blur-sm sticky top-16 z-20">
+      <div className="border-b border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] sticky top-16 z-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E4DAC7] dark:border-slate-700 px-3 py-1.5 text-xs font-semibold hover:bg-[#F5EFE2] dark:hover:bg-slate-800 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-700 px-3 py-1.5 text-xs font-semibold hover:bg-[#F4F4F5] dark:hover:bg-gray-800 cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back
@@ -269,8 +269,8 @@ export function TemplateStudioApp({
                   onClick={() => switchTemplate(id)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                     templateId === id
-                      ? 'bg-[#17243B] text-white dark:bg-[#147D78]'
-                      : 'border border-[#E4DAC7] dark:border-slate-700 text-[#475467] dark:text-slate-300 hover:bg-[#F5EFE2] dark:hover:bg-slate-800'
+                      ? 'bg-[#111827] text-white dark:bg-accent-fill'
+                      : 'border border-[#E5E7EB] dark:border-gray-700 text-[#6B7280] dark:text-gray-300 hover:bg-[#F4F4F5] dark:hover:bg-gray-800'
                   }`}
                 >
                   {TEMPLATE_META[id].title.replace(' Website Template', '')}
@@ -280,12 +280,12 @@ export function TemplateStudioApp({
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="inline-flex rounded-lg border border-[#E4DAC7] dark:border-slate-700 p-0.5 bg-[#FBF9F4] dark:bg-slate-900">
+            <div className="inline-flex rounded-lg border border-[#E5E7EB] dark:border-gray-700 p-0.5 bg-[#FAF9F6] dark:bg-gray-900">
               <button
                 type="button"
                 onClick={() => setViewport('desktop')}
                 className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer ${
-                  viewport === 'desktop' ? 'bg-white dark:bg-slate-800 shadow-xs text-[#17243B] dark:text-white' : 'text-[#5F6878]'
+                  viewport === 'desktop' ? 'bg-white dark:bg-gray-800 text-[#111827] dark:text-white' : 'text-[#6B7280]'
                 }`}
               >
                 <Monitor className="h-3.5 w-3.5" />
@@ -295,7 +295,7 @@ export function TemplateStudioApp({
                 type="button"
                 onClick={() => setViewport('mobile')}
                 className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium cursor-pointer ${
-                  viewport === 'mobile' ? 'bg-white dark:bg-slate-800 shadow-xs text-[#17243B] dark:text-white' : 'text-[#5F6878]'
+                  viewport === 'mobile' ? 'bg-white dark:bg-gray-800 text-[#111827] dark:text-white' : 'text-[#6B7280]'
                 }`}
               >
                 <Smartphone className="h-3.5 w-3.5" />
@@ -308,7 +308,7 @@ export function TemplateStudioApp({
               disabled={busyDownload || (Boolean(alreadyDownloadedAt) && !isOwner)}
               onClick={handleOneTimeDownload}
               className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold text-white transition-colors cursor-pointer disabled:opacity-50 ${
-                isLicensed ? 'bg-[#147D78] hover:bg-[#0F5C59]' : 'bg-[#17243B] hover:opacity-90'
+                isLicensed ? 'bg-accent-fill hover:bg-accent-fill-hover' : 'bg-[#111827] hover:opacity-90'
               }`}
             >
               {isLicensed ? <Download className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5" />}
@@ -326,7 +326,7 @@ export function TemplateStudioApp({
 
       {notice && (
         <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-4">
-          <div className="rounded-lg border border-[#147D78]/35 bg-[#E1F3F2] dark:bg-[#147D78]/20 px-4 py-2.5 text-xs font-medium text-[#0F5C59] dark:text-[#A6E3DF] flex items-center justify-between">
+          <div className="rounded-lg border border-line-hover bg-[#F4F4F5] dark:bg-[#27272A] px-4 py-2.5 text-xs font-medium text-accent-ink dark:text-[#E4E4E7] flex items-center justify-between">
             <span>{notice}</span>
             <button type="button" onClick={() => setNotice(null)} className="underline ml-4 cursor-pointer">
               Dismiss
@@ -337,24 +337,24 @@ export function TemplateStudioApp({
 
       {/* Main Split: Customizer + Live Preview */}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-[340px_minmax(0,1fr)] gap-6 items-start">
-        <aside className="rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-5 space-y-5">
+        <aside className="rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-5 space-y-5">
           <div>
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#147D78]">
-                <Sparkles className="h-3.5 w-3.5" />
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-accent-ink">
+                <SlidersHorizontal className="h-3.5 w-3.5" />
                 Live Customizer
               </span>
               <button
                 type="button"
                 onClick={() => updateCustom({ ...meta.defaults })}
-                className="inline-flex items-center gap-1 text-xs text-[#5F6878] hover:text-[#17243B] dark:hover:text-white cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs text-[#6B7280] hover:text-[#111827] dark:hover:text-white cursor-pointer"
               >
                 <RotateCcw className="h-3 w-3" />
                 Reset
               </button>
             </div>
             <h1 className="mt-1 font-serif text-xl font-semibold">{meta.title}</h1>
-            <p className="mt-1 text-xs text-[#5F6878] dark:text-slate-400">{meta.subtitle}</p>
+            <p className="mt-1 text-xs text-[#6B7280] dark:text-gray-400">{meta.subtitle}</p>
           </div>
 
           <div className="space-y-3 text-xs">
@@ -364,7 +364,7 @@ export function TemplateStudioApp({
                 type="text"
                 value={custom.brandName}
                 onChange={(e) => updateCustom({ brandName: e.target.value })}
-                className="w-full rounded-lg border border-[#E4DAC7] dark:border-slate-700 bg-[#FBF9F4] dark:bg-slate-900 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-gray-900 px-3 py-2 text-sm"
               />
             </div>
 
@@ -374,7 +374,7 @@ export function TemplateStudioApp({
                 rows={2}
                 value={custom.tagline}
                 onChange={(e) => updateCustom({ tagline: e.target.value })}
-                className="w-full rounded-lg border border-[#E4DAC7] dark:border-slate-700 bg-[#FBF9F4] dark:bg-slate-900 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-gray-900 px-3 py-2 text-sm"
               />
             </div>
 
@@ -384,7 +384,7 @@ export function TemplateStudioApp({
                 type="text"
                 value={custom.location}
                 onChange={(e) => updateCustom({ location: e.target.value })}
-                className="w-full rounded-lg border border-[#E4DAC7] dark:border-slate-700 bg-[#FBF9F4] dark:bg-slate-900 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-gray-900 px-3 py-2 text-sm"
               />
             </div>
 
@@ -395,7 +395,7 @@ export function TemplateStudioApp({
                   type="text"
                   value={custom.phone}
                   onChange={(e) => updateCustom({ phone: e.target.value })}
-                  className="w-full rounded-lg border border-[#E4DAC7] dark:border-slate-700 bg-[#FBF9F4] dark:bg-slate-900 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-gray-900 px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -404,7 +404,7 @@ export function TemplateStudioApp({
                   type="email"
                   value={custom.email}
                   onChange={(e) => updateCustom({ email: e.target.value })}
-                  className="w-full rounded-lg border border-[#E4DAC7] dark:border-slate-700 bg-[#FBF9F4] dark:bg-slate-900 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-gray-900 px-3 py-2 text-sm"
                 />
               </div>
             </div>
@@ -415,7 +415,7 @@ export function TemplateStudioApp({
                 type="text"
                 value={custom.primaryCta}
                 onChange={(e) => updateCustom({ primaryCta: e.target.value })}
-                className="w-full rounded-lg border border-[#E4DAC7] dark:border-slate-700 bg-[#FBF9F4] dark:bg-slate-900 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-gray-900 px-3 py-2 text-sm"
               />
             </div>
 
@@ -429,7 +429,7 @@ export function TemplateStudioApp({
                     onClick={() => updateCustom({ accentColor: hex })}
                     className={`h-7 w-7 rounded-full border-2 cursor-pointer ${
                       custom.accentColor.toLowerCase() === hex.toLowerCase()
-                        ? 'border-[#17243B] dark:border-white scale-110'
+                        ? 'border-[#111827] dark:border-white scale-110'
                         : 'border-transparent'
                     }`}
                     style={{ backgroundColor: hex }}
@@ -440,19 +440,19 @@ export function TemplateStudioApp({
                   type="color"
                   value={custom.accentColor}
                   onChange={(e) => updateCustom({ accentColor: e.target.value })}
-                  className="h-7 w-9 rounded border border-[#E4DAC7] cursor-pointer"
+                  className="h-7 w-9 rounded border border-[#E5E7EB] cursor-pointer"
                   aria-label="Custom accent color"
                 />
               </div>
             </div>
           </div>
 
-          <div className="border-t border-[#E4DAC7] dark:border-slate-800 pt-4">
+          <div className="border-t border-[#E5E7EB] dark:border-gray-800 pt-4">
             <p className="text-xs font-semibold mb-2">Included in One-Time ZIP</p>
-            <ul className="space-y-1.5 text-xs text-[#475467] dark:text-slate-300">
+            <ul className="space-y-1.5 text-xs text-[#6B7280] dark:text-gray-300">
               {meta.sections.map((s) => (
                 <li key={s} className="flex items-start gap-2">
-                  <Check className="h-3.5 w-3.5 text-[#147D78] shrink-0 mt-0.5" />
+                  <Check className="h-3.5 w-3.5 text-accent-ink shrink-0 mt-0.5" />
                   <span>{s}</span>
                 </li>
               ))}
@@ -461,8 +461,8 @@ export function TemplateStudioApp({
         </aside>
 
         {/* Live Iframe Preview */}
-        <section className="rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#EFECE5] dark:bg-slate-900 p-3 sm:p-5">
-          <div className="mb-3 flex items-center justify-between text-xs text-[#5F6878] dark:text-slate-400">
+        <section className="rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#EFECE5] dark:bg-gray-900 p-3 sm:p-5">
+          <div className="mb-3 flex items-center justify-between text-xs text-[#6B7280] dark:text-gray-400">
             <span>Interactive Preview · All buttons, tabs, lightboxes, and forms work live</span>
             <span className="font-mono">{viewport === 'desktop' ? '100% Desktop' : '390px Mobile'}</span>
           </div>
@@ -470,7 +470,7 @@ export function TemplateStudioApp({
             <iframe
               title={`${meta.title} Preview`}
               srcDoc={previewHtml}
-              className={`bg-white rounded-xl border border-[#E4DAC7] shadow-sm transition-all duration-200 ${
+              className={`bg-white rounded-md border border-[#E5E7EB] shadow-sm transition-all duration-200 ${
                 viewport === 'mobile' ? 'w-[390px] h-[740px]' : 'w-full h-[760px]'
               }`}
             />
@@ -481,18 +481,18 @@ export function TemplateStudioApp({
       {/* One-Time QR Ph Unlock Modal */}
       {unlockOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Unlock One-Time Template Download">
-          <div className="w-full max-w-md rounded-2xl border border-[#E4DAC7] dark:border-slate-700 bg-white dark:bg-[#131C2D] p-6 shadow-xl">
+          <div className="w-full max-w-md rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#18181B] p-6 shadow-sm">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h2 className="font-serif text-xl font-semibold">Unlock One-Time Template Download</h2>
-                <p className="text-xs text-[#5F6878] dark:text-slate-400 mt-1">
+                <p className="text-xs text-[#6B7280] dark:text-gray-400 mt-1">
                   {meta.title} · One-time payment of <strong>PHP {meta.pricePhp.toLocaleString()}</strong> (no subscription).
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setUnlockOpen(false)}
-                className="rounded-lg p-1 text-[#5F6878] hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                className="rounded-lg p-1 text-[#6B7280] hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="h-4 w-4" />
@@ -500,24 +500,24 @@ export function TemplateStudioApp({
             </div>
 
             {submittedRef ? (
-              <div className="mt-5 rounded-xl border border-[#147D78]/35 bg-[#E1F3F2] dark:bg-[#147D78]/20 p-4 text-xs space-y-2">
-                <div className="flex items-center gap-2 font-semibold text-[#0F5C59] dark:text-[#A6E3DF]">
+              <div className="mt-5 rounded-md border border-line-hover bg-[#F4F4F5] dark:bg-[#27272A] p-4 text-xs space-y-2">
+                <div className="flex items-center gap-2 font-semibold text-accent-ink dark:text-[#E4E4E7]">
                   <CheckCircle2 className="h-4 w-4" />
                   Order Submitted ({submittedRef})
                 </div>
-                <p className="text-[#475467] dark:text-slate-300">
+                <p className="text-[#6B7280] dark:text-gray-300">
                   Once verified in Admin, your one-time ZIP download unlocks automatically under your account.
                 </p>
               </div>
             ) : !user ? (
               <div className="mt-5 space-y-3 text-xs">
-                <p className="text-[#475467] dark:text-slate-300">
+                <p className="text-[#6B7280] dark:text-gray-300">
                   Sign in with Google to link your one-time template license and download your customized ZIP package.
                 </p>
                 <button
                   type="button"
                   onClick={onSignIn}
-                  className="w-full rounded-lg bg-[#147D78] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0F5C59] cursor-pointer"
+                  className="w-full rounded-lg bg-accent-fill px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-fill-hover cursor-pointer"
                 >
                   Sign In with Google
                 </button>
@@ -525,12 +525,12 @@ export function TemplateStudioApp({
             ) : (
               <form onSubmit={handleSubmitQrOrder} className="mt-4 space-y-3 text-xs">
                 {qrConfig?.qrImageDataUrl ? (
-                  <div className="rounded-xl border border-[#E4DAC7] dark:border-slate-700 p-3 text-center bg-[#FBF9F4] dark:bg-slate-900">
+                  <div className="rounded-md border border-[#E5E7EB] dark:border-gray-700 p-3 text-center bg-[#FAF9F6] dark:bg-gray-900">
                     <img src={qrConfig.qrImageDataUrl} alt="QR Ph" className="mx-auto h-40 w-40 object-contain rounded" />
                     <p className="mt-2 font-mono font-semibold">Order Ref: {orderRef}</p>
                   </div>
                 ) : (
-                  <div className="rounded-xl border border-[#E4DAC7] dark:border-slate-700 p-3 flex items-center gap-2 text-[#5F6878]">
+                  <div className="rounded-md border border-[#E5E7EB] dark:border-gray-700 p-3 flex items-center gap-2 text-[#6B7280]">
                     <QrCode className="h-4 w-4 shrink-0" />
                     <span>Pay PHP {meta.pricePhp.toLocaleString()} via QR Ph and enter your reference below (Order Ref: {orderRef}).</span>
                   </div>
@@ -544,7 +544,7 @@ export function TemplateStudioApp({
                     value={referenceNumber}
                     onChange={(e) => setReferenceNumber(e.target.value)}
                     placeholder="e.g., 9012 3456 7890"
-                    className="w-full rounded-lg border border-[#E4DAC7] dark:border-slate-700 bg-[#FBF9F4] dark:bg-slate-900 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-gray-900 px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
@@ -554,7 +554,7 @@ export function TemplateStudioApp({
                     value={senderName}
                     onChange={(e) => setSenderName(e.target.value)}
                     placeholder="Account sender name"
-                    className="w-full rounded-lg border border-[#E4DAC7] dark:border-slate-700 bg-[#FBF9F4] dark:bg-slate-900 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-gray-900 px-3 py-2 text-sm"
                   />
                 </div>
 
@@ -563,7 +563,7 @@ export function TemplateStudioApp({
                 <button
                   type="submit"
                   disabled={submittingOrder}
-                  className="w-full rounded-lg bg-[#147D78] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0F5C59] cursor-pointer disabled:opacity-50"
+                  className="w-full rounded-lg bg-accent-fill px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-fill-hover cursor-pointer disabled:opacity-50"
                 >
                   {submittingOrder ? 'Submitting...' : 'Submit QR Ph Payment for Verification'}
                 </button>

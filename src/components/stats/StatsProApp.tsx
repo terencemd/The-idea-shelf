@@ -496,14 +496,14 @@ export function StatsProApp({
   };
 
   const renderProLockCard = (title: string, desc: string) => (
-    <div className="mt-6 rounded-2xl border border-[#E9A84A]/60 bg-[#FDF0D5]/60 dark:bg-[#E9A84A]/10 p-6 sm:p-8 text-center">
+    <div className="mt-6 rounded-lg border border-[#E9A84A]/60 bg-[#FDF0D5]/60 dark:bg-[#E9A84A]/10 p-6 sm:p-8 text-center">
       <Lock className="mx-auto h-7 w-7 text-[#9A6820] dark:text-[#E9A84A]" />
-      <h3 className="mt-3 font-serif text-2xl font-semibold text-[#17243B] dark:text-white">{title}</h3>
-      <p className="mx-auto mt-2 max-w-lg text-sm text-[#475467] dark:text-slate-300">{desc}</p>
+      <h3 className="mt-3 font-serif text-2xl font-semibold text-[#111827] dark:text-white">{title}</h3>
+      <p className="mx-auto mt-2 max-w-lg text-sm text-[#6B7280] dark:text-gray-300">{desc}</p>
       <button
         type="button"
         onClick={() => requestUnlock(`${title} is included in Research Stats Pro (PHP ${STATS_PRICE_PHP}).`)}
-        className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#147D78] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0F5C59]"
+        className="mt-5 inline-flex items-center gap-2 rounded-lg bg-accent-fill px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-fill-hover"
       >
         Unlock Research Stats Pro (PHP {STATS_PRICE_PHP})
       </button>
@@ -519,20 +519,20 @@ export function StatsProApp({
       )}
 
       {/* Header */}
-      <div className="no-print flex flex-wrap items-start justify-between gap-4 border-b border-[#E4DAC7] dark:border-slate-800 pb-6">
+      <div className="no-print flex flex-wrap items-start justify-between gap-4 border-b border-[#E5E7EB] dark:border-gray-800 pb-6">
         <div className="flex items-start gap-4 min-w-0">
-          <div className="hidden h-[68px] w-[68px] shrink-0 items-center justify-center rounded-[12px] bg-[#F3F4F8] p-1.5 sm:flex dark:bg-[#292C33]">
+          <div className="hidden h-[68px] w-[68px] shrink-0 items-center justify-center rounded-md bg-[#F4F4F5] p-1.5 sm:flex dark:bg-[#1F1F23]">
             <img src={statsImg.src} alt={statsImg.alt} className="h-full w-full object-contain" />
           </div>
           <div className="min-w-0">
-            <button type="button" onClick={onBack} className="inline-flex items-center gap-1 text-xs text-[#5F6878] hover:text-[#17243B] dark:hover:text-white">
+            <button type="button" onClick={onBack} className="inline-flex items-center gap-1 text-xs text-[#6B7280] hover:text-[#111827] dark:hover:text-white">
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to StudyShelf
             </button>
             <div className="mt-1 flex flex-wrap items-center gap-2.5">
-              <h1 className="font-serif text-3xl font-semibold text-[#17243B] dark:text-white">Research Statistics Pro</h1>
+              <h1 className="font-serif text-3xl font-semibold text-[#111827] dark:text-white">Research Statistics Pro</h1>
               {isLicensed ? (
-                <span className="inline-flex items-center gap-1 rounded-md border border-[#147D78]/40 bg-[#E1F3F2] dark:bg-[#147D78]/20 px-2 py-0.5 text-[11px] font-semibold text-[#0F5C59] dark:text-[#A6E3DF]">
+                <span className="inline-flex items-center gap-1 rounded-md border border-line-hover bg-[#F4F4F5] dark:bg-[#27272A] px-2 py-0.5 text-[11px] font-semibold text-accent-ink dark:text-[#E4E4E7]">
                   <ShieldCheck className="h-3 w-3" />
                   {ownerPreviewTrial ? 'Trial Preview' : isAdmin ? 'Owner Full Access' : 'Licensed Full Edition'}
                 </span>
@@ -542,7 +542,7 @@ export function StatsProApp({
                 </span>
               )}
             </div>
-            <p className="mt-1 text-xs text-[#5F6878] dark:text-slate-400">
+            <p className="mt-1 text-xs text-[#6B7280] dark:text-gray-400">
               Exact browser-computed Descriptive, Pearson r &amp; Regression, Welch&apos;s t-test, One-Way ANOVA, Chi-Square, Mann-Whitney U, and Assumption Checks.
             </p>
           </div>
@@ -552,7 +552,7 @@ export function StatsProApp({
             <button
               type="button"
               onClick={() => setOwnerPreviewTrial((p) => !p)}
-              className="rounded-lg border border-[#E4DAC7] dark:border-slate-700 bg-white dark:bg-[#131C2D] px-3 py-2 text-xs font-medium text-[#475467] dark:text-slate-300"
+              className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#18181B] px-3 py-2 text-xs font-medium text-[#6B7280] dark:text-gray-300"
             >
               {ownerPreviewTrial ? 'Exit Trial Preview' : 'Preview Trial Limits'}
             </button>
@@ -561,7 +561,7 @@ export function StatsProApp({
             <button
               type="button"
               onClick={() => requestUnlock()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#147D78] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F5C59]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-accent-fill px-4 py-2 text-xs font-semibold text-white hover:bg-accent-fill-hover"
             >
               <Lock className="h-3.5 w-3.5" />
               Unlock Full (PHP {STATS_PRICE_PHP})
@@ -581,7 +581,7 @@ export function StatsProApp({
               }));
               showNotice('Loaded sample 3-group study dataset (15 rows).');
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E4DAC7] dark:border-slate-700 bg-[#FCF8EF] dark:bg-[#131C2D] px-3 py-2 text-xs font-medium hover:border-[#147D78]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-[#18181B] px-3 py-2 text-xs font-medium hover:border-line-hover"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Sample
@@ -590,7 +590,7 @@ export function StatsProApp({
       </div>
 
       {trialTruncated && (
-        <div className="no-print mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E9A84A]/60 bg-[#FDF0D5]/70 dark:bg-[#E9A84A]/15 px-4 py-2.5 text-xs text-[#8B5E1A] dark:text-[#F4C97D]">
+        <div className="no-print mt-4 flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#E9A84A]/60 bg-[#FDF0D5]/70 dark:bg-[#E9A84A]/15 px-4 py-2.5 text-xs text-[#8B5E1A] dark:text-[#F4C97D]">
           <span>
             Free trial analyzes the first <strong>{MAX_TRIAL_ROWS}</strong> of {totalRawRows} rows in your dataset.
           </span>
@@ -601,19 +601,19 @@ export function StatsProApp({
       )}
 
       {notice && (
-        <div className="no-print mt-3 rounded-xl border border-[#147D78]/40 bg-[#E1F3F2]/70 dark:bg-[#147D78]/20 px-4 py-2.5 text-xs font-medium text-[#0F5C59] dark:text-[#A6E3DF]">
+        <div className="no-print mt-3 rounded-md border border-line-hover bg-[#F4F4F5]/70 dark:bg-[#27272A] px-4 py-2.5 text-xs font-medium text-accent-ink dark:text-[#E4E4E7]">
           {notice}
         </div>
       )}
 
       {/* Column Mapping & Alpha Bar */}
-      <div className="no-print mt-5 grid gap-3 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="no-print mt-5 grid gap-3 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-4 sm:grid-cols-2 lg:grid-cols-5">
         <label className="text-[11px]">
-          <span className="text-[#5F6878]">Outcome / Value Column</span>
+          <span className="text-[#6B7280]">Outcome / Value Column</span>
           <select
             value={saved.valueCol}
             onChange={(e) => setSaved((p) => ({ ...p, valueCol: e.target.value }))}
-            className="mt-1 w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-2.5 py-1.5 text-xs"
+            className="mt-1 w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-2.5 py-1.5 text-xs"
           >
             {parsedTable.headers.map((h) => (
               <option key={h} value={h}>{h}</option>
@@ -621,11 +621,11 @@ export function StatsProApp({
           </select>
         </label>
         <label className="text-[11px]">
-          <span className="text-[#5F6878]">Group Column</span>
+          <span className="text-[#6B7280]">Group Column</span>
           <select
             value={saved.groupCol}
             onChange={(e) => setSaved((p) => ({ ...p, groupCol: e.target.value }))}
-            className="mt-1 w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-2.5 py-1.5 text-xs"
+            className="mt-1 w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-2.5 py-1.5 text-xs"
           >
             {parsedTable.headers.map((h) => (
               <option key={h} value={h}>{h}</option>
@@ -633,11 +633,11 @@ export function StatsProApp({
           </select>
         </label>
         <label className="text-[11px]">
-          <span className="text-[#5F6878]">Predictor X (Correlation)</span>
+          <span className="text-[#6B7280]">Predictor X (Correlation)</span>
           <select
             value={saved.xCol}
             onChange={(e) => setSaved((p) => ({ ...p, xCol: e.target.value }))}
-            className="mt-1 w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-2.5 py-1.5 text-xs"
+            className="mt-1 w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-2.5 py-1.5 text-xs"
           >
             {parsedTable.headers.map((h) => (
               <option key={h} value={h}>{h}</option>
@@ -645,11 +645,11 @@ export function StatsProApp({
           </select>
         </label>
         <label className="text-[11px]">
-          <span className="text-[#5F6878]">Response Y (Correlation)</span>
+          <span className="text-[#6B7280]">Response Y (Correlation)</span>
           <select
             value={saved.yCol}
             onChange={(e) => setSaved((p) => ({ ...p, yCol: e.target.value }))}
-            className="mt-1 w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-2.5 py-1.5 text-xs"
+            className="mt-1 w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-2.5 py-1.5 text-xs"
           >
             {parsedTable.headers.map((h) => (
               <option key={h} value={h}>{h}</option>
@@ -657,11 +657,11 @@ export function StatsProApp({
           </select>
         </label>
         <label className="text-[11px]">
-          <span className="text-[#5F6878]">Alpha (α) Level</span>
+          <span className="text-[#6B7280]">Alpha (α) Level</span>
           <select
             value={saved.alpha}
             onChange={(e) => setSaved((p) => ({ ...p, alpha: Number(e.target.value) }))}
-            className="mt-1 w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-2.5 py-1.5 font-mono text-xs"
+            className="mt-1 w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-2.5 py-1.5 font-mono text-xs"
           >
             <option value={0.05}>0.05 (95% CI)</option>
             <option value={0.01}>0.01 (99% CI)</option>
@@ -671,30 +671,34 @@ export function StatsProApp({
       </div>
 
       {/* Tabs */}
-      <div className="no-print mt-5 flex flex-wrap gap-2 border-b border-[#E4DAC7] dark:border-slate-800 pb-3">
+      <div className="no-print mt-5 flex flex-wrap gap-2 border-b border-[#E5E7EB] dark:border-gray-800 pb-3">
         {(
           [
             ['data', `Dataset (${activeRows.length} rows)`],
             ['basic', 'Descriptive, r & t-Test'],
-            ['anova', `One-Way ANOVA${isLicensed ? '' : ' 🔒'}`],
-            ['chisquare', `Chi-Square${isLicensed ? '' : ' 🔒'}`],
-            ['nonparametric', `Mann-Whitney & Checks${isLicensed ? '' : ' 🔒'}`],
+            ['anova', 'One-Way ANOVA'],
+            ['chisquare', 'Chi-Square'],
+            ['nonparametric', 'Mann-Whitney & Checks'],
             ['exports', 'APA Report & Exports'],
           ] as Array<[StatsTab, string]>
-        ).map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => setTab(id)}
-            className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap ${
-              tab === id
-                ? 'bg-[#17243B] text-white dark:bg-[#147D78]'
-                : 'border border-[#E4DAC7] dark:border-slate-700 bg-[#FCF8EF] dark:bg-[#131C2D] text-[#475467] dark:text-slate-300 hover:border-[#147D78]'
-            }`}
-          >
-            {label}
-          </button>
-        ))}
+        ).map(([id, label]) => {
+          const locked = !isLicensed && (id === 'anova' || id === 'chisquare' || id === 'nonparametric');
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setTab(id)}
+              className={`inline-flex items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap ${
+                tab === id
+                  ? 'bg-[#111827] text-white dark:bg-accent-fill'
+                  : 'border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-[#18181B] text-[#6B7280] dark:text-gray-300 hover:border-line-hover'
+              }`}
+            >
+              <span>{label}</span>
+              {locked && <Lock className="h-3 w-3 shrink-0 opacity-70" />}
+            </button>
+          );
+        })}
       </div>
 
       {/* TAB: DATASET */}
@@ -705,10 +709,10 @@ export function StatsProApp({
               value={saved.studyTitle}
               onChange={(e) => setSaved((p) => ({ ...p, studyTitle: e.target.value }))}
               placeholder="Study / Report Title"
-              className="w-full max-w-md rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#131C2D] px-3 py-2 text-sm"
+              className="w-full max-w-md rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#18181B] px-3 py-2 text-sm"
             />
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-[#FCF8EF] dark:bg-[#131C2D] px-3.5 py-2 text-xs font-semibold hover:border-[#147D78]">
-              <Upload className="h-3.5 w-3.5 text-[#147D78]" />
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-[#18181B] px-3.5 py-2 text-xs font-semibold hover:border-line-hover">
+              <Upload className="h-3.5 w-3.5 text-accent-ink" />
               Upload CSV / TSV
               <input type="file" accept=".csv,.tsv,.txt" onChange={handleCsvUpload} className="hidden" />
             </label>
@@ -717,10 +721,10 @@ export function StatsProApp({
             rows={10}
             value={saved.csvText}
             onChange={(e) => setSaved((p) => ({ ...p, csvText: e.target.value }))}
-            className="w-full rounded-xl border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-3 font-mono text-xs leading-relaxed"
+            className="w-full rounded-md border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] p-3 font-mono text-xs leading-relaxed"
             placeholder="Paste CSV/TSV data with headers..."
           />
-          <p className="text-[11px] text-[#5F6878]">
+          <p className="text-[11px] text-[#6B7280]">
             Parsed {parsedTable.headers.length} columns ({parsedTable.headers.join(', ')}) and {totalRawRows} rows. All calculations run locally in your browser.
           </p>
         </div>
@@ -730,8 +734,8 @@ export function StatsProApp({
       {tab === 'basic' && (
         <div className="mt-6 space-y-6">
           {/* Descriptive */}
-          <section className="rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-5">
-            <h2 className="font-serif text-xl font-semibold text-[#17243B] dark:text-white">
+          <section className="rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-5">
+            <h2 className="font-serif text-xl font-semibold text-[#111827] dark:text-white">
               Descriptive Statistics — {saved.valueCol}
             </h2>
             {descriptive ? (
@@ -750,47 +754,47 @@ export function StatsProApp({
                   ['Standard Error', formatNum(descriptive.se)],
                   ['Mode(s)', descriptive.modes.length ? descriptive.modes.join(', ') : 'None'],
                 ].map(([label, val]) => (
-                  <div key={label} className="rounded-xl border border-[#E4DAC7]/70 dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#0E1522] p-3">
-                    <p className="text-[#5F6878]">{label}</p>
-                    <p className="mt-1 font-mono text-sm font-semibold text-[#17243B] dark:text-white tabular-nums">{val}</p>
+                  <div key={label} className="rounded-md border border-[#E5E7EB]/70 dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#09090B] p-3">
+                    <p className="text-[#6B7280]">{label}</p>
+                    <p className="mt-1 font-mono text-sm font-semibold text-[#111827] dark:text-white tabular-nums">{val}</p>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="mt-3 text-xs text-[#5F6878]">Select a numeric outcome column with at least 1 valid number.</p>
+              <p className="mt-3 text-xs text-[#6B7280]">Select a numeric outcome column with at least 1 valid number.</p>
             )}
           </section>
 
           <div className="grid gap-6 lg:grid-cols-2">
             {/* Correlation & Regression */}
-            <section className="rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-5">
-              <h2 className="font-serif text-xl font-semibold text-[#17243B] dark:text-white">
+            <section className="rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-5">
+              <h2 className="font-serif text-xl font-semibold text-[#111827] dark:text-white">
                 Pearson r &amp; Linear Regression
               </h2>
-              <p className="text-xs text-[#5F6878]">{saved.xCol} → {saved.yCol}</p>
+              <p className="text-xs text-[#6B7280]">{saved.xCol} → {saved.yCol}</p>
               {regression ? (
                 <div className="mt-4 space-y-2 text-xs">
-                  <div className="flex justify-between border-b border-[#EAE2D3] dark:border-slate-800 py-1.5"><span>Pearson r</span><span className="font-mono font-semibold">{formatNum(regression.r, 4)}</span></div>
-                  <div className="flex justify-between border-b border-[#EAE2D3] dark:border-slate-800 py-1.5"><span>R²</span><span className="font-mono font-semibold">{(regression.rSquared * 100).toFixed(2)}%</span></div>
-                  <div className="flex justify-between border-b border-[#EAE2D3] dark:border-slate-800 py-1.5"><span>Equation</span><span className="font-mono font-semibold">{regression.equation}</span></div>
-                  <div className="flex justify-between border-b border-[#EAE2D3] dark:border-slate-800 py-1.5"><span>t (df = {regression.df})</span><span className="font-mono">{formatNum(regression.tStat)}</span></div>
-                  <div className="flex justify-between py-1.5"><span>Two-tailed p-value</span><span className="font-mono font-semibold text-[#147D78]">{formatP(regression.pValue)}</span></div>
+                  <div className="flex justify-between border-b border-[#E5E7EB] dark:border-gray-800 py-1.5"><span>Pearson r</span><span className="font-mono font-semibold">{formatNum(regression.r, 4)}</span></div>
+                  <div className="flex justify-between border-b border-[#E5E7EB] dark:border-gray-800 py-1.5"><span>R²</span><span className="font-mono font-semibold">{(regression.rSquared * 100).toFixed(2)}%</span></div>
+                  <div className="flex justify-between border-b border-[#E5E7EB] dark:border-gray-800 py-1.5"><span>Equation</span><span className="font-mono font-semibold">{regression.equation}</span></div>
+                  <div className="flex justify-between border-b border-[#E5E7EB] dark:border-gray-800 py-1.5"><span>t (df = {regression.df})</span><span className="font-mono">{formatNum(regression.tStat)}</span></div>
+                  <div className="flex justify-between py-1.5"><span>Two-tailed p-value</span><span className="font-mono font-semibold text-accent-ink">{formatP(regression.pValue)}</span></div>
                 </div>
               ) : (
-                <p className="mt-3 text-xs text-[#5F6878]">Choose two distinct numeric columns with at least 3 paired observations.</p>
+                <p className="mt-3 text-xs text-[#6B7280]">Choose two distinct numeric columns with at least 3 paired observations.</p>
               )}
             </section>
 
             {/* Welch's t-test */}
-            <section className="rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-5">
+            <section className="rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-serif text-xl font-semibold text-[#17243B] dark:text-white">Welch&apos;s t-Test</h2>
+                <h2 className="font-serif text-xl font-semibold text-[#111827] dark:text-white">Welch&apos;s t-Test</h2>
                 {groupNames.length >= 2 && (
                   <div className="flex items-center gap-1.5 text-[11px]">
                     <select
                       value={saved.tGroupA}
                       onChange={(e) => setSaved((p) => ({ ...p, tGroupA: e.target.value }))}
-                      className="rounded border border-[#D8CCB7] dark:border-slate-700 bg-[#FCF8EF] dark:bg-[#0E1522] px-2 py-1"
+                      className="rounded border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-[#09090B] px-2 py-1"
                     >
                       {groupNames.map((g) => <option key={g} value={g}>{g}</option>)}
                     </select>
@@ -798,7 +802,7 @@ export function StatsProApp({
                     <select
                       value={saved.tGroupB}
                       onChange={(e) => setSaved((p) => ({ ...p, tGroupB: e.target.value }))}
-                      className="rounded border border-[#D8CCB7] dark:border-slate-700 bg-[#FCF8EF] dark:bg-[#0E1522] px-2 py-1"
+                      className="rounded border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-[#09090B] px-2 py-1"
                     >
                       {groupNames.map((g) => <option key={g} value={g}>{g}</option>)}
                     </select>
@@ -807,15 +811,15 @@ export function StatsProApp({
               </div>
               {welch ? (
                 <div className="mt-4 space-y-2 text-xs">
-                  <div className="flex justify-between border-b border-[#EAE2D3] dark:border-slate-800 py-1.5"><span>{saved.tGroupA} (n={welch.n1})</span><span className="font-mono">{formatNum(welch.mean1)} ± {formatNum(welch.sd1)}</span></div>
-                  <div className="flex justify-between border-b border-[#EAE2D3] dark:border-slate-800 py-1.5"><span>{saved.tGroupB} (n={welch.n2})</span><span className="font-mono">{formatNum(welch.mean2)} ± {formatNum(welch.sd2)}</span></div>
-                  <div className="flex justify-between border-b border-[#EAE2D3] dark:border-slate-800 py-1.5"><span>Mean Diff (CI)</span><span className="font-mono">{formatNum(welch.diff)} [{formatNum(welch.ciLow)}, {formatNum(welch.ciHigh)}]</span></div>
-                  <div className="flex justify-between border-b border-[#EAE2D3] dark:border-slate-800 py-1.5"><span>t (df = {welch.df.toFixed(2)})</span><span className="font-mono">{formatNum(welch.tStat)}</span></div>
-                  <div className="flex justify-between border-b border-[#EAE2D3] dark:border-slate-800 py-1.5"><span>Two-tailed p-value</span><span className="font-mono font-semibold text-[#147D78]">{formatP(welch.pValue)}</span></div>
+                  <div className="flex justify-between border-b border-[#E5E7EB] dark:border-gray-800 py-1.5"><span>{saved.tGroupA} (n={welch.n1})</span><span className="font-mono">{formatNum(welch.mean1)} ± {formatNum(welch.sd1)}</span></div>
+                  <div className="flex justify-between border-b border-[#E5E7EB] dark:border-gray-800 py-1.5"><span>{saved.tGroupB} (n={welch.n2})</span><span className="font-mono">{formatNum(welch.mean2)} ± {formatNum(welch.sd2)}</span></div>
+                  <div className="flex justify-between border-b border-[#E5E7EB] dark:border-gray-800 py-1.5"><span>Mean Diff (CI)</span><span className="font-mono">{formatNum(welch.diff)} [{formatNum(welch.ciLow)}, {formatNum(welch.ciHigh)}]</span></div>
+                  <div className="flex justify-between border-b border-[#E5E7EB] dark:border-gray-800 py-1.5"><span>t (df = {welch.df.toFixed(2)})</span><span className="font-mono">{formatNum(welch.tStat)}</span></div>
+                  <div className="flex justify-between border-b border-[#E5E7EB] dark:border-gray-800 py-1.5"><span>Two-tailed p-value</span><span className="font-mono font-semibold text-accent-ink">{formatP(welch.pValue)}</span></div>
                   <div className="flex justify-between py-1.5"><span>Cohen&apos;s d</span><span className="font-mono">{formatNum(welch.cohensD)}</span></div>
                 </div>
               ) : (
-                <p className="mt-3 text-xs text-[#5F6878]">Select two different groups with at least 2 observations each.</p>
+                <p className="mt-3 text-xs text-[#6B7280]">Select two different groups with at least 2 observations each.</p>
               )}
             </section>
           </div>
@@ -838,15 +842,15 @@ export function StatsProApp({
                 ['p-value', formatP(anova.pValue)],
                 ['Eta Squared (η²)', formatNum(anova.etaSquared, 4)],
               ].map(([l, v]) => (
-                <div key={l} className="rounded-xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-4">
-                  <p className="text-xs text-[#5F6878]">{l}</p>
-                  <p className="mt-1 font-mono text-xl font-semibold text-[#147D78] tabular-nums">{v}</p>
+                <div key={l} className="rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-4">
+                  <p className="text-xs text-[#6B7280]">{l}</p>
+                  <p className="mt-1 font-mono text-xl font-semibold text-accent-ink tabular-nums">{v}</p>
                 </div>
               ))}
             </div>
-            <div className="overflow-x-auto rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D]">
+            <div className="overflow-x-auto rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B]">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#17243B] text-white">
+                <thead className="bg-[#111827] text-white">
                   <tr>
                     <th className="px-4 py-2.5">Source</th>
                     <th className="px-4 py-2.5 text-right">SS</th>
@@ -856,14 +860,14 @@ export function StatsProApp({
                     <th className="px-4 py-2.5 text-right">p</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E4DAC7] dark:divide-slate-800 font-mono">
+                <tbody className="divide-y divide-[#E5E7EB] dark:divide-gray-800 font-mono">
                   <tr>
                     <td className="px-4 py-2.5 font-sans font-semibold">Between Groups</td>
                     <td className="px-4 py-2.5 text-right">{formatNum(anova.ssBetween)}</td>
                     <td className="px-4 py-2.5 text-right">{anova.dfBetween}</td>
                     <td className="px-4 py-2.5 text-right">{formatNum(anova.msBetween)}</td>
                     <td className="px-4 py-2.5 text-right font-semibold">{formatNum(anova.fStat)}</td>
-                    <td className="px-4 py-2.5 text-right font-semibold text-[#147D78]">{formatP(anova.pValue)}</td>
+                    <td className="px-4 py-2.5 text-right font-semibold text-accent-ink">{formatP(anova.pValue)}</td>
                   </tr>
                   <tr>
                     <td className="px-4 py-2.5 font-sans">Within Groups (Error)</td>
@@ -873,7 +877,7 @@ export function StatsProApp({
                     <td className="px-4 py-2.5 text-right">—</td>
                     <td className="px-4 py-2.5 text-right">—</td>
                   </tr>
-                  <tr className="bg-[#FCF8EF] dark:bg-[#0E1522] font-semibold">
+                  <tr className="bg-[#FAF9F6] dark:bg-[#09090B] font-semibold">
                     <td className="px-4 py-2.5 font-sans">Total</td>
                     <td className="px-4 py-2.5 text-right">{formatNum(anova.ssTotal)}</td>
                     <td className="px-4 py-2.5 text-right">{anova.totalN - 1}</td>
@@ -884,15 +888,15 @@ export function StatsProApp({
             </div>
             <div className="grid gap-3 sm:grid-cols-3 text-xs">
               {anova.groups.map((g) => (
-                <div key={g.name} className="rounded-xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-4">
-                  <p className="font-semibold text-[#17243B] dark:text-white">{g.name}</p>
-                  <p className="mt-1 font-mono text-[#5F6878]">n = {g.n} · M = {formatNum(g.mean)} · SD = {formatNum(g.sd)}</p>
+                <div key={g.name} className="rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-4">
+                  <p className="font-semibold text-[#111827] dark:text-white">{g.name}</p>
+                  <p className="mt-1 font-mono text-[#6B7280]">n = {g.n} · M = {formatNum(g.mean)} · SD = {formatNum(g.sd)}</p>
                 </div>
               ))}
             </div>
           </div>
         ) : (
-          <p className="mt-6 text-xs text-[#5F6878]">Provide at least 2 groups with 2+ numeric values each.</p>
+          <p className="mt-6 text-xs text-[#6B7280]">Provide at least 2 groups with 2+ numeric values each.</p>
         )
       )}
 
@@ -906,12 +910,12 @@ export function StatsProApp({
         ) : (
           <div className="mt-6 space-y-5">
             <div>
-              <label className="text-xs font-semibold text-[#17243B] dark:text-white">Contingency Table (CSV / TSV)</label>
+              <label className="text-xs font-semibold text-[#111827] dark:text-white">Contingency Table (CSV / TSV)</label>
               <textarea
                 rows={4}
                 value={saved.contingencyText}
                 onChange={(e) => setSaved((p) => ({ ...p, contingencyText: e.target.value }))}
-                className="mt-1.5 w-full rounded-xl border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-3 font-mono text-xs"
+                className="mt-1.5 w-full rounded-md border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] p-3 font-mono text-xs"
               />
             </div>
             {chiSquare ? (
@@ -923,9 +927,9 @@ export function StatsProApp({
                     ['p-value', formatP(chiSquare.pValue)],
                     ["Cramér's V", formatNum(chiSquare.cramersV, 4)],
                   ].map(([l, v]) => (
-                    <div key={l} className="rounded-xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-4">
-                      <p className="text-xs text-[#5F6878]">{l}</p>
-                      <p className="mt-1 font-mono text-xl font-semibold text-[#147D78] tabular-nums">{v}</p>
+                    <div key={l} className="rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-4">
+                      <p className="text-xs text-[#6B7280]">{l}</p>
+                      <p className="mt-1 font-mono text-xl font-semibold text-accent-ink tabular-nums">{v}</p>
                     </div>
                   ))}
                 </div>
@@ -934,22 +938,22 @@ export function StatsProApp({
                     Warning: {chiSquare.lowExpectedCells} cell(s) have expected count &lt; 5 (min expected = {chiSquare.minExpected.toFixed(2)}). Consider Fisher&apos;s exact test for small 2×2 tables.
                   </p>
                 )}
-                <div className="overflow-x-auto rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D]">
+                <div className="overflow-x-auto rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B]">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#17243B] text-white">
+                    <thead className="bg-[#111827] text-white">
                       <tr>
                         <th className="px-4 py-2.5">Row</th>
                         {chiSquare.colLabels.map((c) => <th key={c} className="px-4 py-2.5 text-right">{c} (Obs / Exp)</th>)}
                         <th className="px-4 py-2.5 text-right">Row Total</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#E4DAC7] dark:divide-slate-800 font-mono">
+                    <tbody className="divide-y divide-[#E5E7EB] dark:divide-gray-800 font-mono">
                       {chiSquare.rowLabels.map((rl, i) => (
                         <tr key={rl}>
                           <td className="px-4 py-2.5 font-sans font-semibold">{rl}</td>
                           {chiSquare.observed[i].map((obs, j) => (
                             <td key={j} className="px-4 py-2.5 text-right">
-                              {obs} <span className="text-[#5F6878]">/ {chiSquare.expected[i][j].toFixed(1)}</span>
+                              {obs} <span className="text-[#6B7280]">/ {chiSquare.expected[i][j].toFixed(1)}</span>
                             </td>
                           ))}
                           <td className="px-4 py-2.5 text-right font-semibold">{chiSquare.rowTotals[i]}</td>
@@ -960,7 +964,7 @@ export function StatsProApp({
                 </div>
               </>
             ) : (
-              <p className="text-xs text-[#5F6878]">Enter a valid 2×2 or larger contingency table with non-negative counts.</p>
+              <p className="text-xs text-[#6B7280]">Enter a valid 2×2 or larger contingency table with non-negative counts.</p>
             )}
           </div>
         )
@@ -975,16 +979,16 @@ export function StatsProApp({
           )
         ) : (
           <div className="mt-6 space-y-6">
-            <section className="rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-5">
+            <section className="rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="font-serif text-xl font-semibold text-[#17243B] dark:text-white">Mann-Whitney U Test (Tie-Corrected)</h2>
+                <h2 className="font-serif text-xl font-semibold text-[#111827] dark:text-white">Mann-Whitney U Test (Tie-Corrected)</h2>
                 {groupNames.length >= 2 && (
                   <div className="flex items-center gap-1.5 text-[11px]">
-                    <select value={saved.tGroupA} onChange={(e) => setSaved((p) => ({ ...p, tGroupA: e.target.value }))} className="rounded border border-[#D8CCB7] dark:border-slate-700 bg-[#FCF8EF] dark:bg-[#0E1522] px-2 py-1">
+                    <select value={saved.tGroupA} onChange={(e) => setSaved((p) => ({ ...p, tGroupA: e.target.value }))} className="rounded border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-[#09090B] px-2 py-1">
                       {groupNames.map((g) => <option key={g} value={g}>{g}</option>)}
                     </select>
                     <span>vs</span>
-                    <select value={saved.tGroupB} onChange={(e) => setSaved((p) => ({ ...p, tGroupB: e.target.value }))} className="rounded border border-[#D8CCB7] dark:border-slate-700 bg-[#FCF8EF] dark:bg-[#0E1522] px-2 py-1">
+                    <select value={saved.tGroupB} onChange={(e) => setSaved((p) => ({ ...p, tGroupB: e.target.value }))} className="rounded border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-[#09090B] px-2 py-1">
                       {groupNames.map((g) => <option key={g} value={g}>{g}</option>)}
                     </select>
                   </div>
@@ -992,24 +996,24 @@ export function StatsProApp({
               </div>
               {mannWhitney ? (
                 <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs">
-                  <div className="rounded-xl bg-[#FCF8EF] dark:bg-[#0E1522] p-3"><p className="text-[#5F6878]">U Statistic</p><p className="mt-1 font-mono text-lg font-semibold">{mannWhitney.uStat.toFixed(1)}</p></div>
-                  <div className="rounded-xl bg-[#FCF8EF] dark:bg-[#0E1522] p-3"><p className="text-[#5F6878]">z-score</p><p className="mt-1 font-mono text-lg font-semibold">{formatNum(mannWhitney.zStat)}</p></div>
-                  <div className="rounded-xl bg-[#FCF8EF] dark:bg-[#0E1522] p-3"><p className="text-[#5F6878]">Two-tailed p</p><p className="mt-1 font-mono text-lg font-semibold text-[#147D78]">{formatP(mannWhitney.pValue)}</p></div>
-                  <div className="rounded-xl bg-[#FCF8EF] dark:bg-[#0E1522] p-3"><p className="text-[#5F6878]">Rank-Biserial r</p><p className="mt-1 font-mono text-lg font-semibold">{formatNum(mannWhitney.rankBiserialR)}</p></div>
+                  <div className="rounded-md bg-[#FAF9F6] dark:bg-[#09090B] p-3"><p className="text-[#6B7280]">U Statistic</p><p className="mt-1 font-mono text-lg font-semibold">{mannWhitney.uStat.toFixed(1)}</p></div>
+                  <div className="rounded-md bg-[#FAF9F6] dark:bg-[#09090B] p-3"><p className="text-[#6B7280]">z-score</p><p className="mt-1 font-mono text-lg font-semibold">{formatNum(mannWhitney.zStat)}</p></div>
+                  <div className="rounded-md bg-[#FAF9F6] dark:bg-[#09090B] p-3"><p className="text-[#6B7280]">Two-tailed p</p><p className="mt-1 font-mono text-lg font-semibold text-accent-ink">{formatP(mannWhitney.pValue)}</p></div>
+                  <div className="rounded-md bg-[#FAF9F6] dark:bg-[#09090B] p-3"><p className="text-[#6B7280]">Rank-Biserial r</p><p className="mt-1 font-mono text-lg font-semibold">{formatNum(mannWhitney.rankBiserialR)}</p></div>
                 </div>
               ) : (
-                <p className="mt-3 text-xs text-[#5F6878]">Select two distinct groups with at least 2 observations each.</p>
+                <p className="mt-3 text-xs text-[#6B7280]">Select two distinct groups with at least 2 observations each.</p>
               )}
             </section>
 
-            <section className="rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-5 space-y-4">
-              <h2 className="font-serif text-xl font-semibold text-[#17243B] dark:text-white">Assumption Checks (Normality &amp; Equal Variance)</h2>
+            <section className="rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-5 space-y-4">
+              <h2 className="font-serif text-xl font-semibold text-[#111827] dark:text-white">Assumption Checks (Normality &amp; Equal Variance)</h2>
               {assumptions.levene && (
-                <div className="rounded-xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#0E1522] p-4 text-xs">
-                  <p className="font-semibold text-[#17243B] dark:text-white">Brown-Forsythe (Median-Centered Levene&apos;s Test)</p>
+                <div className="rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#09090B] p-4 text-xs">
+                  <p className="font-semibold text-[#111827] dark:text-white">Brown-Forsythe (Median-Centered Levene&apos;s Test)</p>
                   <p className="mt-1 font-mono">
                     F({assumptions.levene.df1}, {assumptions.levene.df2}) = {formatNum(assumptions.levene.fStat)}, p = {formatP(assumptions.levene.pValue)} —{' '}
-                    <span className={assumptions.levene.equalVarianceAt05 ? 'text-[#147D78]' : 'text-[#9A6820]'}>
+                    <span className={assumptions.levene.equalVarianceAt05 ? 'text-accent-ink' : 'text-[#9A6820]'}>
                       {assumptions.levene.equalVarianceAt05 ? 'Equal variances assumption plausible' : 'Unequal variances detected (use Welch’s test)'}
                     </span>
                   </p>
@@ -1017,7 +1021,7 @@ export function StatsProApp({
               )}
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-[#E4DAC7] dark:border-slate-800 text-[#5F6878]">
+                  <thead className="border-b border-[#E5E7EB] dark:border-gray-800 text-[#6B7280]">
                     <tr>
                       <th className="py-2 pr-3">Group</th>
                       <th className="py-2 pr-3">n</th>
@@ -1028,7 +1032,7 @@ export function StatsProApp({
                       <th className="py-2">Guidance</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E4DAC7] dark:divide-slate-800">
+                  <tbody className="divide-y divide-[#E5E7EB] dark:divide-gray-800">
                     {assumptions.normality.map((g) => (
                       <tr key={g.name}>
                         <td className="py-2 pr-3 font-semibold">{g.name}</td>
@@ -1037,7 +1041,7 @@ export function StatsProApp({
                         <td className="py-2 pr-3 font-mono">{formatNum(g.excessKurtosis)}</td>
                         <td className="py-2 pr-3 font-mono">{formatNum(g.jarqueBera)}</td>
                         <td className="py-2 pr-3 font-mono font-semibold">{formatP(g.pValue)}</td>
-                        <td className="py-2 text-[#5F6878]">{g.note}</td>
+                        <td className="py-2 text-[#6B7280]">{g.note}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -1052,30 +1056,30 @@ export function StatsProApp({
       {tab === 'exports' && (
         <div className="mt-6 space-y-6">
           <div className="no-print grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            <button type="button" onClick={handleExportExcel} className="flex flex-col items-start gap-1.5 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-5 text-left hover:border-[#147D78]">
+            <button type="button" onClick={handleExportExcel} className="flex flex-col items-start gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-5 text-left hover:border-line-hover">
               <div className="flex w-full items-center justify-between">
-                <FileSpreadsheet className="h-5 w-5 text-[#147D78]" />
+                <FileSpreadsheet className="h-5 w-5 text-accent-ink" />
                 {!isLicensed && <Lock className="h-3.5 w-3.5 text-[#9A6820]" />}
               </div>
-              <span className="text-sm font-semibold text-[#17243B] dark:text-white">Export Excel (.xlsx)</span>
-              <span className="text-[11px] text-[#5F6878]">Summary tables &amp; raw dataset sheets</span>
+              <span className="text-sm font-semibold text-[#111827] dark:text-white">Export Excel (.xlsx)</span>
+              <span className="text-[11px] text-[#6B7280]">Summary tables &amp; raw dataset sheets</span>
             </button>
 
-            <button type="button" onClick={handleExportCsv} className="flex flex-col items-start gap-1.5 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-5 text-left hover:border-[#147D78]">
+            <button type="button" onClick={handleExportCsv} className="flex flex-col items-start gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-5 text-left hover:border-line-hover">
               <div className="flex w-full items-center justify-between">
-                <Download className="h-5 w-5 text-[#147D78]" />
+                <Download className="h-5 w-5 text-accent-ink" />
                 {!isLicensed && <Lock className="h-3.5 w-3.5 text-[#9A6820]" />}
               </div>
-              <span className="text-sm font-semibold text-[#17243B] dark:text-white">Export Summary CSV</span>
-              <span className="text-[11px] text-[#5F6878]">All computed metrics &amp; APA lines</span>
+              <span className="text-sm font-semibold text-[#111827] dark:text-white">Export Summary CSV</span>
+              <span className="text-[11px] text-[#6B7280]">All computed metrics &amp; APA lines</span>
             </button>
 
-            <div className="flex flex-col items-start gap-1.5 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-5">
+            <div className="flex flex-col items-start gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-5">
               <div className="flex w-full items-center justify-between">
-                <Upload className="h-5 w-5 text-[#147D78]" />
+                <Upload className="h-5 w-5 text-accent-ink" />
                 {!isLicensed && <Lock className="h-3.5 w-3.5 text-[#9A6820]" />}
               </div>
-              <span className="text-sm font-semibold text-[#17243B] dark:text-white">JSON Backup / Restore</span>
+              <span className="text-sm font-semibold text-[#111827] dark:text-white">JSON Backup / Restore</span>
               <div className="mt-1 flex gap-3 text-[11px]">
                 <button
                   type="button"
@@ -1086,11 +1090,11 @@ export function StatsProApp({
                     }
                     triggerDownload(new Blob([JSON.stringify(saved, null, 2)], { type: 'application/json' }), 'research-stats-backup.json');
                   }}
-                  className="font-semibold text-[#147D78] hover:underline"
+                  className="font-semibold text-accent-ink hover:underline"
                 >
                   Download
                 </button>
-                <label className="cursor-pointer font-semibold text-[#475467] dark:text-slate-300 hover:underline">
+                <label className="cursor-pointer font-semibold text-[#6B7280] dark:text-gray-300 hover:underline">
                   Restore
                   <input type="file" accept="application/json" onChange={handleImportJson} className="hidden" />
                 </label>
@@ -1101,47 +1105,47 @@ export function StatsProApp({
               type="button"
               disabled={busyHtml}
               onClick={handleDownloadLicensedHtml}
-              className="flex flex-col items-start gap-1.5 rounded-2xl border border-[#147D78]/40 bg-[#E1F3F2]/55 dark:bg-[#147D78]/15 p-5 text-left hover:border-[#147D78] disabled:opacity-60"
+              className="flex flex-col items-start gap-1.5 rounded-lg border border-line-hover bg-[#F4F4F5]/55 dark:bg-[#27272A] p-5 text-left hover:border-line-hover disabled:opacity-60"
             >
               <div className="flex w-full items-center justify-between">
-                <FileCode className="h-5 w-5 text-[#147D78]" />
+                <FileCode className="h-5 w-5 text-accent-ink" />
                 {!isLicensed && <Lock className="h-3.5 w-3.5 text-[#9A6820]" />}
               </div>
-              <span className="text-sm font-semibold text-[#17243B] dark:text-white">
+              <span className="text-sm font-semibold text-[#111827] dark:text-white">
                 {busyHtml ? 'Preparing Copy…' : 'Offline HTML Report'}
               </span>
-              <span className="text-[11px] text-[#0F5C59] dark:text-[#A6E3DF]">
+              <span className="text-[11px] text-accent-ink dark:text-[#E4E4E7]">
                 Watermarked APA report stamped with your email &amp; order ID
               </span>
             </button>
           </div>
 
           {/* Printable APA Preview */}
-          <div className="rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-6 space-y-5">
-            <div className="no-print flex flex-wrap items-center justify-between gap-2 border-b border-[#E4DAC7] dark:border-slate-800 pb-4">
+          <div className="rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-6 space-y-5">
+            <div className="no-print flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] dark:border-gray-800 pb-4">
               <div>
-                <h2 className="font-serif text-xl font-semibold text-[#17243B] dark:text-white">{saved.studyTitle}</h2>
-                <p className="text-xs text-[#5F6878]">Printable APA-style statistical summary preview</p>
+                <h2 className="font-serif text-xl font-semibold text-[#111827] dark:text-white">{saved.studyTitle}</h2>
+                <p className="text-xs text-[#6B7280]">Printable APA-style statistical summary preview</p>
               </div>
-              <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-1.5 rounded-lg bg-[#17243B] dark:bg-[#147D78] px-4 py-2 text-xs font-semibold text-white">
+              <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-1.5 rounded-lg bg-[#111827] dark:bg-accent-fill px-4 py-2 text-xs font-semibold text-white">
                 <Printer className="h-3.5 w-3.5" />
                 Print / Save PDF
               </button>
             </div>
             {summaryBlocks.map((b) => (
-              <div key={b.heading} className="border-b border-[#EAE2D3] dark:border-slate-800 pb-4 last:border-b-0 break-inside-avoid">
-                <h3 className="font-serif text-lg font-semibold text-[#17243B] dark:text-white">{b.heading}</h3>
-                <p className="text-[11px] text-[#5F6878]">{b.subtitle}</p>
+              <div key={b.heading} className="border-b border-[#E5E7EB] dark:border-gray-800 pb-4 last:border-b-0 break-inside-avoid">
+                <h3 className="font-serif text-lg font-semibold text-[#111827] dark:text-white">{b.heading}</h3>
+                <p className="text-[11px] text-[#6B7280]">{b.subtitle}</p>
                 <div className="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-2 text-xs">
                   {b.rows.map((r) => (
-                    <div key={r.label} className="flex justify-between border-b border-dashed border-[#EAE2D3] dark:border-slate-800 py-1">
-                      <span className="text-[#475467] dark:text-slate-300">{r.label}</span>
-                      <span className="font-mono font-semibold text-[#17243B] dark:text-white">{r.value}</span>
+                    <div key={r.label} className="flex justify-between border-b border-dashed border-[#E5E7EB] dark:border-gray-800 py-1">
+                      <span className="text-[#6B7280] dark:text-gray-300">{r.label}</span>
+                      <span className="font-mono font-semibold text-[#111827] dark:text-white">{r.value}</span>
                     </div>
                   ))}
                 </div>
                 {b.interpretation && (
-                  <p className="mt-3 border-l-2 border-[#147D78] bg-[#F1F8F7] dark:bg-[#147D78]/10 px-3 py-2 text-xs leading-relaxed text-[#0F5C59] dark:text-[#A6E3DF]">
+                  <p className="mt-3 border-l-2 border-accent-ink bg-[#F1F8F7] dark:bg-[#27272A] px-3 py-2 text-xs leading-relaxed text-accent-ink dark:text-[#E4E4E7]">
                     {b.interpretation}
                   </p>
                 )}
@@ -1151,7 +1155,7 @@ export function StatsProApp({
         </div>
       )}
 
-      <p className="no-print mt-8 flex items-center gap-1.5 text-[11px] text-[#5F6878]">
+      <p className="no-print mt-8 flex items-center gap-1.5 text-[11px] text-[#6B7280]">
         <BarChart3 className="h-3.5 w-3.5" />
         All datasets and statistical computations run privately in your browser.
       </p>

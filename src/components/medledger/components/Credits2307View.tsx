@@ -184,42 +184,42 @@ export const Credits2307View: React.FC<Credits2307ViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Totals */}
-      <section className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+      <section className="rounded-md border border-gray-200 bg-white overflow-hidden">
+        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gray-200">
           <div className="p-5">
-            <p className="text-xs font-medium text-slate-500">Total Creditable Tax Withheld</p>
-            <p className="mt-1.5 font-mono text-xl font-semibold text-teal-700 tabular-nums">
+            <p className="text-xs font-medium text-gray-500">Total Creditable Tax Withheld</p>
+            <p className="mt-1.5 font-mono text-xl font-semibold text-zinc-900 tabular-nums">
               {formatPHP(totals.withheld)}
             </p>
-            <p className="mt-1 text-xs text-slate-500">Directly deducted from 1701Q / 1701A tax due</p>
+            <p className="mt-1 text-xs text-gray-500">Directly deducted from 1701Q / 1701A tax due</p>
           </div>
           <div className="p-5">
-            <p className="text-xs font-medium text-slate-500">Gross Payments Covered</p>
-            <p className="mt-1.5 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+            <p className="text-xs font-medium text-gray-500">Gross Payments Covered</p>
+            <p className="mt-1.5 font-mono text-xl font-semibold text-gray-900 tabular-nums">
               {formatPHP(totals.payment)}
             </p>
-            <p className="mt-1 text-xs text-slate-500">{filtered.length} Form 2307 certificates</p>
+            <p className="mt-1 text-xs text-gray-500">{filtered.length} Form 2307 certificates</p>
           </div>
           <div className="p-5">
-            <p className="text-xs font-medium text-slate-500">Unique Payors / Institutions</p>
-            <p className="mt-1.5 font-mono text-xl font-semibold text-slate-900 tabular-nums">
+            <p className="text-xs font-medium text-gray-500">Unique Payors / Institutions</p>
+            <p className="mt-1.5 font-mono text-xl font-semibold text-gray-900 tabular-nums">
               {byPayor.length}
             </p>
-            <p className="mt-1 text-xs text-slate-500">Ready for SAWT schedule export</p>
+            <p className="mt-1 text-xs text-gray-500">Ready for SAWT schedule export</p>
           </div>
         </div>
       </section>
 
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex items-center rounded-lg bg-slate-100 p-1">
+        <div className="inline-flex items-center rounded-lg bg-gray-100 p-1">
           {(['ALL', 1, 2, 3, 4] as const).map((q) => (
             <button
               key={String(q)}
               type="button"
               onClick={() => setQuarterFilter(q)}
               className={`rounded-md px-3 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                quarterFilter === q ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                quarterFilter === q ? 'bg-white text-gray-900' : 'text-gray-600 hover:text-gray-900'
               }`}
             >
               {q === 'ALL' ? 'All Quarters' : `Q${q}`}
@@ -232,7 +232,7 @@ export const Credits2307View: React.FC<Credits2307ViewProps> = ({
             type="button"
             onClick={handleExportSawt}
             disabled={filtered.length === 0}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3.5 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-40 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             Export SAWT CSV
@@ -240,7 +240,7 @@ export const Credits2307View: React.FC<Credits2307ViewProps> = ({
           <button
             type="button"
             onClick={openNew}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-2 text-xs font-medium text-white hover:bg-teal-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-medium text-white hover:bg-zinc-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             Add Form 2307
@@ -249,17 +249,17 @@ export const Credits2307View: React.FC<Credits2307ViewProps> = ({
       </div>
 
       {/* Main table */}
-      <section className="rounded-xl border border-slate-200 bg-white overflow-hidden">
+      <section className="rounded-md border border-gray-200 bg-white overflow-hidden">
         {filtered.length === 0 ? (
           <div className="px-6 py-14 text-center">
-            <p className="text-sm font-medium text-slate-900">No BIR Form 2307 certificates recorded</p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="text-sm font-medium text-gray-900">No BIR Form 2307 certificates recorded</p>
+            <p className="mt-1 text-xs text-gray-500">
               Add signed Form 2307 certificates issued by hospitals and HMOs. Every peso withheld reduces your income tax payable.
             </p>
             <button
               type="button"
               onClick={openNew}
-              className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-4 py-2 text-xs font-medium text-white hover:bg-teal-800 cursor-pointer"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-medium text-white hover:bg-zinc-900 cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               Log First Form 2307
@@ -268,7 +268,7 @@ export const Credits2307View: React.FC<Credits2307ViewProps> = ({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs font-medium text-slate-500 border-b border-slate-200">
+              <thead className="bg-gray-50 text-xs font-medium text-gray-500 border-b border-gray-200">
                 <tr>
                   <th className="px-5 py-3">Period</th>
                   <th className="px-4 py-3">Payor &amp; TIN</th>
@@ -279,26 +279,26 @@ export const Credits2307View: React.FC<Credits2307ViewProps> = ({
                   <th className="px-5 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-gray-100">
                 {filtered.map((c) => (
-                  <tr key={c.id} className="hover:bg-slate-50/70 transition-colors">
-                    <td className="px-5 py-3.5 font-mono text-xs text-slate-700 whitespace-nowrap">
+                  <tr key={c.id} className="hover:bg-gray-50/70 transition-colors">
+                    <td className="px-5 py-3.5 font-mono text-xs text-gray-700 whitespace-nowrap">
                       Q{c.quarter} · {c.taxYear}
                     </td>
                     <td className="px-4 py-3.5 min-w-[210px]">
-                      <p className="font-medium text-slate-900">{c.payorName}</p>
-                      <p className="font-mono text-xs text-slate-500 mt-0.5">TIN {c.payorTin}</p>
+                      <p className="font-medium text-gray-900">{c.payorName}</p>
+                      <p className="font-mono text-xs text-gray-500 mt-0.5">TIN {c.payorTin}</p>
                     </td>
-                    <td className="px-4 py-3.5 font-mono text-xs text-slate-700 whitespace-nowrap">
+                    <td className="px-4 py-3.5 font-mono text-xs text-gray-700 whitespace-nowrap">
                       {c.atcCode}
                     </td>
-                    <td className="px-4 py-3.5 text-right font-mono text-xs text-slate-900 whitespace-nowrap tabular-nums">
+                    <td className="px-4 py-3.5 text-right font-mono text-xs text-gray-900 whitespace-nowrap tabular-nums">
                       {formatPHP(c.incomePayment)}
                     </td>
-                    <td className="px-4 py-3.5 text-right font-mono text-xs text-slate-600 whitespace-nowrap tabular-nums">
+                    <td className="px-4 py-3.5 text-right font-mono text-xs text-gray-600 whitespace-nowrap tabular-nums">
                       {formatPercent(c.taxRate, 0)}
                     </td>
-                    <td className="px-4 py-3.5 text-right font-mono text-xs font-semibold text-teal-700 whitespace-nowrap tabular-nums">
+                    <td className="px-4 py-3.5 text-right font-mono text-xs font-semibold text-zinc-900 whitespace-nowrap tabular-nums">
                       {formatPHP(c.taxWithheld)}
                     </td>
                     <td className="px-5 py-3.5 text-right whitespace-nowrap">
@@ -306,7 +306,7 @@ export const Credits2307View: React.FC<Credits2307ViewProps> = ({
                         <button
                           type="button"
                           onClick={() => openEdit(c)}
-                          className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
+                          className="rounded-md p-1.5 text-gray-500 hover:bg-gray-100 hover:text-gray-900 cursor-pointer"
                           aria-label={`Edit 2307 from ${c.payorName}`}
                         >
                           <Pencil className="h-3.5 w-3.5" />
@@ -314,7 +314,7 @@ export const Credits2307View: React.FC<Credits2307ViewProps> = ({
                         <button
                           type="button"
                           onClick={() => setDeleteTarget(c)}
-                          className="rounded-md p-1.5 text-slate-500 hover:bg-red-50 hover:text-red-700 cursor-pointer"
+                          className="rounded-md p-1.5 text-gray-500 hover:bg-red-50 hover:text-red-700 cursor-pointer"
                           aria-label={`Delete 2307 from ${c.payorName}`}
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -331,20 +331,20 @@ export const Credits2307View: React.FC<Credits2307ViewProps> = ({
 
       {/* Payor summary */}
       {byPayor.length > 0 && (
-        <section className="rounded-xl border border-slate-200 bg-white overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-slate-200">
-            <h2 className="text-sm font-semibold text-slate-900">Summary by Withholding Agent</h2>
+        <section className="rounded-md border border-gray-200 bg-white overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-gray-200">
+            <h2 className="text-sm font-semibold text-gray-900">Summary by Withholding Agent</h2>
           </div>
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-gray-100">
             {byPayor.map((p) => (
               <div key={`${p.tin}|${p.name}`} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-sm">
                 <div>
-                  <p className="font-medium text-slate-900">{p.name}</p>
-                  <p className="text-xs text-slate-500 font-mono">TIN {p.tin} · {p.count} cert{p.count > 1 ? 's' : ''}</p>
+                  <p className="font-medium text-gray-900">{p.name}</p>
+                  <p className="text-xs text-gray-500 font-mono">TIN {p.tin} · {p.count} cert{p.count > 1 ? 's' : ''}</p>
                 </div>
                 <div className="text-right font-mono tabular-nums">
-                  <p className="text-xs font-semibold text-teal-700">{formatPHP(p.withheld)}</p>
-                  <p className="text-xs text-slate-500">on {formatPHP(p.payment, false)}</p>
+                  <p className="text-xs font-semibold text-zinc-900">{formatPHP(p.withheld)}</p>
+                  <p className="text-xs text-gray-500">on {formatPHP(p.payment, false)}</p>
                 </div>
               </div>
             ))}
@@ -354,16 +354,16 @@ export const Credits2307View: React.FC<Credits2307ViewProps> = ({
 
       {/* Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4" role="dialog" aria-modal="true" aria-labelledby="c2307-modal-title">
-          <div className="w-full max-w-lg rounded-xl border border-slate-200 bg-white shadow-xl">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
-              <h3 id="c2307-modal-title" className="text-base font-semibold text-slate-900">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/40 p-4" role="dialog" aria-modal="true" aria-labelledby="c2307-modal-title">
+          <div className="w-full max-w-lg rounded-md border border-gray-200 bg-white shadow-sm">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+              <h3 id="c2307-modal-title" className="text-base font-semibold text-gray-900">
                 {editingId ? 'Edit Form 2307 Certificate' : 'Add BIR Form 2307'}
               </h3>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+                className="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="h-4 w-4" />
@@ -377,11 +377,11 @@ export const Credits2307View: React.FC<Credits2307ViewProps> = ({
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Quarter</label>
+                  <label className="block text-xs font-medium text-gray-700 mb-1">Quarter</label>
                   <select
                     value={draft.quarter}
                     onChange={(e) => handleQuarterChange(Number(e.target.value) as Quarter)}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                    className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
                   >
                     <option value={1}>Q1 (Jan – Mar)</option>
                     <option value={2}>Q2 (Apr – Jun)</option>
@@ -390,11 +390,11 @@ export const Credits2307View: React.FC<Credits2307ViewProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">ATC Code</label>
+                  <label className="block text-xs font-medium text-gray-700 mb-1">ATC Code</label>
                   <select
                     value={draft.atcCode}
                     onChange={(e) => handleAtcChange(e.target.value as AtcCode)}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                    className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
                   >
                     {ATC_OPTIONS.map((o) => (
                       <option key={o.code} value={o.code}>{o.label}</option>
@@ -404,32 +404,32 @@ export const Credits2307View: React.FC<Credits2307ViewProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Payor Registered Name (Hospital / HMO)</label>
+                <label className="block text-xs font-medium text-gray-700 mb-1">Payor Registered Name (Hospital / HMO)</label>
                 <input
                   type="text"
                   value={draft.payorName}
                   onChange={(e) => setDraft({ ...draft, payorName: e.target.value })}
                   placeholder="e.g. Maxicare Healthcare Corp."
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Payor TIN (from Form 2307 Item 6)</label>
+                <label className="block text-xs font-medium text-gray-700 mb-1">Payor TIN (from Form 2307 Item 6)</label>
                 <input
                   type="text"
                   value={draft.payorTin}
                   onChange={(e) => setDraft({ ...draft, payorTin: formatTinInput(e.target.value) })}
                   placeholder="000-000-000-000"
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-mono text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-mono text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
                   required
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Income Payment (PHP)</label>
+                  <label className="block text-xs font-medium text-gray-700 mb-1">Income Payment (PHP)</label>
                   <input
                     type="number"
                     min="0"
@@ -437,12 +437,12 @@ export const Credits2307View: React.FC<Credits2307ViewProps> = ({
                     value={draft.incomePayment || ''}
                     onChange={(e) => handlePaymentChange(Number(e.target.value))}
                     placeholder="0.00"
-                    className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-mono tabular-nums text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                    className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-mono tabular-nums text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Tax Withheld (PHP)</label>
+                  <label className="block text-xs font-medium text-gray-700 mb-1">Tax Withheld (PHP)</label>
                   <input
                     type="number"
                     min="0"
@@ -450,34 +450,34 @@ export const Credits2307View: React.FC<Credits2307ViewProps> = ({
                     value={draft.taxWithheld || ''}
                     onChange={(e) => setDraft({ ...draft, taxWithheld: Number(e.target.value) })}
                     placeholder="0.00"
-                    className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-mono tabular-nums text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                    className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-mono tabular-nums text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1">Notes (Optional)</label>
+                <label className="block text-xs font-medium text-gray-700 mb-1">Notes (Optional)</label>
                 <input
                   type="text"
                   value={draft.notes || ''}
                   onChange={(e) => setDraft({ ...draft, notes: e.target.value })}
                   placeholder="Where the signed PDF copy is archived"
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/15"
+                  className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-400/15"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-2 pt-3 border-t border-gray-100">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                  className="rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white hover:bg-teal-800 cursor-pointer"
+                  className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-900 cursor-pointer"
                 >
                   {editingId ? 'Save Changes' : 'Save 2307'}
                 </button>

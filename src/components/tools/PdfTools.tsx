@@ -281,7 +281,7 @@ export function PdfToolWorkspace({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-dashed border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#131C2D] p-8 text-center">
+      <div className="rounded-md border border-dashed border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#18181B] p-8 text-center">
         <input
           id="pdf-tool-input"
           type="file"
@@ -292,26 +292,26 @@ export function PdfToolWorkspace({
         />
         <label
           htmlFor="pdf-tool-input"
-          className="inline-flex cursor-pointer flex-col items-center gap-2 text-sm text-[#475467] dark:text-slate-300"
+          className="inline-flex cursor-pointer flex-col items-center gap-2 text-sm text-[#6B7280] dark:text-gray-300"
         >
-          <Upload className="h-6 w-6 text-[#147D78]" />
-          <span className="font-semibold text-[#17243B] dark:text-white">
+          <Upload className="h-6 w-6 text-accent-ink" />
+          <span className="font-semibold text-[#111827] dark:text-white">
             Click to upload {isImageInput ? 'image file(s)' : allowMultiple ? 'PDF files' : 'a PDF file'}
           </span>
-          <span className="text-xs text-[#667085] dark:text-slate-400">
+          <span className="text-xs text-[#6B7280] dark:text-gray-400">
             Processed 100% locally in your browser — files never leave your device.
           </span>
         </label>
       </div>
 
       {files.length > 0 && (
-        <div className="divide-y divide-[#E5E7EB] dark:divide-slate-800 rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-[#131C2D]">
+        <div className="divide-y divide-[#E5E7EB] dark:divide-gray-800 rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B]">
           {files.map((f, idx) => (
             <div key={`${f.name}-${idx}`} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
               <div className="flex min-w-0 items-center gap-3">
-                <FileText className="h-4 w-4 shrink-0 text-[#147D78]" />
-                <span className="truncate font-medium text-[#17243B] dark:text-white">{f.name}</span>
-                <span className="shrink-0 text-xs text-[#667085] tabular-nums">{Math.round(f.size / 1024)} KB</span>
+                <FileText className="h-4 w-4 shrink-0 text-accent-ink" />
+                <span className="truncate font-medium text-[#111827] dark:text-white">{f.name}</span>
+                <span className="shrink-0 text-xs text-[#6B7280] tabular-nums">{Math.round(f.size / 1024)} KB</span>
               </div>
               <div className="flex shrink-0 items-center gap-1">
                 {allowMultiple && (
@@ -320,7 +320,7 @@ export function PdfToolWorkspace({
                       type="button"
                       onClick={() => moveFile(idx, -1)}
                       disabled={idx === 0}
-                      className="rounded p-1.5 text-[#667085] hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30"
+                      className="rounded p-1.5 text-[#6B7280] hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-30"
                       aria-label="Move up"
                     >
                       <ArrowUp className="h-4 w-4" />
@@ -329,7 +329,7 @@ export function PdfToolWorkspace({
                       type="button"
                       onClick={() => moveFile(idx, 1)}
                       disabled={idx === files.length - 1}
-                      className="rounded p-1.5 text-[#667085] hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30"
+                      className="rounded p-1.5 text-[#6B7280] hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-30"
                       aria-label="Move down"
                     >
                       <ArrowDown className="h-4 w-4" />
@@ -339,7 +339,7 @@ export function PdfToolWorkspace({
                 <button
                   type="button"
                   onClick={() => setFiles((prev) => prev.filter((_, i) => i !== idx))}
-                  className="rounded p-1.5 text-[#667085] hover:text-red-600"
+                  className="rounded p-1.5 text-[#6B7280] hover:text-red-600"
                   aria-label="Remove file"
                 >
                   <Trash2 className="h-4 w-4" />
@@ -353,14 +353,14 @@ export function PdfToolWorkspace({
       {/* Contextual Controls */}
       {(tool.id === 'split-pdf' || tool.id === 'organize-pdf') && (
         <div className="max-w-sm space-y-1.5">
-          <label className="text-sm font-medium text-[#17243B] dark:text-white">
+          <label className="text-sm font-medium text-[#111827] dark:text-white">
             Page order / range (e.g. 1-2, 4 or 3,1,2)
           </label>
           <input
             type="text"
             value={pageRange}
             onChange={(e) => setPageRange(e.target.value)}
-            className="w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm tabular-nums"
+            className="w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm tabular-nums"
           />
         </div>
       )}
@@ -374,8 +374,8 @@ export function PdfToolWorkspace({
               onClick={() => setRotation(deg)}
               className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors whitespace-nowrap ${
                 rotation === deg
-                  ? 'bg-[#17243B] text-white dark:bg-[#147D78]'
-                  : 'border border-[#E5E7EB] dark:border-slate-700 text-[#475467] dark:text-slate-300'
+                  ? 'bg-[#111827] text-white dark:bg-accent-fill'
+                  : 'border border-[#E5E7EB] dark:border-gray-700 text-[#6B7280] dark:text-gray-300'
               }`}
             >
               Rotate {deg}°
@@ -387,16 +387,16 @@ export function PdfToolWorkspace({
       {tool.id === 'add-pdf-watermark' && (
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="text-sm font-medium text-[#17243B] dark:text-white">Watermark Text</label>
+            <label className="text-sm font-medium text-[#111827] dark:text-white">Watermark Text</label>
             <input
               type="text"
               value={watermarkText}
               onChange={(e) => setWatermarkText(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm"
             />
           </div>
           <div>
-            <label className="text-sm font-medium text-[#17243B] dark:text-white">
+            <label className="text-sm font-medium text-[#111827] dark:text-white">
               Opacity ({Math.round(watermarkOpacity * 100)}%)
             </label>
             <input
@@ -406,7 +406,7 @@ export function PdfToolWorkspace({
               step={0.05}
               value={watermarkOpacity}
               onChange={(e) => setWatermarkOpacity(Number(e.target.value))}
-              className="mt-3 w-full accent-[#147D78]"
+              className="mt-3 w-full accent-accent-ink"
             />
           </div>
         </div>
@@ -415,7 +415,7 @@ export function PdfToolWorkspace({
       {isImageInput && (
         <div className="flex flex-wrap items-center gap-6">
           <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-[#17243B] dark:text-white">Page Size:</span>
+            <span className="text-sm font-medium text-[#111827] dark:text-white">Page Size:</span>
             {(['a4', 'letter'] as const).map((sz) => (
               <button
                 key={sz}
@@ -423,20 +423,20 @@ export function PdfToolWorkspace({
                 onClick={() => setPageSize(sz)}
                 className={`rounded-lg px-3 py-1.5 text-sm font-medium uppercase ${
                   pageSize === sz
-                    ? 'bg-[#17243B] text-white dark:bg-[#147D78]'
-                    : 'border border-[#E5E7EB] dark:border-slate-700 text-[#475467] dark:text-slate-300'
+                    ? 'bg-[#111827] text-white dark:bg-accent-fill'
+                    : 'border border-[#E5E7EB] dark:border-gray-700 text-[#6B7280] dark:text-gray-300'
                 }`}
               >
                 {sz}
               </button>
             ))}
           </div>
-          <label className="flex cursor-pointer items-center gap-2 text-sm text-[#475467] dark:text-slate-300">
+          <label className="flex cursor-pointer items-center gap-2 text-sm text-[#6B7280] dark:text-gray-300">
             <input
               type="checkbox"
               checked={scanGrayscale}
               onChange={(e) => setScanGrayscale(e.target.checked)}
-              className="accent-[#147D78]"
+              className="accent-accent-ink"
             />
             High-contrast document scan filter
           </label>
@@ -446,8 +446,8 @@ export function PdfToolWorkspace({
       {tool.id === 'sign-pdf' && (
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <label className="text-sm font-medium text-[#17243B] dark:text-white">Draw your visual signature below</label>
-            <button type="button" onClick={clearSignature} className="text-xs font-medium text-[#147D78] hover:underline">
+            <label className="text-sm font-medium text-[#111827] dark:text-white">Draw your visual signature below</label>
+            <button type="button" onClick={clearSignature} className="text-xs font-medium text-accent-ink hover:underline">
               Clear signature
             </button>
           </div>
@@ -459,19 +459,19 @@ export function PdfToolWorkspace({
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerLeave={handlePointerUp}
-            className="w-full max-w-md touch-none rounded-lg border border-[#D0D5DD] bg-white cursor-crosshair"
+            className="w-full max-w-md touch-none rounded-lg border border-[#D4D4D8] bg-white cursor-crosshair"
           />
           <div className="flex items-center gap-3 text-sm">
-            <label className="text-[#475467] dark:text-slate-300">Target page number:</label>
+            <label className="text-[#6B7280] dark:text-gray-300">Target page number:</label>
             <input
               type="number"
               min={1}
               value={signPage}
               onChange={(e) => setSignPage(Math.max(1, Number(e.target.value)))}
-              className="w-20 rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-2.5 py-1 tabular-nums"
+              className="w-20 rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-2.5 py-1 tabular-nums"
             />
           </div>
-          <p className="text-xs text-[#667085] dark:text-slate-400">
+          <p className="text-xs text-[#6B7280] dark:text-gray-400">
             Visual electronic signatures embed your drawn image into the PDF page and are distinct from CA-verified cryptographic digital signatures.
           </p>
         </div>
@@ -488,7 +488,7 @@ export function PdfToolWorkspace({
           type="button"
           onClick={process}
           disabled={busy}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#147D78] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0F5C59] disabled:opacity-50 whitespace-nowrap"
+          className="inline-flex items-center gap-2 rounded-lg bg-accent-fill px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-fill-hover disabled:opacity-50 whitespace-nowrap"
         >
           {busy ? 'Processing…' : `Process ${tool.name}`}
         </button>
@@ -500,22 +500,22 @@ export function PdfToolWorkspace({
             setResultInfo(null);
             setError(null);
           }}
-          className="rounded-lg border border-[#E5E7EB] dark:border-slate-700 px-4 py-2.5 text-sm font-medium text-[#475467] dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 whitespace-nowrap"
+          className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 px-4 py-2.5 text-sm font-medium text-[#6B7280] dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 whitespace-nowrap"
         >
           Reset
         </button>
       </div>
 
       {resultBlob && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#147D78]/30 bg-[#147D78]/5 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-line-hover bg-[#F4F4F5] p-5">
           <div>
-            <p className="text-sm font-semibold text-[#17243B] dark:text-white">Ready to download</p>
-            <p className="mt-0.5 text-xs text-[#475467] dark:text-slate-300">{resultInfo}</p>
+            <p className="text-sm font-semibold text-[#111827] dark:text-white">Ready to download</p>
+            <p className="mt-0.5 text-xs text-[#6B7280] dark:text-gray-300">{resultInfo}</p>
           </div>
           <button
             type="button"
             onClick={() => downloadBlob(resultBlob.blob, resultBlob.filename)}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#17243B] dark:bg-[#147D78] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 whitespace-nowrap"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#111827] dark:bg-accent-fill px-4 py-2 text-sm font-semibold text-white hover:opacity-90 whitespace-nowrap"
           >
             <Download className="h-4 w-4" />
             Download PDF

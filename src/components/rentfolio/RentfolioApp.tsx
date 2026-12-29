@@ -464,20 +464,20 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
       )}
 
       {/* Top Workspace Header */}
-      <div className="no-print flex flex-wrap items-start justify-between gap-4 border-b border-[#E4DAC7] dark:border-slate-800 pb-6">
+      <div className="no-print flex flex-wrap items-start justify-between gap-4 border-b border-[#E5E7EB] dark:border-gray-800 pb-6">
         <div className="flex items-start gap-4 min-w-0">
-          <div className="hidden h-[68px] w-[68px] shrink-0 items-center justify-center rounded-[12px] bg-[#F3F4F8] p-1.5 sm:flex dark:bg-[#292C33]">
+          <div className="hidden h-[68px] w-[68px] shrink-0 items-center justify-center rounded-md bg-[#F4F4F5] p-1.5 sm:flex dark:bg-[#1F1F23]">
             <img src={rentfolioImg.src} alt={rentfolioImg.alt} className="h-full w-full object-contain" />
           </div>
           <div className="min-w-0">
-            <button type="button" onClick={onBack} className="inline-flex items-center gap-1 text-xs text-[#5F6878] hover:text-[#17243B] dark:hover:text-white">
+            <button type="button" onClick={onBack} className="inline-flex items-center gap-1 text-xs text-[#6B7280] hover:text-[#111827] dark:hover:text-white">
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to BusinessShelf
             </button>
             <div className="mt-1 flex flex-wrap items-center gap-2.5">
-              <h1 className="font-serif text-3xl font-semibold text-[#17243B] dark:text-white">Rentfolio</h1>
+              <h1 className="font-serif text-3xl font-semibold text-[#111827] dark:text-white">Rentfolio</h1>
               {isLicensed ? (
-                <span className="inline-flex items-center gap-1 rounded-md border border-[#147D78]/40 bg-[#E1F3F2] dark:bg-[#147D78]/20 px-2 py-0.5 text-[11px] font-semibold text-[#0F5C59] dark:text-[#A6E3DF]">
+                <span className="inline-flex items-center gap-1 rounded-md border border-line-hover bg-[#F4F4F5] dark:bg-[#27272A] px-2 py-0.5 text-[11px] font-semibold text-accent-ink dark:text-[#E4E4E7]">
                   <ShieldCheck className="h-3 w-3" />
                   {ownerPreviewTrial ? 'Trial Preview' : isAdmin ? 'Owner Full Access' : 'Licensed Full Edition'}
                 </span>
@@ -487,7 +487,7 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
                 </span>
               )}
             </div>
-            <p className="mt-1 text-xs text-[#5F6878] dark:text-slate-400">
+            <p className="mt-1 text-xs text-[#6B7280] dark:text-gray-400">
               Local-first rental ledger, tenant leases, submeter utilities, and maintenance notes.
             </p>
           </div>
@@ -498,7 +498,7 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
             <button
               type="button"
               onClick={() => setOwnerPreviewTrial((p) => !p)}
-              className="rounded-lg border border-[#E4DAC7] dark:border-slate-700 bg-white dark:bg-[#131C2D] px-3 py-2 text-xs font-medium text-[#475467] dark:text-slate-300"
+              className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#18181B] px-3 py-2 text-xs font-medium text-[#6B7280] dark:text-gray-300"
             >
               {ownerPreviewTrial ? 'Exit Trial Preview' : 'Preview Trial Limits'}
             </button>
@@ -507,7 +507,7 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
             <button
               type="button"
               onClick={() => requestUnlock()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#147D78] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F5C59]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-accent-fill px-4 py-2 text-xs font-semibold text-white hover:bg-accent-fill-hover"
             >
               <Lock className="h-3.5 w-3.5" />
               Unlock Full (PHP {RENTFOLIO_PRICE_PHP.toLocaleString()})
@@ -519,7 +519,7 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
               setState(createSamplePortfolio());
               showNotice('Loaded sample 3-unit apartment portfolio.');
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E4DAC7] dark:border-slate-700 bg-[#FCF8EF] dark:bg-[#131C2D] px-3 py-2 text-xs font-medium hover:border-[#147D78]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-[#18181B] px-3 py-2 text-xs font-medium hover:border-line-hover"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Sample
@@ -528,7 +528,7 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
       </div>
 
       {!isLicensed && (
-        <div className="no-print mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E9A84A]/50 bg-[#FDF0D5]/75 dark:bg-[#E9A84A]/10 px-4 py-3 text-xs text-[#6B4A16] dark:text-[#F4C97D]">
+        <div className="no-print mt-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#E9A84A]/50 bg-[#FDF0D5]/75 dark:bg-[#E9A84A]/10 px-4 py-3 text-xs text-[#6B4A16] dark:text-[#F4C97D]">
           <span>
             <strong>Free Trial Mode:</strong> Up to {MAX_TRIAL_UNITS} rental units, 1-month view, and watermarked printouts. Excel, CSV, JSON backups, quarterly/annual views, and licensed offline HTML downloads unlock with a one-time PHP {RENTFOLIO_PRICE_PHP.toLocaleString()} QR Ph payment.
           </span>
@@ -539,13 +539,13 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
       )}
 
       {notice && (
-        <div className="no-print mt-4 rounded-xl border border-[#147D78]/40 bg-[#E1F3F2]/70 dark:bg-[#147D78]/20 px-4 py-2.5 text-xs font-medium text-[#0F5C59] dark:text-[#A6E3DF]">
+        <div className="no-print mt-4 rounded-md border border-line-hover bg-[#F4F4F5]/70 dark:bg-[#27272A] px-4 py-2.5 text-xs font-medium text-accent-ink dark:text-[#E4E4E7]">
           {notice}
         </div>
       )}
 
       {/* Navigation Tabs */}
-      <div className="no-print mt-5 flex flex-wrap gap-2 border-b border-[#E4DAC7] dark:border-slate-800 pb-3">
+      <div className="no-print mt-5 flex flex-wrap gap-2 border-b border-[#E5E7EB] dark:border-gray-800 pb-3">
         {(
           [
             ['ledger', 'Rent Ledger'],
@@ -562,8 +562,8 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
             onClick={() => setTab(id)}
             className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap ${
               tab === id
-                ? 'bg-[#17243B] text-white dark:bg-[#147D78]'
-                : 'border border-[#E4DAC7] dark:border-slate-700 bg-[#FCF8EF] dark:bg-[#131C2D] text-[#475467] dark:text-slate-300 hover:border-[#147D78]'
+                ? 'bg-[#111827] text-white dark:bg-accent-fill'
+                : 'border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-[#18181B] text-[#6B7280] dark:text-gray-300 hover:border-line-hover'
             }`}
           >
             {label}
@@ -579,18 +579,18 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
               <button
                 type="button"
                 onClick={() => setState((p) => ({ ...p, activeMonth: shiftMonthKey(p.activeMonth, -1) }))}
-                className="rounded-lg border border-[#E4DAC7] dark:border-slate-700 bg-white dark:bg-[#131C2D] p-1.5"
+                className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#18181B] p-1.5"
                 aria-label="Previous month"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
-              <span className="min-w-[145px] text-center font-serif text-lg font-semibold text-[#17243B] dark:text-white">
+              <span className="min-w-[145px] text-center font-serif text-lg font-semibold text-[#111827] dark:text-white">
                 {formatMonthLabel(state.activeMonth)}
               </span>
               <button
                 type="button"
                 onClick={() => setState((p) => ({ ...p, activeMonth: shiftMonthKey(p.activeMonth, 1) }))}
-                className="rounded-lg border border-[#E4DAC7] dark:border-slate-700 bg-white dark:bg-[#131C2D] p-1.5"
+                className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#18181B] p-1.5"
                 aria-label="Next month"
               >
                 <ChevronRight className="h-4 w-4" />
@@ -613,8 +613,8 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
                     onClick={() => handleSetPeriodMode(mode)}
                     className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold ${
                       state.periodMode === mode
-                        ? 'bg-[#147D78] text-white'
-                        : 'border border-[#E4DAC7] dark:border-slate-700 bg-white dark:bg-[#131C2D] text-[#475467] dark:text-slate-300'
+                        ? 'bg-accent-fill text-white'
+                        : 'border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#18181B] text-[#6B7280] dark:text-gray-300'
                     }`}
                   >
                     {locked && <Lock className="h-3 w-3 text-[#9A6820] dark:text-[#E9A84A]" />}
@@ -625,7 +625,7 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E4DAC7] dark:border-slate-700 bg-white dark:bg-[#131C2D] px-3 py-1.5 text-xs font-semibold"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#18181B] px-3 py-1.5 text-xs font-semibold"
               >
                 <Printer className="h-3.5 w-3.5" />
                 Print
@@ -635,28 +635,28 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
 
           {/* KPI Strip */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-4">
-              <p className="text-xs text-[#5F6878]">Expected ({periodMonthKeys.length} mo)</p>
-              <p className="mt-1 font-mono text-xl font-semibold text-[#17243B] dark:text-white tabular-nums">{formatPhp(kpis.expected)}</p>
+            <div className="rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-4">
+              <p className="text-xs text-[#6B7280]">Expected ({periodMonthKeys.length} mo)</p>
+              <p className="mt-1 font-mono text-xl font-semibold text-[#111827] dark:text-white tabular-nums">{formatPhp(kpis.expected)}</p>
             </div>
-            <div className="rounded-xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-4">
-              <p className="text-xs text-[#5F6878]">Collected</p>
-              <p className="mt-1 font-mono text-xl font-semibold text-[#147D78] tabular-nums">{formatPhp(kpis.collected)}</p>
+            <div className="rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-4">
+              <p className="text-xs text-[#6B7280]">Collected</p>
+              <p className="mt-1 font-mono text-xl font-semibold text-accent-ink tabular-nums">{formatPhp(kpis.collected)}</p>
             </div>
-            <div className="rounded-xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-4">
-              <p className="text-xs text-[#5F6878]">Unpaid Balance</p>
+            <div className="rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-4">
+              <p className="text-xs text-[#6B7280]">Unpaid Balance</p>
               <p className="mt-1 font-mono text-xl font-semibold text-rose-700 dark:text-rose-400 tabular-nums">{formatPhp(kpis.balance)}</p>
             </div>
-            <div className="rounded-xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-4">
-              <p className="text-xs text-[#5F6878]">Open Maintenance</p>
+            <div className="rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-4">
+              <p className="text-xs text-[#6B7280]">Open Maintenance</p>
               <p className="mt-1 font-mono text-xl font-semibold text-[#9A6820] dark:text-[#E9A84A] tabular-nums">{kpis.openMaint}</p>
             </div>
           </div>
 
           {/* Ledger Table */}
-          <div className="overflow-x-auto rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D]">
+          <div className="overflow-x-auto rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B]">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#E4DAC7] bg-[#17243B] text-white">
+              <thead className="border-b border-[#E5E7EB] bg-[#111827] text-white">
                 <tr>
                   <th className="px-4 py-3">Unit</th>
                   <th className="px-4 py-3">Tenant / Lease</th>
@@ -669,24 +669,24 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
                   <th className="no-print px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E4DAC7] dark:divide-slate-800">
+              <tbody className="divide-y divide-[#E5E7EB] dark:divide-gray-800">
                 {ledgerRows.length === 0 ? (
                   <tr>
-                    <td colSpan={9} className="px-4 py-8 text-center text-[#5F6878]">
+                    <td colSpan={9} className="px-4 py-8 text-center text-[#6B7280]">
                       No rental units yet. Go to <strong>Properties &amp; Units</strong> or click <strong>Sample</strong> to start.
                     </td>
                   </tr>
                 ) : (
                   ledgerRows.map((r) => (
-                    <tr key={r.unit.id} className="hover:bg-[#FAF4E8]/60 dark:hover:bg-slate-800/40">
+                    <tr key={r.unit.id} className="hover:bg-[#F4F4F5]/60 dark:hover:bg-gray-800/40">
                       <td className="px-4 py-3">
-                        <p className="font-semibold text-[#17243B] dark:text-white">{r.unit.unitCode}</p>
-                        <p className="text-[11px] text-[#5F6878]">{propMap.get(r.unit.propertyId) || r.unit.type}</p>
+                        <p className="font-semibold text-[#111827] dark:text-white">{r.unit.unitCode}</p>
+                        <p className="text-[11px] text-[#6B7280]">{propMap.get(r.unit.propertyId) || r.unit.type}</p>
                       </td>
                       <td className="px-4 py-3">
-                        <p className="font-medium text-[#17243B] dark:text-white">{r.lease?.tenantName || 'Vacant'}</p>
+                        <p className="font-medium text-[#111827] dark:text-white">{r.lease?.tenantName || 'Vacant'}</p>
                         {r.lease?.endDate && (
-                          <p className={`text-[11px] ${r.leaseDaysLeft !== null && r.leaseDaysLeft <= 30 ? 'font-semibold text-rose-600' : 'text-[#5F6878]'}`}>
+                          <p className={`text-[11px] ${r.leaseDaysLeft !== null && r.leaseDaysLeft <= 30 ? 'font-semibold text-rose-600' : 'text-[#6B7280]'}`}>
                             Ends {r.lease.endDate}
                             {r.leaseDaysLeft !== null && r.leaseDaysLeft <= 30 ? ` (${r.leaseDaysLeft < 0 ? 'Expired' : `${r.leaseDaysLeft}d left`})` : ''}
                           </p>
@@ -695,18 +695,18 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
                       <td className="px-4 py-3 text-right font-mono tabular-nums">{formatPhp(r.rentDue)}</td>
                       <td className="px-4 py-3 text-right font-mono tabular-nums">{formatPhp(r.utilDue)}</td>
                       <td className="px-4 py-3 text-right font-mono font-semibold tabular-nums">{formatPhp(r.totalDue)}</td>
-                      <td className="px-4 py-3 text-right font-mono text-[#147D78] tabular-nums">{formatPhp(r.paid)}</td>
+                      <td className="px-4 py-3 text-right font-mono text-accent-ink tabular-nums">{formatPhp(r.paid)}</td>
                       <td className="px-4 py-3 text-right font-mono font-semibold tabular-nums">{formatPhp(r.balance)}</td>
                       <td className="px-4 py-3">
                         <span
                           className={`rounded px-2 py-0.5 text-[11px] font-semibold ${
                             r.status === 'Paid'
-                              ? 'bg-[#E1F3F2] text-[#0F5C59]'
+                              ? 'bg-[#F4F4F5] text-accent-ink'
                               : r.status === 'Partial'
                                 ? 'bg-[#FDF0D5] text-[#8B5E1A]'
                                 : r.status === 'Unpaid'
                                   ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300'
-                                  : 'bg-[#F2ECE0] text-[#5F6878]'
+                                  : 'bg-[#F2ECE0] text-[#6B7280]'
                           }`}
                         >
                           {r.status}
@@ -719,7 +719,7 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
                             setPayUnitId(r.unit.id);
                             setPayAmount(r.balance > 0 ? String(r.balance) : '');
                           }}
-                          className="mr-2 rounded bg-[#147D78] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#0F5C59]"
+                          className="mr-2 rounded bg-accent-fill px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-accent-fill-hover"
                         >
                           Record Pay
                         </button>
@@ -729,7 +729,7 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
                             setStatementUnitId(r.unit.id);
                             setTab('exports');
                           }}
-                          className="rounded border border-[#E4DAC7] dark:border-slate-700 px-2 py-1 text-[11px] font-medium"
+                          className="rounded border border-[#E5E7EB] dark:border-gray-700 px-2 py-1 text-[11px] font-medium"
                         >
                           Statement
                         </button>
@@ -747,72 +747,72 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
       {tab === 'units' && (
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-5">
-            <form onSubmit={handleAddProperty} className="space-y-3 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-5">
-              <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-[#17243B] dark:text-white">
-                <Building2 className="h-4 w-4 text-[#147D78]" />
+            <form onSubmit={handleAddProperty} className="space-y-3 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-5">
+              <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-[#111827] dark:text-white">
+                <Building2 className="h-4 w-4 text-accent-ink" />
                 Add Property
               </h2>
-              <input value={newPropName} onChange={(e) => setNewPropName(e.target.value)} placeholder="Property / Building name" className="w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
-              <input value={newPropAddress} onChange={(e) => setNewPropAddress(e.target.value)} placeholder="Address (optional)" className="w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
-              <button type="submit" className="rounded-lg bg-[#17243B] dark:bg-[#147D78] px-4 py-2 text-xs font-semibold text-white">Add Property</button>
+              <input value={newPropName} onChange={(e) => setNewPropName(e.target.value)} placeholder="Property / Building name" className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
+              <input value={newPropAddress} onChange={(e) => setNewPropAddress(e.target.value)} placeholder="Address (optional)" className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
+              <button type="submit" className="rounded-lg bg-[#111827] dark:bg-accent-fill px-4 py-2 text-xs font-semibold text-white">Add Property</button>
             </form>
 
-            <form onSubmit={handleAddUnit} className="space-y-3 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-5">
+            <form onSubmit={handleAddUnit} className="space-y-3 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-5">
               <div className="flex items-center justify-between">
-                <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-[#17243B] dark:text-white">
-                  <Plus className="h-4 w-4 text-[#147D78]" />
+                <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-[#111827] dark:text-white">
+                  <Plus className="h-4 w-4 text-accent-ink" />
                   Add Rental Unit
                 </h2>
                 {!isLicensed && (
                   <span className="text-[11px] font-medium text-[#8B5E1A]">{state.units.length}/{MAX_TRIAL_UNITS} trial limit</span>
                 )}
               </div>
-              <select value={unitPropId} onChange={(e) => setUnitPropId(e.target.value)} className="w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm">
+              <select value={unitPropId} onChange={(e) => setUnitPropId(e.target.value)} className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm">
                 {state.properties.map((p) => (
                   <option key={p.id} value={p.id}>{p.name}</option>
                 ))}
               </select>
               <div className="grid grid-cols-2 gap-2">
-                <input value={unitCode} onChange={(e) => setUnitCode(e.target.value)} placeholder="Door / Unit # *" className="rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
-                <select value={unitType} onChange={(e) => setUnitType(e.target.value as UnitType)} className="rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm">
+                <input value={unitCode} onChange={(e) => setUnitCode(e.target.value)} placeholder="Door / Unit # *" className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
+                <select value={unitType} onChange={(e) => setUnitType(e.target.value as UnitType)} className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm">
                   {(['Studio', '1BR', '2BR', 'Bedspace', 'Commercial', 'Other'] as UnitType[]).map((t) => (
                     <option key={t} value={t}>{t}</option>
                   ))}
                 </select>
               </div>
               <div className="grid grid-cols-2 gap-2">
-                <input type="number" value={unitRent} onChange={(e) => setUnitRent(e.target.value)} placeholder="Monthly Rent (PHP)" className="rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
-                <input type="number" value={unitDeposit} onChange={(e) => setUnitDeposit(e.target.value)} placeholder="Deposit (PHP)" className="rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
+                <input type="number" value={unitRent} onChange={(e) => setUnitRent(e.target.value)} placeholder="Monthly Rent (PHP)" className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
+                <input type="number" value={unitDeposit} onChange={(e) => setUnitDeposit(e.target.value)} placeholder="Deposit (PHP)" className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
               </div>
-              <button type="submit" className="w-full rounded-lg bg-[#147D78] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F5C59]">
+              <button type="submit" className="w-full rounded-lg bg-accent-fill px-4 py-2 text-xs font-semibold text-white hover:bg-accent-fill-hover">
                 {!isLicensed && state.units.length >= MAX_TRIAL_UNITS ? 'Unlock Unlimited Units (QR Ph)' : 'Add Unit'}
               </button>
             </form>
           </div>
 
           <div className="space-y-3 lg:col-span-7">
-            <h2 className="font-serif text-lg font-semibold text-[#17243B] dark:text-white">Active Units</h2>
-            <div className="divide-y divide-[#E4DAC7] dark:divide-slate-800 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D]">
+            <h2 className="font-serif text-lg font-semibold text-[#111827] dark:text-white">Active Units</h2>
+            <div className="divide-y divide-[#E5E7EB] dark:divide-gray-800 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B]">
               {state.units.length === 0 ? (
-                <p className="p-5 text-sm text-[#5F6878]">No units added yet.</p>
+                <p className="p-5 text-sm text-[#6B7280]">No units added yet.</p>
               ) : (
                 state.units.map((u) => (
                   <div key={u.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 text-xs">
                     <div>
-                      <p className="text-sm font-semibold text-[#17243B] dark:text-white">{u.unitCode} · <span className="font-normal text-[#5F6878]">{u.type}</span></p>
-                      <p className="text-[#5F6878]">{propMap.get(u.propertyId) || ''} · Rent: <span className="font-mono">{formatPhp(u.monthlyRentPhp)}</span></p>
+                      <p className="text-sm font-semibold text-[#111827] dark:text-white">{u.unitCode} · <span className="font-normal text-[#6B7280]">{u.type}</span></p>
+                      <p className="text-[#6B7280]">{propMap.get(u.propertyId) || ''} · Rent: <span className="font-mono">{formatPhp(u.monthlyRentPhp)}</span></p>
                     </div>
                     <div className="flex items-center gap-2">
                       <select
                         value={u.status}
                         onChange={(e) => handleSetUnitStatus(u.id, e.target.value as UnitStatus)}
-                        className="rounded border border-[#E4DAC7] dark:border-slate-700 bg-transparent px-2 py-1 text-xs"
+                        className="rounded border border-[#E5E7EB] dark:border-gray-700 bg-transparent px-2 py-1 text-xs"
                       >
                         <option value="occupied">Occupied</option>
                         <option value="vacant">Vacant</option>
                         <option value="maintenance">Maintenance</option>
                       </select>
-                      <button type="button" onClick={() => handleDeleteUnit(u.id)} className="rounded p-1.5 text-[#5F6878] hover:text-rose-600" aria-label={`Delete ${u.unitCode}`}>
+                      <button type="button" onClick={() => handleDeleteUnit(u.id)} className="rounded p-1.5 text-[#6B7280] hover:text-rose-600" aria-label={`Delete ${u.unitCode}`}>
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </div>
@@ -827,41 +827,41 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
       {/* TAB 3: TENANTS & LEASES */}
       {tab === 'leases' && (
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
-          <form onSubmit={handleSaveLease} className="space-y-3 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-5 lg:col-span-5">
-            <h2 className="font-serif text-lg font-semibold text-[#17243B] dark:text-white">Assign Tenant Lease</h2>
-            <select value={leaseUnitId} onChange={(e) => setLeaseUnitId(e.target.value)} className="w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm">
+          <form onSubmit={handleSaveLease} className="space-y-3 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-5 lg:col-span-5">
+            <h2 className="font-serif text-lg font-semibold text-[#111827] dark:text-white">Assign Tenant Lease</h2>
+            <select value={leaseUnitId} onChange={(e) => setLeaseUnitId(e.target.value)} className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm">
               {state.units.map((u) => (
                 <option key={u.id} value={u.id}>{u.unitCode} ({formatPhp(u.monthlyRentPhp)})</option>
               ))}
             </select>
-            <input required value={leaseTenant} onChange={(e) => setLeaseTenant(e.target.value)} placeholder="Tenant full name *" className="w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
+            <input required value={leaseTenant} onChange={(e) => setLeaseTenant(e.target.value)} placeholder="Tenant full name *" className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
             <div className="grid grid-cols-2 gap-2">
-              <input value={leasePhone} onChange={(e) => setLeasePhone(e.target.value)} placeholder="Phone #" className="rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
-              <input value={leaseEmail} onChange={(e) => setLeaseEmail(e.target.value)} placeholder="Email (optional)" className="rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
+              <input value={leasePhone} onChange={(e) => setLeasePhone(e.target.value)} placeholder="Phone #" className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
+              <input value={leaseEmail} onChange={(e) => setLeaseEmail(e.target.value)} placeholder="Email (optional)" className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <label className="text-[11px] text-[#5F6878]">
+              <label className="text-[11px] text-[#6B7280]">
                 Start Date
-                <input type="date" value={leaseStart} onChange={(e) => setLeaseStart(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-2.5 py-1.5 text-xs" />
+                <input type="date" value={leaseStart} onChange={(e) => setLeaseStart(e.target.value)} className="mt-1 w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-2.5 py-1.5 text-xs" />
               </label>
-              <label className="text-[11px] text-[#5F6878]">
+              <label className="text-[11px] text-[#6B7280]">
                 End Date
-                <input type="date" value={leaseEnd} onChange={(e) => setLeaseEnd(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-2.5 py-1.5 text-xs" />
+                <input type="date" value={leaseEnd} onChange={(e) => setLeaseEnd(e.target.value)} className="mt-1 w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-2.5 py-1.5 text-xs" />
               </label>
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <input type="number" value={leaseRent} onChange={(e) => setLeaseRent(e.target.value)} placeholder="Rent override (PHP)" className="rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
-              <input type="number" min={1} max={31} value={leaseDueDay} onChange={(e) => setLeaseDueDay(e.target.value)} placeholder="Due day (1-31)" className="rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
+              <input type="number" value={leaseRent} onChange={(e) => setLeaseRent(e.target.value)} placeholder="Rent override (PHP)" className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
+              <input type="number" min={1} max={31} value={leaseDueDay} onChange={(e) => setLeaseDueDay(e.target.value)} placeholder="Due day (1-31)" className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
             </div>
-            <textarea rows={2} value={leaseNotes} onChange={(e) => setLeaseNotes(e.target.value)} placeholder="House rules, parking, or lease notes" className="w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-2.5 text-sm" />
-            <button type="submit" className="w-full rounded-lg bg-[#147D78] px-4 py-2 text-xs font-semibold text-white">Save Lease Agreement</button>
+            <textarea rows={2} value={leaseNotes} onChange={(e) => setLeaseNotes(e.target.value)} placeholder="House rules, parking, or lease notes" className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] p-2.5 text-sm" />
+            <button type="submit" className="w-full rounded-lg bg-accent-fill px-4 py-2 text-xs font-semibold text-white">Save Lease Agreement</button>
           </form>
 
           <div className="space-y-3 lg:col-span-7">
-            <h2 className="font-serif text-lg font-semibold text-[#17243B] dark:text-white">Active Leases</h2>
-            <div className="divide-y divide-[#E4DAC7] dark:divide-slate-800 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D]">
+            <h2 className="font-serif text-lg font-semibold text-[#111827] dark:text-white">Active Leases</h2>
+            <div className="divide-y divide-[#E5E7EB] dark:divide-gray-800 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B]">
               {state.leases.length === 0 ? (
-                <p className="p-5 text-sm text-[#5F6878]">No active leases recorded.</p>
+                <p className="p-5 text-sm text-[#6B7280]">No active leases recorded.</p>
               ) : (
                 state.leases.map((l) => {
                   const u = unitMap.get(l.unitId);
@@ -870,18 +870,18 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
                     <div key={l.id} className="p-4 text-xs">
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div>
-                          <p className="text-sm font-semibold text-[#17243B] dark:text-white">{l.tenantName} <span className="font-normal text-[#5F6878]">— {u?.unitCode || 'Unit'}</span></p>
-                          <p className="mt-0.5 text-[#5F6878]">{l.phone || 'No phone'} {l.email ? `· ${l.email}` : ''}</p>
+                          <p className="text-sm font-semibold text-[#111827] dark:text-white">{l.tenantName} <span className="font-normal text-[#6B7280]">— {u?.unitCode || 'Unit'}</span></p>
+                          <p className="mt-0.5 text-[#6B7280]">{l.phone || 'No phone'} {l.email ? `· ${l.email}` : ''}</p>
                         </div>
-                        <button type="button" onClick={() => handleEndLease(l.unitId)} className="rounded border border-[#E4DAC7] dark:border-slate-700 px-2.5 py-1 text-[11px] font-medium hover:text-rose-600">
+                        <button type="button" onClick={() => handleEndLease(l.unitId)} className="rounded border border-[#E5E7EB] dark:border-gray-700 px-2.5 py-1 text-[11px] font-medium hover:text-rose-600">
                           End Lease
                         </button>
                       </div>
-                      <p className="mt-2 font-mono text-[11px] text-[#475467] dark:text-slate-300">
+                      <p className="mt-2 font-mono text-[11px] text-[#6B7280] dark:text-gray-300">
                         {formatPhp(l.monthlyRentPhp)}/mo · Due day {l.dueDay} · {l.startDate} to {l.endDate || 'Open-ended'}
                         {dLeft !== null && dLeft <= 30 && <span className="ml-2 font-sans font-semibold text-rose-600">({dLeft < 0 ? 'Expired' : `${dLeft}d remaining`})</span>}
                       </p>
-                      {l.notes && <p className="mt-1 text-[#5F6878]">{l.notes}</p>}
+                      {l.notes && <p className="mt-1 text-[#6B7280]">{l.notes}</p>}
                     </div>
                   );
                 })
@@ -894,12 +894,12 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
       {/* TAB 4: SUBMETER UTILITIES */}
       {tab === 'submeters' && (
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
-          <form onSubmit={handleAddReading} className="space-y-3 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-5 lg:col-span-5">
-            <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-[#17243B] dark:text-white">
-              <Zap className="h-4 w-4 text-[#147D78]" />
+          <form onSubmit={handleAddReading} className="space-y-3 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-5 lg:col-span-5">
+            <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-[#111827] dark:text-white">
+              <Zap className="h-4 w-4 text-accent-ink" />
               Log Submeter Reading ({formatMonthLabel(state.activeMonth)})
             </h2>
-            <select value={meterUnitId} onChange={(e) => setMeterUnitId(e.target.value)} className="w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm">
+            <select value={meterUnitId} onChange={(e) => setMeterUnitId(e.target.value)} className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm">
               {state.units.map((u) => (
                 <option key={u.id} value={u.id}>{u.unitCode}</option>
               ))}
@@ -911,7 +911,7 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
                   type="button"
                   onClick={() => setMeterUtility(kind)}
                   className={`flex-1 rounded-lg py-2 text-xs font-semibold capitalize ${
-                    meterUtility === kind ? 'bg-[#17243B] text-white dark:bg-[#147D78]' : 'border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522]'
+                    meterUtility === kind ? 'bg-[#111827] text-white dark:bg-accent-fill' : 'border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B]'
                   }`}
                 >
                   {kind === 'electric' ? 'Electric (kWh)' : 'Water (m³)'}
@@ -919,8 +919,8 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
               ))}
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <input required type="number" step="0.01" value={meterPrev} onChange={(e) => setMeterPrev(e.target.value)} placeholder="Previous reading" className="rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
-              <input required type="number" step="0.01" value={meterCurr} onChange={(e) => setMeterCurr(e.target.value)} placeholder="Current reading" className="rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
+              <input required type="number" step="0.01" value={meterPrev} onChange={(e) => setMeterPrev(e.target.value)} placeholder="Previous reading" className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
+              <input required type="number" step="0.01" value={meterCurr} onChange={(e) => setMeterCurr(e.target.value)} placeholder="Current reading" className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
             </div>
             <input
               type="number"
@@ -928,14 +928,14 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
               value={meterRate}
               onChange={(e) => setMeterRate(e.target.value)}
               placeholder={`Rate per unit (default PHP ${meterUtility === 'electric' ? state.defaultElectricRate : state.defaultWaterRate})`}
-              className="w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm"
             />
-            <button type="submit" className="w-full rounded-lg bg-[#147D78] px-4 py-2 text-xs font-semibold text-white">Apply to Rent Ledger</button>
+            <button type="submit" className="w-full rounded-lg bg-accent-fill px-4 py-2 text-xs font-semibold text-white">Apply to Rent Ledger</button>
           </form>
 
-          <div className="overflow-x-auto rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D] lg:col-span-7">
+          <div className="overflow-x-auto rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] lg:col-span-7">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#E4DAC7] bg-[#17243B] text-white">
+              <thead className="border-b border-[#E5E7EB] bg-[#111827] text-white">
                 <tr>
                   <th className="px-4 py-2.5">Month</th>
                   <th className="px-4 py-2.5">Unit</th>
@@ -944,9 +944,9 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
                   <th className="px-4 py-2.5 text-right">Amount</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E4DAC7] dark:divide-slate-800">
+              <tbody className="divide-y divide-[#E5E7EB] dark:divide-gray-800">
                 {state.meterReadings.length === 0 ? (
-                  <tr><td colSpan={5} className="px-4 py-6 text-center text-[#5F6878]">No submeter readings logged yet.</td></tr>
+                  <tr><td colSpan={5} className="px-4 py-6 text-center text-[#6B7280]">No submeter readings logged yet.</td></tr>
                 ) : (
                   state.meterReadings.map((r) => (
                     <tr key={r.id}>
@@ -954,7 +954,7 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
                       <td className="px-4 py-2.5 font-medium">{unitMap.get(r.unitId)?.unitCode || r.unitId}</td>
                       <td className="px-4 py-2.5 capitalize">{r.utility}</td>
                       <td className="px-4 py-2.5 text-right font-mono">{(r.currReading - r.prevReading).toFixed(2)} ({r.prevReading}→{r.currReading})</td>
-                      <td className="px-4 py-2.5 text-right font-mono font-semibold text-[#147D78]">{formatPhp(r.amountPhp)}</td>
+                      <td className="px-4 py-2.5 text-right font-mono font-semibold text-accent-ink">{formatPhp(r.amountPhp)}</td>
                     </tr>
                   ))
                 )}
@@ -967,46 +967,46 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
       {/* TAB 5: MAINTENANCE */}
       {tab === 'maintenance' && (
         <div className="mt-6 grid gap-6 lg:grid-cols-12">
-          <form onSubmit={handleAddMaintenance} className="space-y-3 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-5 lg:col-span-5">
-            <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-[#17243B] dark:text-white">
-              <Wrench className="h-4 w-4 text-[#147D78]" />
+          <form onSubmit={handleAddMaintenance} className="space-y-3 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-5 lg:col-span-5">
+            <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-[#111827] dark:text-white">
+              <Wrench className="h-4 w-4 text-accent-ink" />
               Log Maintenance Note
             </h2>
-            <select value={maintUnitId} onChange={(e) => setMaintUnitId(e.target.value)} className="w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm">
+            <select value={maintUnitId} onChange={(e) => setMaintUnitId(e.target.value)} className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm">
               {state.units.map((u) => (
                 <option key={u.id} value={u.id}>{u.unitCode}</option>
               ))}
             </select>
-            <input required value={maintTitle} onChange={(e) => setMaintTitle(e.target.value)} placeholder="Issue summary *" className="w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
+            <input required value={maintTitle} onChange={(e) => setMaintTitle(e.target.value)} placeholder="Issue summary *" className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
             <div className="grid grid-cols-2 gap-2">
-              <select value={maintCat} onChange={(e) => setMaintCat(e.target.value as typeof maintCat)} className="rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm">
+              <select value={maintCat} onChange={(e) => setMaintCat(e.target.value as typeof maintCat)} className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm">
                 {['Plumbing', 'Electrical', 'Appliance', 'Painting', 'Roofing', 'Other'].map((c) => <option key={c}>{c}</option>)}
               </select>
-              <select value={maintPrio} onChange={(e) => setMaintPrio(e.target.value as MaintenancePriority)} className="rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm">
+              <select value={maintPrio} onChange={(e) => setMaintPrio(e.target.value as MaintenancePriority)} className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm">
                 {(['Low', 'Medium', 'High'] as MaintenancePriority[]).map((p) => <option key={p}>{p}</option>)}
               </select>
             </div>
-            <input type="number" value={maintCost} onChange={(e) => setMaintCost(e.target.value)} placeholder="Estimated / actual cost (PHP)" className="w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
-            <textarea rows={2} value={maintNotes} onChange={(e) => setMaintNotes(e.target.value)} placeholder="Contractor details or notes" className="w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-2.5 text-sm" />
-            <button type="submit" className="w-full rounded-lg bg-[#147D78] px-4 py-2 text-xs font-semibold text-white">Save Note</button>
+            <input type="number" value={maintCost} onChange={(e) => setMaintCost(e.target.value)} placeholder="Estimated / actual cost (PHP)" className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
+            <textarea rows={2} value={maintNotes} onChange={(e) => setMaintNotes(e.target.value)} placeholder="Contractor details or notes" className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] p-2.5 text-sm" />
+            <button type="submit" className="w-full rounded-lg bg-accent-fill px-4 py-2 text-xs font-semibold text-white">Save Note</button>
           </form>
 
           <div className="space-y-3 lg:col-span-7">
-            <div className="divide-y divide-[#E4DAC7] dark:divide-slate-800 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D]">
+            <div className="divide-y divide-[#E5E7EB] dark:divide-gray-800 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B]">
               {state.maintenance.length === 0 ? (
-                <p className="p-5 text-sm text-[#5F6878]">No maintenance notes logged.</p>
+                <p className="p-5 text-sm text-[#6B7280]">No maintenance notes logged.</p>
               ) : (
                 state.maintenance.map((m) => (
                   <div key={m.id} className="flex flex-wrap items-center justify-between gap-3 p-4 text-xs">
                     <div>
-                      <p className="text-sm font-semibold text-[#17243B] dark:text-white">{m.title}</p>
-                      <p className="text-[#5F6878]">{unitMap.get(m.unitId)?.unitCode || 'General'} · {m.category} · {m.priority} · <span className="font-mono">{formatPhp(m.costPhp)}</span></p>
-                      {m.notes && <p className="mt-0.5 text-[#5F6878]">{m.notes}</p>}
+                      <p className="text-sm font-semibold text-[#111827] dark:text-white">{m.title}</p>
+                      <p className="text-[#6B7280]">{unitMap.get(m.unitId)?.unitCode || 'General'} · {m.category} · {m.priority} · <span className="font-mono">{formatPhp(m.costPhp)}</span></p>
+                      {m.notes && <p className="mt-0.5 text-[#6B7280]">{m.notes}</p>}
                     </div>
                     <select
                       value={m.status}
                       onChange={(e) => handleUpdateMaintStatus(m.id, e.target.value as MaintenanceStatus)}
-                      className="rounded border border-[#E4DAC7] dark:border-slate-700 bg-transparent px-2 py-1 text-xs font-medium"
+                      className="rounded border border-[#E5E7EB] dark:border-gray-700 bg-transparent px-2 py-1 text-xs font-medium"
                     >
                       <option value="Open">Open</option>
                       <option value="In Progress">In Progress</option>
@@ -1033,14 +1033,14 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
                 }
                 exportRentfolioExcel(state, periodMonthKeys);
               }}
-              className="flex flex-col items-start gap-1.5 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-4 text-left hover:border-[#147D78]"
+              className="flex flex-col items-start gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-4 text-left hover:border-line-hover"
             >
               <div className="flex w-full items-center justify-between">
-                <FileSpreadsheet className="h-5 w-5 text-[#147D78]" />
+                <FileSpreadsheet className="h-5 w-5 text-accent-ink" />
                 {!isLicensed && <Lock className="h-3.5 w-3.5 text-[#9A6820]" />}
               </div>
-              <span className="text-sm font-semibold text-[#17243B] dark:text-white">Export Excel (.xlsx)</span>
-              <span className="text-[11px] text-[#5F6878]">Ledger, submeters &amp; maintenance sheets</span>
+              <span className="text-sm font-semibold text-[#111827] dark:text-white">Export Excel (.xlsx)</span>
+              <span className="text-[11px] text-[#6B7280]">Ledger, submeters &amp; maintenance sheets</span>
             </button>
 
             <button
@@ -1052,22 +1052,22 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
                 }
                 exportRentfolioCsv(state);
               }}
-              className="flex flex-col items-start gap-1.5 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-4 text-left hover:border-[#147D78]"
+              className="flex flex-col items-start gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-4 text-left hover:border-line-hover"
             >
               <div className="flex w-full items-center justify-between">
-                <Download className="h-5 w-5 text-[#147D78]" />
+                <Download className="h-5 w-5 text-accent-ink" />
                 {!isLicensed && <Lock className="h-3.5 w-3.5 text-[#9A6820]" />}
               </div>
-              <span className="text-sm font-semibold text-[#17243B] dark:text-white">Export CSV</span>
-              <span className="text-[11px] text-[#5F6878]">Flat table for Google Sheets or BIR prep</span>
+              <span className="text-sm font-semibold text-[#111827] dark:text-white">Export CSV</span>
+              <span className="text-[11px] text-[#6B7280]">Flat table for Google Sheets or BIR prep</span>
             </button>
 
-            <div className="flex flex-col items-start gap-1.5 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-4">
+            <div className="flex flex-col items-start gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-4">
               <div className="flex w-full items-center justify-between">
-                <Upload className="h-5 w-5 text-[#147D78]" />
+                <Upload className="h-5 w-5 text-accent-ink" />
                 {!isLicensed && <Lock className="h-3.5 w-3.5 text-[#9A6820]" />}
               </div>
-              <span className="text-sm font-semibold text-[#17243B] dark:text-white">JSON Backup / Restore</span>
+              <span className="text-sm font-semibold text-[#111827] dark:text-white">JSON Backup / Restore</span>
               <div className="mt-1 flex gap-2 text-[11px]">
                 <button
                   type="button"
@@ -1078,11 +1078,11 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
                     }
                     exportRentfolioJson(state);
                   }}
-                  className="font-semibold text-[#147D78] hover:underline"
+                  className="font-semibold text-accent-ink hover:underline"
                 >
                   Download
                 </button>
-                <label className="cursor-pointer font-semibold text-[#475467] dark:text-slate-300 hover:underline">
+                <label className="cursor-pointer font-semibold text-[#6B7280] dark:text-gray-300 hover:underline">
                   Restore
                   <input type="file" accept="application/json" onChange={handleImportJson} className="hidden" />
                 </label>
@@ -1093,30 +1093,30 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
               type="button"
               disabled={busyHtml}
               onClick={handleDownloadLicensedHtml}
-              className="flex flex-col items-start gap-1.5 rounded-2xl border border-[#147D78]/40 bg-[#E1F3F2]/55 dark:bg-[#147D78]/15 p-4 text-left hover:border-[#147D78] disabled:opacity-60"
+              className="flex flex-col items-start gap-1.5 rounded-lg border border-line-hover bg-[#F4F4F5]/55 dark:bg-[#27272A] p-4 text-left hover:border-line-hover disabled:opacity-60"
             >
               <div className="flex w-full items-center justify-between">
-                <FileCode className="h-5 w-5 text-[#147D78]" />
+                <FileCode className="h-5 w-5 text-accent-ink" />
                 {!isLicensed && <Lock className="h-3.5 w-3.5 text-[#9A6820]" />}
               </div>
-              <span className="text-sm font-semibold text-[#17243B] dark:text-white">
+              <span className="text-sm font-semibold text-[#111827] dark:text-white">
                 {busyHtml ? 'Preparing Copy…' : 'Offline HTML Copy'}
               </span>
-              <span className="text-[11px] text-[#0F5C59] dark:text-[#A6E3DF]">
+              <span className="text-[11px] text-accent-ink dark:text-[#E4E4E7]">
                 Buyer-only download stamped with your email &amp; order ID
               </span>
             </button>
           </div>
 
           {/* Printable Unit Statement Preview */}
-          <div className="rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-6">
-            <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#E4DAC7] dark:border-slate-800 pb-4">
+          <div className="rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-6">
+            <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] dark:border-gray-800 pb-4">
               <div className="flex items-center gap-3">
-                <span className="text-xs font-semibold text-[#5F6878]">Billing Statement For:</span>
+                <span className="text-xs font-semibold text-[#6B7280]">Billing Statement For:</span>
                 <select
                   value={activeStatementRow?.unit.id || ''}
                   onChange={(e) => setStatementUnitId(e.target.value)}
-                  className="rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-1.5 text-xs font-medium"
+                  className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-1.5 text-xs font-medium"
                 >
                   {ledgerRows.map((r) => (
                     <option key={r.unit.id} value={r.unit.id}>{r.unit.unitCode} — {r.lease?.tenantName || 'Vacant'}</option>
@@ -1130,14 +1130,14 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
                     setState(createEmptyPortfolio());
                     showNotice('Started a blank portfolio.');
                   }}
-                  className="rounded-lg border border-[#E4DAC7] dark:border-slate-700 px-3 py-1.5 text-xs font-medium"
+                  className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 px-3 py-1.5 text-xs font-medium"
                 >
                   Clear / Start Blank
                 </button>
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#17243B] dark:bg-[#147D78] px-4 py-1.5 text-xs font-semibold text-white"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#111827] dark:bg-accent-fill px-4 py-1.5 text-xs font-semibold text-white"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   Print Statement
@@ -1152,18 +1152,18 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
                     Trial Statement Watermark — Upgrade for clean tenant receipts
                   </p>
                 )}
-                <div className="flex flex-wrap justify-between gap-4 border-b border-[#E4DAC7] dark:border-slate-800 pb-4">
+                <div className="flex flex-wrap justify-between gap-4 border-b border-[#E5E7EB] dark:border-gray-800 pb-4">
                   <div>
-                    <h3 className="font-serif text-xl font-semibold text-[#17243B] dark:text-white">{state.portfolioName}</h3>
-                    <p className="text-xs text-[#5F6878]">Statement of Account · {formatMonthLabel(state.activeMonth)}</p>
+                    <h3 className="font-serif text-xl font-semibold text-[#111827] dark:text-white">{state.portfolioName}</h3>
+                    <p className="text-xs text-[#6B7280]">Statement of Account · {formatMonthLabel(state.activeMonth)}</p>
                   </div>
                   <div className="text-right text-xs">
-                    <p className="font-semibold text-[#17243B] dark:text-white">{activeStatementRow.unit.unitCode}</p>
-                    <p className="text-[#5F6878]">{activeStatementRow.lease?.tenantName || 'Vacant'}</p>
+                    <p className="font-semibold text-[#111827] dark:text-white">{activeStatementRow.unit.unitCode}</p>
+                    <p className="text-[#6B7280]">{activeStatementRow.lease?.tenantName || 'Vacant'}</p>
                   </div>
                 </div>
                 <table className="w-full text-xs">
-                  <tbody className="divide-y divide-[#E4DAC7] dark:divide-slate-800">
+                  <tbody className="divide-y divide-[#E5E7EB] dark:divide-gray-800">
                     <tr>
                       <td className="py-2">Monthly Rent</td>
                       <td className="py-2 text-right font-mono">{formatPhp(activeStatementRow.lease?.monthlyRentPhp || activeStatementRow.unit.monthlyRentPhp)}</td>
@@ -1179,12 +1179,12 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
                       <td className="py-2.5 text-right font-mono">{formatPhp(activeStatementRow.totalDue)}</td>
                     </tr>
                     {statementPayments.map((p) => (
-                      <tr key={p.id} className="text-[#147D78]">
+                      <tr key={p.id} className="text-accent-ink">
                         <td className="py-2">Payment ({p.method} · {p.datePaid}{p.reference ? ` · ${p.reference}` : ''})</td>
                         <td className="py-2 text-right font-mono">- {formatPhp(p.amountPhp)}</td>
                       </tr>
                     ))}
-                    <tr className="text-sm font-bold text-[#17243B] dark:text-white">
+                    <tr className="text-sm font-bold text-[#111827] dark:text-white">
                       <td className="py-3">Balance Due</td>
                       <td className="py-3 text-right font-mono">{formatPhp(activeStatementRow.balance)}</td>
                     </tr>
@@ -1192,7 +1192,7 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
                 </table>
               </div>
             ) : (
-              <p className="text-sm text-[#5F6878]">Add a rental unit to preview printable billing statements.</p>
+              <p className="text-sm text-[#6B7280]">Add a rental unit to preview printable billing statements.</p>
             )}
           </div>
         </div>
@@ -1201,23 +1201,23 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
       {/* Quick Record Payment Modal */}
       {payUnitId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <form onSubmit={handleRecordPayment} className="w-full max-w-md space-y-3 rounded-2xl border border-[#E4DAC7] dark:border-slate-700 bg-[#FAF4E8] dark:bg-[#131C2D] p-6 shadow-xl">
-            <h3 className="font-serif text-xl font-semibold text-[#17243B] dark:text-white">
+          <form onSubmit={handleRecordPayment} className="w-full max-w-md space-y-3 rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-[#F4F4F5] dark:bg-[#18181B] p-6 shadow-sm">
+            <h3 className="font-serif text-xl font-semibold text-[#111827] dark:text-white">
               Record Payment — {unitMap.get(payUnitId)?.unitCode}
             </h3>
-            <p className="text-xs text-[#5F6878]">Billing month: {formatMonthLabel(state.activeMonth)}</p>
-            <input required type="number" step="0.01" value={payAmount} onChange={(e) => setPayAmount(e.target.value)} placeholder="Amount paid (PHP) *" className="w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 font-mono text-sm" />
+            <p className="text-xs text-[#6B7280]">Billing month: {formatMonthLabel(state.activeMonth)}</p>
+            <input required type="number" step="0.01" value={payAmount} onChange={(e) => setPayAmount(e.target.value)} placeholder="Amount paid (PHP) *" className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 font-mono text-sm" />
             <div className="grid grid-cols-2 gap-2">
-              <select value={payMethod} onChange={(e) => setPayMethod(e.target.value as PaymentMethod)} className="rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm">
+              <select value={payMethod} onChange={(e) => setPayMethod(e.target.value as PaymentMethod)} className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm">
                 {(['GCash', 'Maya', 'Bank Transfer', 'Cash', 'Check'] as PaymentMethod[]).map((m) => <option key={m}>{m}</option>)}
               </select>
-              <input type="date" value={payDate} onChange={(e) => setPayDate(e.target.value)} className="rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
+              <input type="date" value={payDate} onChange={(e) => setPayDate(e.target.value)} className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
             </div>
-            <input value={payRef} onChange={(e) => setPayRef(e.target.value)} placeholder="Reference # (optional)" className="w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
-            <input value={payNote} onChange={(e) => setPayNote(e.target.value)} placeholder="Note (e.g. rent + electric)" className="w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm" />
+            <input value={payRef} onChange={(e) => setPayRef(e.target.value)} placeholder="Reference # (optional)" className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
+            <input value={payNote} onChange={(e) => setPayNote(e.target.value)} placeholder="Note (e.g. rent + electric)" className="w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm" />
             <div className="flex justify-end gap-2 pt-2">
-              <button type="button" onClick={() => setPayUnitId(null)} className="rounded-lg border border-[#E4DAC7] dark:border-slate-700 px-4 py-2 text-xs font-medium">Cancel</button>
-              <button type="submit" className="rounded-lg bg-[#147D78] px-4 py-2 text-xs font-semibold text-white">Save Payment</button>
+              <button type="button" onClick={() => setPayUnitId(null)} className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 px-4 py-2 text-xs font-medium">Cancel</button>
+              <button type="submit" className="rounded-lg bg-accent-fill px-4 py-2 text-xs font-semibold text-white">Save Payment</button>
             </div>
           </form>
         </div>

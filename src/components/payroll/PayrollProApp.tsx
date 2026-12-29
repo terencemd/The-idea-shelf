@@ -351,20 +351,20 @@ export function PayrollProApp({
       )}
 
       {/* Header */}
-      <div className="no-print flex flex-wrap items-start justify-between gap-4 border-b border-[#E4DAC7] dark:border-slate-800 pb-6">
+      <div className="no-print flex flex-wrap items-start justify-between gap-4 border-b border-[#E5E7EB] dark:border-gray-800 pb-6">
         <div className="flex items-start gap-4 min-w-0">
-          <div className="hidden h-[68px] w-[68px] shrink-0 items-center justify-center rounded-[12px] bg-[#F3F4F8] p-1.5 sm:flex dark:bg-[#292C33]">
+          <div className="hidden h-[68px] w-[68px] shrink-0 items-center justify-center rounded-md bg-[#F4F4F5] p-1.5 sm:flex dark:bg-[#1F1F23]">
             <img src={payrollImg.src} alt={payrollImg.alt} className="h-full w-full object-contain" />
           </div>
           <div className="min-w-0">
-            <button type="button" onClick={onBack} className="inline-flex items-center gap-1 text-xs text-[#5F6878] hover:text-[#17243B] dark:hover:text-white">
+            <button type="button" onClick={onBack} className="inline-flex items-center gap-1 text-xs text-[#6B7280] hover:text-[#111827] dark:hover:text-white">
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to BusinessShelf
             </button>
             <div className="mt-1 flex flex-wrap items-center gap-2.5">
-              <h1 className="font-serif text-3xl font-semibold text-[#17243B] dark:text-white">Philippine Payroll Pro</h1>
+              <h1 className="font-serif text-3xl font-semibold text-[#111827] dark:text-white">Philippine Payroll Pro</h1>
               {isLicensed ? (
-                <span className="inline-flex items-center gap-1 rounded-md border border-[#147D78]/40 bg-[#E1F3F2] dark:bg-[#147D78]/20 px-2 py-0.5 text-[11px] font-semibold text-[#0F5C59] dark:text-[#A6E3DF]">
+                <span className="inline-flex items-center gap-1 rounded-md border border-line-hover bg-[#F4F4F5] dark:bg-[#27272A] px-2 py-0.5 text-[11px] font-semibold text-accent-ink dark:text-[#E4E4E7]">
                   <ShieldCheck className="h-3 w-3" />
                   {ownerPreviewTrial ? 'Trial Preview' : isAdmin ? 'Owner Full Access' : 'Licensed Full Edition'}
                 </span>
@@ -374,7 +374,7 @@ export function PayrollProApp({
                 </span>
               )}
             </div>
-            <p className="mt-1 text-xs text-[#5F6878] dark:text-slate-400">
+            <p className="mt-1 text-xs text-[#6B7280] dark:text-gray-400">
               Multi-employee payroll register, editable SSS/PhilHealth/Pag-IBIG/TRAIN reference rates, 13th month tracking, and printable payslips.
             </p>
           </div>
@@ -384,7 +384,7 @@ export function PayrollProApp({
             <button
               type="button"
               onClick={() => setOwnerPreviewTrial((p) => !p)}
-              className="rounded-lg border border-[#E4DAC7] dark:border-slate-700 bg-white dark:bg-[#131C2D] px-3 py-2 text-xs font-medium text-[#475467] dark:text-slate-300"
+              className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#18181B] px-3 py-2 text-xs font-medium text-[#6B7280] dark:text-gray-300"
             >
               {ownerPreviewTrial ? 'Exit Trial Preview' : 'Preview Trial Limits'}
             </button>
@@ -393,7 +393,7 @@ export function PayrollProApp({
             <button
               type="button"
               onClick={() => requestUnlock()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#147D78] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F5C59]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-accent-fill px-4 py-2 text-xs font-semibold text-white hover:bg-accent-fill-hover"
             >
               <Lock className="h-3.5 w-3.5" />
               Unlock Full (PHP {PAYROLL_PRICE_PHP})
@@ -405,7 +405,7 @@ export function PayrollProApp({
               setState(createSamplePayrollState());
               showNotice('Loaded sample 3-employee payroll.');
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E4DAC7] dark:border-slate-700 bg-[#FCF8EF] dark:bg-[#131C2D] px-3 py-2 text-xs font-medium hover:border-[#147D78]"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-[#18181B] px-3 py-2 text-xs font-medium hover:border-line-hover"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Sample
@@ -414,18 +414,18 @@ export function PayrollProApp({
       </div>
 
       {/* Reference Rate Reminder */}
-      <div className="no-print mt-4 rounded-xl border border-amber-200 dark:border-amber-900 bg-amber-50/75 dark:bg-amber-950/20 px-4 py-2.5 text-xs text-amber-900 dark:text-amber-200">
+      <div className="no-print mt-4 rounded-md border border-amber-200 dark:border-amber-900 bg-amber-50/75 dark:bg-amber-950/20 px-4 py-2.5 text-xs text-amber-900 dark:text-amber-200">
         <strong>Statutory Rate Notice:</strong> SSS, PhilHealth, Pag-IBIG, and BIR TRAIN tables ship with editable reference values. Always confirm the latest agency circulars before formal remittances or tax filings.
       </div>
 
       {notice && (
-        <div className="no-print mt-3 rounded-xl border border-[#147D78]/40 bg-[#E1F3F2]/70 dark:bg-[#147D78]/20 px-4 py-2.5 text-xs font-medium text-[#0F5C59] dark:text-[#A6E3DF]">
+        <div className="no-print mt-3 rounded-md border border-line-hover bg-[#F4F4F5]/70 dark:bg-[#27272A] px-4 py-2.5 text-xs font-medium text-accent-ink dark:text-[#E4E4E7]">
           {notice}
         </div>
       )}
 
       {/* Tabs */}
-      <div className="no-print mt-5 flex flex-wrap gap-2 border-b border-[#E4DAC7] dark:border-slate-800 pb-3">
+      <div className="no-print mt-5 flex flex-wrap gap-2 border-b border-[#E5E7EB] dark:border-gray-800 pb-3">
         {(
           [
             ['register', `Payroll Register (${state.employees.length})`],
@@ -441,8 +441,8 @@ export function PayrollProApp({
             onClick={() => setTab(id)}
             className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap ${
               tab === id
-                ? 'bg-[#17243B] text-white dark:bg-[#147D78]'
-                : 'border border-[#E4DAC7] dark:border-slate-700 bg-[#FCF8EF] dark:bg-[#131C2D] text-[#475467] dark:text-slate-300 hover:border-[#147D78]'
+                ? 'bg-[#111827] text-white dark:bg-accent-fill'
+                : 'border border-[#E5E7EB] dark:border-gray-700 bg-[#FAF9F6] dark:bg-[#18181B] text-[#6B7280] dark:text-gray-300 hover:border-line-hover'
             }`}
           >
             {label}
@@ -458,18 +458,18 @@ export function PayrollProApp({
               value={state.companyName}
               onChange={(e) => setState((p) => ({ ...p, companyName: e.target.value }))}
               placeholder="Business / Company Name"
-              className="rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#131C2D] px-3 py-2 text-sm"
+              className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#18181B] px-3 py-2 text-sm"
             />
             <input
               value={state.cutoffLabel}
               onChange={(e) => setState((p) => ({ ...p, cutoffLabel: e.target.value }))}
               placeholder="Cutoff Period Label"
-              className="rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#131C2D] px-3 py-2 text-sm"
+              className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#18181B] px-3 py-2 text-sm"
             />
             <select
               value={state.payFrequency}
               onChange={(e) => setState((p) => ({ ...p, payFrequency: e.target.value as 'semi-monthly' | 'monthly' }))}
-              className="rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#131C2D] px-3 py-2 text-sm"
+              className="rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#18181B] px-3 py-2 text-sm"
             >
               <option value="semi-monthly">Semi-Monthly (2x / month)</option>
               <option value="monthly">Monthly (1x / month)</option>
@@ -477,27 +477,27 @@ export function PayrollProApp({
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-4">
-              <p className="text-xs text-[#5F6878]">Total Gross Pay</p>
-              <p className="mt-1 font-mono text-xl font-semibold text-[#17243B] dark:text-white tabular-nums">{fmtPhp(totals.gross)}</p>
+            <div className="rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-4">
+              <p className="text-xs text-[#6B7280]">Total Gross Pay</p>
+              <p className="mt-1 font-mono text-xl font-semibold text-[#111827] dark:text-white tabular-nums">{fmtPhp(totals.gross)}</p>
             </div>
-            <div className="rounded-xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-4">
-              <p className="text-xs text-[#5F6878]">Gov&apos;t Contributions (EE)</p>
+            <div className="rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-4">
+              <p className="text-xs text-[#6B7280]">Gov&apos;t Contributions (EE)</p>
               <p className="mt-1 font-mono text-xl font-semibold text-[#9A6820] dark:text-[#E9A84A] tabular-nums">{fmtPhp(totals.sss + totals.ph + totals.pi)}</p>
             </div>
-            <div className="rounded-xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-4">
-              <p className="text-xs text-[#5F6878]">Withholding Tax</p>
-              <p className="mt-1 font-mono text-xl font-semibold text-[#17243B] dark:text-white tabular-nums">{fmtPhp(totals.tax)}</p>
+            <div className="rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-4">
+              <p className="text-xs text-[#6B7280]">Withholding Tax</p>
+              <p className="mt-1 font-mono text-xl font-semibold text-[#111827] dark:text-white tabular-nums">{fmtPhp(totals.tax)}</p>
             </div>
-            <div className="rounded-xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-4">
-              <p className="text-xs text-[#5F6878]">Total Net Payroll</p>
-              <p className="mt-1 font-mono text-xl font-semibold text-[#147D78] tabular-nums">{fmtPhp(totals.net)}</p>
+            <div className="rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-4">
+              <p className="text-xs text-[#6B7280]">Total Net Payroll</p>
+              <p className="mt-1 font-mono text-xl font-semibold text-accent-ink tabular-nums">{fmtPhp(totals.net)}</p>
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D]">
+          <div className="overflow-x-auto rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B]">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#17243B] text-white">
+              <thead className="bg-[#111827] text-white">
                 <tr>
                   <th className="px-3 py-2.5">Employee</th>
                   <th className="px-2 py-2.5">Monthly Basic</th>
@@ -511,19 +511,19 @@ export function PayrollProApp({
                   <th className="no-print px-2 py-2.5" />
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E4DAC7] dark:divide-slate-800">
+              <tbody className="divide-y divide-[#E5E7EB] dark:divide-gray-800">
                 {rows.map((r) => (
-                  <tr key={r.employee.id} className="hover:bg-[#FAF4E8]/60 dark:hover:bg-slate-800/40">
+                  <tr key={r.employee.id} className="hover:bg-[#F4F4F5]/60 dark:hover:bg-gray-800/40">
                     <td className="px-3 py-2.5">
-                      <p className="font-semibold text-[#17243B] dark:text-white">{r.employee.name}</p>
-                      <p className="text-[11px] text-[#5F6878]">{r.employee.role}</p>
+                      <p className="font-semibold text-[#111827] dark:text-white">{r.employee.name}</p>
+                      <p className="text-[11px] text-[#6B7280]">{r.employee.role}</p>
                     </td>
                     <td className="px-2 py-2.5">
                       <input
                         type="number"
                         value={r.employee.monthlySalary}
                         onChange={(e) => updateEmployeeField(r.employee.id, 'monthlySalary', Math.max(0, Number(e.target.value) || 0))}
-                        className="w-24 rounded border border-[#D8CCB7] dark:border-slate-700 bg-transparent px-1.5 py-1 font-mono text-xs"
+                        className="w-24 rounded border border-[#E5E7EB] dark:border-gray-700 bg-transparent px-1.5 py-1 font-mono text-xs"
                       />
                     </td>
                     <td className="px-2 py-2.5">
@@ -532,7 +532,7 @@ export function PayrollProApp({
                         step="0.5"
                         value={r.employee.overtimeHours}
                         onChange={(e) => updateEmployeeField(r.employee.id, 'overtimeHours', Math.max(0, Number(e.target.value) || 0))}
-                        className="w-16 rounded border border-[#D8CCB7] dark:border-slate-700 bg-transparent px-1.5 py-1 font-mono text-xs"
+                        className="w-16 rounded border border-[#E5E7EB] dark:border-gray-700 bg-transparent px-1.5 py-1 font-mono text-xs"
                       />
                     </td>
                     <td className="px-2 py-2.5">
@@ -541,7 +541,7 @@ export function PayrollProApp({
                         step="0.5"
                         value={r.employee.absentDays}
                         onChange={(e) => updateEmployeeField(r.employee.id, 'absentDays', Math.max(0, Number(e.target.value) || 0))}
-                        className="w-16 rounded border border-[#D8CCB7] dark:border-slate-700 bg-transparent px-1.5 py-1 font-mono text-xs"
+                        className="w-16 rounded border border-[#E5E7EB] dark:border-gray-700 bg-transparent px-1.5 py-1 font-mono text-xs"
                       />
                     </td>
                     <td className="px-2 py-2.5">
@@ -549,15 +549,15 @@ export function PayrollProApp({
                         type="number"
                         value={r.employee.allowancesPeriod}
                         onChange={(e) => updateEmployeeField(r.employee.id, 'allowancesPeriod', Math.max(0, Number(e.target.value) || 0))}
-                        className="w-20 rounded border border-[#D8CCB7] dark:border-slate-700 bg-transparent px-1.5 py-1 font-mono text-xs"
+                        className="w-20 rounded border border-[#E5E7EB] dark:border-gray-700 bg-transparent px-1.5 py-1 font-mono text-xs"
                       />
                     </td>
                     <td className="px-2 py-2.5 text-right font-mono tabular-nums">{fmtPhp(r.grossPay)}</td>
                     <td className="px-2 py-2.5 text-right font-mono tabular-nums">{fmtPhp(r.sss + r.philHealth + r.pagIbig)}</td>
                     <td className="px-2 py-2.5 text-right font-mono tabular-nums">{fmtPhp(r.withholdingTax)}</td>
-                    <td className="px-2 py-2.5 text-right font-mono font-semibold text-[#147D78] tabular-nums">{fmtPhp(r.netPay)}</td>
+                    <td className="px-2 py-2.5 text-right font-mono font-semibold text-accent-ink tabular-nums">{fmtPhp(r.netPay)}</td>
                     <td className="no-print px-2 py-2.5 text-right">
-                      <button type="button" onClick={() => removeEmployee(r.employee.id)} className="rounded p-1 text-[#5F6878] hover:text-rose-600" aria-label={`Remove ${r.employee.name}`}>
+                      <button type="button" onClick={() => removeEmployee(r.employee.id)} className="rounded p-1 text-[#6B7280] hover:text-rose-600" aria-label={`Remove ${r.employee.name}`}>
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </td>
@@ -567,20 +567,20 @@ export function PayrollProApp({
             </table>
           </div>
 
-          <form onSubmit={handleAddEmployee} className="no-print flex flex-wrap items-end gap-3 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-4">
+          <form onSubmit={handleAddEmployee} className="no-print flex flex-wrap items-end gap-3 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-4">
             <div className="min-w-[160px] flex-1">
-              <label className="text-[11px] font-medium text-[#5F6878]">Employee Name *</label>
-              <input value={empName} onChange={(e) => setEmpName(e.target.value)} placeholder="Juan Dela Cruz" className="mt-1 w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-1.5 text-sm" />
+              <label className="text-[11px] font-medium text-[#6B7280]">Employee Name *</label>
+              <input value={empName} onChange={(e) => setEmpName(e.target.value)} placeholder="Juan Dela Cruz" className="mt-1 w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-1.5 text-sm" />
             </div>
             <div className="min-w-[130px] flex-1">
-              <label className="text-[11px] font-medium text-[#5F6878]">Role</label>
-              <input value={empRole} onChange={(e) => setEmpRole(e.target.value)} placeholder="Position" className="mt-1 w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-1.5 text-sm" />
+              <label className="text-[11px] font-medium text-[#6B7280]">Role</label>
+              <input value={empRole} onChange={(e) => setEmpRole(e.target.value)} placeholder="Position" className="mt-1 w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-1.5 text-sm" />
             </div>
             <div className="w-32">
-              <label className="text-[11px] font-medium text-[#5F6878]">Monthly Salary</label>
-              <input type="number" value={empSalary} onChange={(e) => setEmpSalary(e.target.value)} className="mt-1 w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-1.5 font-mono text-sm" />
+              <label className="text-[11px] font-medium text-[#6B7280]">Monthly Salary</label>
+              <input type="number" value={empSalary} onChange={(e) => setEmpSalary(e.target.value)} className="mt-1 w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-1.5 font-mono text-sm" />
             </div>
-            <button type="submit" className="inline-flex items-center gap-1.5 rounded-lg bg-[#147D78] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0F5C59] whitespace-nowrap">
+            <button type="submit" className="inline-flex items-center gap-1.5 rounded-lg bg-accent-fill px-4 py-2 text-xs font-semibold text-white hover:bg-accent-fill-hover whitespace-nowrap">
               <Plus className="h-3.5 w-3.5" />
               {!isLicensed && state.employees.length >= MAX_TRIAL_EMPLOYEES ? 'Unlock Unlimited Staff' : 'Add Employee'}
             </button>
@@ -592,30 +592,30 @@ export function PayrollProApp({
       {tab === 'payslips' && (
         <div className="mt-6 space-y-5">
           <div className="no-print flex items-center justify-between">
-            <p className="text-xs text-[#5F6878]">
+            <p className="text-xs text-[#6B7280]">
               {isLicensed ? 'Clean printable payslip cards ready for PDF or paper distribution.' : 'Trial payslips print with a trial watermark. Unlock Full Edition for clean employee payslips.'}
             </p>
-            <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-1.5 rounded-lg bg-[#17243B] dark:bg-[#147D78] px-4 py-2 text-xs font-semibold text-white">
+            <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-1.5 rounded-lg bg-[#111827] dark:bg-accent-fill px-4 py-2 text-xs font-semibold text-white">
               <Printer className="h-3.5 w-3.5" />
               Print Batch Payslips
             </button>
           </div>
           <div className="grid gap-5 md:grid-cols-2">
             {rows.map((r) => (
-              <div key={r.employee.id} className="rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-5 text-xs break-inside-avoid">
+              <div key={r.employee.id} className="rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-5 text-xs break-inside-avoid">
                 {!isLicensed && (
                   <p className="mb-2 rounded border border-dashed border-[#E9A84A] bg-[#FDF0D5]/60 px-2 py-1 text-center text-[10px] font-semibold uppercase tracking-wider text-[#8B5E1A]">
                     Trial Payslip Watermark
                   </p>
                 )}
-                <div className="flex justify-between border-b border-[#E4DAC7] dark:border-slate-800 pb-3">
+                <div className="flex justify-between border-b border-[#E5E7EB] dark:border-gray-800 pb-3">
                   <div>
-                    <p className="font-serif text-base font-semibold text-[#17243B] dark:text-white">{state.companyName}</p>
-                    <p className="text-[#5F6878]">{state.cutoffLabel}</p>
+                    <p className="font-serif text-base font-semibold text-[#111827] dark:text-white">{state.companyName}</p>
+                    <p className="text-[#6B7280]">{state.cutoffLabel}</p>
                   </div>
                   <div className="text-right">
-                    <p className="font-semibold text-[#17243B] dark:text-white">{r.employee.name}</p>
-                    <p className="text-[#5F6878]">{r.employee.role}</p>
+                    <p className="font-semibold text-[#111827] dark:text-white">{r.employee.name}</p>
+                    <p className="text-[#6B7280]">{r.employee.role}</p>
                   </div>
                 </div>
                 <div className="mt-3 space-y-1.5">
@@ -623,13 +623,13 @@ export function PayrollProApp({
                   <div className="flex justify-between"><span>Overtime ({r.employee.overtimeHours} hrs)</span><span className="font-mono">{fmtPhp(r.overtimePay)}</span></div>
                   <div className="flex justify-between"><span>Allowances</span><span className="font-mono">{fmtPhp(r.allowances)}</span></div>
                   <div className="flex justify-between text-rose-700 dark:text-rose-400"><span>Absences / Undertime</span><span className="font-mono">- {fmtPhp(r.leaveDeduction + r.undertimeDeduction)}</span></div>
-                  <div className="flex justify-between border-t border-[#E4DAC7] dark:border-slate-800 pt-1.5 font-semibold"><span>Gross Pay</span><span className="font-mono">{fmtPhp(r.grossPay)}</span></div>
+                  <div className="flex justify-between border-t border-[#E5E7EB] dark:border-gray-800 pt-1.5 font-semibold"><span>Gross Pay</span><span className="font-mono">{fmtPhp(r.grossPay)}</span></div>
                   <div className="flex justify-between"><span>SSS (EE)</span><span className="font-mono">- {fmtPhp(r.sss)}</span></div>
                   <div className="flex justify-between"><span>PhilHealth (EE)</span><span className="font-mono">- {fmtPhp(r.philHealth)}</span></div>
                   <div className="flex justify-between"><span>Pag-IBIG (EE)</span><span className="font-mono">- {fmtPhp(r.pagIbig)}</span></div>
                   <div className="flex justify-between"><span>Withholding Tax</span><span className="font-mono">- {fmtPhp(r.withholdingTax)}</span></div>
                   <div className="flex justify-between"><span>Other Deductions</span><span className="font-mono">- {fmtPhp(r.otherDeductions)}</span></div>
-                  <div className="flex justify-between border-t-2 border-[#17243B] dark:border-slate-600 pt-2 text-sm font-bold text-[#147D78]">
+                  <div className="flex justify-between border-t-2 border-[#111827] dark:border-gray-600 pt-2 text-sm font-bold text-accent-ink">
                     <span>Net Take-Home Pay</span>
                     <span className="font-mono">{fmtPhp(r.netPay)}</span>
                   </div>
@@ -645,14 +645,14 @@ export function PayrollProApp({
         <div className="mt-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="font-serif text-xl font-semibold text-[#17243B] dark:text-white">13th Month Pay Accrual</h2>
-              <p className="text-xs text-[#5F6878]">Computed as (Monthly Basic Salary × Months Worked) ÷ 12. Tax-exempt threshold reference: {fmtPhp(state.rates.thirteenthMonthTaxExemptCap)}.</p>
+              <h2 className="font-serif text-xl font-semibold text-[#111827] dark:text-white">13th Month Pay Accrual</h2>
+              <p className="text-xs text-[#6B7280]">Computed as (Monthly Basic Salary × Months Worked) ÷ 12. Tax-exempt threshold reference: {fmtPhp(state.rates.thirteenthMonthTaxExemptCap)}.</p>
             </div>
-            <p className="font-mono text-lg font-semibold text-[#147D78]">Total: {fmtPhp(totals.thirteenth)}</p>
+            <p className="font-mono text-lg font-semibold text-accent-ink">Total: {fmtPhp(totals.thirteenth)}</p>
           </div>
-          <div className="overflow-x-auto rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D]">
+          <div className="overflow-x-auto rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B]">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#17243B] text-white">
+              <thead className="bg-[#111827] text-white">
                 <tr>
                   <th className="px-4 py-2.5">Employee</th>
                   <th className="px-4 py-2.5">Monthly Basic</th>
@@ -661,7 +661,7 @@ export function PayrollProApp({
                   <th className="px-4 py-2.5 text-right">Est. Taxable Excess</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E4DAC7] dark:divide-slate-800">
+              <tbody className="divide-y divide-[#E5E7EB] dark:divide-gray-800">
                 {rows.map((r) => (
                   <tr key={r.employee.id}>
                     <td className="px-4 py-2.5 font-semibold">{r.employee.name}</td>
@@ -674,10 +674,10 @@ export function PayrollProApp({
                         step="0.5"
                         value={r.employee.monthsWorkedThisYear}
                         onChange={(e) => updateEmployeeField(r.employee.id, 'monthsWorkedThisYear', Math.min(12, Math.max(0, Number(e.target.value) || 0)))}
-                        className="w-20 rounded border border-[#D8CCB7] dark:border-slate-700 bg-transparent px-2 py-1 font-mono"
+                        className="w-20 rounded border border-[#E5E7EB] dark:border-gray-700 bg-transparent px-2 py-1 font-mono"
                       />
                     </td>
-                    <td className="px-4 py-2.5 text-right font-mono font-semibold text-[#147D78]">{fmtPhp(r.thirteenthMonthAccrued)}</td>
+                    <td className="px-4 py-2.5 text-right font-mono font-semibold text-accent-ink">{fmtPhp(r.thirteenthMonthAccrued)}</td>
                     <td className="px-4 py-2.5 text-right font-mono">{fmtPhp(r.thirteenthMonthTaxable)}</td>
                   </tr>
                 ))}
@@ -689,16 +689,16 @@ export function PayrollProApp({
 
       {/* TAB: EDITABLE RATE TABLES */}
       {tab === 'rates' && (
-        <div className="mt-6 max-w-2xl rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-6 space-y-4">
+        <div className="mt-6 max-w-2xl rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 font-serif text-xl font-semibold text-[#17243B] dark:text-white">
-              <Settings2 className="h-4 w-4 text-[#147D78]" />
+            <h2 className="flex items-center gap-2 font-serif text-xl font-semibold text-[#111827] dark:text-white">
+              <Settings2 className="h-4 w-4 text-accent-ink" />
               Editable Statutory Rate Assumptions
             </h2>
             <button
               type="button"
               onClick={() => setState((p) => ({ ...p, rates: { ...DEFAULT_RATE_CONFIG } }))}
-              className="text-xs font-semibold text-[#147D78] hover:underline"
+              className="text-xs font-semibold text-accent-ink hover:underline"
             >
               Reset defaults
             </button>
@@ -717,13 +717,13 @@ export function PayrollProApp({
               ] as Array<[keyof typeof DEFAULT_RATE_CONFIG, string]>
             ).map(([key, label]) => (
               <label key={key} className="block">
-                <span className="text-[#5F6878]">{label}</span>
+                <span className="text-[#6B7280]">{label}</span>
                 <input
                   type="number"
                   step="any"
                   value={state.rates[key]}
                   onChange={(e) => setState((p) => ({ ...p, rates: { ...p.rates, [key]: Number(e.target.value) || 0 } }))}
-                  className="mt-1 w-full rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-1.5 font-mono text-sm"
+                  className="mt-1 w-full rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-1.5 font-mono text-sm"
                 />
               </label>
             ))}
@@ -734,30 +734,30 @@ export function PayrollProApp({
       {/* TAB: EXPORTS */}
       {tab === 'exports' && (
         <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <button type="button" onClick={handleExportExcel} className="flex flex-col items-start gap-1.5 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-5 text-left hover:border-[#147D78]">
+          <button type="button" onClick={handleExportExcel} className="flex flex-col items-start gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-5 text-left hover:border-line-hover">
             <div className="flex w-full items-center justify-between">
-              <FileSpreadsheet className="h-5 w-5 text-[#147D78]" />
+              <FileSpreadsheet className="h-5 w-5 text-accent-ink" />
               {!isLicensed && <Lock className="h-3.5 w-3.5 text-[#9A6820]" />}
             </div>
-            <span className="text-sm font-semibold text-[#17243B] dark:text-white">Export Excel (.xlsx)</span>
-            <span className="text-[11px] text-[#5F6878]">Payroll register &amp; 13th month workbook</span>
+            <span className="text-sm font-semibold text-[#111827] dark:text-white">Export Excel (.xlsx)</span>
+            <span className="text-[11px] text-[#6B7280]">Payroll register &amp; 13th month workbook</span>
           </button>
 
-          <button type="button" onClick={handleExportCsv} className="flex flex-col items-start gap-1.5 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-5 text-left hover:border-[#147D78]">
+          <button type="button" onClick={handleExportCsv} className="flex flex-col items-start gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-5 text-left hover:border-line-hover">
             <div className="flex w-full items-center justify-between">
-              <Download className="h-5 w-5 text-[#147D78]" />
+              <Download className="h-5 w-5 text-accent-ink" />
               {!isLicensed && <Lock className="h-3.5 w-3.5 text-[#9A6820]" />}
             </div>
-            <span className="text-sm font-semibold text-[#17243B] dark:text-white">Export CSV</span>
-            <span className="text-[11px] text-[#5F6878]">Spreadsheet-ready register download</span>
+            <span className="text-sm font-semibold text-[#111827] dark:text-white">Export CSV</span>
+            <span className="text-[11px] text-[#6B7280]">Spreadsheet-ready register download</span>
           </button>
 
-          <div className="flex flex-col items-start gap-1.5 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-5">
+          <div className="flex flex-col items-start gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-5">
             <div className="flex w-full items-center justify-between">
-              <Upload className="h-5 w-5 text-[#147D78]" />
+              <Upload className="h-5 w-5 text-accent-ink" />
               {!isLicensed && <Lock className="h-3.5 w-3.5 text-[#9A6820]" />}
             </div>
-            <span className="text-sm font-semibold text-[#17243B] dark:text-white">JSON Backup / Restore</span>
+            <span className="text-sm font-semibold text-[#111827] dark:text-white">JSON Backup / Restore</span>
             <div className="mt-1 flex gap-3 text-[11px]">
               <button
                 type="button"
@@ -768,11 +768,11 @@ export function PayrollProApp({
                   }
                   triggerDownload(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }), 'ph-payroll-backup.json');
                 }}
-                className="font-semibold text-[#147D78] hover:underline"
+                className="font-semibold text-accent-ink hover:underline"
               >
                 Download
               </button>
-              <label className="cursor-pointer font-semibold text-[#475467] dark:text-slate-300 hover:underline">
+              <label className="cursor-pointer font-semibold text-[#6B7280] dark:text-gray-300 hover:underline">
                 Restore
                 <input type="file" accept="application/json" onChange={handleImportJson} className="hidden" />
               </label>
@@ -783,16 +783,16 @@ export function PayrollProApp({
             type="button"
             disabled={busyHtml}
             onClick={handleDownloadLicensedHtml}
-            className="flex flex-col items-start gap-1.5 rounded-2xl border border-[#147D78]/40 bg-[#E1F3F2]/55 dark:bg-[#147D78]/15 p-5 text-left hover:border-[#147D78] disabled:opacity-60"
+            className="flex flex-col items-start gap-1.5 rounded-lg border border-line-hover bg-[#F4F4F5]/55 dark:bg-[#27272A] p-5 text-left hover:border-line-hover disabled:opacity-60"
           >
             <div className="flex w-full items-center justify-between">
-              <FileCode className="h-5 w-5 text-[#147D78]" />
+              <FileCode className="h-5 w-5 text-accent-ink" />
               {!isLicensed && <Lock className="h-3.5 w-3.5 text-[#9A6820]" />}
             </div>
-            <span className="text-sm font-semibold text-[#17243B] dark:text-white">
+            <span className="text-sm font-semibold text-[#111827] dark:text-white">
               {busyHtml ? 'Preparing Copy…' : 'Offline HTML Copy'}
             </span>
-            <span className="text-[11px] text-[#0F5C59] dark:text-[#A6E3DF]">
+            <span className="text-[11px] text-accent-ink dark:text-[#E4E4E7]">
               Watermarked register &amp; payslips stamped with your email &amp; order ID
             </span>
           </button>
@@ -800,7 +800,7 @@ export function PayrollProApp({
       )}
 
       {/* Subtle footer helper */}
-      <p className="no-print mt-8 flex items-center gap-1.5 text-[11px] text-[#5F6878]">
+      <p className="no-print mt-8 flex items-center gap-1.5 text-[11px] text-[#6B7280]">
         <Calculator className="h-3.5 w-3.5" />
         All payroll records stay private in your browser&apos;s local storage.
       </p>

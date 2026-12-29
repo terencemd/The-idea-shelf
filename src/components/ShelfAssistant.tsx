@@ -71,47 +71,47 @@ export function ShelfAssistant({ currentContext }: { currentContext: string }) {
   return (
     <div className="fixed bottom-5 right-5 z-50 no-print">
       {open ? (
-        <div className="flex h-[460px] w-[340px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-[20px] border border-[#E8E9F0] bg-[#FFFFFF] shadow-[0_20px_50px_rgba(32,35,57,0.16)] dark:border-[#353842] dark:bg-[#22242A] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
-          <div className="flex items-center justify-between border-b border-[#E8E9F0] bg-[#FFFFFF] px-4 py-3 dark:border-[#353842] dark:bg-[#22242A]">
+        <div className="flex h-[460px] w-[340px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] shadow-sm dark:border-[#27272A] dark:bg-[#18181B]">
+          <div className="flex items-center justify-between border-b border-[#E5E7EB] bg-[#FFFFFF] px-4 py-3 dark:border-[#27272A] dark:bg-[#18181B]">
             <div>
-              <p className="text-[14px] font-semibold text-[#202339] dark:text-[#F4F5F8]">Shelf Assistant</p>
-              <p className="text-[11px] text-[#62677A] dark:text-[#B8BDCA]">English · Filipino · Taglish</p>
+              <p className="text-[14px] font-semibold text-[#111827] dark:text-[#FAFAFA]">Shelf Assistant</p>
+              <p className="text-[11px] text-[#6B7280] dark:text-[#A1A1AA]">English · Filipino · Taglish</p>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="rounded-[8px] p-1.5 text-[#62677A] hover:bg-[#F3F4F8] dark:text-[#B8BDCA] dark:hover:bg-[#292C33]"
+              className="rounded-[4px] p-1.5 text-[#6B7280] hover:bg-[#F4F4F5] dark:text-[#A1A1AA] dark:hover:bg-[#1F1F23]"
               aria-label="Close assistant"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="flex-1 space-y-2.5 overflow-y-auto bg-[#FAFAFC] p-4 text-[13px] dark:bg-[#17181C]">
+          <div className="flex-1 space-y-2.5 overflow-y-auto bg-[#FAF9F6] p-4 text-[13px] dark:bg-[#09090B]">
             {messages.map((m, i) => (
               <div
                 key={i}
-                className={`max-w-[85%] rounded-[14px] px-3.5 py-2.5 leading-relaxed whitespace-pre-wrap ${
+                className={`max-w-[85%] rounded-lg px-3.5 py-2.5 leading-relaxed whitespace-pre-wrap ${
                   m.role === 'user'
-                    ? 'ml-auto bg-[#5146D8] text-white dark:bg-[#A7A2FF] dark:text-[#17181C]'
-                    : 'border border-[#E8E9F0] bg-[#FFFFFF] text-[#202339] dark:border-[#353842] dark:bg-[#22242A] dark:text-[#F4F5F8]'
+                    ? 'ml-auto bg-accent-fill text-white dark:bg-[#FAFAFA] dark:text-[#09090B]'
+                    : 'border border-[#E5E7EB] bg-[#FFFFFF] text-[#111827] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]'
                 }`}
               >
                 {m.content}
               </div>
             ))}
-            {busy && <p className="text-[12px] text-[#62677A] dark:text-[#B8BDCA]">Replying…</p>}
+            {busy && <p className="text-[12px] text-[#6B7280] dark:text-[#A1A1AA]">Replying…</p>}
             <div ref={endRef} />
           </div>
 
           {messages.length <= 2 && (
-            <div className="flex flex-wrap gap-1.5 border-t border-[#E8E9F0] bg-[#FFFFFF] px-3 py-2.5 dark:border-[#353842] dark:bg-[#22242A]">
+            <div className="flex flex-wrap gap-1.5 border-t border-[#E5E7EB] bg-[#FFFFFF] px-3 py-2.5 dark:border-[#27272A] dark:bg-[#18181B]">
               {SUGGESTIONS.map((s) => (
                 <button
                   key={s}
                   type="button"
                   onClick={() => sendMessage(s)}
-                  className="rounded-[8px] border border-[#E8E9F0] bg-[#FAFAFC] px-2.5 py-1 text-[11px] font-medium text-[#62677A] transition-colors hover:border-[#5146D8]/40 hover:text-[#202339] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#B8BDCA] dark:hover:text-[#F4F5F8]"
+                  className="rounded-[4px] border border-[#E5E7EB] bg-[#FAF9F6] px-2.5 py-1 text-[11px] font-medium text-[#6B7280] transition-colors hover:border-line-hover hover:text-[#111827] dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]"
                 >
                   {s}
                 </button>
@@ -124,19 +124,19 @@ export function ShelfAssistant({ currentContext }: { currentContext: string }) {
               e.preventDefault();
               sendMessage(input);
             }}
-            className="flex items-center gap-2 border-t border-[#E8E9F0] bg-[#FFFFFF] p-3 dark:border-[#353842] dark:bg-[#22242A]"
+            className="flex items-center gap-2 border-t border-[#E5E7EB] bg-[#FFFFFF] p-3 dark:border-[#27272A] dark:bg-[#18181B]"
           >
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask anything…"
-              className="h-10 min-w-0 flex-1 rounded-[10px] border border-[#E8E9F0] bg-[#FAFAFC] px-3 text-[13px] text-[#202339] outline-none focus:border-[#5146D8] dark:border-[#353842] dark:bg-[#292C33] dark:text-[#F4F5F8]"
+              className="h-10 min-w-0 flex-1 rounded-md border border-[#E5E7EB] bg-[#FAF9F6] px-3 text-[13px] text-[#111827] outline-none focus:border-accent-ink dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
             />
             <button
               type="submit"
               disabled={busy}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#5146D8] text-white hover:bg-[#4237C4] disabled:opacity-50 dark:bg-[#A7A2FF] dark:text-[#17181C]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-accent-fill text-white hover:bg-accent-fill-hover disabled:opacity-50 dark:bg-[#FAFAFA] dark:text-[#09090B]"
               aria-label="Send message"
             >
               <Send className="h-4 w-4" />
@@ -147,10 +147,10 @@ export function ShelfAssistant({ currentContext }: { currentContext: string }) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex h-11 items-center gap-2 rounded-[12px] border border-[#E8E9F0] bg-[#FFFFFF] px-4 text-[13px] font-semibold text-[#202339] shadow-[0_8px_24px_rgba(32,35,57,0.12)] transition-transform hover:-translate-y-0.5 dark:border-[#353842] dark:bg-[#22242A] dark:text-[#F4F5F8] dark:shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
+          className="inline-flex h-11 items-center gap-2 rounded-md border border-[#E5E7EB] bg-[#FFFFFF] px-4 text-[13px] font-semibold text-[#111827] transition-transform dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]"
           aria-label="Open Shelf Assistant"
         >
-          <MessageSquare className="h-4 w-4 text-[#5146D8] dark:text-[#A7A2FF]" />
+          <MessageSquare className="h-4 w-4 text-accent-ink dark:text-[#FAFAFA]" />
           <span>Help</span>
         </button>
       )}

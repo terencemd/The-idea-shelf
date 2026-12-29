@@ -124,27 +124,27 @@ export function ReportsPanel({
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="font-serif text-xl font-semibold text-[#17243B] dark:text-white">Reports, Exports &amp; Backups</h2>
-        <p className="text-xs text-[#5F6878] dark:text-slate-400">
+        <h2 className="font-serif text-xl font-semibold text-[#111827] dark:text-white">Reports, Exports &amp; Backups</h2>
+        <p className="text-xs text-[#6B7280] dark:text-gray-400">
           Period: {formatPeriodLabel(visibleDates, state.viewMode)} ({visibleDates.length} days). All exports run locally in your browser — employee data never leaves this device.
         </p>
       </div>
 
       {/* Totals Strip */}
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-5">
-          <p className="text-xs text-[#5F6878] dark:text-slate-400">Total Scheduled Hours</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-[#17243B] dark:text-white tabular-nums">{totalScheduledHours.toFixed(1)}h</p>
+        <div className="rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-5">
+          <p className="text-xs text-[#6B7280] dark:text-gray-400">Total Scheduled Hours</p>
+          <p className="mt-1 font-mono text-2xl font-semibold text-[#111827] dark:text-white tabular-nums">{totalScheduledHours.toFixed(1)}h</p>
         </div>
-        <div className="rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-5">
-          <p className="text-xs text-[#5F6878] dark:text-slate-400">Est. Gross Labor (PHP rates)</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-[#147D78] tabular-nums">
+        <div className="rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-5">
+          <p className="text-xs text-[#6B7280] dark:text-gray-400">Est. Gross Labor (PHP rates)</p>
+          <p className="mt-1 font-mono text-2xl font-semibold text-accent-ink tabular-nums">
             ₱{totalEstPay.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
           </p>
         </div>
-        <div className="rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-5">
-          <p className="text-xs text-[#5F6878] dark:text-slate-400">Approved Leave Days in Period</p>
-          <p className="mt-1 font-mono text-2xl font-semibold text-[#17243B] dark:text-white tabular-nums">{totalLeaveDays}</p>
+        <div className="rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-5">
+          <p className="text-xs text-[#6B7280] dark:text-gray-400">Approved Leave Days in Period</p>
+          <p className="mt-1 font-mono text-2xl font-semibold text-[#111827] dark:text-white tabular-nums">{totalLeaveDays}</p>
         </div>
       </div>
 
@@ -154,15 +154,15 @@ export function ReportsPanel({
           type="button"
           onClick={handleExcel}
           disabled={busyExcel}
-          className="flex flex-col items-start gap-2 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-4 text-left hover:border-[#147D78] disabled:opacity-50"
+          className="flex flex-col items-start gap-2 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-4 text-left hover:border-line-hover disabled:opacity-50"
         >
           <div className="flex w-full items-center justify-between">
-            <FileSpreadsheet className="h-5 w-5 text-[#147D78]" />
+            <FileSpreadsheet className="h-5 w-5 text-accent-ink" />
             {!isLicensed && <Lock className="h-3.5 w-3.5 text-[#9A6820]" />}
           </div>
           <div>
-            <p className="text-sm font-semibold text-[#17243B] dark:text-white">{busyExcel ? 'Building .xlsx…' : 'Export Excel (.xlsx)'}</p>
-            <p className="text-xs text-[#5F6878] dark:text-slate-400">
+            <p className="text-sm font-semibold text-[#111827] dark:text-white">{busyExcel ? 'Building .xlsx…' : 'Export Excel (.xlsx)'}</p>
+            <p className="text-xs text-[#6B7280] dark:text-gray-400">
               {isLicensed ? 'Color-coded roster + Leave Tracker sheets.' : 'Locked in free trial — unlock full license.'}
             </p>
           </div>
@@ -178,15 +178,15 @@ export function ReportsPanel({
             exportRosterCsv(state, visibleDates);
             setStatusMsg('CSV duty roster downloaded.');
           }}
-          className="flex flex-col items-start gap-2 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-4 text-left hover:border-[#147D78]"
+          className="flex flex-col items-start gap-2 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-4 text-left hover:border-line-hover"
         >
           <div className="flex w-full items-center justify-between">
-            <Download className="h-5 w-5 text-[#17243B] dark:text-white" />
+            <Download className="h-5 w-5 text-[#111827] dark:text-white" />
             {!isLicensed && <Lock className="h-3.5 w-3.5 text-[#9A6820]" />}
           </div>
           <div>
-            <p className="text-sm font-semibold text-[#17243B] dark:text-white">Export CSV</p>
-            <p className="text-xs text-[#5F6878] dark:text-slate-400">
+            <p className="text-sm font-semibold text-[#111827] dark:text-white">Export CSV</p>
+            <p className="text-xs text-[#6B7280] dark:text-gray-400">
               {isLicensed ? 'For payroll imports or Google Sheets.' : 'Locked in free trial — unlock full license.'}
             </p>
           </div>
@@ -196,15 +196,15 @@ export function ReportsPanel({
           type="button"
           onClick={handleLicensedHtml}
           disabled={busyHtml}
-          className="flex flex-col items-start gap-2 rounded-2xl border border-[#147D78]/60 bg-[#E1F3F2]/50 dark:bg-[#147D78]/15 p-4 text-left hover:border-[#147D78] disabled:opacity-50"
+          className="flex flex-col items-start gap-2 rounded-lg border border-line-hover bg-[#F4F4F5]/50 dark:bg-[#27272A] p-4 text-left hover:border-line-hover disabled:opacity-50"
         >
           <div className="flex w-full items-center justify-between">
-            <FileCode className="h-5 w-5 text-[#147D78]" />
+            <FileCode className="h-5 w-5 text-accent-ink" />
             {!isLicensed && <Lock className="h-3.5 w-3.5 text-[#9A6820]" />}
           </div>
           <div>
-            <p className="text-sm font-semibold text-[#17243B] dark:text-white">{busyHtml ? 'Verifying license…' : 'Download Licensed HTML'}</p>
-            <p className="text-xs text-[#5F6878] dark:text-slate-300">
+            <p className="text-sm font-semibold text-[#111827] dark:text-white">{busyHtml ? 'Verifying license…' : 'Download Licensed HTML'}</p>
+            <p className="text-xs text-[#6B7280] dark:text-gray-300">
               {isLicensed ? 'Watermarked offline copy tied to your order ID.' : 'Verified buyers only — watermarked with email.'}
             </p>
           </div>
@@ -213,24 +213,24 @@ export function ReportsPanel({
         <button
           type="button"
           onClick={() => window.print()}
-          className="flex flex-col items-start gap-2 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-4 text-left hover:border-[#147D78]"
+          className="flex flex-col items-start gap-2 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-4 text-left hover:border-line-hover"
         >
-          <Printer className="h-5 w-5 text-[#17243B] dark:text-white" />
+          <Printer className="h-5 w-5 text-[#111827] dark:text-white" />
           <div>
-            <p className="text-sm font-semibold text-[#17243B] dark:text-white">Print / Save as PDF</p>
-            <p className="text-xs text-[#5F6878] dark:text-slate-400">
+            <p className="text-sm font-semibold text-[#111827] dark:text-white">Print / Save as PDF</p>
+            <p className="text-xs text-[#6B7280] dark:text-gray-400">
               {isLicensed ? 'Clean landscape wall print.' : 'Free trial prints include a trial watermark.'}
             </p>
           </div>
         </button>
       </div>
 
-      {statusMsg && <p className="text-xs font-medium text-[#147D78]">{statusMsg}</p>}
+      {statusMsg && <p className="text-xs font-medium text-accent-ink">{statusMsg}</p>}
 
       {/* Hours Summary Table */}
-      <div className="overflow-x-auto rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-white dark:bg-[#131C2D]">
+      <div className="overflow-x-auto rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B]">
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#0E1522]/60 text-[#5F6878]">
+          <thead className="border-b border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#09090B]/60 text-[#6B7280]">
             <tr>
               <th className="px-4 py-3 font-semibold">Employee</th>
               <th className="px-4 py-3 font-semibold">Work / Off / Leave</th>
@@ -241,25 +241,25 @@ export function ReportsPanel({
               <th className="px-4 py-3 text-right font-semibold">Est. Pay (PHP)</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#EFE8D9] dark:divide-slate-800">
+          <tbody className="divide-y divide-[#E5E7EB] dark:divide-gray-800">
             {summary.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-6 text-center text-[#5F6878]">No active staff to summarize.</td>
+                <td colSpan={7} className="px-4 py-6 text-center text-[#6B7280]">No active staff to summarize.</td>
               </tr>
             ) : (
               summary.map((r) => (
                 <tr key={r.emp.id}>
                   <td className="px-4 py-3">
-                    <p className="font-semibold text-[#17243B] dark:text-white">{r.emp.name}</p>
-                    <p className="text-[11px] text-[#5F6878]">{r.emp.department} · {r.emp.role}</p>
+                    <p className="font-semibold text-[#111827] dark:text-white">{r.emp.name}</p>
+                    <p className="text-[11px] text-[#6B7280]">{r.emp.department} · {r.emp.role}</p>
                   </td>
                   <td className="px-4 py-3 font-mono tabular-nums">{r.workDays}d / {r.offDays} off / {r.leaveDays} lv</td>
-                  <td className="px-4 py-3 font-mono text-[11px] text-[#5F6878] dark:text-slate-400">
+                  <td className="px-4 py-3 font-mono text-[11px] text-[#6B7280] dark:text-gray-400">
                     {Object.entries(r.counts).map(([k, v]) => `${k}:${v}`).join('  ') || '—'}
                   </td>
                   <td className="px-4 py-3 text-right font-mono font-semibold tabular-nums">{r.totalHours.toFixed(1)}h</td>
-                  <td className="px-4 py-3 text-right font-mono tabular-nums text-[#5F6878]">{r.target.toFixed(1)}h</td>
-                  <td className={`px-4 py-3 text-right font-mono font-semibold tabular-nums ${r.delta > 0.01 ? 'text-[#9A6820] dark:text-[#E9A84A]' : r.delta < -0.01 ? 'text-[#5F6878]' : 'text-[#147D78]'}`}>
+                  <td className="px-4 py-3 text-right font-mono tabular-nums text-[#6B7280]">{r.target.toFixed(1)}h</td>
+                  <td className={`px-4 py-3 text-right font-mono font-semibold tabular-nums ${r.delta > 0.01 ? 'text-[#9A6820] dark:text-[#E9A84A]' : r.delta < -0.01 ? 'text-[#6B7280]' : 'text-accent-ink'}`}>
                     {r.delta > 0 ? `+${r.delta.toFixed(1)}h` : `${r.delta.toFixed(1)}h`}
                   </td>
                   <td className="px-4 py-3 text-right font-mono tabular-nums">
@@ -273,10 +273,10 @@ export function ReportsPanel({
       </div>
 
       {/* Backup / Restore / Reset */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E4DAC7] dark:border-slate-800 bg-[#FCF8EF] dark:bg-[#131C2D] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#18181B] p-5">
         <div>
-          <p className="text-sm font-semibold text-[#17243B] dark:text-white">Workspace Backup (JSON)</p>
-          <p className="text-xs text-[#5F6878] dark:text-slate-400">Save or transfer your entire ShiftCraft roster, staff list, shift codes, and leaves between devices.</p>
+          <p className="text-sm font-semibold text-[#111827] dark:text-white">Workspace Backup (JSON)</p>
+          <p className="text-xs text-[#6B7280] dark:text-gray-400">Save or transfer your entire ShiftCraft roster, staff list, shift codes, and leaves between devices.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button
@@ -289,7 +289,7 @@ export function ReportsPanel({
               exportWorkspaceJson(state);
               setStatusMsg('JSON backup downloaded.');
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3.5 py-2 text-xs font-semibold"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3.5 py-2 text-xs font-semibold"
           >
             {isLicensed ? <Download className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5 text-[#9A6820]" />}
             Export Backup
@@ -303,7 +303,7 @@ export function ReportsPanel({
               }
               fileRef.current?.click();
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D8CCB7] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3.5 py-2 text-xs font-semibold"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3.5 py-2 text-xs font-semibold"
           >
             {isLicensed ? <Upload className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5 text-[#9A6820]" />}
             Restore Backup

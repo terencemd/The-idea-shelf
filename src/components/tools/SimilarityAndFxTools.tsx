@@ -70,20 +70,20 @@ export function LiveCurrencyConverter() {
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-12 sm:items-end">
         <div className="sm:col-span-4">
-          <label className="text-sm font-medium text-[#17243B] dark:text-white">Amount</label>
+          <label className="text-sm font-medium text-[#111827] dark:text-white">Amount</label>
           <input
             type="number"
             value={amount}
             onChange={(e) => setAmount(Number(e.target.value))}
-            className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm tabular-nums"
+            className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm tabular-nums"
           />
         </div>
         <div className="sm:col-span-3">
-          <label className="text-sm font-medium text-[#17243B] dark:text-white">From</label>
+          <label className="text-sm font-medium text-[#111827] dark:text-white">From</label>
           <select
             value={fromCurrency}
             onChange={(e) => setFromCurrency(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm"
+            className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm"
           >
             {currencyList.map((code) => (
               <option key={code} value={code}>
@@ -97,17 +97,17 @@ export function LiveCurrencyConverter() {
             type="button"
             onClick={swapCurrencies}
             aria-label="Swap currencies"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E5E7EB] dark:border-slate-700 hover:border-[#147D78]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E5E7EB] dark:border-gray-700 hover:border-line-hover"
           >
             <ArrowLeftRight className="h-4 w-4" />
           </button>
         </div>
         <div className="sm:col-span-3">
-          <label className="text-sm font-medium text-[#17243B] dark:text-white">To</label>
+          <label className="text-sm font-medium text-[#111827] dark:text-white">To</label>
           <select
             value={toCurrency}
             onChange={(e) => setToCurrency(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm"
+            className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm"
           >
             {currencyList.map((code) => (
               <option key={code} value={code}>
@@ -119,12 +119,12 @@ export function LiveCurrencyConverter() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
-        <label className="flex cursor-pointer items-center gap-2 text-[#475467] dark:text-slate-300">
+        <label className="flex cursor-pointer items-center gap-2 text-[#6B7280] dark:text-gray-300">
           <input
             type="checkbox"
             checked={useManual}
             onChange={(e) => setUseManual(e.target.checked)}
-            className="accent-[#147D78]"
+            className="accent-accent-ink"
           />
           Use manual exchange rate override
         </label>
@@ -133,7 +133,7 @@ export function LiveCurrencyConverter() {
             type="button"
             onClick={() => fetchRates(fromCurrency)}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 font-medium text-[#147D78] hover:underline disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 font-medium text-accent-ink hover:underline disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh live rate
@@ -143,13 +143,13 @@ export function LiveCurrencyConverter() {
 
       {useManual && (
         <div className="max-w-xs">
-          <label className="text-xs font-medium text-[#667085]">1 {fromCurrency} = ? {toCurrency}</label>
+          <label className="text-xs font-medium text-[#6B7280]">1 {fromCurrency} = ? {toCurrency}</label>
           <input
             type="number"
             step={0.0001}
             value={manualRate}
             onChange={(e) => setManualRate(Number(e.target.value))}
-            className="mt-1 w-full rounded-lg border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-2 text-sm tabular-nums"
+            className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm tabular-nums"
           />
         </div>
       )}
@@ -158,10 +158,10 @@ export function LiveCurrencyConverter() {
         <p className="text-xs text-rose-600 dark:text-rose-400">{error}</p>
       )}
 
-      <div className="divide-y divide-[#E5E7EB] dark:divide-slate-800 rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-[#FAF9F6] dark:bg-[#0E1522]">
+      <div className="divide-y divide-[#E5E7EB] dark:divide-gray-800 rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#09090B]">
         <div className="flex flex-wrap items-baseline justify-between gap-2 px-5 py-4">
-          <span className="text-xs text-[#667085]">Converted Amount</span>
-          <span className="font-mono text-2xl font-semibold text-[#17243B] dark:text-white tabular-nums">
+          <span className="text-xs text-[#6B7280]">Converted Amount</span>
+          <span className="font-mono text-2xl font-semibold text-[#111827] dark:text-white tabular-nums">
             {converted !== null
               ? `${toCurrency} ${converted.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 4 })}`
               : loading
@@ -170,19 +170,19 @@ export function LiveCurrencyConverter() {
           </span>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-xs">
-          <span className="text-[#667085]">Rate Used</span>
-          <span className="font-mono text-[#17243B] dark:text-white tabular-nums">
+          <span className="text-[#6B7280]">Rate Used</span>
+          <span className="font-mono text-[#111827] dark:text-white tabular-nums">
             {activeRate !== null ? `1 ${fromCurrency} = ${activeRate.toFixed(6)} ${toCurrency}` : '—'}
           </span>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-xs">
-          <span className="text-[#667085]">Source</span>
-          <span className="text-[#475467] dark:text-slate-300">
+          <span className="text-[#6B7280]">Source</span>
+          <span className="text-[#6B7280] dark:text-gray-300">
             {useManual ? (
               'Manual user-entered rate'
             ) : fxData ? (
               <>
-                <a href={fxData.sourceUrl} target="_blank" rel="noreferrer" className="text-[#147D78] hover:underline">
+                <a href={fxData.sourceUrl} target="_blank" rel="noreferrer" className="text-accent-ink hover:underline">
                   {fxData.source}
                 </a>{' '}
                 · Updated {fxData.updatedAt}
@@ -248,7 +248,7 @@ export function LocalSimilarityWorkspace() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/20 p-4 text-xs text-[#475467] dark:text-slate-300">
+      <div className="rounded-md border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/20 p-4 text-xs text-[#6B7280] dark:text-gray-300">
         <div className="flex items-start gap-2.5">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#8B5E1A] dark:text-[#E9A84A]" />
           <p>
@@ -259,60 +259,60 @@ export function LocalSimilarityWorkspace() {
 
       <div className="grid gap-4 md:grid-cols-2">
         <div>
-          <label className="text-xs font-semibold text-[#17243B] dark:text-white">Document A (Source / Draft)</label>
+          <label className="text-xs font-semibold text-[#111827] dark:text-white">Document A (Source / Draft)</label>
           <textarea
             rows={8}
             value={textA}
             onChange={(e) => setTextA(e.target.value)}
             placeholder="Paste the first passage here…"
-            className="mt-1.5 w-full rounded-xl border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-3 text-sm"
+            className="mt-1.5 w-full rounded-md border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] p-3 text-sm"
           />
         </div>
         <div>
-          <label className="text-xs font-semibold text-[#17243B] dark:text-white">Document B (Comparison Text)</label>
+          <label className="text-xs font-semibold text-[#111827] dark:text-white">Document B (Comparison Text)</label>
           <textarea
             rows={8}
             value={textB}
             onChange={(e) => setTextB(e.target.value)}
             placeholder="Paste the second passage here to measure overlap…"
-            className="mt-1.5 w-full rounded-xl border border-[#D0D5DD] dark:border-slate-700 bg-white dark:bg-[#0E1522] p-3 text-sm"
+            className="mt-1.5 w-full rounded-md border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] p-3 text-sm"
           />
         </div>
       </div>
 
       {analysis && (
-        <div className="space-y-4 rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-[#FAF9F6] dark:bg-[#0E1522] p-5">
+        <div className="space-y-4 rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-[#FAF9F6] dark:bg-[#09090B] p-5">
           <div className="grid gap-4 sm:grid-cols-3">
             <div>
-              <p className="text-xs text-[#667085]">Vocabulary Overlap (Jaccard)</p>
-              <p className="mt-1 font-mono text-2xl font-semibold text-[#17243B] dark:text-white tabular-nums">
+              <p className="text-xs text-[#6B7280]">Vocabulary Overlap (Jaccard)</p>
+              <p className="mt-1 font-mono text-2xl font-semibold text-[#111827] dark:text-white tabular-nums">
                 {analysis.jaccardPct.toFixed(1)}%
               </p>
             </div>
             <div>
-              <p className="text-xs text-[#667085]">Doc A Words Found in Doc B</p>
-              <p className="mt-1 font-mono text-2xl font-semibold text-[#147D78] tabular-nums">
+              <p className="text-xs text-[#6B7280]">Doc A Words Found in Doc B</p>
+              <p className="mt-1 font-mono text-2xl font-semibold text-accent-ink tabular-nums">
                 {analysis.containmentPct.toFixed(1)}%
               </p>
             </div>
             <div>
-              <p className="text-xs text-[#667085]">Shared 4-Word Phrases</p>
-              <p className="mt-1 font-mono text-2xl font-semibold text-[#17243B] dark:text-white tabular-nums">
+              <p className="text-xs text-[#6B7280]">Shared 4-Word Phrases</p>
+              <p className="mt-1 font-mono text-2xl font-semibold text-[#111827] dark:text-white tabular-nums">
                 {analysis.matchedPhrases.length}
               </p>
             </div>
           </div>
 
-          <p className="text-xs text-[#667085] tabular-nums">
+          <p className="text-xs text-[#6B7280] tabular-nums">
             Doc A: {analysis.wordsA} words · Doc B: {analysis.wordsB} words · Shared unique words: {analysis.sharedUniqueWords}
           </p>
 
           {analysis.matchedPhrases.length > 0 && (
             <div>
-              <p className="text-xs font-semibold text-[#17243B] dark:text-white">Exact Matching 4-Word Phrases</p>
+              <p className="text-xs font-semibold text-[#111827] dark:text-white">Exact Matching 4-Word Phrases</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {analysis.matchedPhrases.map((phrase) => (
-                  <span key={phrase} className="rounded bg-amber-100/80 dark:bg-amber-900/40 px-2.5 py-1 text-xs text-[#17243B] dark:text-amber-100">
+                  <span key={phrase} className="rounded bg-amber-100/80 dark:bg-amber-900/40 px-2.5 py-1 text-xs text-[#111827] dark:text-amber-100">
                     “{phrase}”
                   </span>
                 ))}

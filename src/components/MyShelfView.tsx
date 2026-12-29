@@ -153,30 +153,32 @@ export function MyShelfView({
 
   if (!user) {
     return (
-      <div className="mx-auto max-w-xl px-4 py-16 text-center">
-        <h1 className="text-[32px] font-bold tracking-[-0.025em] text-[#202339] dark:text-[#F4F5F8]">My Shelf</h1>
-        <p className="mt-3 text-[15px] leading-relaxed text-[#62677A] dark:text-[#B8BDCA]">
-          Sign in with Google to save your favorite tools, track credits, access licensed software, and manage support requests.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <button
-            type="button"
-            onClick={onSignIn}
-            className="h-11 rounded-[10px] bg-[#5146D8] px-5 text-[14px] font-semibold text-white hover:bg-[#4237C4] dark:bg-[#A7A2FF] dark:text-[#17181C]"
-          >
-            Sign in with Google
-          </button>
-          <button
-            type="button"
-            onClick={onOpenPaywall}
-            className="h-11 rounded-[10px] border border-[#E8E9F0] bg-[#FFFFFF] px-5 text-[14px] font-medium text-[#202339] hover:border-[#5146D8]/40 dark:border-[#353842] dark:bg-[#22242A] dark:text-[#F4F5F8]"
-          >
-            View Credit Packages
-          </button>
+      <div className="mx-auto max-w-[1120px] px-4 py-12 sm:px-6">
+        <div className="max-w-lg">
+          <h1 className="text-[24px] font-semibold tracking-[-0.02em] text-[#111827] sm:text-[28px] dark:text-[#FAFAFA]">My Shelf</h1>
+          <p className="mt-2.5 text-[15px] leading-[1.5] text-[#6B7280] dark:text-[#A1A1AA]">
+            Sign in with Google to save your favorite tools, track credits, access licensed software, and manage support requests.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-start gap-3">
+            <button
+              type="button"
+              onClick={onSignIn}
+              className="h-10 rounded-md bg-accent-fill px-5 text-[13px] font-semibold text-white hover:bg-accent-fill-hover dark:bg-[#FAFAFA] dark:text-[#09090B]"
+            >
+              Sign in with Google
+            </button>
+            <button
+              type="button"
+              onClick={onOpenPaywall}
+              className="h-10 rounded-md border border-[#E5E7EB] bg-[#FFFFFF] px-5 text-[13px] font-medium text-[#111827] hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]"
+            >
+              View Credit Packages
+            </button>
+          </div>
+          <p className="mt-4 text-[12px] text-[#6B7280] tabular-nums dark:text-[#A1A1AA]">
+            Guest balance: {freeUsesRemaining} free eligible tool use{freeUsesRemaining === 1 ? '' : 's'} left.
+          </p>
         </div>
-        <p className="mt-4 text-[12px] text-[#62677A] dark:text-[#B8BDCA]">
-          Guest balance: {freeUsesRemaining} free eligible tool use{freeUsesRemaining === 1 ? '' : 's'} left.
-        </p>
       </div>
     );
   }
@@ -340,26 +342,26 @@ export function MyShelfView({
 
   return (
     <div className="mx-auto max-w-[1120px] space-y-10 px-4 py-10 sm:px-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E8E9F0] pb-6 dark:border-[#353842]">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E7EB] pb-6 dark:border-[#27272A]">
         <div>
-          <p className="text-[12px] font-medium text-[#62677A] dark:text-[#B8BDCA]">Personal dashboard</p>
-          <h1 className="mt-1 text-[28px] font-bold tracking-[-0.025em] text-[#202339] sm:text-[32px] dark:text-[#F4F5F8]">
+          <p className="text-[12px] font-medium text-[#6B7280] dark:text-[#A1A1AA]">Personal dashboard</p>
+          <h1 className="mt-1 text-[24px] font-semibold tracking-[-0.02em] text-[#111827] sm:text-[28px] dark:text-[#FAFAFA]">
             {user.displayName ? `Hi, ${user.displayName}` : 'My Shelf'}
           </h1>
-          <p className="mt-0.5 text-[13px] text-[#62677A] dark:text-[#B8BDCA]">{user.email}</p>
+          <p className="mt-0.5 text-[13px] text-[#6B7280] dark:text-[#A1A1AA]">{user.email}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={onOpenPaywall}
-            className="h-10 rounded-[10px] bg-[#5146D8] px-4 text-[13px] font-semibold text-white hover:bg-[#4237C4] dark:bg-[#A7A2FF] dark:text-[#17181C]"
+            className="h-10 rounded-md bg-accent-fill px-4 text-[13px] font-semibold text-white hover:bg-accent-fill-hover dark:bg-[#FAFAFA] dark:text-[#09090B]"
           >
             Buy Credits
           </button>
           <button
             type="button"
             onClick={onSignOut}
-            className="h-10 rounded-[10px] border border-[#E8E9F0] bg-[#FFFFFF] px-4 text-[13px] font-medium text-[#202339] hover:border-[#5146D8]/40 dark:border-[#353842] dark:bg-[#22242A] dark:text-[#F4F5F8]"
+            className="h-10 rounded-md border border-[#E5E7EB] bg-[#FFFFFF] px-4 text-[13px] font-medium text-[#111827] hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]"
           >
             Sign Out
           </button>
@@ -367,28 +369,28 @@ export function MyShelfView({
       </div>
 
       {/* Summary Strip */}
-      <div className="grid grid-cols-2 gap-6 border-b border-[#E8E9F0] pb-8 sm:grid-cols-4 dark:border-[#353842]">
+      <div className="grid grid-cols-2 gap-6 border-b border-[#E5E7EB] pb-8 sm:grid-cols-4 dark:border-[#27272A]">
         <div>
-          <p className="text-[12px] text-[#62677A] dark:text-[#B8BDCA]">Credit balance</p>
-          <p className="mt-1 font-mono text-[24px] font-semibold text-[#202339] tabular-nums dark:text-[#F4F5F8]">
+          <p className="text-[12px] text-[#6B7280] dark:text-[#A1A1AA]">Credit balance</p>
+          <p className="mt-1 font-mono text-[24px] font-semibold text-[#111827] tabular-nums dark:text-[#FAFAFA]">
             {creditBalance}
           </p>
         </div>
         <div>
-          <p className="text-[12px] text-[#62677A] dark:text-[#B8BDCA]">Free uses left</p>
-          <p className="mt-1 font-mono text-[24px] font-semibold text-[#5146D8] tabular-nums dark:text-[#A7A2FF]">
+          <p className="text-[12px] text-[#6B7280] dark:text-[#A1A1AA]">Free uses left</p>
+          <p className="mt-1 font-mono text-[24px] font-semibold text-accent-ink tabular-nums dark:text-[#FAFAFA]">
             {freeUsesRemaining} / 3
           </p>
         </div>
         <div>
-          <p className="text-[12px] text-[#62677A] dark:text-[#B8BDCA]">Active licenses</p>
-          <p className="mt-1 font-mono text-[24px] font-semibold text-[#202339] tabular-nums dark:text-[#F4F5F8]">
+          <p className="text-[12px] text-[#6B7280] dark:text-[#A1A1AA]">Active licenses</p>
+          <p className="mt-1 font-mono text-[24px] font-semibold text-[#111827] tabular-nums dark:text-[#FAFAFA]">
             {activeLicenseCount}
           </p>
         </div>
         <div>
-          <p className="text-[12px] text-[#62677A] dark:text-[#B8BDCA]">Saved tools</p>
-          <p className="mt-1 font-mono text-[24px] font-semibold text-[#202339] tabular-nums dark:text-[#F4F5F8]">
+          <p className="text-[12px] text-[#6B7280] dark:text-[#A1A1AA]">Saved tools</p>
+          <p className="mt-1 font-mono text-[24px] font-semibold text-[#111827] tabular-nums dark:text-[#FAFAFA]">
             {savedToolObjects.length}
           </p>
         </div>
@@ -397,23 +399,23 @@ export function MyShelfView({
       {/* Saved & Recent Tools with Custom Miniature Icons */}
       <div className="grid gap-10 lg:grid-cols-2">
         <section>
-          <h2 className="text-[18px] font-bold text-[#202339] dark:text-[#F4F5F8]">Favorite tools</h2>
+          <h2 className="text-[18px] font-bold text-[#111827] dark:text-[#FAFAFA]">Favorite tools</h2>
           {savedToolObjects.length === 0 ? (
-            <p className="mt-3 text-[13px] text-[#62677A] dark:text-[#B8BDCA]">
+            <p className="mt-3 text-[13px] text-[#6B7280] dark:text-[#A1A1AA]">
               Save any tool from its workspace to keep it pinned here.
             </p>
           ) : (
-            <div className="mt-3 divide-y divide-[#E8E9F0] dark:divide-[#353842]">
+            <div className="mt-3 divide-y divide-[#E5E7EB] dark:divide-[#27272A]">
               {savedToolObjects.map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => onOpenTool(t)}
-                  className="flex w-full items-center gap-3 py-3 text-left text-[14px] hover:text-[#5146D8] dark:hover:text-[#A7A2FF]"
+                  className="flex w-full items-center gap-3 py-3 text-left text-[14px] hover:text-accent-ink dark:hover:text-[#FAFAFA]"
                 >
                   <ToolIcon tool={t} size={36} />
-                  <span className="min-w-0 flex-1 truncate font-medium text-[#202339] dark:text-[#F4F5F8]">{t.name}</span>
-                  <span className="shrink-0 font-mono text-[12px] text-[#62677A] tabular-nums dark:text-[#B8BDCA]">
+                  <span className="min-w-0 flex-1 truncate font-medium text-[#111827] dark:text-[#FAFAFA]">{t.name}</span>
+                  <span className="shrink-0 font-mono text-[12px] text-[#6B7280] tabular-nums dark:text-[#A1A1AA]">
                     {t.permanentlyFree ? 'Free' : `${t.creditCost} cr`}
                   </span>
                 </button>
@@ -423,23 +425,23 @@ export function MyShelfView({
         </section>
 
         <section>
-          <h2 className="text-[18px] font-bold text-[#202339] dark:text-[#F4F5F8]">Recently used</h2>
+          <h2 className="text-[18px] font-bold text-[#111827] dark:text-[#FAFAFA]">Recently used</h2>
           {recentToolObjects.length === 0 ? (
-            <p className="mt-3 text-[13px] text-[#62677A] dark:text-[#B8BDCA]">
+            <p className="mt-3 text-[13px] text-[#6B7280] dark:text-[#A1A1AA]">
               Tools you complete will appear here for quick access.
             </p>
           ) : (
-            <div className="mt-3 divide-y divide-[#E8E9F0] dark:divide-[#353842]">
+            <div className="mt-3 divide-y divide-[#E5E7EB] dark:divide-[#27272A]">
               {recentToolObjects.map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => onOpenTool(t)}
-                  className="flex w-full items-center gap-3 py-3 text-left text-[14px] hover:text-[#5146D8] dark:hover:text-[#A7A2FF]"
+                  className="flex w-full items-center gap-3 py-3 text-left text-[14px] hover:text-accent-ink dark:hover:text-[#FAFAFA]"
                 >
                   <ToolIcon tool={t} size={36} />
-                  <span className="min-w-0 flex-1 truncate font-medium text-[#202339] dark:text-[#F4F5F8]">{t.name}</span>
-                  <span className="shrink-0 text-[12px] text-[#62677A] dark:text-[#B8BDCA]">{t.outputFormat}</span>
+                  <span className="min-w-0 flex-1 truncate font-medium text-[#111827] dark:text-[#FAFAFA]">{t.name}</span>
+                  <span className="shrink-0 text-[12px] text-[#6B7280] dark:text-[#A1A1AA]">{t.outputFormat}</span>
                 </button>
               ))}
             </div>
@@ -448,25 +450,25 @@ export function MyShelfView({
       </div>
 
       {/* QR Ph Credit Orders */}
-      <section className="border-t border-[#E8E9F0] pt-8 dark:border-[#353842]">
+      <section className="border-t border-[#E5E7EB] pt-8 dark:border-[#27272A]">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-[18px] font-bold text-[#202339] dark:text-[#F4F5F8]">QR Ph payment history</h2>
+          <h2 className="text-[18px] font-bold text-[#111827] dark:text-[#FAFAFA]">QR Ph payment history</h2>
           <button
             type="button"
             onClick={onOpenPaywall}
-            className="text-[13px] font-semibold text-[#5146D8] hover:underline dark:text-[#A7A2FF]"
+            className="text-[13px] font-semibold text-accent-ink hover:underline dark:text-[#FAFAFA]"
           >
             + Buy more credits
           </button>
         </div>
         {ordersLoading ? (
-          <p className="mt-3 text-[13px] text-[#62677A] dark:text-[#B8BDCA]">Loading payment orders…</p>
+          <p className="mt-3 text-[13px] text-[#6B7280] dark:text-[#A1A1AA]">Loading payment orders…</p>
         ) : paymentOrders.length === 0 ? (
-          <p className="mt-3 text-[13px] text-[#62677A] dark:text-[#B8BDCA]">No QR Ph orders submitted yet.</p>
+          <p className="mt-3 text-[13px] text-[#6B7280] dark:text-[#A1A1AA]">No QR Ph orders submitted yet.</p>
         ) : (
-          <div className="mt-4 overflow-x-auto rounded-[14px] border border-[#E8E9F0] bg-[#FFFFFF] dark:border-[#353842] dark:bg-[#22242A]">
+          <div className="mt-4 overflow-x-auto rounded-lg border border-[#E5E7EB] bg-[#FFFFFF] dark:border-[#27272A] dark:bg-[#18181B]">
             <table className="w-full text-left text-[12px]">
-              <thead className="border-b border-[#E8E9F0] text-[#62677A] dark:border-[#353842] dark:text-[#B8BDCA]">
+              <thead className="border-b border-[#E5E7EB] text-[#6B7280] dark:border-[#27272A] dark:text-[#A1A1AA]">
                 <tr>
                   <th className="px-4 py-3 font-medium">Order Ref</th>
                   <th className="px-4 py-3 font-medium">Package</th>
@@ -476,15 +478,15 @@ export function MyShelfView({
                   <th className="px-4 py-3 font-medium">Submitted</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E8E9F0] dark:divide-[#353842]">
+              <tbody className="divide-y divide-[#E5E7EB] dark:divide-[#27272A]">
                 {paymentOrders.map((order) => (
                   <tr key={order.id}>
-                    <td className="px-4 py-3 font-mono text-[#202339] dark:text-[#F4F5F8]">{order.orderRef}</td>
-                    <td className="px-4 py-3 text-[#202339] dark:text-[#F4F5F8]">
+                    <td className="px-4 py-3 font-mono text-[#111827] dark:text-[#FAFAFA]">{order.orderRef}</td>
+                    <td className="px-4 py-3 text-[#111827] dark:text-[#FAFAFA]">
                       {order.packageId === 'anatomy-sketchbook' ||
                       order.packageId === 'philippines-we-once-knew' ||
                       order.packageId === 'radiology-phrasebook' ? (
-                        <span className="font-medium text-[#5146D8] dark:text-[#A7A2FF]">
+                        <span className="font-medium text-accent-ink dark:text-[#FAFAFA]">
                           {order.packageName} (Full PDF)
                         </span>
                       ) : order.packageId === 'shiftcraft' ||
@@ -493,17 +495,17 @@ export function MyShelfView({
                       order.packageId === 'research-stats-pro' ||
                       order.packageId === 'med-board-qbank' ||
                       order.packageId === 'medledger' ? (
-                        <span className="font-medium text-[#5146D8] dark:text-[#A7A2FF]">
+                        <span className="font-medium text-accent-ink dark:text-[#FAFAFA]">
                           {order.packageName} (Full License)
                         </span>
                       ) : (
                         `${order.packageName} (${order.credits} cr)`
                       )}
                     </td>
-                    <td className="px-4 py-3 font-mono tabular-nums text-[#202339] dark:text-[#F4F5F8]">
+                    <td className="px-4 py-3 font-mono tabular-nums text-[#111827] dark:text-[#FAFAFA]">
                       PHP {order.amountPhp.toFixed(2)}
                     </td>
-                    <td className="px-4 py-3 font-mono text-[#62677A] dark:text-[#B8BDCA]">{order.referenceNumber}</td>
+                    <td className="px-4 py-3 font-mono text-[#6B7280] dark:text-[#A1A1AA]">{order.referenceNumber}</td>
                     <td className="px-4 py-3 font-medium capitalize">
                       <span
                         className={
@@ -517,7 +519,7 @@ export function MyShelfView({
                         {order.status.replace(/_/g, ' ')}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-[#62677A] dark:text-[#B8BDCA]">
+                    <td className="px-4 py-3 text-[#6B7280] tabular-nums dark:text-[#A1A1AA]">
                       {order.createdAt ? new Date(order.createdAt).toLocaleDateString() : '—'}
                     </td>
                   </tr>
@@ -529,10 +531,10 @@ export function MyShelfView({
       </section>
 
       {/* Licensed Software & Wishlist */}
-      <section className="border-t border-[#E8E9F0] pt-8 dark:border-[#353842]">
-        <h2 className="text-[18px] font-bold text-[#202339] dark:text-[#F4F5F8]">Licensed software, ebooks &amp; wishlist</h2>
+      <section className="border-t border-[#E5E7EB] pt-8 dark:border-[#27272A]">
+        <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-[#111827] dark:text-[#FAFAFA]">Licensed software, ebooks &amp; wishlist</h2>
         {ebookDownloadMsg && (
-          <p className="mt-2 rounded-[10px] border border-[#F2C6C2] bg-[#FDF2F2] px-3.5 py-2 text-[12px] font-medium text-[#B03931] dark:border-[#5C3130] dark:bg-[#331F20] dark:text-[#FFA39D]">
+          <p className="mt-2 rounded-md border border-[#F2C6C2] bg-[#FDF2F2] px-3.5 py-2 text-[12px] font-medium text-[#B03931] dark:border-[#5C3130] dark:bg-[#331F20] dark:text-[#FFA39D]">
             {ebookDownloadMsg}
           </p>
         )}
@@ -541,26 +543,24 @@ export function MyShelfView({
             {licensedRows.map((row) => (
               <div
                 key={row.key}
-                className="flex flex-wrap items-center justify-between gap-4 rounded-[14px] border border-[#E8E9F0] bg-[#FFFFFF] p-4 dark:border-[#353842] dark:bg-[#22242A]"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-4 dark:border-[#27272A] dark:bg-[#18181B]"
               >
                 <div className="flex min-w-0 items-center gap-4">
-                  <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-[12px] bg-[#F3F4F8] dark:bg-[#292C33]">
-                    <ProductIllustration product={row.key} size={56} />
-                  </div>
+                  <ProductIllustration product={row.key} size={48} className="shrink-0" />
                   <div className="min-w-0">
-                    <p className="text-[11px] font-semibold text-[#1C7450] dark:text-[#8EE0BA]">Active license</p>
-                    <h3 className="text-[16px] font-semibold text-[#202339] dark:text-[#F4F5F8]">{row.name}</h3>
-                    <p className="mt-0.5 font-mono text-[11px] text-[#62677A] dark:text-[#B8BDCA]">
+                    <p className="text-[11px] font-semibold text-[#15803D] dark:text-[#4ADE80]">Active license</p>
+                    <h3 className="text-[16px] font-semibold text-[#111827] dark:text-[#FAFAFA]">{row.name}</h3>
+                    <p className="mt-0.5 font-mono text-[11px] text-[#6B7280] dark:text-[#A1A1AA]">
                       License: {row.license.licenseId} · Order: {row.license.orderRef}
                     </p>
-                    <p className="mt-1 text-[12px] text-[#62677A] dark:text-[#B8BDCA]">{row.note}</p>
+                    <p className="mt-1 text-[12px] text-[#6B7280] dark:text-[#A1A1AA]">{row.note}</p>
                   </div>
                 </div>
                 {row.action && (
                   <button
                     type="button"
                     onClick={row.action}
-                    className="h-10 rounded-[10px] bg-[#5146D8] px-4 text-[13px] font-semibold text-white hover:bg-[#4237C4] dark:bg-[#A7A2FF] dark:text-[#17181C] whitespace-nowrap"
+                    className="h-10 rounded-md bg-accent-fill px-4 text-[13px] font-semibold text-white hover:bg-accent-fill-hover dark:bg-[#FAFAFA] dark:text-[#09090B] whitespace-nowrap"
                   >
                     {row.actionLabel}
                   </button>
@@ -569,7 +569,7 @@ export function MyShelfView({
             ))}
           </div>
         ) : (
-          <p className="mt-2 text-[13px] text-[#62677A] dark:text-[#B8BDCA]">
+          <p className="mt-2 text-[13px] text-[#6B7280] dark:text-[#A1A1AA]">
             No active software licenses yet. Try ShiftCraft, Rentfolio, Payroll Pro, or Research Stats Pro in the browser, or verify a QR Ph purchase to unlock full offline downloads.
           </p>
         )}
@@ -581,15 +581,13 @@ export function MyShelfView({
                 key={p.id}
                 type="button"
                 onClick={() => onOpenProduct(p)}
-                className="shelf-card flex items-center gap-3.5 rounded-[14px] border border-[#E8E9F0] bg-[#FFFFFF] p-4 text-left hover:border-[#5146D8]/35 dark:border-[#353842] dark:bg-[#22242A]"
+                className="shelf-card flex items-center gap-3.5 rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-4 text-left hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B]"
               >
-                <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-[10px] bg-[#F3F4F8] dark:bg-[#292C33]">
-                  <ProductIllustration product={p} size={54} className="shelf-icon" />
-                </div>
+                <ProductIllustration product={p} size={48} className="shelf-icon shrink-0" />
                 <div className="min-w-0">
-                  <p className="text-[11px] font-medium text-[#62677A] dark:text-[#B8BDCA]">{p.category}</p>
-                  <p className="mt-0.5 truncate text-[14px] font-semibold text-[#202339] dark:text-[#F4F5F8]">{p.name}</p>
-                  <p className="mt-0.5 font-mono text-[12px] text-[#62677A] tabular-nums dark:text-[#B8BDCA]">
+                  <p className="text-[11px] font-medium text-[#6B7280] dark:text-[#A1A1AA]">{p.category}</p>
+                  <p className="mt-0.5 truncate text-[14px] font-semibold text-[#111827] dark:text-[#FAFAFA]">{p.name}</p>
+                  <p className="mt-0.5 font-mono text-[12px] text-[#6B7280] tabular-nums dark:text-[#A1A1AA]">
                     PHP {p.pricePhp.toLocaleString()}
                   </p>
                 </div>
@@ -600,27 +598,27 @@ export function MyShelfView({
       </section>
 
       {/* Support Ticket Form */}
-      <section className="border-t border-[#E8E9F0] pt-8 dark:border-[#353842]">
-        <h2 className="text-[18px] font-bold text-[#202339] dark:text-[#F4F5F8]">Submit a support ticket</h2>
+      <section className="border-t border-[#E5E7EB] pt-8 dark:border-[#27272A]">
+        <h2 className="text-[18px] font-bold text-[#111827] dark:text-[#FAFAFA]">Submit a support ticket</h2>
         <form onSubmit={submitTicket} className="mt-4 max-w-xl space-y-3">
           <input
             value={ticketSubject}
             onChange={(e) => setTicketSubject(e.target.value)}
             placeholder="Subject"
-            className="h-11 w-full rounded-[10px] border border-[#E8E9F0] bg-[#FFFFFF] px-3.5 text-[14px] text-[#202339] outline-none focus:border-[#5146D8] dark:border-[#353842] dark:bg-[#22242A] dark:text-[#F4F5F8]"
+            className="h-11 w-full rounded-md border border-[#E5E7EB] bg-[#FFFFFF] px-3.5 text-[14px] text-[#111827] outline-none focus:border-accent-ink dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]"
           />
           <textarea
             rows={4}
             value={ticketMessage}
             onChange={(e) => setTicketMessage(e.target.value)}
             placeholder="Describe your question, order reference, or issue…"
-            className="w-full rounded-[10px] border border-[#E8E9F0] bg-[#FFFFFF] p-3.5 text-[14px] text-[#202339] outline-none focus:border-[#5146D8] dark:border-[#353842] dark:bg-[#22242A] dark:text-[#F4F5F8]"
+            className="w-full rounded-md border border-[#E5E7EB] bg-[#FFFFFF] p-3.5 text-[14px] text-[#111827] outline-none focus:border-accent-ink dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]"
           />
-          {ticketStatus && <p className="text-[12px] font-medium text-[#5146D8] dark:text-[#A7A2FF]">{ticketStatus}</p>}
+          {ticketStatus && <p className="text-[12px] font-medium text-accent-ink dark:text-[#FAFAFA]">{ticketStatus}</p>}
           <button
             type="submit"
             disabled={busy}
-            className="h-10 rounded-[10px] bg-[#5146D8] px-5 text-[13px] font-semibold text-white hover:bg-[#4237C4] disabled:opacity-50 dark:bg-[#A7A2FF] dark:text-[#17181C]"
+            className="h-10 rounded-md bg-accent-fill px-5 text-[13px] font-semibold text-white hover:bg-accent-fill-hover disabled:opacity-50 dark:bg-[#FAFAFA] dark:text-[#09090B]"
           >
             {busy ? 'Submitting…' : 'Send Support Ticket'}
           </button>
