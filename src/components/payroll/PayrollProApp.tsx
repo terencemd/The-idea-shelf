@@ -19,6 +19,7 @@ import { ADMIN_EMAIL, db, doc, getDoc, type User } from '../../lib/firebase';
 import type { ProductEntitlement } from '../../lib/types';
 import { getProductImage } from '../../data/productImages';
 import { SoftwareLicenseModal } from '../SoftwareLicenseModal';
+import { AppCopilotDrawer } from '../AppCopilotDrawer';
 import {
   DEFAULT_RATE_CONFIG,
   computePayrollRow,
@@ -804,6 +805,37 @@ export function PayrollProApp({
         <Calculator className="h-3.5 w-3.5" />
         All payroll records stay private in your browser&apos;s local storage.
       </p>
+
+      <AppCopilotDrawer
+        appId="payroll-pro"
+        title="Payroll Pro Copilot"
+        subtitle="SSS · PhilHealth · Pag-IBIG · BIR TRAIN Scenarios"
+        user={user}
+        quickPrompts={[
+          'Simulate ₱45,000/mo semi-monthly payroll',
+          'Estimate 13th month & BIR tax for ₱60,000/mo',
+          'Add a ₱32,000/mo Clinic Nurse scenario',
+        ]}
+        getWorkspaceState={() => ({
+          payFrequency: state.payFrequency,
+          employees: state.employees,
+        })}
+        onApplyProposedChange={(change) => {
+          if (change.kind === 'add_payroll_employee' && change.payload.employee && typeof change.payload.employee === 'object') {
+            if (!isLicensed && state.employees.length >= MAX_TRIAL_EMPLOYEES) {
+              requestUnlock(`Free web trial is limited to ${MAX_TRIAL_EMPLOYEES} employees. Unlock Payroll Pro for unlimited staff.`);
+              return;
+            }
+            const emp = change.payload.employee as PayrollEmployee;
+            setState((prev) => ({
+              ...prev,
+              employees: [...prev.employees, emp],
+            }));
+            showNotice(`Added ${emp.name} to payroll register.`);
+          }
+        }}
+        onRequestUnlock={(reason) => requestUnlock(reason)}
+      />
 
       <SoftwareLicenseModal
         open={licenseModalOpen}

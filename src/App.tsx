@@ -4,9 +4,12 @@ import {
   Bookmark,
   BookmarkCheck,
   ChevronDown,
+  Download,
   ExternalLink,
+  FileText,
   LayoutGrid,
   List,
+  Lock,
   Menu,
   Moon,
   Search,
@@ -31,7 +34,14 @@ import {
   updateDoc,
   type User,
 } from './lib/firebase';
-import type { AppView, DigitalProduct, ToolCategoryId, ToolDefinition } from './lib/types';
+import type {
+  AppView,
+  DigitalProduct,
+  LicensedProductId,
+  ProductEntitlement,
+  ToolCategoryId,
+  ToolDefinition,
+} from './lib/types';
 import { CATEGORY_THEMES } from './lib/assetRegistry';
 import { ALL_TOOLS, TOOL_CATEGORIES } from './data/tools';
 import { INITIAL_PRODUCTS } from './data/products';
@@ -41,6 +51,7 @@ import { CategoryIcon, ProductIllustration, ToolIcon } from './components/ShelfA
 import { ToolRunner } from './components/ToolRunner';
 import { ShelfAssistant } from './components/ShelfAssistant';
 import { PaywallModal } from './components/PaywallModal';
+import { SoftwareLicenseModal } from './components/SoftwareLicenseModal';
 import { MyShelfView } from './components/MyShelfView';
 import { AdminDashboard } from './components/AdminDashboard';
 import { ShiftCraftApp } from './components/shiftcraft/ShiftCraftApp';
@@ -129,6 +140,10 @@ function isLiveSoftwareProduct(p: DigitalProduct) {
   );
 }
 
+function isPublishedAttachedEbook(p: DigitalProduct) {
+  return p.status === 'published' && Boolean(p.hasAttachedFile);
+}
+
 export default function App() {
   const [dark, setDark] = useState(false);
   const [activeTemplateId, setActiveTemplateId] = useState<TemplateId>(() => {
@@ -181,9 +196,13 @@ export default function App() {
   const [recentTools, setRecentTools] = useState<string[]>([]);
   const [wishlist, setWishlist] = useState<string[]>([]);
 
-  // Modals & Newsletter
+  // Modals, Ebook Licensing & Newsletter
   const [paywallOpen, setPaywallOpen] = useState(false);
   const [paywallPackageId, setPaywallPackageId] = useState<string>('plus');
+  const [ebookLicenseModalOpen, setEbookLicenseModalOpen] = useState(false);
+  const [selectedEbookEntitlement, setSelectedEbookEntitlement] = useState<ProductEntitlement | null>(null);
+  const [ebookDownloading, setEbookDownloading] = useState(false);
+  const [ebookDownloadError, setEbookDownloadError] = useState<string | null>(null);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterMsg, setNewsletterMsg] = useState<string | null>(null);
 
@@ -537,6 +556,68 @@ export default function App() {
   }, [view, storeFilter]);
 
   const isAdmin = Boolean(user && user.email?.toLowerCase() === ADMIN_EMAIL);
+
+  useEffect(() => {
+    setEbookDownloadError(null);
+    setEbookLicenseModalOpen(false);
+    if (!user || !selectedProduct || !isPublishedAttachedEbook(selectedProduct)) {
+      setSelectedEbookEntitlement(null);
+      return;
+    }
+    let cancelled = false;
+    getDoc(doc(db, 'productEntitlements', `${user.uid}_${selectedProduct.id}`))
+      .then((snap) => {
+        if (cancelled) return;
+        if (snap.exists()) {
+          const data = snap.data() as ProductEntitlement;
+          setSelectedEbookEntitlement(data.status === 'active' ? data : null);
+        } else {
+          setSelectedEbookEntitlement(null);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setSelectedEbookEntitlement(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [user, selectedProduct]);
+
+  const canDownloadSelectedEbook = Boolean(
+    selectedProduct && isPublishedAttachedEbook(selectedProduct) && user && (selectedEbookEntitlement || isAdmin),
+  );
+
+  const handleDownloadSelectedEbook = async (product: DigitalProduct) => {
+    if (!user) {
+      handleSignIn();
+      return;
+    }
+    setEbookDownloading(true);
+    setEbookDownloadError(null);
+    try {
+      const idToken = await user.getIdToken();
+      const res = await fetch(`/api/ebooks/${encodeURIComponent(product.id)}/download`, {
+        headers: { Authorization: `Bearer ${idToken}` },
+      });
+      if (!res.ok) {
+        const body = await res.json().catch(() => null);
+        throw new Error(body?.error || 'Could not download this PDF right now.');
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = product.fileName || `${product.slug}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (err) {
+      setEbookDownloadError(err instanceof Error ? err.message : 'Download failed. Please try again.');
+    } finally {
+      setEbookDownloading(false);
+    }
+  };
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-[#111827] dark:bg-[#09090B] dark:text-[#FAFAFA]">
@@ -1198,6 +1279,7 @@ export default function App() {
               <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {featuredProducts.map((p) => {
                   const isLive = isLiveSoftwareProduct(p);
+                  const isEbookReady = isPublishedAttachedEbook(p);
                   return (
                     <button
                       key={p.id}
@@ -1226,12 +1308,20 @@ export default function App() {
                         </span>
                         <span
                           className={`text-[12px] font-semibold ${
-                            isLive
+                            isLive || isEbookReady
                               ? 'text-accent-ink dark:text-[#FAFAFA]'
                               : 'text-[#6B7280] dark:text-[#A1A1AA]'
                           }`}
                         >
-                          {p.externalUrl ? 'Open web app ↗' : isLive ? 'Free trial' : 'In preparation'}
+                          {p.externalUrl
+                            ? 'Open web app ↗'
+                            : isLive
+                              ? 'Free trial'
+                              : isEbookReady
+                                ? p.previewUrl
+                                  ? 'Sample + PDF ready'
+                                  : 'PDF ready'
+                                : 'In preparation'}
                         </span>
                       </div>
                     </button>
@@ -1675,6 +1765,7 @@ export default function App() {
             <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {filteredProducts.map((p) => {
                 const isLive = isLiveSoftwareProduct(p);
+                const isEbookReady = isPublishedAttachedEbook(p);
                 return (
                   <button
                     key={p.id}
@@ -1690,6 +1781,7 @@ export default function App() {
                     </div>
                     <p className="mt-3 font-mono text-[11px] text-[#6B7280] dark:text-[#A1A1AA]">
                       {p.formats.join(' · ')}
+                      {isEbookReady && p.pageCount ? ` · ${p.pageCount} pages` : ''}
                     </p>
                     <h2 className="mt-1 text-[16px] font-semibold text-[#111827] dark:text-[#FAFAFA]">{p.name}</h2>
                     <p className="mt-1 flex-1 text-[13px] leading-[1.5] text-[#6B7280] dark:text-[#A1A1AA]">{p.tagline}</p>
@@ -1698,7 +1790,7 @@ export default function App() {
                         PHP {p.pricePhp.toLocaleString()}
                       </span>
                       <span className={`text-[12px] font-semibold ${
-                        isLive || p.id === 'medledger' || p.id === 'clinic-website-template' || p.id === 'airbnb-website-template' || p.id === 'dental-studio-template'
+                        isLive || isEbookReady || p.id === 'medledger' || p.id === 'clinic-website-template' || p.id === 'airbnb-website-template' || p.id === 'dental-studio-template'
                           ? 'text-accent-ink dark:text-[#FAFAFA]'
                           : 'text-[#6B7280] dark:text-[#A1A1AA]'
                       }`}>
@@ -1710,7 +1802,11 @@ export default function App() {
                               ? 'Interactive app ready'
                               : isLive
                                 ? 'Free trial'
-                                : 'In preparation'}
+                                : isEbookReady
+                                  ? p.previewUrl
+                                    ? 'Sample + PDF ready'
+                                    : 'PDF ready'
+                                  : 'In preparation'}
                       </span>
                     </div>
                   </button>
@@ -1755,6 +1851,19 @@ export default function App() {
                     <span className="text-[#6B7280] dark:text-[#A1A1AA]">Format</span>
                     <span className="text-[#111827] dark:text-[#FAFAFA]">{selectedProduct.formats.join(', ')}</span>
                   </div>
+                  {isPublishedAttachedEbook(selectedProduct) && (selectedProduct.pageCount || selectedProduct.fileSizeLabel) && (
+                    <div className="flex justify-between gap-4 py-2.5">
+                      <span className="text-[#6B7280] dark:text-[#A1A1AA]">Edition</span>
+                      <span className="text-right font-mono text-[#111827] tabular-nums dark:text-[#FAFAFA]">
+                        {[
+                          selectedProduct.pageCount ? `${selectedProduct.pageCount} pages` : null,
+                          selectedProduct.fileSizeLabel || null,
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </span>
+                    </div>
+                  )}
                   <div className="flex justify-between gap-4 py-2.5">
                     <span className="text-[#6B7280] dark:text-[#A1A1AA]">Compatibility</span>
                     <span className="text-right text-[#111827] dark:text-[#FAFAFA]">{selectedProduct.compatibility}</span>
@@ -1812,6 +1921,26 @@ export default function App() {
                     </p>
                     <p className="mt-1 leading-relaxed">
                       Customize your brand name, tagline, location, contact details, and accent color live on desktop and mobile, then download a clean, self-contained HTML + README ZIP package once verified.
+                    </p>
+                  </div>
+                ) : isPublishedAttachedEbook(selectedProduct) ? (
+                  <div className="mt-5 rounded-md border border-[#E5E7EB] bg-[#F4F4F5] p-4 text-[13px] text-[#111827] dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]">
+                    <p className="font-semibold">
+                      {canDownloadSelectedEbook
+                        ? selectedEbookEntitlement
+                          ? `Unlocked PDF Edition · License ${selectedEbookEntitlement.licenseId}`
+                          : 'Owner Access — Full PDF Ready to Download'
+                        : `Published PDF Edition · One-time unlock (PHP ${selectedProduct.pricePhp.toLocaleString()} via QR Ph)`}
+                    </p>
+                    {selectedProduct.editorialNote && (
+                      <p className="mt-1.5 leading-relaxed text-[#6B7280] dark:text-[#A1A1AA]">
+                        {selectedProduct.editorialNote}
+                      </p>
+                    )}
+                    <p className="mt-1.5 leading-relaxed text-[#6B7280] dark:text-[#A1A1AA]">
+                      {canDownloadSelectedEbook
+                        ? 'Your account can download the full verified PDF directly below or anytime from My Shelf.'
+                        : 'Read the free sample first, then unlock the full downloadable PDF once via QR Ph. Access unlocks after manual owner verification and stays available in My Shelf.'}
                     </p>
                   </div>
                 ) : (
@@ -1893,6 +2022,42 @@ export default function App() {
                       <ArrowRight className="h-4 w-4" />
                     </button>
                   )}
+                  {isPublishedAttachedEbook(selectedProduct) && (
+                    <>
+                      {canDownloadSelectedEbook ? (
+                        <button
+                          type="button"
+                          disabled={ebookDownloading}
+                          onClick={() => handleDownloadSelectedEbook(selectedProduct)}
+                          className="inline-flex h-11 items-center gap-2 rounded-md bg-accent-fill px-5 text-[14px] font-semibold text-white hover:bg-accent-fill-hover disabled:opacity-50 dark:bg-[#FAFAFA] dark:text-[#09090B]"
+                        >
+                          <Download className="h-4 w-4" />
+                          {ebookDownloading ? 'Preparing PDF…' : 'Download Full PDF'}
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setEbookLicenseModalOpen(true)}
+                          className="inline-flex h-11 items-center gap-2 rounded-md bg-accent-fill px-5 text-[14px] font-semibold text-white hover:bg-accent-fill-hover dark:bg-[#FAFAFA] dark:text-[#09090B]"
+                        >
+                          <Lock className="h-4 w-4" />
+                          Unlock Full PDF (PHP {selectedProduct.pricePhp.toLocaleString()})
+                        </button>
+                      )}
+                      {selectedProduct.previewUrl && (
+                        <a
+                          href={selectedProduct.previewUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-11 items-center gap-2 rounded-md border border-[#E5E7EB] bg-[#FFFFFF] px-4 text-[14px] font-medium text-[#111827] hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]"
+                        >
+                          <FileText className="h-4 w-4" />
+                          Preview {selectedProduct.previewLabel || 'Sample PDF'}
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                    </>
+                  )}
                   {selectedProduct.externalUrl && (
                     <a
                       href={selectedProduct.externalUrl}
@@ -1917,6 +2082,12 @@ export default function App() {
                     {wishlist.includes(selectedProduct.id) ? 'Saved to Wishlist' : 'Save to Wishlist'}
                   </button>
                 </div>
+
+                {ebookDownloadError && isPublishedAttachedEbook(selectedProduct) && (
+                  <p className="mt-3 rounded-md border border-red-200 bg-red-50 px-3.5 py-2.5 text-[13px] text-red-700 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-300">
+                    {ebookDownloadError}
+                  </p>
+                )}
               </div>
             </div>
 
@@ -1924,9 +2095,10 @@ export default function App() {
               selectedProduct.id === 'rentfolio' ||
               selectedProduct.id === 'ph-salary-payroll-pro' ||
               selectedProduct.id === 'research-stats-pro' ||
-              selectedProduct.id === 'med-board-qbank') && (
+              selectedProduct.id === 'med-board-qbank' ||
+              isPublishedAttachedEbook(selectedProduct)) && (
               <ProductReviewsSection
-                productId={selectedProduct.id}
+                productId={selectedProduct.id as LicensedProductId}
                 productName={selectedProduct.name}
                 user={user}
                 onSignIn={handleSignIn}
@@ -2172,8 +2344,39 @@ export default function App() {
         }}
       />
 
+      {selectedProduct && isPublishedAttachedEbook(selectedProduct) && (
+        <SoftwareLicenseModal
+          open={ebookLicenseModalOpen}
+          onClose={() => setEbookLicenseModalOpen(false)}
+          user={user}
+          onSignIn={handleSignIn}
+          productId={selectedProduct.id as LicensedProductId}
+          productTitle={selectedProduct.name}
+          packageName={`${selectedProduct.name} PDF`.slice(0, 40)}
+          pricePhp={selectedProduct.pricePhp}
+          perks={[
+            `Full ${selectedProduct.pageCount ? `${selectedProduct.pageCount}-page ` : ''}PDF edition (${selectedProduct.fileSizeLabel || 'PDF'})`,
+            'Download directly from this product page or anytime from My Shelf',
+            'One-time QR Ph payment — no subscription, verified manually in Admin',
+          ]}
+          reason="Unlock the full verified PDF edition via QR Ph."
+        />
+      )}
+
       <ShelfAssistant
         currentContext={view === 'tool-detail' && selectedTool ? `Viewing tool: ${selectedTool.name}` : `Viewing page: ${view}`}
+        user={user}
+        onOpenToolById={(toolId) => {
+          const found = ALL_TOOLS.find((t) => t.id === toolId || t.slug === toolId);
+          if (found) openTool(found);
+          else navigate('tools');
+        }}
+        onOpenProductById={(productId) => {
+          const found = INITIAL_PRODUCTS.find((p) => p.id === productId || p.slug === productId);
+          if (found) openProduct(found);
+          else navigate('store');
+        }}
+        onOpenMyShelf={() => navigate('myshelf')}
       />
     </div>
   );

@@ -16,6 +16,7 @@ import { ADMIN_EMAIL, db, doc, getDoc, type User } from '../../lib/firebase';
 import type { ProductEntitlement } from '../../lib/types';
 import { getProductImage } from '../../data/productImages';
 import { SoftwareLicenseModal } from '../SoftwareLicenseModal';
+import { AppCopilotDrawer } from '../AppCopilotDrawer';
 import {
   SAMPLE_CONTINGENCY_CSV,
   SAMPLE_DATASET_CSV,
@@ -1159,6 +1160,24 @@ export function StatsProApp({
         <BarChart3 className="h-3.5 w-3.5" />
         All datasets and statistical computations run privately in your browser.
       </p>
+
+      <AppCopilotDrawer
+        appId="stats-pro"
+        title="Biostats Copilot"
+        subtitle="Test Selection · Verified p-values & APA Summaries"
+        user={user}
+        quickPrompts={[
+          'Which statistical test fits my study design?',
+          'Run a Welch t-test comparing two numeric groups',
+          'Run a Chi-Square test on a 2x2 table',
+        ]}
+        getWorkspaceState={() => ({
+          activeTab: tab,
+          rowCount: activeRows.length,
+          columns: parsedTable.headers,
+        })}
+        onRequestUnlock={(reason) => requestUnlock(reason)}
+      />
 
       <SoftwareLicenseModal
         open={licenseModalOpen}

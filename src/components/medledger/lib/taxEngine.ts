@@ -1,4 +1,4 @@
-import {
+import type {
   AppState,
   BirFormType,
   CompensationSummary2316,
@@ -12,7 +12,7 @@ import {
   TaxpayerType,
   Withholding2307,
 } from '../types/tax';
-import { csvEscape, formatNumber, getQuarterFromDate, getYearFromDate } from './formatters';
+import { csvEscape, formatNumber, getQuarterFromDate, getYearFromDate } from './formatters.ts';
 
 export const VAT_THRESHOLD = 3_000_000;
 export const ANNUAL_EXEMPTION = 250_000;

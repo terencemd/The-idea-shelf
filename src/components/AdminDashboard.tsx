@@ -1,5 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Upload } from 'lucide-react';
+import {
+  Activity,
+  CheckCircle2,
+  Clock,
+  Loader2,
+  Play,
+  RefreshCw,
+  ShieldAlert,
+  Sparkles,
+  Upload,
+} from 'lucide-react';
 import { getProductImage } from '../data/productImages';
 import {
   ADMIN_EMAIL,
@@ -18,6 +28,99 @@ import {
   type User,
 } from '../lib/firebase';
 import type { DigitalProduct, PaymentOrder, QrPhConfig, ToolDefinition } from '../lib/types';
+
+type OpsMode = 'daily_brief' | 'qrph_triage' | 'rate_watchdog' | 'site_health' | 'full_autopilot';
+
+interface OpsApprovalItem {
+  id: string;
+  title: string;
+  reason: string;
+  category: string;
+  recommendedAction: string;
+  status: 'pending' | 'approved' | 'dismissed';
+  createdAt: string;
+  createdBy?: string;
+}
+
+interface OpsRunResult {
+  mode: OpsMode;
+  reportMarkdown: string;
+  alertsCount: number;
+  generatedAt: string;
+  persistedToFirestore: boolean;
+  approvalsCreated: OpsApprovalItem[];
+  toolCallsUsed: string[];
+  skillsLoaded: string[];
+  stoppedReason: string;
+}
+
+interface PersistedOpsRun {
+  id: string;
+  mode: OpsMode;
+  summaryMarkdown: string;
+  alertsCount: number;
+  generatedAt: string;
+  triggeredBy?: string;
+  persistedToFirestore?: boolean;
+}
+
+const OPS_MODE_BUTTONS: Array<{ mode: OpsMode; label: string; desc: string }> = [
+  { mode: 'daily_brief', label: 'Daily Brief', desc: 'QR Ph queue, tickets, reviews & AI spend' },
+  { mode: 'qrph_triage', label: 'QR Ph Queue Triage', desc: 'Stale (>24h), duplicates & amount checks' },
+  { mode: 'rate_watchdog', label: 'PH Rate Watchdog', desc: 'BIR, SSS, PhilHealth & Pag-IBIG audit' },
+  { mode: 'site_health', label: 'Site Health Audit', desc: 'Endpoints, FX, Crossref & integrations' },
+  { mode: 'full_autopilot', label: 'Full Autopilot', desc: 'Run all checks in one sweep' },
+];
+
+function renderInlineMarkdown(line: string) {
+  const parts = line.split(/(\*\*[^*]+\*\*|`[^`]+`|https?:\/\/[^\s)]+)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return <strong key={idx} className="font-semibold text-[#17243B] dark:text-white">{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return <code key={idx} className="rounded bg-[#F3F4F8] dark:bg-slate-800 px-1 py-0.5 font-mono text-[11px]">{part.slice(1, -1)}</code>;
+    }
+    if (/^https?:\/\//.test(part)) {
+      return (
+        <a key={idx} href={part} target="_blank" rel="noreferrer" className="text-[#147D78] underline hover:opacity-80 break-all">
+          {part}
+        </a>
+      );
+    }
+    return <span key={idx}>{part}</span>;
+  });
+}
+
+function OpsMarkdownView({ content }: { content: string }) {
+  const lines = content.replace(/\r\n/g, '\n').split('\n');
+  return (
+    <div className="space-y-1.5 text-sm leading-relaxed text-[#344054] dark:text-slate-200">
+      {lines.map((raw, i) => {
+        const line = raw.trimEnd();
+        if (!line.trim()) return <div key={i} className="h-1.5" />;
+        if (line.startsWith('### ')) {
+          return <h4 key={i} className="pt-2 text-sm font-semibold text-[#17243B] dark:text-white">{renderInlineMarkdown(line.slice(4))}</h4>;
+        }
+        if (line.startsWith('## ')) {
+          return <h3 key={i} className="pt-2.5 text-base font-semibold text-[#17243B] dark:text-white">{renderInlineMarkdown(line.slice(3))}</h3>;
+        }
+        if (line.startsWith('# ')) {
+          return <h2 key={i} className="pt-1 font-serif text-lg font-semibold text-[#17243B] dark:text-white">{renderInlineMarkdown(line.slice(2))}</h2>;
+        }
+        if (/^[-*•]\s+/.test(line)) {
+          return (
+            <div key={i} className="flex items-start gap-2 pl-2">
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#147D78]" />
+              <span>{renderInlineMarkdown(line.replace(/^[-*•]\s+/, ''))}</span>
+            </div>
+          );
+        }
+        return <p key={i}>{renderInlineMarkdown(line)}</p>;
+      })}
+    </div>
+  );
+}
 
 interface IntegrationItem {
   id: string;
@@ -108,7 +211,49 @@ export function AdminDashboard({
   const [orderActionMsg, setOrderActionMsg] = useState<string | null>(null);
   const [actionOrderId, setActionOrderId] = useState<string | null>(null);
 
+  // Owner Ops Agent (Autopilot) & Approval Inbox state
+  const [opsBusyMode, setOpsBusyMode] = useState<OpsMode | null>(null);
+  const [opsActiveResult, setOpsActiveResult] = useState<OpsRunResult | null>(null);
+  const [opsHistory, setOpsHistory] = useState<PersistedOpsRun[]>([]);
+  const [opsError, setOpsError] = useState<string | null>(null);
+  const [approvals, setApprovals] = useState<OpsApprovalItem[]>([]);
+  const [approvalsLoading, setApprovalsLoading] = useState(false);
+
   const isAuthorizedAdmin = Boolean(user && user.email?.toLowerCase() === ADMIN_EMAIL && user.emailVerified);
+
+  const loadOpsAndApprovals = async () => {
+    if (!user) return;
+    setApprovalsLoading(true);
+    try {
+      const [idToken, approvalsSnap] = await Promise.all([
+        user.getIdToken().catch(() => ''),
+        getDocs(query(collection(db, 'approvalRequests'), limit(50))).catch(() => null),
+      ]);
+
+      if (approvalsSnap) {
+        const items: OpsApprovalItem[] = approvalsSnap.docs.map((d) => ({
+          id: d.id,
+          ...(d.data() as Omit<OpsApprovalItem, 'id'>),
+        }));
+        items.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+        setApprovals(items);
+      }
+
+      if (idToken) {
+        const res = await fetch('/api/admin/agents/ops/runs', {
+          headers: { Authorization: `Bearer ${idToken}` },
+        });
+        if (res.ok) {
+          const data = (await res.json()) as { runs?: PersistedOpsRun[] };
+          setOpsHistory(Array.isArray(data.runs) ? data.runs : []);
+        }
+      }
+    } catch {
+      // Non-blocking ops history read
+    } finally {
+      setApprovalsLoading(false);
+    }
+  };
 
   const loadQrPhAndOrders = async () => {
     setOrdersLoading(true);
@@ -152,6 +297,7 @@ export function AdminDashboard({
       })
       .catch(() => {});
     loadQrPhAndOrders();
+    loadOpsAndApprovals();
   }, [isAuthorizedAdmin]);
 
   if (!user) {
@@ -193,6 +339,49 @@ export function AdminDashboard({
       setAiOutput('Unable to reach AI Command Center endpoint.');
     } finally {
       setAiBusy(false);
+    }
+  };
+
+  const runOpsAgent = async (mode: OpsMode) => {
+    if (!user || opsBusyMode) return;
+    setOpsBusyMode(mode);
+    setOpsError(null);
+    try {
+      const idToken = await user.getIdToken();
+      const res = await fetch('/api/admin/agents/ops/run', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${idToken}`,
+        },
+        body: JSON.stringify({ mode }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setOpsError(data.error || 'Ops Agent run failed.');
+        return;
+      }
+      setOpsActiveResult(data as OpsRunResult);
+      await loadOpsAndApprovals();
+    } catch {
+      setOpsError('Unable to reach Owner Ops Agent endpoint.');
+    } finally {
+      setOpsBusyMode(null);
+    }
+  };
+
+  const updateApprovalStatus = async (requestId: string, nextStatus: 'approved' | 'dismissed') => {
+    try {
+      await updateDoc(doc(db, 'approvalRequests', requestId), {
+        status: nextStatus,
+        reviewedAt: new Date().toISOString(),
+        reviewedBy: user?.email || ADMIN_EMAIL,
+      });
+      setApprovals((prev) =>
+        prev.map((item) => (item.id === requestId ? { ...item, status: nextStatus } : item)),
+      );
+    } catch {
+      setOpsError('Could not update approval request status right now.');
     }
   };
 
@@ -693,19 +882,224 @@ export function AdminDashboard({
       )}
 
       {tab === 'autopilot' && (
-        <div className="divide-y divide-[#E5E7EB] dark:divide-gray-800 rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B]">
-          {AUTOPILOT_CONTROLS.map((name) => (
-            <div key={name} className="flex items-center justify-between gap-4 px-5 py-3.5 text-sm">
-              <span className="font-medium text-[#111827] dark:text-white">{name}</span>
-              <span className="text-xs font-medium text-[#6B7280]">
-                {name.includes('Payment') || name.includes('Email') || name.includes('report')
-                  ? 'Configuration Required'
-                  : masterAiPaused && name.includes('AI')
-                    ? 'Paused'
-                    : 'Active'}
-              </span>
+        <div className="space-y-6">
+          {/* Owner Ops Agent One-Click Triggers */}
+          <section className="rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-5 space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 className="flex items-center gap-2 text-base font-semibold text-[#111827] dark:text-white">
+                  <Sparkles className="h-4 w-4 text-accent-ink" />
+                  Owner Ops Agent (Autopilot)
+                </h2>
+                <p className="mt-1 text-xs text-[#6B7280]">
+                  Runs read-only triage, endpoint health probes, and PH rate-table checks. Never auto-approves QR Ph payments; risky actions route to your Approval Inbox below.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={loadOpsAndApprovals}
+                disabled={approvalsLoading}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#D4D4D8] dark:border-gray-700 px-3 py-1.5 text-xs font-medium text-[#111827] dark:text-gray-200 hover:border-accent-ink disabled:opacity-50"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 ${approvalsLoading ? 'animate-spin' : ''}`} />
+                Refresh Reports & Inbox
+              </button>
             </div>
-          ))}
+
+            <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+              {OPS_MODE_BUTTONS.map((btn) => {
+                const isRunning = opsBusyMode === btn.mode;
+                return (
+                  <button
+                    key={btn.mode}
+                    type="button"
+                    disabled={Boolean(opsBusyMode)}
+                    onClick={() => runOpsAgent(btn.mode)}
+                    className={`flex flex-col items-start gap-1 rounded-xl border p-3 text-left transition-colors disabled:opacity-50 ${
+                      btn.mode === 'full_autopilot'
+                        ? 'border-[#17243B] bg-[#17243B] text-white hover:bg-[#1F314F] dark:border-[#147D78] dark:bg-[#147D78]'
+                        : 'border-[#E5E7EB] bg-[#FAF9F6] text-[#17243B] hover:border-[#147D78] dark:border-slate-700 dark:bg-[#0E1522] dark:text-white'
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold">
+                      {isRunning ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Play className="h-3 w-3" />}
+                      {isRunning ? 'Running…' : btn.label}
+                    </span>
+                    <span className={`text-[11px] leading-snug ${btn.mode === 'full_autopilot' ? 'text-slate-200' : 'text-[#667085] dark:text-slate-400'}`}>
+                      {btn.desc}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {opsError && (
+              <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-200">
+                {opsError}
+              </div>
+            )}
+
+            {/* Active or Selected Ops Report */}
+            {opsActiveResult && (
+              <div className="space-y-3 rounded-xl border border-[#E5E7EB] dark:border-slate-700 bg-[#FAF9F6] dark:bg-[#0E1522] p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] dark:border-slate-800 pb-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-md bg-[#17243B] px-2 py-0.5 font-mono text-[11px] font-semibold uppercase text-white">
+                      {opsActiveResult.mode.replace(/_/g, ' ')}
+                    </span>
+                    <span className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${opsActiveResult.alertsCount > 0 ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'}`}>
+                      {opsActiveResult.alertsCount} alert{opsActiveResult.alertsCount === 1 ? '' : 's'}
+                    </span>
+                    {opsActiveResult.approvalsCreated.length > 0 && (
+                      <span className="rounded-md bg-indigo-100 px-2 py-0.5 text-[11px] font-semibold text-indigo-800 dark:bg-indigo-950/50 dark:text-indigo-200">
+                        +{opsActiveResult.approvalsCreated.length} added to Approval Inbox
+                      </span>
+                    )}
+                  </div>
+                  <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#667085]">
+                    <Clock className="h-3 w-3" />
+                    {new Date(opsActiveResult.generatedAt).toLocaleString('en-PH', { timeZone: 'Asia/Manila' })} PHT
+                  </span>
+                </div>
+
+                <OpsMarkdownView content={opsActiveResult.reportMarkdown} />
+
+                {(opsActiveResult.toolCallsUsed.length > 0 || opsActiveResult.skillsLoaded.length > 0) && (
+                  <div className="flex flex-wrap items-center gap-1.5 border-t border-[#E5E7EB] dark:border-slate-800 pt-3 text-[11px]">
+                    <span className="font-semibold text-[#667085]">Tools invoked:</span>
+                    {Array.from(new Set(opsActiveResult.toolCallsUsed)).map((toolName) => (
+                      <span key={toolName} className="rounded bg-white dark:bg-slate-800 border border-[#E5E7EB] dark:border-slate-700 px-2 py-0.5 font-mono text-[#344054] dark:text-slate-300">
+                        {toolName}
+                      </span>
+                    ))}
+                    {opsActiveResult.skillsLoaded.length > 0 && (
+                      <>
+                        <span className="ml-2 font-semibold text-[#667085]">Skills:</span>
+                        {opsActiveResult.skillsLoaded.map((sk) => (
+                          <span key={sk} className="rounded bg-[#147D78]/10 px-2 py-0.5 font-mono text-[#147D78]">
+                            {sk}
+                          </span>
+                        ))}
+                      </>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Persisted Recent Runs Switcher */}
+            {opsHistory.length > 0 && (
+              <div className="space-y-2">
+                <p className="text-xs font-semibold text-[#667085]">Recent Saved Ops Reports</p>
+                <div className="flex flex-wrap gap-2">
+                  {opsHistory.map((run) => (
+                    <button
+                      key={run.id}
+                      type="button"
+                      onClick={() =>
+                        setOpsActiveResult({
+                          mode: run.mode,
+                          reportMarkdown: run.summaryMarkdown,
+                          alertsCount: run.alertsCount,
+                          generatedAt: run.generatedAt,
+                          persistedToFirestore: Boolean(run.persistedToFirestore),
+                          approvalsCreated: [],
+                          toolCallsUsed: [],
+                          skillsLoaded: [],
+                          stoppedReason: 'completed',
+                        })
+                      }
+                      className="inline-flex items-center gap-2 rounded-lg border border-[#E5E7EB] dark:border-slate-700 bg-white dark:bg-[#0E1522] px-3 py-1.5 text-xs hover:border-[#147D78]"
+                    >
+                      <Activity className="h-3.5 w-3.5 text-[#147D78]" />
+                      <span className="font-medium capitalize text-[#17243B] dark:text-white">{run.mode.replace(/_/g, ' ')}</span>
+                      <span className="font-mono text-[11px] text-[#667085]">
+                        {run.alertsCount} alerts · {run.generatedAt ? new Date(run.generatedAt).toLocaleDateString('en-PH') : ''}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+
+          {/* Approval Inbox (/approvalRequests) */}
+          <section className="rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-[#131C2D] p-5 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="flex items-center gap-2 text-sm font-semibold text-[#17243B] dark:text-white">
+                <ShieldAlert className="h-4 w-4 text-[#E9A84A]" />
+                Approval Inbox ({approvals.filter((a) => a.status === 'pending').length} pending)
+              </h3>
+              <span className="text-xs text-[#667085]">Items filed by Owner Ops Agent for your decision</span>
+            </div>
+
+            {approvals.length === 0 ? (
+              <p className="text-xs text-[#667085]">No approval requests yet. Run any Ops Agent check above to inspect queues, PH rates, or site health.</p>
+            ) : (
+              <div className="divide-y divide-[#E5E7EB] dark:divide-slate-800">
+                {approvals.slice(0, 15).map((item) => (
+                  <div key={item.id} className="flex flex-wrap items-start justify-between gap-3 py-3 text-xs">
+                    <div className="max-w-2xl space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-semibold text-[#17243B] dark:text-white">{item.title}</span>
+                        <span className="rounded bg-[#F3F4F8] dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] uppercase text-[#667085]">
+                          {item.category}
+                        </span>
+                        <span className={`rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase ${
+                          item.status === 'pending'
+                            ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300'
+                            : item.status === 'approved'
+                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
+                              : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                        }`}>
+                          {item.status}
+                        </span>
+                      </div>
+                      <p className="text-[#475467] dark:text-slate-300">{item.reason}</p>
+                      <p className="text-[#147D78]">Recommended: {item.recommendedAction}</p>
+                    </div>
+                    {item.status === 'pending' ? (
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => updateApprovalStatus(item.id, 'approved')}
+                          className="inline-flex items-center gap-1 rounded-lg bg-[#147D78] px-2.5 py-1 text-[11px] font-semibold text-white hover:opacity-90"
+                        >
+                          <CheckCircle2 className="h-3 w-3" />
+                          Mark Reviewed
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => updateApprovalStatus(item.id, 'dismissed')}
+                          className="rounded-lg border border-[#D0D5DD] dark:border-slate-700 px-2.5 py-1 text-[11px] font-medium text-[#667085] hover:text-rose-600"
+                        >
+                          Dismiss
+                        </button>
+                      </div>
+                    ) : (
+                      <span className="text-[11px] text-[#667085]">Reviewed</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+
+          {/* Existing Platform Autopilot Controls Matrix */}
+          <div className="divide-y divide-[#E5E7EB] dark:divide-slate-800 rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-white dark:bg-[#131C2D]">
+            {AUTOPILOT_CONTROLS.map((name) => (
+              <div key={name} className="flex items-center justify-between gap-4 px-5 py-3.5 text-sm">
+                <span className="font-medium text-[#17243B] dark:text-white">{name}</span>
+                <span className="text-xs font-medium text-[#667085]">
+                  {name.includes('Payment') || name.includes('Email') || name.includes('report')
+                    ? 'Configuration Required'
+                    : masterAiPaused && name.includes('AI')
+                      ? 'Paused'
+                      : 'Active'}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 

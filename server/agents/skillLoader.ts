@@ -1,8 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { AgentSkill, AgentSkillMeta } from './types.ts';
+import { z } from 'zod';
+import type { AgentSkill, AgentSkillMeta, AgentTool } from './types.ts';
 
 const SKILLS_ROOT = path.resolve(process.cwd(), 'server', 'agents', 'skills');
+const SAFE_SEGMENT = /^[a-z0-9][a-z0-9_-]{0,63}$/i;
 
 const skillCache = new Map<string, AgentSkill>();
 
@@ -25,24 +27,40 @@ function parseFrontmatter(raw: string): { meta: Record<string, string>; body: st
   return { meta, body: match[2].trim() };
 }
 
-export function listSkillsForAgent(agentId: string): AgentSkillMeta[] {
-  const dir = path.join(SKILLS_ROOT, agentId);
-  if (!fs.existsSync(dir)) return [];
+function resolveSkillsDir(agentId: string): { safeKey: string; dir: string } | null {
+  const parts = agentId.split('/').filter(Boolean);
+  if (parts.length === 0 || parts.some((p) => !SAFE_SEGMENT.test(p))) {
+    return null;
+  }
+  const dir = path.resolve(SKILLS_ROOT, ...parts);
+  if (!dir.startsWith(SKILLS_ROOT + path.sep)) {
+    return null;
+  }
+  return { safeKey: parts.join('/'), dir };
+}
 
-  const entries = fs.readdirSync(dir, { withFileTypes: true });
+export function clearSkillLoaderCache(): void {
+  skillCache.clear();
+}
+
+export function listSkillsForAgent(agentId: string): AgentSkillMeta[] {
+  const resolved = resolveSkillsDir(agentId);
+  if (!resolved || !fs.existsSync(resolved.dir)) return [];
+
+  const entries = fs.readdirSync(resolved.dir, { withFileTypes: true });
   const results: AgentSkillMeta[] = [];
 
   for (const entry of entries) {
     if (!entry.isFile() || !entry.name.endsWith('.md')) continue;
-    const filePath = path.join(dir, entry.name);
-    const cacheKey = `${agentId}/${entry.name}`;
+    const filePath = path.join(resolved.dir, entry.name);
+    const cacheKey = `${resolved.safeKey}/${entry.name}`;
     let parsed = skillCache.get(cacheKey);
     if (!parsed) {
       const raw = fs.readFileSync(filePath, 'utf8');
       const { meta, body } = parseFrontmatter(raw);
       parsed = {
-        name: meta.name || entry.name.replace(/\.md$/, ''),
-        agent: meta.agent || agentId,
+        name: (meta.name || entry.name.replace(/\.md$/, '')).trim(),
+        agent: meta.agent || resolved.safeKey,
         description: meta.description || '',
         filePath,
         body,
@@ -61,24 +79,82 @@ export function listSkillsForAgent(agentId: string): AgentSkillMeta[] {
 }
 
 export function loadSkill(agentId: string, skillName: string): AgentSkill | null {
-  const safeAgent = agentId.replace(/[^a-z0-9_-]/gi, '');
-  const safeName = skillName.replace(/\.md$/i, '').replace(/[^a-z0-9_-]/gi, '');
-  const filePath = path.join(SKILLS_ROOT, safeAgent, `${safeName}.md`);
-  if (!fs.existsSync(filePath)) return null;
+  const resolved = resolveSkillsDir(agentId);
+  if (!resolved) return null;
 
-  const cacheKey = `${safeAgent}/${safeName}.md`;
+  const cleanedName = skillName.trim().replace(/\.md$/i, '');
+  if (!SAFE_SEGMENT.test(cleanedName)) return null;
+
+  const filePath = path.resolve(resolved.dir, `${cleanedName}.md`);
+  if (!filePath.startsWith(resolved.dir + path.sep) || !fs.existsSync(filePath)) {
+    return null;
+  }
+
+  const cacheKey = `${resolved.safeKey}/${cleanedName}.md`;
   const cached = skillCache.get(cacheKey);
   if (cached) return cached;
 
   const raw = fs.readFileSync(filePath, 'utf8');
   const { meta, body } = parseFrontmatter(raw);
   const skill: AgentSkill = {
-    name: meta.name || safeName,
-    agent: meta.agent || safeAgent,
+    name: (meta.name || cleanedName).trim(),
+    agent: meta.agent || resolved.safeKey,
     description: meta.description || '',
     filePath,
     body,
   };
   skillCache.set(cacheKey, skill);
   return skill;
+}
+
+// Aliases preserving compatibility across all runtime callers
+export const listAgentSkills = listSkillsForAgent;
+export const loadAgentSkill = loadSkill;
+
+export function buildSkillsIndexPrompt(agentId: string): string {
+  const skills = listSkillsForAgent(agentId);
+  if (skills.length === 0) return '';
+  const lines = skills.map((s) => `- \`${s.name}\`: ${s.description}`);
+  return [
+    '## Available On-Demand Domain Skills',
+    'Call `load_skill` with the matching `skillName` before answering whenever specialized rules, pricing, formulas, or workflows apply:',
+    ...lines,
+  ].join('\n');
+}
+
+const LoadSkillSchema = z.object({
+  skillName: z
+    .string()
+    .min(1)
+    .max(64)
+    .describe('The exact name of the skill to load from the Available On-Demand Domain Skills list.'),
+});
+
+export function createLoadSkillTool(agentId: string): AgentTool<typeof LoadSkillSchema> {
+  return {
+    name: 'load_skill',
+    description: 'Load specialized Markdown instructions for a specific domain skill before answering or taking action.',
+    parameters: LoadSkillSchema,
+    async execute(args, ctx) {
+      const skill = loadSkill(agentId, args.skillName);
+      if (!skill) {
+        const available = listSkillsForAgent(agentId).map((s) => s.name);
+        return {
+          data: {
+            error: 'SKILL_NOT_FOUND',
+            message: `Skill "${args.skillName}" does not exist.`,
+            availableSkills: available,
+          },
+        };
+      }
+      ctx.loadedSkills.add(skill.name);
+      return {
+        data: {
+          skillName: skill.name,
+          description: skill.description,
+          instructions: skill.body,
+        },
+      };
+    },
+  };
 }

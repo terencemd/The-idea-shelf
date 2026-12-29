@@ -201,3 +201,105 @@ export async function runGeminiImageOcr(opts: {
   const usage = recordSpend(opts.prompt.length + opts.systemInstruction.length + 1200, text.length);
   return { text, usage };
 }
+
+export interface AgentStepFunctionCall {
+  id?: string;
+  name: string;
+  args: Record<string, unknown>;
+}
+
+export interface RunGeminiFunctionCallingStepOptions {
+  contents: Array<Record<string, unknown>>;
+  systemInstruction: string;
+  functionDeclarations?: Array<Record<string, unknown>>;
+  temperature?: number;
+}
+
+export interface RunGeminiFunctionCallingStepResult {
+  text: string;
+  functionCalls: AgentStepFunctionCall[];
+  modelContent?: Record<string, unknown>;
+  usage: {
+    inputTokens: number;
+    outputTokens: number;
+    estimatedCostPhp: number;
+  };
+}
+
+export function assertAgentBudget(estimatedMaxPhp = 0.05): void {
+  assertWithinBudget(estimatedMaxPhp);
+}
+
+export function recordAgentTokenSpend(
+  inputTokens: number,
+  outputTokens: number,
+): { inputTokens: number; outputTokens: number; estimatedCostPhp: number } {
+  rolloverIfNeeded();
+  const safeIn = Math.max(0, Math.ceil(inputTokens));
+  const safeOut = Math.max(0, Math.ceil(outputTokens));
+  const cost =
+    (safeIn / 1000) * APP_CONFIG.estimatedPhpPer1kInputTokens +
+    (safeOut / 1000) * APP_CONFIG.estimatedPhpPer1kOutputTokens;
+
+  spendState.inputTokensToday += safeIn;
+  spendState.outputTokensToday += safeOut;
+  spendState.callsToday += 1;
+  spendState.dailyPhp += cost;
+  spendState.monthlyPhp += cost;
+
+  const pct = spendState.dailyBudgetPhp > 0 ? (spendState.dailyPhp / spendState.dailyBudgetPhp) * 100 : 0;
+  for (const threshold of [50, 75, 90, 100]) {
+    const label = `${spendState.dailyKey}:${threshold}`;
+    if (pct >= threshold && !spendState.alertsTriggered.includes(label)) {
+      spendState.alertsTriggered.push(label);
+    }
+  }
+  return { inputTokens: safeIn, outputTokens: safeOut, estimatedCostPhp: cost };
+}
+
+export async function runGeminiFunctionCallingStep(
+  opts: RunGeminiFunctionCallingStepOptions,
+): Promise<RunGeminiFunctionCallingStepResult> {
+  const ai = getClient();
+  const approxInputChars = opts.systemInstruction.length + JSON.stringify(opts.contents).length;
+  const estMax = ((approxInputChars / 4 + 1200) / 1000) * APP_CONFIG.estimatedPhpPer1kOutputTokens;
+  assertWithinBudget(estMax);
+
+  const response = await ai.models.generateContent({
+    model: APP_CONFIG.geminiModel,
+    contents: opts.contents as never,
+    config: {
+      systemInstruction: opts.systemInstruction,
+      temperature: opts.temperature ?? 0.3,
+      tools:
+        opts.functionDeclarations && opts.functionDeclarations.length > 0
+          ? [{ functionDeclarations: opts.functionDeclarations as never }]
+          : undefined,
+    },
+  });
+
+  const text = (response.text || '').trim();
+  const rawCalls = response.functionCalls || [];
+  const functionCalls: AgentStepFunctionCall[] = rawCalls
+    .filter((fc): fc is { id?: string; name: string; args?: Record<string, unknown> } => Boolean(fc && fc.name))
+    .map((fc) => ({
+      id: fc.id,
+      name: fc.name,
+      args: (fc.args && typeof fc.args === 'object' ? fc.args : {}) as Record<string, unknown>,
+    }));
+
+  const promptTokens = response.usageMetadata?.promptTokenCount ?? Math.ceil(approxInputChars / 4);
+  const outputTokens =
+    response.usageMetadata?.candidatesTokenCount ??
+    Math.ceil((text.length + JSON.stringify(functionCalls).length) / 4);
+
+  const usage = recordAgentTokenSpend(promptTokens, outputTokens);
+  const modelContent = response.candidates?.[0]?.content as Record<string, unknown> | undefined;
+
+  return {
+    text,
+    functionCalls,
+    modelContent,
+    usage,
+  };
+}

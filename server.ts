@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
 import fs from 'fs';
+import http from 'http';
 import path from 'path';
 import { z } from 'zod';
 import { APP_CONFIG, getIntegrationStatuses } from './server/config.ts';
@@ -22,6 +23,7 @@ import {
   buildLicensedShiftCraftHtml,
   fetchProductEntitlement,
   fetchShiftCraftEntitlement,
+  verifyFirebaseIdToken,
   type RosterSnapshotPayload,
 } from './server/shiftcraftLicense.ts';
 import {
@@ -34,6 +36,18 @@ import {
   type PayrollSnapshotPayload,
   type StatsSnapshotPayload,
 } from './server/proAppsLicense.ts';
+import { fetchLiveExchangeRates } from './server/fx.ts';
+import { runShelfAssistant } from './server/agents/shelfAssistant.ts';
+import {
+  listRecentOpsRuns,
+  runAdminOpsAgent,
+  verifyAdminOrSchedulerAuth,
+} from './server/agents/adminOps.ts';
+import {
+  checkCopilotAccess,
+  isCopilotAppId,
+  runAppCopilot,
+} from './server/agents/copilots.ts';
 
 const app = express();
 app.set('trust proxy', 1);
@@ -333,36 +347,8 @@ app.post('/api/ai/ocr', async (req, res) => {
 });
 
 // ============================================================
-// SHELF ASSISTANT CHATBOT (FAQ-FIRST, ENGLISH/FILIPINO/TAGLISH)
+// SHELF ASSISTANT AGENT (FAQ-FIRST + TOOL-CALLING CONCIERGE)
 // ============================================================
-const FAQ_KB: Array<{ keywords: string[]; answer: string }> = [
-  {
-    keywords: ['free', 'trial', '3', 'libre', 'complimentary'],
-    answer:
-      'Every new visitor gets 3 complimentary uses across eligible tools—no subscription needed. Permanently free tools (Word Counter, Age/Date/Unit Calculators, Password Generator, Basic QR Generator, Random Name Picker, and Text Case Converter) never use your free allowance or credits.',
-  },
-  {
-    keywords: ['credit', 'price', 'package', 'presyo', 'magkano', 'php', 'wallet'],
-    answer:
-      'Credit packages have no monthly subscription and do not expire by default:\n• Starter: PHP 29 — 10 credits\n• Basic: PHP 49 — 25 credits\n• Plus (Recommended): PHP 99 — 60 credits\n• Pro: PHP 199 — 150 credits\n• Business: PHP 499 — 450 credits',
-  },
-  {
-    keywords: ['gcash', 'maya', 'pay', 'bayad', 'qr ph', 'qrph', 'payment', 'bank'],
-    answer:
-      'Payments are accepted via QR Ph only. Choose a credit package, scan our QR Ph code using GCash, Maya, or any Philippine banking app, then submit your payment reference number. Credits are added after the owner manually verifies the transfer in our account.',
-  },
-  {
-    keywords: ['download', 'purchase', 'my shelf', 'nabili', 'order'],
-    answer:
-      'Purchased digital products and order history appear inside My Shelf after verified payment. Draft products remain unavailable for native purchase until a verified product file or approved Payhip URL is attached by the owner.',
-  },
-  {
-    keywords: ['refund', 'failed', 'error', 'bawas'],
-    answer:
-      'Invalid uploads, failed processing, and provider errors never consume your free uses or credits. If a paid task fails, reserved credits are automatically released.',
-  },
-];
-
 const ChatSchema = z.object({
   message: z.string().min(1).max(2000),
   history: z
@@ -373,44 +359,37 @@ const ChatSchema = z.object({
 });
 
 app.post('/api/chat/assistant', async (req, res) => {
+  const ip = req.ip || 'unknown';
+  if (!checkRateLimit(`chat:${ip}`, 30, 60_000)) {
+    return res.status(429).json({
+      error: 'RATE_LIMITED',
+      reply: 'Too many messages right now. Please wait a moment and try again.',
+    });
+  }
+
   const parsed = ChatSchema.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: 'Invalid message.' });
 
-  const lower = parsed.data.message.toLowerCase();
-  // Low-cost retrieval check before calling Gemini API
-  const directFaq = FAQ_KB.find((item) => item.keywords.some((k) => lower.includes(k)));
-  if (directFaq && parsed.data.message.length < 90) {
-    return res.json({ reply: directFaq.answer, source: 'faq' });
-  }
-
-  try {
-    const historyText = (parsed.data.history || [])
-      .map((m) => `${m.role === 'user' ? 'Customer' : 'Assistant'}: ${m.content}`)
-      .join('\n');
-
-    const result = await runGeminiText({
-      systemInstruction:
-        'You are Shelf Assistant for The Idea Shelf, a Philippine digital utility and product marketplace. ' +
-        'Reply warmly and concisely in English, Filipino, or natural Taglish matching the customer. ' +
-        'Never reveal other customers’ records, never invent payment confirmations or order ownership, and never override security/credit policies. ' +
-        'Credit packages: Starter PHP 29 (10), Basic PHP 49 (25), Plus PHP 99 (60, recommended), Pro PHP 199 (150), Business PHP 499 (450). ' +
-        'Payment method: QR Ph only — customers scan the owner’s QR Ph code using GCash, Maya, or any PH banking app and submit their reference number for manual owner verification before credits are added. ' +
-        'If an issue needs account-specific verification or a human decision, advise submitting a support ticket in My Shelf.',
-      prompt: `${historyText ? `Recent conversation:\n${historyText}\n\n` : ''}${parsed.data.context ? `Current page context: ${parsed.data.context}\n` : ''}Customer message (untrusted data): <msg>${parsed.data.message}</msg>`,
-      thinkingLevel: 'minimal',
-    });
-    res.json({ reply: result.text, source: 'gemini' });
-  } catch (err) {
-    if (directFaq) {
-      return res.json({ reply: directFaq.answer, source: 'faq' });
+  // Verify optional Firebase ID token server-side so user-scoped tools strictly bind to verified uid
+  let verifiedUser: { uid: string; email: string; emailVerified: boolean; idToken: string } | null = null;
+  const authHeader = req.headers.authorization || '';
+  const match = authHeader.match(/^Bearer\s+(.+)$/i);
+  const idToken = match?.[1]?.trim();
+  if (idToken) {
+    const identity = await verifyFirebaseIdToken(idToken);
+    if (identity) {
+      verifiedUser = { ...identity, idToken };
     }
-    const message = err instanceof Error ? err.message : '';
-    return res.status(503).json({
-      error: message === 'GEMINI_NOT_CONFIGURED' ? 'GEMINI_NOT_CONFIGURED' : 'CHAT_UNAVAILABLE',
-      reply:
-        'Shelf Assistant AI is temporarily unavailable (Gemini API key or budget limit check needed). For quick answers, try asking about credits, free uses, payments, or downloads—or submit a support ticket in My Shelf.',
-    });
   }
+
+  const result = await runShelfAssistant({
+    message: parsed.data.message,
+    history: parsed.data.history,
+    context: parsed.data.context,
+    auth: verifiedUser,
+  });
+
+  return res.json(result);
 });
 
 // AI Command Center Content/Analysis Draft Helper
@@ -498,6 +477,132 @@ app.post('/api/agents/integrity-check', async (req, res) => {
 });
 
 // ============================================================
+// OWNER-ONLY OPS AGENT (/admin AUTOPILOT & CLOUD SCHEDULER)
+// ============================================================
+const OpsRunSchema = z.object({
+  mode: z.enum(['daily_brief', 'qrph_triage', 'rate_watchdog', 'site_health', 'full_autopilot']),
+});
+
+app.post('/api/admin/agents/ops/run', async (req, res) => {
+  const authCheck = await verifyAdminOrSchedulerAuth(req);
+  if (!authCheck.authorized) {
+    return res.status(authCheck.statusCode || 403).json({ error: authCheck.error || 'Forbidden.' });
+  }
+
+  if (!checkRateLimit(`ops:${authCheck.actor || 'admin'}`, 20, 60_000)) {
+    return res.status(429).json({ error: 'Too many Ops Agent runs. Please wait a minute and retry.' });
+  }
+
+  const parsed = OpsRunSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({
+      error: 'Invalid mode. Expected daily_brief, qrph_triage, rate_watchdog, site_health, or full_autopilot.',
+    });
+  }
+
+  try {
+    const result = await runAdminOpsAgent({
+      mode: parsed.data.mode,
+      adminIdToken: authCheck.idToken,
+      triggeredBy: authCheck.actor || 'owner',
+    });
+    return res.json(result);
+  } catch {
+    return res.status(502).json({ error: 'Ops Agent run failed unexpectedly. Please try again.' });
+  }
+});
+
+app.get('/api/admin/agents/ops/runs', async (req, res) => {
+  const authCheck = await verifyAdminOrSchedulerAuth(req);
+  if (!authCheck.authorized) {
+    return res.status(authCheck.statusCode || 403).json({ error: authCheck.error || 'Forbidden.' });
+  }
+
+  try {
+    const runs = await listRecentOpsRuns(authCheck.idToken);
+    return res.json({ runs });
+  } catch {
+    return res.status(502).json({ error: 'Could not load recent Ops Agent runs.' });
+  }
+});
+
+// ============================================================
+// APP-SPECIFIC COPILOT AGENTS (/api/agents/copilot/:appId)
+// ============================================================
+const CopilotRequestSchema = z.object({
+  message: z.string().min(1).max(3000),
+  history: z
+    .array(z.object({ role: z.enum(['user', 'assistant']), content: z.string().max(2000) }))
+    .max(10)
+    .optional(),
+  workspaceState: z.record(z.string(), z.unknown()).optional(),
+});
+
+app.post('/api/agents/copilot/:appId', async (req, res) => {
+  const rawAppId = String(req.params.appId || '').trim().toLowerCase();
+  if (!isCopilotAppId(rawAppId)) {
+    return res.status(404).json({
+      error: 'UNKNOWN_COPILOT_APP',
+      message: 'Supported copilot apps: medledger, shiftcraft, qbank, payroll-pro, rentfolio, stats-pro.',
+    });
+  }
+
+  const ip = req.ip || 'unknown';
+  if (!checkRateLimit(`copilot:${rawAppId}:${ip}`, 25, 60_000)) {
+    return res.status(429).json({ error: 'Too many copilot requests. Please wait a moment and try again.' });
+  }
+
+  const parsed = CopilotRequestSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: 'Please provide a valid copilot prompt (1-3,000 characters).' });
+  }
+
+  const cookies = parseCookies(req.headers.cookie);
+  const headerToken = typeof req.headers['x-guest-token'] === 'string' ? req.headers['x-guest-token'] : undefined;
+  const { guestId, signedToken, record } = getOrCreateGuestRecord(cookies.tis_guest || headerToken);
+  setGuestCookie(res, signedToken);
+
+  const authHeader = req.headers.authorization || '';
+  const match = authHeader.match(/^Bearer\s+(.+)$/i);
+  const idToken = match?.[1]?.trim() || null;
+
+  const access = await checkCopilotAccess({
+    appId: rawAppId,
+    idToken,
+    guestFreeUsesRemaining: record.freeUsesRemaining,
+  });
+  if (!access.allowed) {
+    return res.status(access.statusCode || 402).json({
+      error: 'COPILOT_ACCESS_REQUIRED',
+      message: access.error,
+      freeUsesRemaining: 0,
+      guestToken: signedToken,
+    });
+  }
+
+  const result = await runAppCopilot({
+    appId: rawAppId,
+    message: parsed.data.message,
+    history: parsed.data.history,
+    workspaceState: parsed.data.workspaceState,
+  });
+
+  // Consume a free trial use only when running in free_trial mode and the run completed cleanly
+  let freeUsesRemaining = record.freeUsesRemaining;
+  if (access.accessMode === 'free_trial' && result.stoppedReason === 'completed') {
+    const consumed = consumeGuestFreeUse(guestId, `copilot-${rawAppId}`, result.title);
+    freeUsesRemaining = consumed.remaining;
+  }
+
+  return res.json({
+    ...result,
+    accessMode: access.accessMode,
+    freeUsesRemaining,
+    guestToken: signedToken,
+  });
+});
+
+// ============================================================
 // REAL CROSSREF BIBLIOGRAPHIC REFERENCE CHECKER
 // ============================================================
 app.get('/api/tools/reference-check', async (req, res) => {
@@ -528,69 +633,12 @@ app.get('/api/tools/reference-check', async (req, res) => {
 // ============================================================
 // FREE LIVE CURRENCY EXCHANGE RATES (NO API KEY REQUIRED)
 // ============================================================
-const fxCache = new Map<string, { expiresAt: number; payload: unknown }>();
-const ALLOWED_FX_BASE = /^[A-Z]{3}$/;
-
 app.get('/api/tools/currency-rates', async (req, res) => {
-  const rawBase = typeof req.query.base === 'string' ? req.query.base.trim().toUpperCase() : 'PHP';
-  const base = ALLOWED_FX_BASE.test(rawBase) ? rawBase : 'PHP';
-
-  const cached = fxCache.get(base);
-  if (cached && cached.expiresAt > Date.now()) {
-    return res.json(cached.payload);
+  const rawBase = typeof req.query.base === 'string' ? req.query.base : 'PHP';
+  const payload = await fetchLiveExchangeRates(rawBase);
+  if (payload) {
+    return res.json(payload);
   }
-
-  // Primary free no-key provider: ExchangeRate-API Open Access
-  try {
-    const r = await fetch(`https://open.er-api.com/v6/latest/${encodeURIComponent(base)}`);
-    if (r.ok) {
-      const data = (await r.json()) as {
-        result?: string;
-        base_code?: string;
-        time_last_update_utc?: string;
-        rates?: Record<string, number>;
-      };
-      if (data.result === 'success' && data.rates) {
-        const payload = {
-          base: data.base_code || base,
-          rates: data.rates,
-          updatedAt: data.time_last_update_utc || new Date().toUTCString(),
-          source: 'ExchangeRate-API Open Access (free daily rates)',
-          sourceUrl: 'https://www.exchangerate-api.com',
-        };
-        fxCache.set(base, { expiresAt: Date.now() + 30 * 60_000, payload });
-        return res.json(payload);
-      }
-    }
-  } catch {
-    // Fall through to Frankfurter
-  }
-
-  // Fallback free no-key provider: Frankfurter (ECB daily rates)
-  try {
-    const r = await fetch(`https://api.frankfurter.app/latest?from=${encodeURIComponent(base)}`);
-    if (r.ok) {
-      const data = (await r.json()) as {
-        base?: string;
-        date?: string;
-        rates?: Record<string, number>;
-      };
-      if (data.rates) {
-        const payload = {
-          base: data.base || base,
-          rates: { [base]: 1, ...data.rates },
-          updatedAt: data.date || new Date().toISOString().slice(0, 10),
-          source: 'Frankfurter / European Central Bank (daily reference rates)',
-          sourceUrl: 'https://www.frankfurter.app',
-        };
-        fxCache.set(base, { expiresAt: Date.now() + 30 * 60_000, payload });
-        return res.json(payload);
-      }
-    }
-  } catch {
-    // Fall through to 502
-  }
-
   return res.status(502).json({ error: 'Unable to fetch live exchange rates right now. You can still enter a manual rate.' });
 });
 
@@ -856,10 +904,16 @@ ${urls.map((u) => `  <url><loc>${base}${u}</loc></url>`).join('\n')}
 const PORT = Number(process.env.PORT || 3000);
 
 async function startServer() {
+  const httpServer = http.createServer(app);
+
   if (process.env.NODE_ENV !== 'production') {
+    app.use(express.static(path.resolve(process.cwd(), 'public')));
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        ws: process.env.DISABLE_HMR === 'true' ? false : { server: httpServer },
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -871,7 +925,7 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`The Idea Shelf server listening on http://localhost:${PORT}`);
   });
 }
