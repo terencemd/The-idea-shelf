@@ -13,7 +13,7 @@ export interface SimilarityMetrics {
 
 export interface SourceMatch {
   id: string;
-  sourceType: 'crossref' | 'arxiv' | 'wikipedia' | 'reference_text';
+  sourceType: 'web' | 'crossref' | 'arxiv' | 'wikipedia' | 'reference_text';
   title: string;
   url: string;
   authors?: string;
@@ -513,6 +513,162 @@ export async function searchWikipediaSources(queries: string[], sourceText: stri
   }
 
   return matches.sort((a, b) => b.matchedPhrases.length - a.matchedPhrases.length || b.similarityPct - a.similarityPct).slice(0, 5);
+}
+
+export function isSerperConfigured(): boolean {
+  const key = (process.env.SERPER_API_KEY || '').trim();
+  return Boolean(key && key !== 'MY_SERPER_API_KEY');
+}
+
+export function isSafePublicHttpUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
+    const host = parsed.hostname.toLowerCase();
+    if (
+      host === 'localhost' ||
+      host === '::1' ||
+      host === '[::1]' ||
+      host.endsWith('.local') ||
+      host.endsWith('.internal') ||
+      /^127\./.test(host) ||
+      /^10\./.test(host) ||
+      /^192\.168\./.test(host) ||
+      /^169\.254\./.test(host) ||
+      /^172\.(1[6-9]|2\d|3[0-1])\./.test(host) ||
+      /^0\./.test(host)
+    ) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function fetchPublicPagePlainText(url: string): Promise<string | null> {
+  if (!isSafePublicHttpUrl(url)) return null;
+  if (/\.(pdf|docx?|xlsx?|pptx?|zip|png|jpe?g|webp|mp4)(\?|$)/i.test(url)) return null;
+  try {
+    const res = await fetch(url, {
+      headers: {
+        'User-Agent': 'TheIdeaShelf/1.0 (IntegrityCheckerAgent)',
+        Accept: 'text/html,text/plain;q=0.9',
+      },
+      redirect: 'follow',
+      signal: AbortSignal.timeout(3500),
+    });
+    if (!res.ok) return null;
+    const contentType = (res.headers.get('content-type') || '').toLowerCase();
+    if (!contentType.includes('text/html') && !contentType.includes('text/plain')) return null;
+
+    const raw = (await res.text()).slice(0, 60_000);
+    const stripped = raw
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<noscript[\s\S]*?<\/noscript>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ');
+    return stripXmlTags(stripped).slice(0, 15_000);
+  } catch {
+    return null;
+  }
+}
+
+export async function searchWebSerper(queries: string[], sourceText: string): Promise<SourceMatch[]> {
+  if (!isSerperConfigured() || queries.length === 0) return [];
+  const apiKey = (process.env.SERPER_API_KEY || '').trim();
+
+  interface SerperOrganicItem {
+    title?: string;
+    link?: string;
+    snippet?: string;
+    date?: string;
+  }
+
+  const candidates = new Map<string, { title: string; link: string; snippet: string; date?: string }>();
+
+  await Promise.all(
+    queries.slice(0, 3).map(async (q) => {
+      try {
+        const res = await fetch('https://google.serper.dev/search', {
+          method: 'POST',
+          headers: {
+            'X-API-KEY': apiKey,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ q, num: 5 }),
+          signal: AbortSignal.timeout(6000),
+        });
+        if (!res.ok) return;
+        const data = (await res.json()) as { organic?: SerperOrganicItem[] };
+        for (const item of data.organic || []) {
+          if (!item.link || !isSafePublicHttpUrl(item.link)) continue;
+          if (!candidates.has(item.link)) {
+            candidates.set(item.link, {
+              title: (item.title || item.link).trim(),
+              link: item.link,
+              snippet: (item.snippet || '').trim(),
+              date: item.date,
+            });
+          }
+        }
+      } catch {
+        // Network timeout or quota error; fail gracefully
+      }
+    }),
+  );
+
+  // Pre-rank candidates by snippet overlap, then fetch full plain text for top 3 promising pages
+  const ranked = Array.from(candidates.values())
+    .map((c) => {
+      const snippetSim = computeTextSimilarity(sourceText, `${c.title} ${c.snippet}`, 4);
+      return { ...c, snippetSim };
+    })
+    .sort(
+      (a, b) =>
+        b.snippetSim.matchedPhrases.length - a.snippetSim.matchedPhrases.length ||
+        b.snippetSim.jaccardPct - a.snippetSim.jaccardPct,
+    )
+    .slice(0, 6);
+
+  const matches: SourceMatch[] = [];
+  await Promise.all(
+    ranked.map(async (item, idx) => {
+      let corpus = `${item.title} ${item.snippet}`.trim();
+      let excerpt = item.snippet || item.title;
+
+      // Fetch full page text only for top 3 web candidates to keep latency low
+      if (idx < 3) {
+        const pageText = await fetchPublicPagePlainText(item.link);
+        if (pageText && pageText.length > 150) {
+          corpus = `${item.title} ${item.snippet} ${pageText}`;
+        }
+      }
+
+      const sim = computeTextSimilarity(sourceText, corpus, 4);
+      const relevant =
+        sim.matchedPhrases.length >= 2 ||
+        (sim.matchedPhrases.length >= 1 && sim.jaccardPct >= 10) ||
+        sim.jaccardPct >= 18;
+      if (!relevant) return;
+
+      matches.push({
+        id: `web:${item.link}`,
+        sourceType: 'web',
+        title: item.title,
+        url: item.link,
+        year: item.date,
+        excerpt: excerpt.slice(0, 280),
+        similarityPct: Number(Math.max(sim.phraseOverlapPct, sim.jaccardPct).toFixed(1)),
+        jaccardPct: sim.jaccardPct,
+        matchedPhrases: sim.matchedPhrases,
+      });
+    }),
+  );
+
+  return matches
+    .sort((a, b) => b.matchedPhrases.length - a.matchedPhrases.length || b.similarityPct - a.similarityPct)
+    .slice(0, 6);
 }
 
 export function compareReferenceDocument(

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Bot,
@@ -16,6 +16,13 @@ import {
 
 type IntegrityMode = 'both' | 'plagiarism' | 'ai';
 
+interface IntegrityStatus {
+  serperConfigured: boolean;
+  geminiConfigured: boolean;
+  activeIndexes: string[];
+  scopeDisclaimer: string;
+}
+
 interface AgentTraceStep {
   step: number;
   tool: string;
@@ -26,7 +33,7 @@ interface AgentTraceStep {
 
 interface SourceMatch {
   id: string;
-  sourceType: 'crossref' | 'arxiv' | 'wikipedia' | 'reference_text';
+  sourceType: 'web' | 'crossref' | 'arxiv' | 'wikipedia' | 'reference_text';
   title: string;
   url: string;
   authors?: string;
@@ -79,6 +86,7 @@ interface IntegrityCheckReport {
   trace: AgentTraceStep[];
   plagiarism: {
     enabled: boolean;
+    fullWebSearchEnabled: boolean;
     verifiedPhraseCoveragePct: number;
     highestSourceSimilarityPct: number;
     queriesUsed: string[];
@@ -120,6 +128,8 @@ const SAMPLE_ACADEMIC_QUOTE = `Attention Is All You Need introduced the Transfor
 
 function sourceTypeBadge(type: SourceMatch['sourceType']) {
   switch (type) {
+    case 'web':
+      return { label: 'Web Match', cls: 'bg-indigo-100 text-indigo-900 dark:bg-indigo-900/40 dark:text-indigo-200' };
     case 'crossref':
       return { label: 'Crossref', cls: 'bg-sky-100 text-sky-900 dark:bg-sky-900/40 dark:text-sky-200' };
     case 'arxiv':
@@ -170,8 +180,26 @@ export function IntegrityCheckerWorkspace({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [report, setReport] = useState<IntegrityCheckReport | null>(null);
+  const [status, setStatus] = useState<IntegrityStatus | null>(null);
   const [showTrace, setShowTrace] = useState(true);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/agents/integrity-check/status')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: IntegrityStatus | null) => {
+        if (active && data) setStatus(data);
+      })
+      .catch(() => {
+        // Fallback to conservative open-index-only disclaimer if status endpoint unreachable
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const serperLive = Boolean(status?.serperConfigured);
 
   const liveCounts = useMemo(() => {
     const trimmed = text.trim();
@@ -226,6 +254,7 @@ export function IntegrityCheckerWorkspace({
       lines.push(
         '',
         `Plagiarism Screening: ${report.plagiarism.verifiedPhraseCoveragePct}% exact-phrase coverage across ${report.plagiarism.matches.length} matched source(s).`,
+        `Scope: ${report.plagiarism.scopeNote}`,
         `Assessment: ${report.synthesis.plagiarismAssessment}`,
       );
       for (const m of report.plagiarism.matches.slice(0, 5)) {
@@ -252,15 +281,39 @@ export function IntegrityCheckerWorkspace({
 
   return (
     <div className="space-y-6">
-      {/* Honesty & Scope Disclosure Banner */}
-      <div className="rounded-xl border border-teal-200/80 bg-teal-50/70 p-4 text-xs text-[#344054] dark:border-teal-900/60 dark:bg-teal-950/25 dark:text-slate-300">
+      {/* Honesty & Active Source Scope Disclaimer Banner */}
+      <div
+        className={`rounded-xl border p-4 text-xs ${
+          serperLive
+            ? 'border-teal-200/80 bg-teal-50/70 text-[#344054] dark:border-teal-900/60 dark:bg-teal-950/25 dark:text-slate-300'
+            : 'border-amber-200 bg-amber-50/80 text-[#475467] dark:border-amber-900/60 dark:bg-amber-950/25 dark:text-slate-200'
+        }`}
+      >
         <div className="flex items-start gap-2.5">
-          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#147D78] dark:text-teal-400" />
-          <p>
-            <strong>Hybrid Integrity Checker Agent (Zero Fake Scores):</strong> Plagiarism checks query live open indexes (
-            <strong>Crossref</strong>, <strong>arXiv</strong>, <strong>Wikipedia</strong>) plus optional Document-vs-Document comparison and calculate real n-gram overlap. AI checks compute verifiable stylometric metrics (burstiness, MATTR-50, stock phrase density) + optional Gemini forensic review. Automated AI signals are{' '}
-            <strong>probabilistic indicators, not definitive proof of authorship</strong>.
-          </p>
+          {serperLive ? (
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#147D78] dark:text-teal-400" />
+          ) : (
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#8B5E1A] dark:text-amber-400" />
+          )}
+          <div className="space-y-1">
+            {serperLive ? (
+              <p>
+                <strong>Hybrid Integrity Checker Agent (Live Web + Open Academic Indexes):</strong> Plagiarism checks query{' '}
+                <strong>Google Web Search (Serper.dev)</strong>, <strong>Crossref</strong>, <strong>arXiv</strong>, and{' '}
+                <strong>Wikipedia</strong> (plus optional Document B comparison) and compute verified n-gram overlap. Does not access paywalled journals or Turnitin student repositories.
+              </p>
+            ) : (
+              <p>
+                <strong>Scope Disclaimer — Open Academic &amp; Knowledge Indexes Only:</strong> Currently, plagiarism screening searches{' '}
+                <strong>Crossref</strong>, <strong>arXiv</strong>, and <strong>Wikipedia</strong> only (plus any Document B comparison text you paste below). It does{' '}
+                <strong>not</strong> yet scan the entire public web, paywalled publisher full text, or private institutional repositories (such as Turnitin).
+              </p>
+            )}
+            <p className="text-[11px] opacity-90">
+              AI content checks compute verifiable stylometric signals (burstiness, MATTR-50, stock phrase density) + optional Gemini forensic review and are{' '}
+              <strong>probabilistic indicators, never definitive proof of authorship</strong>.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -346,7 +399,11 @@ export function IntegrityCheckerWorkspace({
                   onChange={(e) => setIncludeOpenSources(e.target.checked)}
                   className="h-4 w-4 rounded border-slate-300 accent-[#147D78]"
                 />
-                <span>Search live open indexes (Crossref, arXiv, Wikipedia)</span>
+                <span>
+                  {serperLive
+                    ? 'Search live Google web (Serper.dev) + Crossref, arXiv & Wikipedia'
+                    : 'Search open indexes only (Crossref, arXiv & Wikipedia)'}
+                </span>
               </label>
               <label className="inline-flex cursor-pointer items-center gap-2">
                 <input
