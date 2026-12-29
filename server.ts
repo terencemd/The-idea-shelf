@@ -44,6 +44,14 @@ import {
   verifyAdminOrSchedulerAuth,
 } from './server/agents/adminOps.ts';
 import {
+  buildRobotsTxt,
+  buildSitemapXml,
+  injectSeoIntoHtml,
+  normalizeBaseUrl,
+  resolveSeoMetadata,
+  shouldNoIndexHost,
+} from './server/seo.ts';
+import {
   checkCopilotAccess,
   isCopilotAppId,
   runAppCopilot,
@@ -881,21 +889,38 @@ app.get('/api/ebooks/:productId/download', async (req, res) => {
 });
 
 // ============================================================
-// SEO: ROBOTS.TXT & SITEMAP.XML
+// SEO: ROBOTS.TXT, SITEMAP.XML & CANONICAL/NOINDEX HEADERS
 // ============================================================
-app.get('/robots.txt', (_req, res) => {
-  const base = APP_CONFIG.appUrl || '';
-  res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /admin\n${base ? `Sitemap: ${base}/sitemap.xml\n` : ''}`);
+function getCanonicalBase(req: express.Request): string {
+  const reqHost = req.get('x-forwarded-host') || req.get('host');
+  const reqProto = (req.get('x-forwarded-proto') || req.protocol || 'https').split(',')[0].trim();
+  return normalizeBaseUrl(APP_CONFIG.appUrl, reqHost, reqProto);
+}
+
+app.use((req, res, next) => {
+  const reqHost = req.get('x-forwarded-host') || req.get('host');
+  const base = getCanonicalBase(req);
+  if (
+    shouldNoIndexHost(reqHost, base) ||
+    req.path === '/admin' ||
+    req.path.startsWith('/admin/') ||
+    req.path === '/myshelf'
+  ) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  }
+  next();
 });
 
-app.get('/sitemap.xml', (_req, res) => {
-  const base = APP_CONFIG.appUrl || 'https://theideashelf.ph';
-  const urls = ['/', '/tools', '/store', '/studyshelf', '/businessshelf', '/pricing'];
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url><loc>${base}${u}</loc></url>`).join('\n')}
-</urlset>`;
-  res.type('application/xml').send(xml);
+app.get('/robots.txt', (req, res) => {
+  const reqHost = req.get('x-forwarded-host') || req.get('host');
+  const base = getCanonicalBase(req);
+  res.type('text/plain').send(buildRobotsTxt(base, reqHost));
+});
+
+app.get('/sitemap.xml', (req, res) => {
+  const base = getCanonicalBase(req);
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.type('application/xml').send(buildSitemapXml(base));
 });
 
 // ============================================================
@@ -919,9 +944,20 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.resolve(process.cwd(), 'dist');
-    app.use(express.static(distPath));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
+    const indexHtmlPath = path.join(distPath, 'index.html');
+    const baseIndexHtml = fs.existsSync(indexHtmlPath) ? fs.readFileSync(indexHtmlPath, 'utf8') : '';
+
+    // Disable automatic index.html serving so "/" also receives route-specific SEO tags
+    app.use(express.static(distPath, { index: false }));
+    app.get('*', (req, res) => {
+      if (!baseIndexHtml) {
+        return res.sendFile(indexHtmlPath);
+      }
+      const base = getCanonicalBase(req);
+      const seoMeta = resolveSeoMetadata(req.path, base);
+      const html = injectSeoIntoHtml(baseIndexHtml, seoMeta);
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.send(html);
     });
   }
 

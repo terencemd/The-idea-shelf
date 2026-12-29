@@ -144,34 +144,145 @@ function isPublishedAttachedEbook(p: DigitalProduct) {
   return p.status === 'published' && Boolean(p.hasAttachedFile);
 }
 
+interface ParsedUrlRoute {
+  view: AppView;
+  tool: ToolDefinition | null;
+  product: DigitalProduct | null;
+  templateId: TemplateId;
+  policyKey: string;
+}
+
+function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
+  const cleanPath = (pathname || '/').replace(/\/+$/, '') || '/';
+  const fallback: ParsedUrlRoute = {
+    view: 'home',
+    tool: null,
+    product: null,
+    templateId: 'clinic-website-template',
+    policyKey: 'privacy',
+  };
+
+  // Tool detail: /tools/:slug
+  if (cleanPath.startsWith('/tools/')) {
+    const slug = decodeURIComponent(cleanPath.slice('/tools/'.length));
+    const found = ALL_TOOLS.find((t) => t.slug === slug || t.id === slug);
+    if (found) return { ...fallback, view: 'tool-detail', tool: found };
+    return { ...fallback, view: 'tools' };
+  }
+
+  // Product detail: /products/:slug
+  if (cleanPath.startsWith('/products/')) {
+    const slug = decodeURIComponent(cleanPath.slice('/products/'.length));
+    const found = INITIAL_PRODUCTS.find((p) => p.slug === slug || p.id === slug);
+    if (found) return { ...fallback, view: 'product-detail', product: found };
+    return { ...fallback, view: 'store' };
+  }
+
+  // Template studio: /templates or /templates/:id
+  if (cleanPath === '/templates' || cleanPath.startsWith('/templates/')) {
+    const id = cleanPath.startsWith('/templates/') ? cleanPath.slice('/templates/'.length) : '';
+    const templateId: TemplateId =
+      id === 'airbnb-website-template' || id === 'airbnb-template'
+        ? 'airbnb-website-template'
+        : id === 'dental-studio-template' || id === 'dental-template'
+          ? 'dental-studio-template'
+          : 'clinic-website-template';
+    return { ...fallback, view: 'templates', templateId };
+  }
+
+  // Policy pages: /policy/:key
+  if (cleanPath.startsWith('/policy/')) {
+    const key = cleanPath.slice('/policy/'.length);
+    return { ...fallback, view: 'policy', policyKey: POLICIES[key] ? key : 'privacy' };
+  }
+
+  const directViewMap: Record<string, AppView> = {
+    '/tools': 'tools',
+    '/store': 'store',
+    '/studyshelf': 'studyshelf',
+    '/businessshelf': 'businessshelf',
+    '/pricing': 'pricing',
+    '/myshelf': 'myshelf',
+    '/admin': 'admin',
+    '/shiftcraft': 'shiftcraft',
+    '/rentfolio': 'rentfolio',
+    '/payroll-pro': 'payroll-pro',
+    '/stats-pro': 'stats-pro',
+    '/med-board-qbank': 'med-board-qbank',
+    '/medledger': 'medledger',
+  };
+  if (directViewMap[cleanPath]) {
+    return { ...fallback, view: directViewMap[cleanPath] };
+  }
+
+  // Legacy hash fallback compatibility
+  if (hash === '#shiftcraft') return { ...fallback, view: 'shiftcraft' };
+  if (hash === '#rentfolio') return { ...fallback, view: 'rentfolio' };
+  if (hash === '#payroll-pro') return { ...fallback, view: 'payroll-pro' };
+  if (hash === '#stats-pro') return { ...fallback, view: 'stats-pro' };
+  if (hash === '#med-board-qbank') return { ...fallback, view: 'med-board-qbank' };
+  if (hash === '#medledger') return { ...fallback, view: 'medledger' };
+  if (hash === '#airbnb-template') return { ...fallback, view: 'templates', templateId: 'airbnb-website-template' };
+  if (hash === '#dental-template') return { ...fallback, view: 'templates', templateId: 'dental-studio-template' };
+  if (hash === '#clinic-template') return { ...fallback, view: 'templates', templateId: 'clinic-website-template' };
+
+  return fallback;
+}
+
+function getPathForView(next: AppView, templateId: TemplateId, policyKey: string): string {
+  switch (next) {
+    case 'home':
+      return '/';
+    case 'tools':
+      return '/tools';
+    case 'store':
+      return '/store';
+    case 'studyshelf':
+      return '/studyshelf';
+    case 'businessshelf':
+      return '/businessshelf';
+    case 'pricing':
+      return '/pricing';
+    case 'myshelf':
+      return '/myshelf';
+    case 'admin':
+      return '/admin';
+    case 'shiftcraft':
+      return '/shiftcraft';
+    case 'rentfolio':
+      return '/rentfolio';
+    case 'payroll-pro':
+      return '/payroll-pro';
+    case 'stats-pro':
+      return '/stats-pro';
+    case 'med-board-qbank':
+      return '/med-board-qbank';
+    case 'medledger':
+      return '/medledger';
+    case 'templates':
+      return `/templates/${templateId}`;
+    case 'policy':
+      return `/policy/${policyKey || 'privacy'}`;
+    default:
+      return '/';
+  }
+}
+
 export default function App() {
+  const initialRoute = useMemo(
+    () =>
+      typeof window === 'undefined'
+        ? parseUrlRoute('/', '')
+        : parseUrlRoute(window.location.pathname, window.location.hash),
+    [],
+  );
+
   const [dark, setDark] = useState(false);
-  const [activeTemplateId, setActiveTemplateId] = useState<TemplateId>(() => {
-    if (typeof window === 'undefined') return 'clinic-website-template';
-    if (window.location.hash === '#airbnb-template') return 'airbnb-website-template';
-    if (window.location.hash === '#dental-template') return 'dental-studio-template';
-    return 'clinic-website-template';
-  });
-  const [view, setView] = useState<AppView>(() => {
-    if (typeof window === 'undefined') return 'home';
-    if (window.location.hash === '#shiftcraft') return 'shiftcraft';
-    if (window.location.hash === '#rentfolio') return 'rentfolio';
-    if (window.location.hash === '#payroll-pro') return 'payroll-pro';
-    if (window.location.hash === '#stats-pro') return 'stats-pro';
-    if (window.location.hash === '#med-board-qbank') return 'med-board-qbank';
-    if (window.location.hash === '#medledger') return 'medledger';
-    if (
-      window.location.hash === '#clinic-template' ||
-      window.location.hash === '#airbnb-template' ||
-      window.location.hash === '#dental-template'
-    ) {
-      return 'templates';
-    }
-    return 'home';
-  });
-  const [selectedTool, setSelectedTool] = useState<ToolDefinition | null>(null);
-  const [selectedProduct, setSelectedProduct] = useState<DigitalProduct | null>(null);
-  const [activePolicyKey, setActivePolicyKey] = useState<string>('privacy');
+  const [activeTemplateId, setActiveTemplateId] = useState<TemplateId>(initialRoute.templateId);
+  const [view, setView] = useState<AppView>(initialRoute.view);
+  const [selectedTool, setSelectedTool] = useState<ToolDefinition | null>(initialRoute.tool);
+  const [selectedProduct, setSelectedProduct] = useState<DigitalProduct | null>(initialRoute.product);
+  const [activePolicyKey, setActivePolicyKey] = useState<string>(initialRoute.policyKey);
 
   // Navigation & Search
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -295,6 +406,73 @@ export default function App() {
     return unsub;
   }, []);
 
+  const pushUrlPath = (targetPath: string) => {
+    if (typeof window === 'undefined') return;
+    if (window.location.pathname !== targetPath || window.location.hash) {
+      window.history.pushState(null, '', targetPath);
+    }
+  };
+
+  // Support browser Back/Forward across all clean paths
+  useEffect(() => {
+    const onPopState = () => {
+      const parsed = parseUrlRoute(window.location.pathname, window.location.hash);
+      setView(parsed.view);
+      setSelectedTool(parsed.tool);
+      setSelectedProduct(parsed.product);
+      setActiveTemplateId(parsed.templateId);
+      setActivePolicyKey(parsed.policyKey);
+      window.scrollTo({ top: 0 });
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Keep document.title, description, and canonical link synced during SPA navigation
+  useEffect(() => {
+    if (typeof document === 'undefined' || typeof window === 'undefined') return;
+    let title = 'The Idea Shelf – Useful Philippine Tools, Calculators & Digital Products';
+    let description =
+      'Practical browser utilities, Philippine salary & BIR calculators, free plagiarism & AI writing checker, medical board QBank, and downloadable PDF ebooks.';
+    let canonicalPath = getPathForView(view, activeTemplateId, activePolicyKey);
+
+    if (view === 'tool-detail' && selectedTool) {
+      title = `${selectedTool.name} — ${selectedTool.permanentlyFree ? 'Free Online Tool' : 'Online Tool'} | The Idea Shelf`;
+      description = selectedTool.description;
+      canonicalPath = `/tools/${selectedTool.slug}`;
+    } else if (view === 'product-detail' && selectedProduct) {
+      title = `${selectedProduct.name} (PHP ${selectedProduct.pricePhp.toLocaleString()}) | The Idea Shelf`;
+      description = `${selectedProduct.tagline} ${selectedProduct.description}`.slice(0, 160);
+      canonicalPath = `/products/${selectedProduct.slug}`;
+    } else if (view === 'tools') {
+      title = `All ${ALL_TOOLS.length} Online Tools & Philippine Calculators | The Idea Shelf`;
+    } else if (view === 'store') {
+      title = 'Digital Store — Philippine Apps, Ebooks & Templates | The Idea Shelf';
+    } else if (view === 'studyshelf') {
+      title = 'StudyShelf — PLE Question Bank, Radiology Ebooks & Research Tools | The Idea Shelf';
+    } else if (view === 'businessshelf') {
+      title = 'BusinessShelf — PH Payroll, Clinic Roster, Rental & Physician Tax Apps | The Idea Shelf';
+    } else if (view === 'pricing') {
+      title = 'Pricing & Credits — Pay-Per-Use via QR Ph | The Idea Shelf';
+    } else if (view === 'policy' && POLICIES[activePolicyKey]) {
+      title = `${POLICIES[activePolicyKey].title} | The Idea Shelf`;
+    }
+
+    document.title = title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', description);
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) {
+      try {
+        const currentHref = canonicalEl.getAttribute('href');
+        const origin = currentHref ? new URL(currentHref).origin : window.location.origin;
+        canonicalEl.setAttribute('href', `${origin}${canonicalPath}`);
+      } catch {
+        // Ignore malformed canonical URL
+      }
+    }
+  }, [view, selectedTool, selectedProduct, activeTemplateId, activePolicyKey]);
+
   const openTool = (tool: ToolDefinition) => {
     setSelectedTool(tool);
     setView('tool-detail');
@@ -302,6 +480,7 @@ export default function App() {
     setHeaderSearchOpen(false);
     setToolsMegaOpen(false);
     setMobileMenuOpen(false);
+    pushUrlPath(`/tools/${tool.slug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -311,6 +490,7 @@ export default function App() {
     setSearchOpen(false);
     setHeaderSearchOpen(false);
     setMobileMenuOpen(false);
+    pushUrlPath(`/products/${product.slug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -320,15 +500,18 @@ export default function App() {
     setToolsMegaOpen(false);
     setMobileMenuOpen(false);
     setSearchOpen(false);
-    if (typeof window !== 'undefined') {
-      const hash =
-        id === 'airbnb-website-template'
-          ? '#airbnb-template'
-          : id === 'dental-studio-template'
-            ? '#dental-template'
-            : '#clinic-template';
-      window.history.replaceState(null, '', hash);
-    }
+    pushUrlPath(`/templates/${id}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openPolicy = (key: string) => {
+    setActivePolicyKey(key);
+    setView('policy');
+    setToolsMegaOpen(false);
+    setMobileMenuOpen(false);
+    setSearchOpen(false);
+    setHeaderSearchOpen(false);
+    pushUrlPath(`/policy/${key}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -338,35 +521,7 @@ export default function App() {
     setMobileMenuOpen(false);
     setSearchOpen(false);
     setHeaderSearchOpen(false);
-    if (typeof window !== 'undefined') {
-      if (next === 'shiftcraft') window.history.replaceState(null, '', '#shiftcraft');
-      else if (next === 'rentfolio') window.history.replaceState(null, '', '#rentfolio');
-      else if (next === 'payroll-pro') window.history.replaceState(null, '', '#payroll-pro');
-      else if (next === 'stats-pro') window.history.replaceState(null, '', '#stats-pro');
-      else if (next === 'med-board-qbank') window.history.replaceState(null, '', '#med-board-qbank');
-      else if (next === 'medledger') window.history.replaceState(null, '', '#medledger');
-      else if (next === 'templates') {
-        const hash =
-          activeTemplateId === 'airbnb-website-template'
-            ? '#airbnb-template'
-            : activeTemplateId === 'dental-studio-template'
-              ? '#dental-template'
-              : '#clinic-template';
-        window.history.replaceState(null, '', hash);
-      } else if (
-        window.location.hash === '#shiftcraft' ||
-        window.location.hash === '#rentfolio' ||
-        window.location.hash === '#payroll-pro' ||
-        window.location.hash === '#stats-pro' ||
-        window.location.hash === '#med-board-qbank' ||
-        window.location.hash === '#medledger' ||
-        window.location.hash === '#clinic-template' ||
-        window.location.hash === '#airbnb-template' ||
-        window.location.hash === '#dental-template'
-      ) {
-        window.history.replaceState(null, '', window.location.pathname + window.location.search);
-      }
-    }
+    pushUrlPath(getPathForView(next, activeTemplateId, activePolicyKey));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -2303,10 +2458,7 @@ export default function App() {
                 <button
                   key={k}
                   type="button"
-                  onClick={() => {
-                    setActivePolicyKey(k);
-                    navigate('policy');
-                  }}
+                  onClick={() => openPolicy(k)}
                   className="block hover:text-accent-ink dark:hover:text-[#FAFAFA]"
                 >
                   {p.title}
