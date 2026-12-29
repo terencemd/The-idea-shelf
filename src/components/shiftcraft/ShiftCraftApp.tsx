@@ -41,6 +41,7 @@ import {
 } from './storage';
 import { downloadLicensedShiftCraftHtmlFromServer, exportRosterExcel } from './exports';
 import { ShiftCraftLicenseModal } from './ShiftCraftLicenseModal';
+import { AppCopilotDrawer } from '../AppCopilotDrawer';
 import { StaffPanel } from './StaffPanel';
 import { ShiftsAndRotationPanel } from './ShiftsAndRotationPanel';
 import { LeavesPanel } from './LeavesPanel';
@@ -870,6 +871,44 @@ export function ShiftCraftApp({ user, onSignIn, onBack }: ShiftCraftAppProps) {
           SHIFTCRAFT FREE TRIAL PREVIEW · UNLICENSED COPY · Upgrade to Full License (PHP 1,290) at The Idea Shelf for clean prints and offline HTML downloads.
         </div>
       )}
+
+      <AppCopilotDrawer
+        appId="shiftcraft"
+        title="ShiftCraft Roster Copilot"
+        subtitle="Conflict Audit · Fairness · Safe Shift Swaps"
+        user={user}
+        quickPrompts={[
+          'Audit roster conflicts',
+          'Compare staff fairness & night shifts',
+          'Suggest a coverage swap for an open slot',
+        ]}
+        getWorkspaceState={() => ({
+          periodLabel: formatPeriodLabel(getVisibleDates(state.anchorDate, state.viewMode), state.viewMode),
+          visibleDates: getVisibleDates(state.anchorDate, state.viewMode),
+          employees: state.employees,
+          shiftTemplates: state.shiftTemplates,
+          leaves: state.leaves,
+          assignments: state.assignments,
+        })}
+        onApplyProposedChange={(change) => {
+          if (change.kind === 'assign_shift') {
+            const employeeId = typeof change.payload.employeeId === 'string' ? change.payload.employeeId : '';
+            const dateKey = typeof change.payload.dateKey === 'string' ? change.payload.dateKey : '';
+            const shiftId = typeof change.payload.shiftId === 'string' ? change.payload.shiftId : '';
+            if (employeeId && dateKey && shiftId) {
+              setState((prev) => ({
+                ...prev,
+                assignments: {
+                  ...prev.assignments,
+                  [assignmentKey(employeeId, dateKey)]: shiftId,
+                },
+              }));
+              setNotice(`Applied shift assignment on ${dateKey}.`);
+            }
+          }
+        }}
+        onRequestUnlock={(reason) => requestUnlock(reason)}
+      />
 
       <ShiftCraftLicenseModal
         open={licenseModalOpen}

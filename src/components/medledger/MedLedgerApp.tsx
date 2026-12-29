@@ -19,6 +19,7 @@ import {
 import { ADMIN_EMAIL, db, doc, getDoc, type User } from '../../lib/firebase';
 import type { ProductEntitlement } from '../../lib/types';
 import { SoftwareLicenseModal } from '../SoftwareLicenseModal';
+import { AppCopilotDrawer } from '../AppCopilotDrawer';
 import {
   AppState,
   BirFormType,
@@ -702,6 +703,50 @@ export function MedLedgerApp({
       </nav>
 
       <OfflineIndicator />
+
+      <AppCopilotDrawer
+        appId="medledger"
+        title="MedLedger PH Tax Copilot"
+        subtitle="8% vs Graduated · Form 2307 · BIR Deadlines"
+        user={user}
+        quickPrompts={[
+          'Compare 8% vs Graduated + OSD vs Itemized',
+          'Audit my Form 2307 credits',
+          'Show my upcoming BIR deadlines',
+          'Parse a hospital PF remittance note',
+        ]}
+        getWorkspaceState={() => ({
+          activeYear: taxYear,
+          profile: state.profile,
+          income: state.income,
+          expenses: state.expenses,
+          credits2307: state.certificates2307,
+        })}
+        onApplyProposedChange={(change) => {
+          if (change.kind === 'add_income_entry' && change.payload.entry && typeof change.payload.entry === 'object') {
+            const raw = change.payload.entry as Record<string, unknown>;
+            const nextEntry: IncomeEntry = {
+              id: `inc_${Date.now().toString(36)}`,
+              date: typeof raw.date === 'string' ? raw.date : new Date().toISOString().slice(0, 10),
+              invoiceNumber: typeof raw.referenceNo === 'string' && raw.referenceNo ? raw.referenceNo : `PF-${Date.now().toString().slice(-5)}`,
+              payorName: typeof raw.payerName === 'string' ? raw.payerName : 'Hospital / HMO Payer',
+              category: raw.category === 'hmo_payout' ? 'hmo_payout' : 'hospital_pf',
+              description: typeof raw.notes === 'string' ? raw.notes : 'Draft PF entry from Copilot',
+              grossAmount: Number(raw.grossAmount || 0),
+              taxWithheldAtSource: Number(raw.withholdingTax || 0),
+            };
+            setState((prev) => ({
+              ...prev,
+              income: [nextEntry, ...prev.income],
+            }));
+            setActiveNav('income');
+          }
+        }}
+        onRequestUnlock={(reason) => {
+          setUnlockReason(reason);
+          setLicenseModalOpen(true);
+        }}
+      />
 
       <SoftwareLicenseModal
         open={licenseModalOpen}

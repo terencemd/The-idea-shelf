@@ -1,4 +1,4 @@
-import { HERO_ASSET, PRODUCT_ASSETS, getProductAsset } from '../lib/assetRegistry';
+import { HERO_ASSET, PRODUCT_ASSETS, getProductAsset } from '../lib/assetRegistry.ts';
 
 export interface IllustrationAsset {
   src: string;

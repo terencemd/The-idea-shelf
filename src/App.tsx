@@ -2174,6 +2174,18 @@ export default function App() {
 
       <ShelfAssistant
         currentContext={view === 'tool-detail' && selectedTool ? `Viewing tool: ${selectedTool.name}` : `Viewing page: ${view}`}
+        user={user}
+        onOpenToolById={(toolId) => {
+          const found = ALL_TOOLS.find((t) => t.id === toolId || t.slug === toolId);
+          if (found) openTool(found);
+          else navigate('tools');
+        }}
+        onOpenProductById={(productId) => {
+          const found = INITIAL_PRODUCTS.find((p) => p.id === productId || p.slug === productId);
+          if (found) openProduct(found);
+          else navigate('store');
+        }}
+        onOpenMyShelf={() => navigate('myshelf')}
       />
     </div>
   );

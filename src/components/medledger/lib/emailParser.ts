@@ -1,4 +1,4 @@
-import { BirFormType, FilingStatus } from '../types/tax';
+import type { BirFormType, FilingStatus } from '../types/tax';
 
 export interface ParsedConfirmation {
   form?: BirFormType;

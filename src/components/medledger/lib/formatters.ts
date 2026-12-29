@@ -1,4 +1,4 @@
-import { Quarter } from '../types/tax';
+import type { Quarter } from '../types/tax';
 
 const phpFormatter = new Intl.NumberFormat('en-PH', {
   style: 'currency',

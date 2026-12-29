@@ -20,6 +20,7 @@ import {
 import { ADMIN_EMAIL, db, doc, getDoc, type User } from '../../lib/firebase';
 import type { ProductEntitlement } from '../../lib/types';
 import { getProductImage } from '../../data/productImages';
+import { AppCopilotDrawer } from '../AppCopilotDrawer';
 import type {
   LedgerPeriodMode,
   MaintenancePriority,
@@ -1222,6 +1223,31 @@ export function RentfolioApp({ user, onSignIn, onBack }: RentfolioAppProps) {
           </form>
         </div>
       )}
+
+      <AppCopilotDrawer
+        appId="rentfolio"
+        title="Rentfolio Landlord Copilot"
+        subtitle="Arrears Summary · Expiring Leases · Draft Notices"
+        user={user}
+        quickPrompts={[
+          'Summarize unpaid rent and utilities this month',
+          'Which leases expire within 60 days?',
+          'Draft a polite Taglish overdue reminder',
+        ]}
+        getWorkspaceState={() => ({
+          monthKey: state.activeMonth,
+          units: state.units,
+          leases: state.leases,
+          meterReadings: state.meterReadings,
+          payments: state.payments,
+        })}
+        onApplyProposedChange={(change) => {
+          if (change.kind === 'copy_tenant_notice') {
+            setNotice('Draft tenant notice copied to clipboard — review before sending.');
+          }
+        }}
+        onRequestUnlock={(reason) => requestUnlock(reason)}
+      />
 
       <RentfolioLicenseModal
         open={licenseModalOpen}

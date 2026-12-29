@@ -1,5 +1,5 @@
 import type { DigitalProduct } from '../lib/types';
-import { PRODUCT_IMAGES } from './productImages';
+import { PRODUCT_IMAGES } from './productImages.ts';
 
 // Draft products stay unpurchasable until the owner uploads a real product file
 // or configures an approved external checkout URL. Live apps and verified PDFs are marked published.

@@ -27,6 +27,7 @@ import type { ProductEntitlement } from '../../lib/types';
 import { getProductImage } from '../../data/productImages';
 import { QBANK_SUBJECTS, QBANK_TOTAL_QUESTIONS } from '../../data/qbankIndex';
 import { SoftwareLicenseModal } from '../SoftwareLicenseModal';
+import { AppCopilotDrawer } from '../AppCopilotDrawer';
 import type {
   MockExamResult,
   QBankPattern,
@@ -2119,6 +2120,37 @@ ${itemsHtml}
           )}
         </div>
       )}
+
+      <AppCopilotDrawer
+        appId="qbank"
+        title="PLE Study Tutor"
+        subtitle="12 PLE Subjects · Socratic Hints · Weak-Topic Drills"
+        user={user}
+        quickPrompts={[
+          'Analyze my weak subjects and topics',
+          'Give me 3 high-yield Internal Medicine questions',
+          'List all 12 PLE subjects and question counts',
+        ]}
+        getWorkspaceState={() => ({
+          activeSubject: activeSubjectId,
+          attemptHistory: Object.values(progress.answers).map((a) => ({
+            subject: a.subjectId,
+            topic: a.topic,
+            correct: a.correct,
+          })),
+        })}
+        onApplyProposedChange={(change) => {
+          if (change.kind === 'select_subject' && typeof change.payload.subjectId === 'string') {
+            setActiveSubjectId(change.payload.subjectId);
+            setTab('practice');
+            setCurrentIdx(0);
+          }
+        }}
+        onRequestUnlock={(reason) => {
+          setUnlockReason(reason);
+          setLicenseModalOpen(true);
+        }}
+      />
 
       {/* License Upgrade Modal */}
       <SoftwareLicenseModal
