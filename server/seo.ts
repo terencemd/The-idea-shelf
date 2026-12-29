@@ -1,6 +1,7 @@
 import { ALL_TOOLS } from '../src/data/tools.ts';
 import { INITIAL_PRODUCTS } from '../src/data/products.ts';
 import { POLICIES } from '../src/data/content.ts';
+import { getSeoGuide, type SeoFaqItem } from '../src/data/seoGuides.ts';
 
 export interface SeoPageMeta {
   title: string;
@@ -167,39 +168,55 @@ export function resolveSeoMetadata(rawPath: string, baseUrl: string): SeoPageMet
     const tool = ALL_TOOLS.find((t) => t.slug === slug || t.id === slug);
     if (tool) {
       const canonicalPath = `/tools/${tool.slug}`;
+      const guide = getSeoGuide(tool.id) || getSeoGuide(tool.slug);
       const freeBadge = tool.permanentlyFree ? 'Free Online Tool' : 'Online Tool';
-      const title = `${tool.name} — ${freeBadge} | ${SITE_NAME}`;
-      const description = tool.statusNote
-        ? `${tool.description} ${tool.statusNote}`.slice(0, 160)
-        : tool.description.slice(0, 160);
+      const title = guide?.seoTitle || `${tool.name} — ${freeBadge} | ${SITE_NAME}`;
+      const description =
+        guide?.seoDescription ||
+        (tool.statusNote ? `${tool.description} ${tool.statusNote}` : tool.description).slice(0, 160);
+
+      const appNode: Record<string, unknown> = {
+        '@type': 'SoftwareApplication',
+        name: tool.name,
+        description: tool.description,
+        url: `${baseUrl}${canonicalPath}`,
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'Web',
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'PHP',
+          description: tool.permanentlyFree
+            ? 'Permanently free'
+            : '3 complimentary trial uses, then pay-per-use credits',
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: SITE_NAME,
+          url: baseUrl,
+        },
+      };
+
+      const faqNode = guide?.faqs?.length
+        ? {
+            '@type': 'FAQPage',
+            mainEntity: guide.faqs.map((f: SeoFaqItem) => ({
+              '@type': 'Question',
+              name: f.question,
+              acceptedAnswer: { '@type': 'Answer', text: f.answer },
+            })),
+          }
+        : null;
+
       return {
         title,
         description,
         canonicalPath,
         canonicalUrl: `${baseUrl}${canonicalPath}`,
         ogType: 'website',
-        jsonLd: {
-          '@context': 'https://schema.org',
-          '@type': 'SoftwareApplication',
-          name: tool.name,
-          description: tool.description,
-          url: `${baseUrl}${canonicalPath}`,
-          applicationCategory: 'UtilitiesApplication',
-          operatingSystem: 'Web',
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'PHP',
-            description: tool.permanentlyFree
-              ? 'Permanently free'
-              : '3 complimentary trial uses, then pay-per-use credits',
-          },
-          publisher: {
-            '@type': 'Organization',
-            name: SITE_NAME,
-            url: baseUrl,
-          },
-        },
+        jsonLd: faqNode
+          ? { '@context': 'https://schema.org', '@graph': [appNode, faqNode] }
+          : { '@context': 'https://schema.org', ...appNode },
       };
     }
   }
@@ -210,10 +227,45 @@ export function resolveSeoMetadata(rawPath: string, baseUrl: string): SeoPageMet
     const product = INITIAL_PRODUCTS.find((p) => p.slug === slug || p.id === slug);
     if (product) {
       const canonicalPath = `/products/${product.slug}`;
+      const guide = getSeoGuide(product.id) || getSeoGuide(product.slug);
       const isEbook = product.category === 'Ebook' || product.category === 'Workbook';
-      const title = `${product.name} (PHP ${product.pricePhp.toLocaleString()}) | ${SITE_NAME}`;
-      const description = `${product.tagline} ${product.description}`.slice(0, 160);
+      const title = guide?.seoTitle || `${product.name} (PHP ${product.pricePhp.toLocaleString()}) | ${SITE_NAME}`;
+      const description =
+        guide?.seoDescription || `${product.tagline} ${product.description}`.slice(0, 160);
       const ogImage = toAbsoluteUrl(baseUrl, product.image);
+
+      const productNode: Record<string, unknown> = {
+        '@type': isEbook ? 'Book' : 'SoftwareApplication',
+        name: product.name,
+        description: product.description,
+        url: `${baseUrl}${canonicalPath}`,
+        ...(ogImage ? { image: ogImage } : {}),
+        ...(isEbook && product.pageCount ? { numberOfPages: product.pageCount, bookFormat: 'https://schema.org/EBook' } : {}),
+        ...(!isEbook ? { applicationCategory: 'BusinessApplication', operatingSystem: 'Web' } : {}),
+        offers: {
+          '@type': 'Offer',
+          price: String(product.pricePhp),
+          priceCurrency: 'PHP',
+          availability:
+            product.status === 'published' ||
+            product.hasAttachedFile ||
+            Boolean(product.externalUrl)
+              ? 'https://schema.org/InStock'
+              : 'https://schema.org/PreOrder',
+          url: `${baseUrl}${canonicalPath}`,
+        },
+      };
+
+      const faqNode = guide?.faqs?.length
+        ? {
+            '@type': 'FAQPage',
+            mainEntity: guide.faqs.map((f: SeoFaqItem) => ({
+              '@type': 'Question',
+              name: f.question,
+              acceptedAnswer: { '@type': 'Answer', text: f.answer },
+            })),
+          }
+        : null;
 
       return {
         title,
@@ -222,28 +274,9 @@ export function resolveSeoMetadata(rawPath: string, baseUrl: string): SeoPageMet
         canonicalUrl: `${baseUrl}${canonicalPath}`,
         ogType: isEbook ? 'book' : 'product',
         ogImage,
-        jsonLd: {
-          '@context': 'https://schema.org',
-          '@type': isEbook ? 'Book' : 'SoftwareApplication',
-          name: product.name,
-          description: product.description,
-          url: `${baseUrl}${canonicalPath}`,
-          ...(ogImage ? { image: ogImage } : {}),
-          ...(isEbook && product.pageCount ? { numberOfPages: product.pageCount, bookFormat: 'https://schema.org/EBook' } : {}),
-          ...(!isEbook ? { applicationCategory: 'BusinessApplication', operatingSystem: 'Web' } : {}),
-          offers: {
-            '@type': 'Offer',
-            price: String(product.pricePhp),
-            priceCurrency: 'PHP',
-            availability:
-              product.status === 'published' ||
-              product.hasAttachedFile ||
-              Boolean(product.externalUrl)
-                ? 'https://schema.org/InStock'
-                : 'https://schema.org/PreOrder',
-            url: `${baseUrl}${canonicalPath}`,
-          },
-        },
+        jsonLd: faqNode
+          ? { '@context': 'https://schema.org', '@graph': [productNode, faqNode] }
+          : { '@context': 'https://schema.org', ...productNode },
       };
     }
   }

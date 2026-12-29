@@ -11,6 +11,7 @@ import { AiAndOcrWorkspace } from './tools/AiAndOcrTools';
 import { FreeConverterWorkspace } from './tools/FreeConverterTools';
 import { LiveCurrencyConverter } from './tools/SimilarityAndFxTools';
 import { IntegrityCheckerWorkspace } from './tools/IntegrityCheckerWorkspace';
+import { SeoGuideSection } from './SeoGuideSection';
 
 interface ToolRunnerProps {
   tool: ToolDefinition;
@@ -220,15 +221,23 @@ export function ToolRunner({
         {renderWorkspace()}
       </div>
 
+      {/* Curated PH Guide, FAQs & Direct Share Link */}
+      <SeoGuideSection idOrSlug={tool.id} shareLabel="Share tool link" />
+
       {relatedProducts.length > 0 && (
         <section className="mt-10 border-t border-[#E5E7EB] pt-8 dark:border-[#27272A]">
           <h2 className="text-[18px] font-semibold tracking-[-0.02em] text-[#111827] dark:text-[#FAFAFA]">Related on Digital Store</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {relatedProducts.map((p) => (
-              <button
+              <a
                 key={p.id}
-                type="button"
-                onClick={() => onOpenProduct(p)}
+                href={`/products/${p.slug}`}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    onOpenProduct(p);
+                  }
+                }}
                 className="shelf-card flex items-center gap-4 rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-4 text-left hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:hover:border-[#3F3F46]"
               >
                 <ProductIllustration product={p} size={52} className="shelf-icon shrink-0" />
@@ -236,6 +245,7 @@ export function ToolRunner({
                   <span className="text-[12px] font-medium text-[#6B7280] dark:text-[#A1A1AA]">
                     {p.category} ·{' '}
                     {p.externalUrl ||
+                    (p.status === 'published' && p.hasAttachedFile) ||
                     p.id === 'shiftcraft' ||
                     p.id === 'rentfolio' ||
                     p.id === 'ph-salary-payroll-pro' ||
@@ -248,7 +258,7 @@ export function ToolRunner({
                   <p className="mt-0.5 text-[15px] font-semibold text-[#111827] dark:text-[#FAFAFA]">{p.name}</p>
                   <p className="mt-0.5 line-clamp-2 text-[12px] text-[#6B7280] dark:text-[#A1A1AA]">{p.tagline}</p>
                 </div>
-              </button>
+              </a>
             ))}
           </div>
         </section>
@@ -258,10 +268,15 @@ export function ToolRunner({
         <h2 className="text-[18px] font-bold text-[#111827] dark:text-[#FAFAFA]">Related tools</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {relatedTools.map((rt) => (
-            <button
+            <a
               key={rt.id}
-              type="button"
-              onClick={() => onOpenTool(rt)}
+              href={`/tools/${rt.slug}`}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                  e.preventDefault();
+                  onOpenTool(rt);
+                }
+              }}
               className="shelf-card flex items-center gap-3 rounded-md border border-[#E5E7EB] bg-[#FFFFFF] p-3.5 text-left hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:hover:border-[#3F3F46]"
             >
               <ToolIcon tool={rt} size={36} className="shelf-icon" />
@@ -271,7 +286,7 @@ export function ToolRunner({
                   {rt.permanentlyFree ? 'Free' : `${rt.creditCost} cr`}
                 </p>
               </div>
-            </button>
+            </a>
           ))}
         </div>
       </section>

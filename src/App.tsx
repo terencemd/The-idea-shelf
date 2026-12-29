@@ -64,6 +64,8 @@ import { TemplateStudioApp } from './components/templates/TemplateStudioApp';
 import type { TemplateId } from './components/templates/types';
 import { ProductReviewsSection } from './components/ProductReviewsSection';
 import { AdSlot } from './components/AdSlot';
+import { SeoGuideSection } from './components/SeoGuideSection';
+import { getSeoGuide } from './data/seoGuides';
 import { trackEvent, trackPageView } from './lib/analytics';
 
 const HERO_SHORTCUTS: Array<{ label: string; toolId: string }> = [
@@ -439,12 +441,19 @@ export default function App() {
     let canonicalPath = getPathForView(view, activeTemplateId, activePolicyKey);
 
     if (view === 'tool-detail' && selectedTool) {
-      title = `${selectedTool.name} — ${selectedTool.permanentlyFree ? 'Free Online Tool' : 'Online Tool'} | The Idea Shelf`;
-      description = selectedTool.description;
+      const guide = getSeoGuide(selectedTool.id) || getSeoGuide(selectedTool.slug);
+      title =
+        guide?.seoTitle ||
+        `${selectedTool.name} — ${selectedTool.permanentlyFree ? 'Free Online Tool' : 'Online Tool'} | The Idea Shelf`;
+      description = guide?.seoDescription || selectedTool.description;
       canonicalPath = `/tools/${selectedTool.slug}`;
     } else if (view === 'product-detail' && selectedProduct) {
-      title = `${selectedProduct.name} (PHP ${selectedProduct.pricePhp.toLocaleString()}) | The Idea Shelf`;
-      description = `${selectedProduct.tagline} ${selectedProduct.description}`.slice(0, 160);
+      const guide = getSeoGuide(selectedProduct.id) || getSeoGuide(selectedProduct.slug);
+      title =
+        guide?.seoTitle ||
+        `${selectedProduct.name} (PHP ${selectedProduct.pricePhp.toLocaleString()}) | The Idea Shelf`;
+      description =
+        guide?.seoDescription || `${selectedProduct.tagline} ${selectedProduct.description}`.slice(0, 160);
       canonicalPath = `/products/${selectedProduct.slug}`;
     } else if (view === 'tools') {
       title = `All ${ALL_TOOLS.length} Online Tools & Philippine Calculators | The Idea Shelf`;
@@ -1238,10 +1247,15 @@ export default function App() {
                 {popularTools.map((tool) => {
                   const theme = CATEGORY_THEMES[tool.category];
                   return (
-                    <button
+                    <a
                       key={tool.id}
-                      type="button"
-                      onClick={() => openTool(tool)}
+                      href={`/tools/${tool.slug}`}
+                      onClick={(e) => {
+                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                          e.preventDefault();
+                          openTool(tool);
+                        }
+                      }}
                       className="shelf-card flex h-full flex-col items-start rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-4 text-left hover:border-line-hover sm:p-5 dark:border-[#27272A] dark:bg-[#18181B] dark:hover:border-[#3F3F46]"
                     >
                       <ToolIcon tool={tool} size={48} className="shelf-icon" />
@@ -1259,7 +1273,7 @@ export default function App() {
                           {tool.permanentlyFree ? 'Free' : `${tool.creditCost} cr`}
                         </span>
                       </div>
-                    </button>
+                    </a>
                   );
                 })}
               </div>
@@ -1439,10 +1453,15 @@ export default function App() {
                   const isLive = isLiveSoftwareProduct(p);
                   const isEbookReady = isPublishedAttachedEbook(p);
                   return (
-                    <button
+                    <a
                       key={p.id}
-                      type="button"
-                      onClick={() => openProduct(p)}
+                      href={`/products/${p.slug}`}
+                      onClick={(e) => {
+                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                          e.preventDefault();
+                          openProduct(p);
+                        }
+                      }}
                       className="shelf-card flex h-full flex-col rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-5 text-left hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:hover:border-[#3F3F46]"
                     >
                       <div className="flex w-full items-start justify-between gap-3">
@@ -1482,7 +1501,7 @@ export default function App() {
                                 : 'In preparation'}
                         </span>
                       </div>
-                    </button>
+                    </a>
                   );
                 })}
               </div>
@@ -1755,10 +1774,15 @@ export default function App() {
                 {filteredDirectoryTools.map((tool) => {
                   const theme = CATEGORY_THEMES[tool.category];
                   return (
-                    <button
+                    <a
                       key={tool.id}
-                      type="button"
-                      onClick={() => openTool(tool)}
+                      href={`/tools/${tool.slug}`}
+                      onClick={(e) => {
+                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                          e.preventDefault();
+                          openTool(tool);
+                        }
+                      }}
                       className="shelf-card flex h-full flex-col items-start rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-4 text-left hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:hover:border-[#3F3F46]"
                     >
                       <ToolIcon tool={tool} size={44} className="shelf-icon" />
@@ -1781,7 +1805,7 @@ export default function App() {
                           External provider pending
                         </span>
                       )}
-                    </button>
+                    </a>
                   );
                 })}
               </div>
@@ -1790,10 +1814,15 @@ export default function App() {
                 {filteredDirectoryTools.map((tool) => {
                   const theme = CATEGORY_THEMES[tool.category];
                   return (
-                    <button
+                    <a
                       key={tool.id}
-                      type="button"
-                      onClick={() => openTool(tool)}
+                      href={`/tools/${tool.slug}`}
+                      onClick={(e) => {
+                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                          e.preventDefault();
+                          openTool(tool);
+                        }
+                      }}
                       className="flex w-full items-center gap-3.5 px-4 py-3 text-left transition-colors hover:bg-[#FAF9F6] dark:hover:bg-[#1F1F23]"
                     >
                       <ToolIcon tool={tool} size={36} />
@@ -1807,7 +1836,7 @@ export default function App() {
                       <span className="w-14 shrink-0 text-right font-mono text-[12px] text-[#6B7280] tabular-nums dark:text-[#A1A1AA]">
                         {tool.permanentlyFree ? 'Free' : `${tool.creditCost} cr`}
                       </span>
-                    </button>
+                    </a>
                   );
                 })}
               </div>
@@ -1933,10 +1962,15 @@ export default function App() {
                 const isLive = isLiveSoftwareProduct(p);
                 const isEbookReady = isPublishedAttachedEbook(p);
                 return (
-                  <button
+                  <a
                     key={p.id}
-                    type="button"
-                    onClick={() => openProduct(p)}
+                    href={`/products/${p.slug}`}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        openProduct(p);
+                      }
+                    }}
                     className="shelf-card flex h-full flex-col rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-5 text-left hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:hover:border-[#3F3F46]"
                   >
                     <div className="flex w-full items-start justify-between gap-3">
@@ -1975,7 +2009,7 @@ export default function App() {
                                   : 'In preparation'}
                       </span>
                     </div>
-                  </button>
+                  </a>
                 );
               })}
             </div>
@@ -2266,6 +2300,8 @@ export default function App() {
                 )}
               </div>
             </div>
+
+            <SeoGuideSection idOrSlug={selectedProduct.id} shareLabel="Share product link" />
 
             {(selectedProduct.id === 'shiftcraft' ||
               selectedProduct.id === 'rentfolio' ||

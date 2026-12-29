@@ -35,12 +35,14 @@ test('resolveSeoMetadata and injectSeoIntoHtml inject route-specific tags and JS
   const toolHtml = injectSeoIntoHtml(templateHtml, toolMeta);
   assert.match(toolHtml, /<link rel="canonical" href="https:\/\/the-idea-shelf\.ai\.studio\/tools\/plagiarism-screening" \/>/);
   assert.match(toolHtml, /"@type":"SoftwareApplication"/);
+  assert.match(toolHtml, /"@type":"FAQPage"/);
 
   const ebookMeta = resolveSeoMetadata('/products/the-radiology-sketchbook', 'https://the-idea-shelf.ai.studio');
   assert.match(ebookMeta.title, /The Radiology Sketchbook/);
   assert.equal(ebookMeta.ogType, 'book');
   const ebookHtml = injectSeoIntoHtml(templateHtml, ebookMeta);
   assert.match(ebookHtml, /"@type":"Book"/);
+  assert.match(ebookHtml, /"@type":"FAQPage"/);
   assert.match(ebookHtml, /"priceCurrency":"PHP"/);
 
   const adminMeta = resolveSeoMetadata('/admin', 'https://the-idea-shelf.ai.studio');
