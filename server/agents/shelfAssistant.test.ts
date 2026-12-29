@@ -23,25 +23,45 @@ test('skillLoader discovers all 4 ShelfAssistant skills and blocks path traversa
   const integritySkills = listAgentSkills('integrity-checker').map((s) => s.name).sort();
   assert.deepEqual(integritySkills, ['ai-stylometry-review', 'plagiarism-verification']);
 
+  const toolDiscovery = loadAgentSkill('shelf-assistant', 'tool-discovery');
+  assert.ok(toolDiscovery);
+  assert.match(toolDiscovery.body, /Crossref, arXiv, Wikipedia/);
+  assert.match(toolDiscovery.body, /SERPER_API_KEY/);
+  assert.match(toolDiscovery.body, /Turnitin/);
+  assert.match(toolDiscovery.body, /deterministic stylometry/i);
+
   assert.equal(loadAgentSkill('shelf-assistant', '../config'), null);
   assert.equal(loadAgentSkill('../other', 'tool-discovery'), null);
 });
 
-test('search_catalog surfaces plagiarism-screening and ai-writing-detection as live working tools', async () => {
+test('search_catalog surfaces plagiarism-screening and ai-writing-detection as live free tools with integrity status', async () => {
   const searchTool = SHELF_ASSISTANT_AGENT.tools.find((t) => t.name === 'search_catalog');
   assert.ok(searchTool);
 
   const res = (await searchTool.execute(
     { query: 'plagiarism ai detector', type: 'tool', limit: 6 },
     { agentId: 'shelf-assistant', auth: null, loadedSkills: new Set<string>(), emitAction: () => {} },
-  )) as { data: { tools: Array<{ id: string; status: string }> } };
+  )) as {
+    data: {
+      tools: Array<{ id: string; status: string; rawStatus: string; permanentlyFree: boolean; statusNote?: string }>;
+      integrityCheckerStatus?: { serperConfigured: boolean; activeIndexes: string[]; scopeDisclaimer: string };
+    };
+  };
 
   const plag = res.data.tools.find((t) => t.id === 'plagiarism-screening');
   const aiDet = res.data.tools.find((t) => t.id === 'ai-writing-detection');
   assert.ok(plag, 'Expected plagiarism-screening in search results');
   assert.equal(plag.status, 'live');
+  assert.equal(plag.rawStatus, 'working');
+  assert.equal(plag.permanentlyFree, true);
+  assert.match(plag.statusNote || '', /Crossref, arXiv, Wikipedia/);
   assert.ok(aiDet, 'Expected ai-writing-detection in search results');
   assert.equal(aiDet.status, 'live');
+  assert.equal(aiDet.rawStatus, 'working');
+  assert.equal(aiDet.permanentlyFree, true);
+  assert.ok(res.data.integrityCheckerStatus, 'Expected live integrityCheckerStatus payload');
+  assert.ok(res.data.integrityCheckerStatus.activeIndexes.some((idx) => idx.includes('Crossref')));
+  assert.match(res.data.integrityCheckerStatus.scopeDisclaimer, /Turnitin/);
 });
 
 test('matchZeroCostFaq answers simple static FAQs at zero cost and bypasses dynamic intents', () => {

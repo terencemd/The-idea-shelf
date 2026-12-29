@@ -9,6 +9,7 @@ import {
 } from '../../../src/components/payroll/calculations.ts';
 import { fetchLiveExchangeRates, normalizeCurrencyCode } from '../../fx.ts';
 import { createFirestoreDoc, getFirestoreDoc, queryFirestoreByField } from '../firestoreRest.ts';
+import { getIntegrityCheckerStatus } from '../integrityCheckerAgent.ts';
 import { createLoadSkillTool } from '../skillLoader.ts';
 import type { AgentAction, AgentTool } from '../types.ts';
 
@@ -56,6 +57,9 @@ const TAGLISH_SYNONYMS: Record<string, string[]> = {
   tesis: ['thesis', 'research', 'apa', 'citation', 'statistics', 'plagiarism'],
   kopya: ['plagiarism', 'similarity', 'ai writing detection', 'integrity'],
   plagiarism: ['plagiarism', 'similarity', 'ai writing detection', 'integrity'],
+  turnitin: ['plagiarism', 'similarity', 'integrity'],
+  chatgpt: ['ai writing detection', 'plagiarism', 'stylometry'],
+  stylometry: ['ai writing detection', 'integrity'],
   detector: ['ai writing detection', 'plagiarism', 'similarity'],
 };
 
@@ -117,6 +121,7 @@ const searchCatalogTool: AgentTool<typeof SearchCatalogSchema> = {
       description: string;
       status: 'live' | 'draft' | string;
       rawStatus: string;
+      statusNote?: string;
       permanentlyFree: boolean;
       creditCost: number;
       freeTrialEligible: boolean;
@@ -144,6 +149,7 @@ const searchCatalogTool: AgentTool<typeof SearchCatalogSchema> = {
             description: tool.description,
             status: tool.status === 'working' || tool.status === 'review_rate' ? 'live' : tool.status,
             rawStatus: tool.status,
+            statusNote: tool.statusNote,
             permanentlyFree: tool.permanentlyFree,
             creditCost: tool.creditCost,
             freeTrialEligible: tool.freeTrialEligible,
@@ -200,6 +206,9 @@ const searchCatalogTool: AgentTool<typeof SearchCatalogSchema> = {
 
     const topTools = toolMatches.slice(0, limit).map(({ score: _s, ...rest }) => rest);
     const topProducts = productMatches.slice(0, limit).map(({ score: _s, ...rest }) => rest);
+    const hasIntegrityMatch = topTools.some(
+      (t) => t.id === 'plagiarism-screening' || t.id === 'ai-writing-detection',
+    );
 
     const actions: AgentAction[] = [];
     for (const t of topTools.slice(0, 2)) {
@@ -224,6 +233,7 @@ const searchCatalogTool: AgentTool<typeof SearchCatalogSchema> = {
         categories: TOOL_CATEGORIES.map((c) => c.id),
         tools: topTools,
         products: topProducts,
+        ...(hasIntegrityMatch ? { integrityCheckerStatus: getIntegrityCheckerStatus() } : {}),
       },
       actions,
     };

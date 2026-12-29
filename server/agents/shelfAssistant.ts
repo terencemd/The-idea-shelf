@@ -28,7 +28,7 @@ const FAQ_KB: Array<{ keywords: string[]; answer: string; actions?: AgentAction[
 
 // Queries that indicate personalized lookup, calculation, catalog search, or ticket filing — bypass static FAQ
 const DYNAMIC_INTENT_RE =
-  /\b(my|akin|ko|check|status|order|ticket|report|bug|problem|calculate|compute|kwenta|convert|magkano ang|salary|sahod|sweldo|13th|kuryente|aircon|usd|php|find|hanap|search|tool|download|license|shiftcraft|rentfolio|medledger|qbank)\b/i;
+  /\b(my|akin|ko|check|status|order|ticket|report|bug|problem|calculate|compute|kwenta|convert|magkano ang|salary|sahod|sweldo|13th|kuryente|aircon|usd|php|find|hanap|search|tool|download|license|shiftcraft|rentfolio|medledger|qbank|plagiarism|turnitin|integrity|detector|stylometry|ai writing)\b/i;
 
 export function matchZeroCostFaq(message: string): { reply: string; actions: AgentAction[] } | null {
   const trimmed = message.trim();
