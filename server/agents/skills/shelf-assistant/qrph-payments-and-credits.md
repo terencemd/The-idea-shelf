@@ -17,7 +17,7 @@ Every new visitor also gets **3 complimentary free uses** on eligible credit too
 
 ## Payment Methods (Manual Owner Verification Only)
 1. **QR Ph (Philippines):** Visitors scan the owner's QR Ph code using **GCash, Maya, or any Philippine banking app**, then submit their transfer reference number during checkout.
-2. **PayPal (International):** International buyers outside the Philippines can send payment via **PayPal** to the owner's PayPal email (`terenceburgo@gmail.com`) or PayPal.me link shown in checkout, include their `TIS-...` Order Reference in the PayPal note, and submit their **PayPal Transaction ID** during checkout.
+2. **PayPal (International):** International buyers outside the Philippines can scan the **PayPal QR code** or click **Pay with PayPal / Card** inside checkout (supports PayPal balance and international debit/credit cards), include their `TIS-...` Order Reference in the PayPal note, and submit their **PayPal Transaction ID** during checkout.
 3. **CRITICAL GUARDRAIL:** Never promise instant unlock, never confirm receipt of funds, and never claim an order is approved unless `get_my_orders_and_downloads` explicitly shows `status: "verified"`.
 4. All QR Ph and PayPal orders start as `pending_verification`. Credits or product licenses unlock **only after the owner manually verifies the transfer in `/admin`**.
 

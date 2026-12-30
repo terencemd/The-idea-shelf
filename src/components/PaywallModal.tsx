@@ -109,7 +109,7 @@ export function PaywallModal({
   const pkg = CREDIT_PACKAGES.find((p) => p.id === selectedPkg) || CREDIT_PACKAGES[2];
   const qrReady = Boolean(qrConfig && qrConfig.enabled && qrConfig.qrImageDataUrl);
   const effectivePaypal = resolvePayPalConfig(paypalConfig);
-  const paypalReady = Boolean(effectivePaypal.enabled && effectivePaypal.paypalEmail);
+  const paypalReady = Boolean(effectivePaypal.enabled && effectivePaypal.paypalMeUrl);
   const activeMethodReady = paymentMethod === 'paypal' ? paypalReady : qrReady;
 
   const handleCopyRef = async () => {
@@ -390,7 +390,7 @@ export function PaywallModal({
                 </h3>
                 <p className="mt-0.5 text-[12px] text-[#6B7280] dark:text-[#A1A1AA]">
                   {paymentMethod === 'paypal'
-                    ? `After sending PHP ${pkg.pricePhp.toFixed(2)} (or USD equivalent) to ${effectivePaypal.paypalEmail}, enter your PayPal Transaction ID below.`
+                    ? `Scan the PayPal QR code or click Pay with PayPal / Card to pay PHP ${pkg.pricePhp.toFixed(2)}, then enter your PayPal Transaction ID below.`
                     : `After transferring PHP ${pkg.pricePhp.toFixed(2)} via QR Ph, enter your receipt reference number below. Credits are added after manual confirmation.`}
                 </p>
               </div>

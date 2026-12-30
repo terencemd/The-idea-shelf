@@ -91,7 +91,7 @@ export function SoftwareLicenseModal({
 
   const qrReady = Boolean(qrConfig && qrConfig.enabled && qrConfig.qrImageDataUrl);
   const effectivePaypal = resolvePayPalConfig(paypalConfig);
-  const paypalReady = Boolean(effectivePaypal.enabled && effectivePaypal.paypalEmail);
+  const paypalReady = Boolean(effectivePaypal.enabled && effectivePaypal.paypalMeUrl);
   const activeMethodReady = paymentMethod === 'paypal' ? paypalReady : qrReady;
 
   const handleCopy = async () => {
@@ -322,7 +322,7 @@ export function SoftwareLicenseModal({
                 </h3>
                 <p className="mt-0.5 text-[12px] text-[#6B7280] dark:text-[#A1A1AA]">
                   {paymentMethod === 'paypal'
-                    ? `Send PHP ${pricePhp.toLocaleString()}.00 (or USD equivalent) to ${effectivePaypal.paypalEmail}, then enter your PayPal Transaction ID below.`
+                    ? `Scan the PayPal QR code or click Pay with PayPal / Card to pay PHP ${pricePhp.toLocaleString()}.00, then enter your PayPal Transaction ID below.`
                     : `Transfer PHP ${pricePhp.toLocaleString()}.00 via GCash, Maya, or any PH bank app, then enter your reference number below.`}
                 </p>
               </div>

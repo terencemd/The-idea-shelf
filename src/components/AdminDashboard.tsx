@@ -507,7 +507,7 @@ export function AdminDashboard({
     }
     try {
       await setDoc(doc(db, 'siteConfig', 'paypal'), {
-        enabled: paypalEnabled && Boolean(cleanEmail),
+        enabled: paypalEnabled && Boolean(cleanMeUrl || cleanEmail),
         paypalEmail: cleanEmail,
         paypalMeUrl: cleanMeUrl,
         accountName: paypalAccountName.trim().slice(0, 120),
@@ -833,14 +833,13 @@ export function AdminDashboard({
             </label>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="text-xs font-medium text-[#6B7280]">PayPal Receiving Email *</label>
+                <label className="text-xs font-medium text-[#6B7280]">PayPal Receiving Email (internal / optional)</label>
                 <input
                   type="email"
-                  required
                   maxLength={200}
                   value={paypalEmail}
                   onChange={(e) => setPaypalEmail(e.target.value)}
-                  placeholder="terenceburgo@gmail.com"
+                  placeholder="Optional — never shown to buyers"
                   className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm"
                 />
               </div>
