@@ -12,6 +12,7 @@ import {
   Lock,
   Menu,
   Moon,
+  Play,
   Search,
   Sun,
   X,
@@ -63,6 +64,12 @@ import { MedLedgerApp } from './components/medledger/MedLedgerApp';
 import { TemplateStudioApp } from './components/templates/TemplateStudioApp';
 import type { TemplateId } from './components/templates/types';
 import { ProductReviewsSection } from './components/ProductReviewsSection';
+import { NarratedTutorialPlayer, TutorialVideoModal } from './components/NarratedTutorialPlayer';
+import {
+  DIGITAL_STORE_OVERVIEW_TUTORIAL,
+  getProductTutorial,
+  type ProductTutorial,
+} from './data/productTutorials';
 import { AdSlot } from './components/AdSlot';
 import { SeoGuideSection } from './components/SeoGuideSection';
 import { getSeoGuide } from './data/seoGuides';
@@ -315,6 +322,7 @@ export default function App() {
   const [paywallOpen, setPaywallOpen] = useState(false);
   const [paywallPackageId, setPaywallPackageId] = useState<string>('plus');
   const [ebookLicenseModalOpen, setEbookLicenseModalOpen] = useState(false);
+  const [activeTutorialModal, setActiveTutorialModal] = useState<ProductTutorial | null>(null);
   const [selectedEbookEntitlement, setSelectedEbookEntitlement] = useState<ProductEntitlement | null>(null);
   const [ebookDownloading, setEbookDownloading] = useState(false);
   const [ebookDownloadError, setEbookDownloadError] = useState<string | null>(null);
@@ -1939,21 +1947,34 @@ export default function App() {
             </div>
 
             {view === 'store' && (
-              <div className="mt-5 flex flex-wrap gap-2">
-                {['all', 'Software', 'Ebook', 'Workbook', 'Template', 'Question Bank'].map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setStoreFilter(cat)}
-                    className={`h-9 rounded-md border px-3.5 text-[13px] font-medium transition-colors ${
-                      storeFilter === cat
-                        ? 'border-accent-ink bg-accent-fill text-white dark:border-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#09090B]'
-                        : 'border-[#E5E7EB] bg-[#FFFFFF] text-[#6B7280] hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#A1A1AA]'
-                    }`}
-                  >
-                    {cat === 'all' ? `All (${INITIAL_PRODUCTS.length})` : cat}
-                  </button>
-                ))}
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap gap-2">
+                  {['all', 'Software', 'Ebook', 'Workbook', 'Template', 'Question Bank'].map((cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setStoreFilter(cat)}
+                      className={`h-9 rounded-md border px-3.5 text-[13px] font-medium transition-colors ${
+                        storeFilter === cat
+                          ? 'border-accent-ink bg-accent-fill text-white dark:border-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#09090B]'
+                          : 'border-[#E5E7EB] bg-[#FFFFFF] text-[#6B7280] hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#A1A1AA]'
+                      }`}
+                    >
+                      {cat === 'all' ? `All (${INITIAL_PRODUCTS.length})` : cat}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackEvent('tutorial_opened', { tutorial_id: DIGITAL_STORE_OVERVIEW_TUTORIAL.id, location: 'store_header' });
+                    setActiveTutorialModal(DIGITAL_STORE_OVERVIEW_TUTORIAL);
+                  }}
+                  className="inline-flex h-9 items-center gap-2 rounded-md border border-[#111827] bg-[#111827] px-3.5 text-[13px] font-semibold text-white hover:bg-[#1F2937] dark:border-[#FAFAFA] dark:bg-[#FAFAFA] dark:text-[#09090B] dark:hover:bg-[#E4E4E7]"
+                >
+                  <Play className="h-3.5 w-3.5 fill-current" />
+                  Watch {DIGITAL_STORE_OVERVIEW_TUTORIAL.durationLabel} Store Tour
+                </button>
               </div>
             )}
 
@@ -1961,6 +1982,7 @@ export default function App() {
               {filteredProducts.map((p) => {
                 const isLive = isLiveSoftwareProduct(p);
                 const isEbookReady = isPublishedAttachedEbook(p);
+                const productTutorial = getProductTutorial(p.id);
                 return (
                   <a
                     key={p.id}
@@ -1975,9 +1997,27 @@ export default function App() {
                   >
                     <div className="flex w-full items-start justify-between gap-3">
                       <ProductIllustration product={p} size={56} className="shelf-icon" />
-                      <span className="rounded-[4px] border border-[#E5E7EB] bg-[#FAF9F6] px-2 py-0.5 text-[11px] font-medium text-[#6B7280] dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#A1A1AA]">
-                        {p.category}
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        {productTutorial && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              trackEvent('tutorial_opened', { tutorial_id: productTutorial.id, location: 'store_card' });
+                              setActiveTutorialModal(productTutorial);
+                            }}
+                            title={`Watch ${productTutorial.durationLabel} narrated walkthrough`}
+                            className="inline-flex items-center gap-1 rounded-[4px] border border-[#E5E7EB] bg-[#FFFFFF] px-2 py-0.5 text-[11px] font-medium text-[#111827] hover:border-[#111827] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#FAFAFA] dark:hover:border-[#FAFAFA]"
+                          >
+                            <Play className="h-2.5 w-2.5 fill-current" />
+                            Video
+                          </button>
+                        )}
+                        <span className="rounded-[4px] border border-[#E5E7EB] bg-[#FAF9F6] px-2 py-0.5 text-[11px] font-medium text-[#6B7280] dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#A1A1AA]">
+                          {p.category}
+                        </span>
+                      </div>
                     </div>
                     <p className="mt-3 font-mono text-[11px] text-[#6B7280] dark:text-[#A1A1AA]">
                       {p.formats.join(' · ')}
@@ -2301,6 +2341,37 @@ export default function App() {
               </div>
             </div>
 
+            {(() => {
+              const prodTutorial = getProductTutorial(selectedProduct.id);
+              if (!prodTutorial) return null;
+              return (
+                <section className="mt-10" aria-label={`${selectedProduct.name} narrated walkthrough`}>
+                  <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+                    <div>
+                      <p className="font-mono text-[11px] uppercase tracking-wider text-accent-ink dark:text-[#A1A1AA]">
+                        Short Walkthrough Video · {prodTutorial.durationLabel}
+                      </p>
+                      <h2 className="mt-0.5 text-[18px] font-semibold tracking-tight text-[#111827] dark:text-[#FAFAFA]">
+                        See how {selectedProduct.name} works
+                      </h2>
+                    </div>
+                    <p className="text-[12px] text-[#6B7280] dark:text-[#A1A1AA]">
+                      Narrated slideshow with English voiceover &amp; captions
+                    </p>
+                  </div>
+                  <NarratedTutorialPlayer
+                    tutorial={prodTutorial}
+                    onPlayStart={() =>
+                      trackEvent('tutorial_played', {
+                        tutorial_id: prodTutorial.id,
+                        location: 'product_detail',
+                      })
+                    }
+                  />
+                </section>
+              );
+            })()}
+
             <SeoGuideSection idOrSlug={selectedProduct.id} shareLabel="Share product link" />
 
             {(selectedProduct.id === 'shiftcraft' ||
@@ -2571,6 +2642,24 @@ export default function App() {
           reason="Unlock the full verified PDF edition via QR Ph."
         />
       )}
+
+      <TutorialVideoModal
+        tutorial={activeTutorialModal}
+        onClose={() => setActiveTutorialModal(null)}
+        ctaLabel={
+          activeTutorialModal && activeTutorialModal.id !== 'digital-store-overview'
+            ? 'Open Product Page'
+            : 'Browse Digital Store'
+        }
+        onCtaClick={() => {
+          const current = activeTutorialModal;
+          setActiveTutorialModal(null);
+          if (current && current.id !== 'digital-store-overview') {
+            const found = INITIAL_PRODUCTS.find((p) => p.id === current.id);
+            if (found) openProduct(found);
+          }
+        }}
+      />
 
       <ShelfAssistant
         currentContext={view === 'tool-detail' && selectedTool ? `Viewing tool: ${selectedTool.name}` : `Viewing page: ${view}`}

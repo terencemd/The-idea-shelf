@@ -1,0 +1,574 @@
+[
+  {
+    "id": "digital-store-overview",
+    "title": "The Idea Shelf Digital Store — 30-Second Tour",
+    "subtitle": "How to preview, unlock once, and keep every tool and ebook forever.",
+    "durationLabel": "35 sec",
+    "slides": [
+      {
+        "id": "store-01",
+        "kicker": "Welcome · The Idea Shelf",
+        "headline": "Practical Software, Ebooks & Templates — Zero Subscriptions",
+        "body": "Built for clinicians, students, landlords, and small teams in the Philippines and worldwide.",
+        "bullets": ["Pay once, use forever", "Local-first privacy", "Instant web access & PDF downloads"],
+        "narration": "Welcome to The Idea Shelf Digital Store. Every app, ebook, and template here is built for real daily work—with a simple one-time unlock and zero monthly subscriptions.",
+        "audioUrl": "/tutorials/audio/digital-store-overview-01.mp3",
+        "accent": "indigo"
+      },
+      {
+        "id": "store-02",
+        "kicker": "Step 01 · Preview First",
+        "headline": "Try Live Web Apps or Read Sample Pages Free",
+        "body": "Test interactive workspaces like MedLedger and MedBoard QBank, or open sample PDFs before you spend a single peso.",
+        "bullets": ["Live browser demos", "Free sample PDF previews", "No credit card required"],
+        "narration": "Before you buy anything, explore it freely. Launch live trials of our web apps right in your browser, or read multi-page PDF samples of our ebooks to make sure it fits your workflow.",
+        "audioUrl": "/tutorials/audio/digital-store-overview-02.mp3",
+        "accent": "emerald"
+      },
+      {
+        "id": "store-03",
+        "kicker": "Step 02 · Easy Checkout",
+        "headline": "Unlock Once via QR Ph or PayPal",
+        "body": "Pay locally with GCash, Maya, or any Philippine bank via QR Ph—or internationally with PayPal and debit or credit cards.",
+        "bullets": ["QR Ph (GCash, Maya, PH Banks)", "PayPal & International Cards", "Verified directly by the owner"],
+        "narration": "Ready to unlock? Choose QR Ph if you are in the Philippines, or PayPal and card checkout if you are abroad. Submit your reference number, and once verified, your license stays tied to your Google account permanently.",
+        "audioUrl": "/tutorials/audio/digital-store-overview-03.mp3",
+        "accent": "amber"
+      },
+      {
+        "id": "store-04",
+        "kicker": "Step 03 · Own Forever",
+        "headline": "Access Everything Anytime in My Shelf",
+        "body": "Re-download your PDFs, launch unlocked apps, and check your order status anytime from your My Shelf dashboard.",
+        "bullets": ["Lifetime license in My Shelf", "Re-download PDFs anytime", "Built-in AI ShelfAssistant help"],
+        "narration": "Every unlocked product lives safely inside My Shelf, ready whenever you need it. Browse the catalog below and pick the tool that saves you time today.",
+        "audioUrl": "/tutorials/audio/digital-store-overview-04.mp3",
+        "accent": "indigo"
+      }
+    ]
+  },
+  {
+    "id": "medledger",
+    "title": "MedLedger — Guided Walkthrough",
+    "subtitle": "Track hospital & HMO professional fees, Form 2307 credits, and BIR taxes.",
+    "durationLabel": "45 sec",
+    "slides": [
+      {
+        "id": "medledger-01",
+        "kicker": "MedLedger · For PH Physicians",
+        "headline": "Stop Chasing Scattered Hospital & HMO Slips",
+        "body": "Organize every professional fee, clinic expense, and BIR Form 2307 certificate in one private, offline-capable workspace.",
+        "bullets": ["Hospital & HMO PF ledger", "Clinic expense tracker", "Offline-capable PWA"],
+        "narration": "Meet MedLedger—the physician professional fee and BIR tax workspace designed for Filipino doctors. Keep all your hospital payouts, HMO remittances, and clinic expenses in one clean, private ledger.",
+        "audioUrl": "/tutorials/audio/medledger-01.mp3",
+        "accent": "indigo"
+      },
+      {
+        "id": "medledger-02",
+        "kicker": "Smart Reconciliation",
+        "headline": "Match Form 2307 Credits Automatically",
+        "body": "Paste PF remittance emails to parse entries faster, and immediately spot missing 5%, 10%, or 15% withholding tax certificates.",
+        "bullets": ["Email remittance parser", "Missing 2307 alerts", "Quarterly filing checklist"],
+        "narration": "Never leave tax credits behind. Paste your hospital or HMO remittance notes to log entries quickly, and let MedLedger flag missing BIR Form 2307 certificates before quarterly deadlines.",
+        "audioUrl": "/tutorials/audio/medledger-02.mp3",
+        "accent": "emerald"
+      },
+      {
+        "id": "medledger-03",
+        "kicker": "TRAIN & EOPT Tax Engine",
+        "headline": "Compare 8% Flat vs. Graduated Tax Regimes",
+        "body": "See side-by-side estimates for 8% income tax, Graduated plus 40% OSD, and Itemized deductions—with an AI Tax Copilot built in.",
+        "bullets": ["8% vs. OSD vs. Itemized", "1701Q & 1701A ready", "Built-in MedLedger Tax Copilot"],
+        "narration": "Compare the 8 percent flat rate against graduated tax with optional standard or itemized deductions in seconds. You can even ask the built-in MedLedger Tax Copilot to review your quarterly numbers.",
+        "audioUrl": "/tutorials/audio/medledger-03.mp3",
+        "accent": "amber"
+      },
+      {
+        "id": "medledger-04",
+        "kicker": "Try Free · Unlock Once",
+        "headline": "Start Free in Your Browser Today",
+        "body": "Test MedLedger with the free web trial, then unlock unlimited logs and JSON backups with a one-time PHP 1,199 license.",
+        "bullets": ["Free web trial included", "One-time PHP 1,199 unlock", "QR Ph & PayPal accepted"],
+        "narration": "Try MedLedger free right now in your browser. When you are ready for unlimited entries and full exports, unlock your permanent license once with QR Ph or PayPal.",
+        "audioUrl": "/tutorials/audio/medledger-04.mp3",
+        "accent": "indigo"
+      }
+    ]
+  },
+  {
+    "id": "med-board-qbank",
+    "title": "MedBoard QBank — Guided Walkthrough",
+    "subtitle": "1,935 original board-style PLE questions across all 12 PRC subjects.",
+    "durationLabel": "45 sec",
+    "slides": [
+      {
+        "id": "qbank-01",
+        "kicker": "MedBoard QBank · PLE Prep",
+        "headline": "1,935 Board-Style Questions Across 12 Subjects",
+        "body": "Built specifically for the Philippine Physician Licensure Exam—covering Anatomy, Biochemistry, Pathology, Internal Medicine, Surgery, and more.",
+        "bullets": ["152–187 items per subject", "All 12 PRC PLE subjects", "DOH & PH clinical guidelines"],
+        "narration": "Prepare smarter for the Philippine Physician Licensure Exam with MedBoard QBank—featuring 1,935 original board-style clinical vignettes across all twelve PRC subjects.",
+        "audioUrl": "/tutorials/audio/med-board-qbank-01.mp3",
+        "accent": "indigo"
+      },
+      {
+        "id": "qbank-02",
+        "kicker": "Study & Timed Mock Modes",
+        "headline": "Train Under Real Exam Pressure or Tutor Mode",
+        "body": "Switch between instant rationales with distractor breakdowns, or simulate timed board blocks to build exam-day stamina.",
+        "bullets": ["Tutor & Timed Mock modes", "High-yield pearl flashcards", "Printable study sheets"],
+        "narration": "Practice in Tutor Mode for immediate explanations of why each choice is right or wrong, or switch to Timed Mock Mode to sharpen your pacing before exam day.",
+        "audioUrl": "/tutorials/audio/med-board-qbank-02.mp3",
+        "accent": "emerald"
+      },
+      {
+        "id": "qbank-03",
+        "kicker": "AI Study Tutor",
+        "headline": "Spot Weak Subjects & Drill High-Yield Traps",
+        "body": "Track your accuracy by subject and ask the built-in MedBoard AI Tutor for Socratic hints and distractor analysis.",
+        "bullets": ["Subject accuracy tracking", "AI PLE Study Tutor", "Works on desktop & mobile"],
+        "narration": "Your performance dashboard pinpoints weak subjects automatically, and the built-in AI Study Tutor walks you through tricky exam traps step by step.",
+        "audioUrl": "/tutorials/audio/med-board-qbank-03.mp3",
+        "accent": "amber"
+      },
+      {
+        "id": "qbank-04",
+        "kicker": "Free Sample · One-Time Unlock",
+        "headline": "Try Free Questions, Then Unlock Full Access",
+        "body": "Sample questions free right in your browser, and unlock all 1,935 items once for PHP 990—no recurring monthly fees.",
+        "bullets": ["Free browser preview", "One-time PHP 990 access", "QR Ph & PayPal accepted"],
+        "narration": "Open MedBoard QBank now to try sample questions for free, then unlock the complete bank with a single one-time payment.",
+        "audioUrl": "/tutorials/audio/med-board-qbank-04.mp3",
+        "accent": "indigo"
+      }
+    ]
+  },
+  {
+    "id": "radphrase-studio",
+    "title": "RadPhrase Studio — Guided Walkthrough",
+    "subtitle": "Local-first structured radiology reporting and macro workspace.",
+    "durationLabel": "40 sec",
+    "slides": [
+      {
+        "id": "radphrase-01",
+        "kicker": "RadPhrase Studio · Radiology",
+        "headline": "Faster, Cleaner Structured Radiology Reports",
+        "body": "Created by a board-certified radiologist to eliminate repetitive typing across X-ray, Ultrasound, CT, and MRI studies.",
+        "bullets": ["Built by a radiologist", "US, X-Ray, CT & MRI templates", "Zero patient data uploaded"],
+        "narration": "RadPhrase Studio is a structured radiology reporting workspace created by a board-certified radiologist to help you draft clear, consistent reports in a fraction of the time.",
+        "audioUrl": "/tutorials/audio/radphrase-studio-01.mp3",
+        "accent": "indigo"
+      },
+      {
+        "id": "radphrase-02",
+        "kicker": "Macros & Editable Fields",
+        "headline": "Click Phrases, Tab Through Measurements, Copy Cleanly",
+        "body": "Assemble normal and abnormal findings with modular phrase blocks and bracketed fields, then copy straight into your RIS or PACS.",
+        "bullets": ["One-click phrase snippets", "Editable bracketed fields", "Instant clean copy to RIS/PACS"],
+        "narration": "Insert modular phrase macros, jump through bracketed measurements, and copy polished, consistently formatted reports straight into your RIS or reporting system.",
+        "audioUrl": "/tutorials/audio/radphrase-studio-02.mp3",
+        "accent": "emerald"
+      },
+      {
+        "id": "radphrase-03",
+        "kicker": "Privacy First",
+        "headline": "Local-First Workflow Built for Clinical Governance",
+        "body": "Everything stays in your browser—no patient identifiers are ever transmitted or stored on external servers.",
+        "bullets": ["100% browser-local workspace", "Desktop & tablet ready", "Launch live web workspace"],
+        "narration": "Because RadPhrase Studio runs local-first in your browser, no patient data is ever sent to external servers. Launch the live workspace to see how smoothly it fits your reading room.",
+        "audioUrl": "/tutorials/audio/radphrase-studio-03.mp3",
+        "accent": "slate"
+      }
+    ]
+  },
+  {
+    "id": "anatomy-sketchbook",
+    "title": "The Radiology Sketchbook — Book Preview",
+    "subtitle": "150-page illustrated clinical imaging guide for clerks, interns & future radiologists.",
+    "durationLabel": "45 sec",
+    "slides": [
+      {
+        "id": "sketchbook-01",
+        "kicker": "Illustrated Ebook · 150 Pages",
+        "headline": "Look Carefully. Describe Clearly.",
+        "body": "Prepared by a board-certified radiologist for medical clerks, interns, and residents learning to interpret imaging systematically.",
+        "bullets": ["150-page illustrated PDF", "17 structured chapters", "35 licensed clinical images"],
+        "narration": "The Radiology Sketchbook is a 150-page illustrated clinical imaging guide prepared by a board-certified radiologist for medical clerks, interns, and aspiring radiologists.",
+        "audioUrl": "/tutorials/audio/anatomy-sketchbook-01.mp3",
+        "accent": "indigo"
+      },
+      {
+        "id": "sketchbook-02",
+        "kicker": "Head-to-Toe Coverage",
+        "headline": "From Chest X-Ray & Brain CT to MRI & Urgent Findings",
+        "body": "Covers modality selection, chest, neuro, spine, abdomen, hepatobiliary, renal, MSK, ultrasound, MRI sequences, pediatrics, and urgent calls.",
+        "bullets": ["Chest X-Ray, CT & MRI", "Urgent findings checklist", "Pre-residency preparation"],
+        "narration": "Across seventeen chapters, it walks you through modality selection, chest radiographs, brain and body CT, MRI sequences, urgent findings, and clear reporting habits.",
+        "audioUrl": "/tutorials/audio/anatomy-sketchbook-02.mp3",
+        "accent": "emerald"
+      },
+      {
+        "id": "sketchbook-03",
+        "kicker": "21-Case Workbook Included",
+        "headline": "Practice Real Pattern Recognition + Glossary",
+        "body": "Reinforce every chapter with a 21-case practice workbook, 34 clinical references, and a rapid-review radiology glossary.",
+        "bullets": ["21-case practice workbook", "34 clinical references", "Complete imaging glossary"],
+        "narration": "At the back of the book, test your eye with a 21-case practice workbook, thirty-four clinical references, and a handy radiology glossary.",
+        "audioUrl": "/tutorials/audio/anatomy-sketchbook-03.mp3",
+        "accent": "amber"
+      },
+      {
+        "id": "sketchbook-04",
+        "kicker": "5-Page Free Sample",
+        "headline": "Read the Sample PDF, Then Unlock Anytime",
+        "body": "Download the 5-page sample free right now. Unlock the full 150-page PDF once for PHP 349 via QR Ph or PayPal.",
+        "bullets": ["5-page sample PDF free", "Full 150-page PDF (PHP 349)", "Works on iPad, tablet & phone"],
+        "narration": "Open the 5-page sample PDF right here to inspect the layout, and unlock the complete 150-page edition for 349 pesos to read on any tablet, phone, or laptop.",
+        "audioUrl": "/tutorials/audio/anatomy-sketchbook-04.mp3",
+        "accent": "indigo"
+      }
+    ]
+  },
+  {
+    "id": "radiology-phrasebook",
+    "title": "The Radiology Reporting Phrasebook — Preview",
+    "subtitle": "163 report-ready structured entries across 16 clinical sections.",
+    "durationLabel": "40 sec",
+    "slides": [
+      {
+        "id": "phrasebook-01",
+        "kicker": "Quick Reference PDF · PHP 100",
+        "headline": "163 Report-Ready Radiology Phrases at Your Fingertips",
+        "body": "An expanded 13-page clinical reference prepared by a board-certified radiologist for crisp, accurate phrasing on duty.",
+        "bullets": ["16 clinical sections", "163 structured entries", "Editable [ ] bracketed fields"],
+        "narration": "The Radiology Reporting Phrasebook puts 163 report-ready structured entries across sixteen clinical sections into one clean, fast-scanning reference.",
+        "audioUrl": "/tutorials/audio/radiology-phrasebook-01.mp3",
+        "accent": "indigo"
+      },
+      {
+        "id": "phrasebook-02",
+        "kicker": "Multi-Modality Coverage",
+        "headline": "Ultrasound, X-Ray, CT, MRI & Impression Crafting",
+        "body": "Quickly find clear wording for common findings, negative pertinent statements, and concise clinical impressions.",
+        "bullets": ["US, X-Ray, CT & MRI", "Impression crafting guide", "Clinical Governance & Safe Use"],
+        "narration": "Whether you are reporting Ultrasound, X-Ray, CT, or MRI, highlighted bracketed fields show you exactly what measurements or qualifiers to customize before sign-off.",
+        "audioUrl": "/tutorials/audio/radiology-phrasebook-02.mp3",
+        "accent": "emerald"
+      },
+      {
+        "id": "phrasebook-03",
+        "kicker": "4-Page Sample Available",
+        "headline": "Preview Free & Download Full PDF for PHP 100",
+        "body": "Inspect the 4-page sample PDF first, then unlock the full 13-page reference permanently via QR Ph or PayPal.",
+        "bullets": ["4-page free sample", "One-time PHP 100 unlock", "Instant PDF download in My Shelf"],
+        "narration": "Check out the 4-page sample right now, and unlock the full phrasebook for just 100 pesos.",
+        "audioUrl": "/tutorials/audio/radiology-phrasebook-03.mp3",
+        "accent": "amber"
+      }
+    ]
+  },
+  {
+    "id": "philippines-we-once-knew",
+    "title": "Philippines in Photographs — Collector’s Preview",
+    "subtitle": "Two centuries, one archipelago — seen in pairs (c. 1900–2026).",
+    "durationLabel": "40 sec",
+    "slides": [
+      {
+        "id": "phphoto-01",
+        "kicker": "Visual History Ebook · 49 Pages",
+        "headline": "Two Centuries, One Archipelago — Seen in Pairs",
+        "body": "Fifty-four documented public-domain and CC0 photographs arranged across eleven evocative then-and-now pairings.",
+        "bullets": ["49-page collector’s PDF", "54 documented photographs", "11 then-and-now pairings"],
+        "narration": "Philippines in Photographs is a 49-page visual history celebrating two centuries of our archipelago through fifty-four carefully curated historical and modern photographs.",
+        "audioUrl": "/tutorials/audio/philippines-we-once-knew-01.mp3",
+        "accent": "amber"
+      },
+      {
+        "id": "phphoto-02",
+        "kicker": "Six Editorial Chapters",
+        "headline": "From Mayon Volcano to Warm Mornings",
+        "body": "Journey through Stone and timber, In the public eye, Salt and tide, Earth and harvest, Landings and crossings, and Warm mornings.",
+        "bullets": ["Prologue on Mayon Volcano", "6 curated chapters + Coda", "Full Wikimedia & source register"],
+        "narration": "Opening with a prologue on Mayon Volcano, the volume travels through six chapters of architecture, coastlines, harvests, and everyday life, complete with a full photograph register and archival credits.",
+        "audioUrl": "/tutorials/audio/philippines-we-once-knew-02.mp3",
+        "accent": "emerald"
+      },
+      {
+        "id": "phphoto-03",
+        "kicker": "4-Page Sample Free",
+        "headline": "Preview the Pages & Own the Edition for PHP 100",
+        "body": "Open the 4-page sample PDF right away, and unlock the high-resolution 49-page collector’s PDF once via QR Ph or PayPal.",
+        "bullets": ["4-page sample PDF free", "6.4 MB high-res PDF", "One-time PHP 100 unlock"],
+        "narration": "Explore the 4-page sample right here, and unlock the complete 49-page collector’s edition for just 100 pesos.",
+        "audioUrl": "/tutorials/audio/philippines-we-once-knew-03.mp3",
+        "accent": "indigo"
+      }
+    ]
+  },
+  {
+    "id": "shiftcraft",
+    "title": "ShiftCraft — Guided Walkthrough",
+    "subtitle": "Employee duty rosters, leave conflict checks, and fairness metrics.",
+    "durationLabel": "40 sec",
+    "slides": [
+      {
+        "id": "shiftcraft-01",
+        "kicker": "ShiftCraft · Scheduling",
+        "headline": "Build Fair Duty Rosters Without Spreadsheet Chaos",
+        "body": "Designed for clinics, nursing teams, and small businesses managing rotating shifts, weekends, and holidays.",
+        "bullets": ["Visual shift grid", "Rotating duty rosters", "Printable team schedules"],
+        "narration": "ShiftCraft takes the headache out of staff scheduling. Build clean rotating rosters for clinics, hospital units, and small teams in minutes.",
+        "audioUrl": "/tutorials/audio/shiftcraft-01.mp3",
+        "accent": "indigo"
+      },
+      {
+        "id": "shiftcraft-02",
+        "kicker": "Conflict & Fairness Guardrails",
+        "headline": "Catch Clopenings, Leave Collisions & Uneven Weekends",
+        "body": "Track approved leaves, spot double bookings automatically, and balance night shifts and weekend equity with the ShiftCraft AI Copilot.",
+        "bullets": ["Automatic conflict detection", "Weekend & night equity", "Built-in Roster AI Copilot"],
+        "narration": "Automatically flag leave overlaps, double bookings, and exhausting back-to-back night-to-morning shifts—and use the built-in Roster Copilot to suggest fair replacements.",
+        "audioUrl": "/tutorials/audio/shiftcraft-02.mp3",
+        "accent": "emerald"
+      },
+      {
+        "id": "shiftcraft-03",
+        "kicker": "Try Live Workspace",
+        "headline": "Launch ShiftCraft Free in Your Browser",
+        "body": "Test your next monthly schedule right in the live web workspace—no installation or monthly subscription required.",
+        "bullets": ["Live browser workspace", "Print & export schedules", "One-time unlock option"],
+        "narration": "Open the ShiftCraft live workspace right now to try building your next duty roster directly in your browser.",
+        "audioUrl": "/tutorials/audio/shiftcraft-03.mp3",
+        "accent": "amber"
+      }
+    ]
+  },
+  {
+    "id": "rentfolio",
+    "title": "Rentfolio — Guided Walkthrough",
+    "subtitle": "Tenant ledgers, lease tracking, and submeter utility billing for landlords.",
+    "durationLabel": "40 sec",
+    "slides": [
+      {
+        "id": "rentfolio-01",
+        "kicker": "Rentfolio · Property Management",
+        "headline": "Track Units, Leases & Rent Payments in One Place",
+        "body": "Purpose-built for apartment, condo, dorm, and commercial landlords who want clarity without bloated enterprise software.",
+        "bullets": ["Unit & tenant directory", "Lease expiry tracking", "Rent payment ledger"],
+        "narration": "Rentfolio keeps your rental properties organized in one clean dashboard—tracking units, lease dates, deposits, and monthly rent payments effortlessly.",
+        "audioUrl": "/tutorials/audio/rentfolio-01.mp3",
+        "accent": "indigo"
+      },
+      {
+        "id": "rentfolio-02",
+        "kicker": "Submeter Billing & Notices",
+        "headline": "Generate Electricity & Water Statements in Seconds",
+        "body": "Log previous and current submeter readings, compute itemized utility shares, and draft polite reminders with the Rentfolio AI Copilot.",
+        "bullets": ["Electric & water submeters", "Printable billing statements", "AI overdue & renewal drafts"],
+        "narration": "Compute electricity and water submeter shares accurately, print clean tenant statements, and let the Rentfolio Copilot draft polite English or Taglish reminders whenever rent is overdue.",
+        "audioUrl": "/tutorials/audio/rentfolio-02.mp3",
+        "accent": "emerald"
+      },
+      {
+        "id": "rentfolio-03",
+        "kicker": "Try Live Workspace",
+        "headline": "Explore Rentfolio Right in Your Browser",
+        "body": "Try the live web workspace on desktop or mobile and keep your property records private and portable.",
+        "bullets": ["Desktop & mobile friendly", "Local-first JSON backups", "Zero monthly fees"],
+        "narration": "Launch Rentfolio right now in your browser to see how fast monthly billing and tenant tracking can be.",
+        "audioUrl": "/tutorials/audio/rentfolio-03.mp3",
+        "accent": "amber"
+      }
+    ]
+  },
+  {
+    "id": "ph-salary-payroll-pro",
+    "title": "PH Salary & Payroll Pro — Guided Walkthrough",
+    "subtitle": "Multi-employee Philippine payroll with SSS, PhilHealth, Pag-IBIG & BIR tax.",
+    "durationLabel": "40 sec",
+    "slides": [
+      {
+        "id": "payroll-01",
+        "kicker": "Payroll Pro · BusinessShelf",
+        "headline": "Accurate Philippine Payroll for Small Teams",
+        "body": "Compute multi-employee net pay with up-to-date SSS, PhilHealth, Pag-IBIG, withholding tax, overtime, and 13th month tracking.",
+        "bullets": ["SSS, PhilHealth & Pag-IBIG", "BIR withholding tax", "13th month pay tracking"],
+        "narration": "Philippine Salary and Payroll Pro simplifies payday for small clinics and businesses—handling SSS, PhilHealth, Pag-IBIG, BIR withholding tax, and 13th month pay automatically.",
+        "audioUrl": "/tutorials/audio/ph-salary-payroll-pro-01.mp3",
+        "accent": "indigo"
+      },
+      {
+        "id": "payroll-02",
+        "kicker": "Editable Tables & Payslips",
+        "headline": "Customize Rate Tables & Print Batch Payslips",
+        "body": "Adjust statutory rate tables anytime rules update, log absences or leaves, and generate clean printable payslips for your whole team.",
+        "bullets": ["Editable statutory tables", "Leave & overtime adjustments", "Batch printable payslips"],
+        "narration": "Whenever agency contribution tables change, you can edit the rates right inside the app, calculate leave or overtime adjustments, and print clean payslips for your entire team.",
+        "audioUrl": "/tutorials/audio/ph-salary-payroll-pro-02.mp3",
+        "accent": "emerald"
+      },
+      {
+        "id": "payroll-03",
+        "kicker": "Try Live Workspace",
+        "headline": "Run a Sample Payroll Today",
+        "body": "Open the live Payroll Pro web workspace and test scenarios with the built-in PH Payroll Copilot.",
+        "bullets": ["Live browser workspace", "Built-in Payroll AI Copilot", "One-time PHP 599 unlock"],
+        "narration": "Launch the live Payroll Pro workspace now and run a complete payroll cycle in minutes.",
+        "audioUrl": "/tutorials/audio/ph-salary-payroll-pro-03.mp3",
+        "accent": "amber"
+      }
+    ]
+  },
+  {
+    "id": "research-stats-pro",
+    "title": "Research Statistics Pro — Guided Walkthrough",
+    "subtitle": "Deterministic biostatistics, assumption checks, and publication-ready tables.",
+    "durationLabel": "40 sec",
+    "slides": [
+      {
+        "id": "stats-01",
+        "kicker": "Research Stats Pro · StudyShelf",
+        "headline": "Run Verified Biostatistics Without Complex Syntax",
+        "body": "Built for thesis writers, medical residents, and researchers needing t-tests, ANOVA, chi-square, and nonparametric tests.",
+        "bullets": ["t-tests, ANOVA & Chi-square", "Mann-Whitney & Kruskal-Wallis", "Exact p-values & 95% CIs"],
+        "narration": "Research Statistics Pro gives thesis writers and clinical researchers a fast, reliable toolkit for t-tests, ANOVA, chi-square, and nonparametric analyses—right in the browser.",
+        "audioUrl": "/tutorials/audio/research-stats-pro-01.mp3",
+        "accent": "indigo"
+      },
+      {
+        "id": "stats-02",
+        "kicker": "Biostats AI Copilot",
+        "headline": "Choose the Right Test & Format Tables for Publication",
+        "body": "Check normality assumptions, ask the built-in Stats Copilot which test fits your variables, and copy APA-style result summaries.",
+        "bullets": ["Normality & assumption checks", "AI test-selection guidance", "Publication-ready tables"],
+        "narration": "Not sure which statistical test fits your dataset? Ask the built-in Biostatistics Copilot for guidance, while our deterministic math engine computes exact p-values, confidence intervals, and effect sizes.",
+        "audioUrl": "/tutorials/audio/research-stats-pro-02.mp3",
+        "accent": "emerald"
+      },
+      {
+        "id": "stats-03",
+        "kicker": "Try Live Workspace",
+        "headline": "Paste Your Data & Analyze in Seconds",
+        "body": "Open the live Research Stats Pro workspace right now—your research data stays private in your browser.",
+        "bullets": ["Private local calculations", "Live browser workspace", "One-time PHP 499 unlock"],
+        "narration": "Open Research Statistics Pro today and turn raw research data into clear, publication-ready tables.",
+        "audioUrl": "/tutorials/audio/research-stats-pro-03.mp3",
+        "accent": "amber"
+      }
+    ]
+  },
+  {
+    "id": "clinic-website-template",
+    "title": "Clinic Website Template — Preview",
+    "subtitle": "Clean, responsive medical clinic website ready for customization.",
+    "durationLabel": "35 sec",
+    "slides": [
+      {
+        "id": "clinic-01",
+        "kicker": "Website Template · Medical",
+        "headline": "A Calm, Trustworthy Online Home for Your Clinic",
+        "body": "Showcase your doctors, clinic hours, medical services, location map, and patient inquiry form on desktop and mobile.",
+        "bullets": ["Services & doctor directory", "Clinic hours & contact section", "Mobile-first responsive layout"],
+        "narration": "Give your medical practice a calm, trustworthy online presence with our Clinic Website Template—designed specifically for physicians and outpatient clinics.",
+        "audioUrl": "/tutorials/audio/clinic-website-template-01.mp3",
+        "accent": "indigo"
+      },
+      {
+        "id": "clinic-02",
+        "kicker": "Live Customizer",
+        "headline": "Edit Colors, Text & Services Right in the Browser",
+        "body": "Preview your clinic name, specialties, and brand palette interactively before exporting clean static HTML.",
+        "bullets": ["Interactive live preview", "Clean static HTML export", "Deploy anywhere for free"],
+        "narration": "Use our built-in preview customizer to enter your clinic details, swap colors, and inspect the mobile and desktop layout before you publish.",
+        "audioUrl": "/tutorials/audio/clinic-website-template-02.mp3",
+        "accent": "emerald"
+      },
+      {
+        "id": "clinic-03",
+        "kicker": "Preview Now",
+        "headline": "Test the Live Clinic Template Today",
+        "body": "Click Preview & Customize Template to see your own clinic name live on screen in seconds.",
+        "bullets": ["Instant browser preview", "No WordPress bloat", "Static hosting ready"],
+        "narration": "Click Preview and Customize Template right here to see your clinic’s new website come to life.",
+        "audioUrl": "/tutorials/audio/clinic-website-template-03.mp3",
+        "accent": "amber"
+      }
+    ]
+  },
+  {
+    "id": "airbnb-website-template",
+    "title": "Airbnb Property Website Template — Preview",
+    "subtitle": "Direct-booking showcase template for staycation and vacation hosts.",
+    "durationLabel": "35 sec",
+    "slides": [
+      {
+        "id": "airbnb-01",
+        "kicker": "Website Template · Hospitality",
+        "headline": "Turn Staycation Guests Into Direct Bookings",
+        "body": "Present your property with an editorial photo gallery, amenities matrix, house rules, and neighborhood guide.",
+        "bullets": ["Editorial photo gallery", "Amenities & house rules", "Direct inquiry layout"],
+        "narration": "Stand out beyond listing platforms with the Airbnb Property Website Template—an editorial direct-booking showcase crafted for condo, villa, and staycation hosts.",
+        "audioUrl": "/tutorials/audio/airbnb-website-template-01.mp3",
+        "accent": "amber"
+      },
+      {
+        "id": "airbnb-02",
+        "kicker": "Fast Customization",
+        "headline": "Highlight Rates, Location & Check-In Details",
+        "body": "Preview your property name, nightly rates, and contact links live in the browser with zero coding required.",
+        "bullets": ["Live browser customizer", "Mobile-ready guest guide", "Clean HTML export"],
+        "narration": "Customize your property headline, amenities, and direct booking link right in our live previewer, so returning guests can book with you directly without platform fees.",
+        "audioUrl": "/tutorials/audio/airbnb-website-template-02.mp3",
+        "accent": "emerald"
+      },
+      {
+        "id": "airbnb-03",
+        "kicker": "Preview Now",
+        "headline": "Try the Interactive Property Preview",
+        "body": "Click Preview & Customize Template to test how your staycation listing looks on your own domain.",
+        "bullets": ["Instant live preview", "Fast static hosting", "Built for direct inquiries"],
+        "narration": "Launch the live template preview now and see your staycation property in a clean editorial layout.",
+        "audioUrl": "/tutorials/audio/airbnb-website-template-03.mp3",
+        "accent": "indigo"
+      }
+    ]
+  },
+  {
+    "id": "dental-studio-template",
+    "title": "Dental Studio Website Template — Preview",
+    "subtitle": "Modern, reassuring website layout for dental clinics and studios.",
+    "durationLabel": "35 sec",
+    "slides": [
+      {
+        "id": "dental-01",
+        "kicker": "Website Template · Dental",
+        "headline": "A Modern, Reassuring Website for Your Dental Practice",
+        "body": "Organize your treatment menu, dentist profiles, patient FAQs, and appointment requests in one serene layout.",
+        "bullets": ["Treatment & pricing menu", "Dentist team profiles", "Appointment request section"],
+        "narration": "Make first-time patients feel comfortable before they even step into the chair with our Dental Studio Website Template.",
+        "audioUrl": "/tutorials/audio/dental-studio-template-01.mp3",
+        "accent": "indigo"
+      },
+      {
+        "id": "dental-02",
+        "kicker": "Live Preview & Customizer",
+        "headline": "Tailor Your Services & Clinic Branding Instantly",
+        "body": "Update your clinic name, orthodontic or cosmetic services, and contact links live in your browser.",
+        "bullets": ["Interactive brand preview", "Patient FAQ accordion", "Fast static HTML build"],
+        "narration": "Showcase preventive, cosmetic, and orthodontic treatments clearly, answer common patient questions, and customize your studio branding right inside the browser previewer.",
+        "audioUrl": "/tutorials/audio/dental-studio-template-02.mp3",
+        "accent": "emerald"
+      },
+      {
+        "id": "dental-03",
+        "kicker": "Preview Now",
+        "headline": "Preview Your Dental Studio Site Today",
+        "body": "Click Preview & Customize Template to try your practice name and palette in seconds.",
+        "bullets": ["Zero monthly builder fees", "Mobile & desktop ready", "Clean HTML export"],
+        "narration": "Click Preview and Customize Template now to see how your dental studio looks online.",
+        "audioUrl": "/tutorials/audio/dental-studio-template-03.mp3",
+        "accent": "amber"
+      }
+    ]
+  }
+]
