@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, Copy, QrCode, X } from 'lucide-react';
+import { CheckCircle2, Copy, Globe, QrCode, X } from 'lucide-react';
 import { CREDIT_PACKAGES } from '../data/content';
 import {
   addDoc,
@@ -11,7 +11,8 @@ import {
   OperationType,
   type User,
 } from '../lib/firebase';
-import type { QrPhConfig } from '../lib/types';
+import type { PaymentMethod, PayPalConfig, QrPhConfig } from '../lib/types';
+import { PayPalPaymentCard, resolvePayPalConfig } from './PayPalPaymentCard';
 
 interface PaywallModalProps {
   open: boolean;
@@ -35,7 +36,9 @@ export function PaywallModal({
   onOrderSubmitted,
 }: PaywallModalProps) {
   const [selectedPkg, setSelectedPkg] = useState(initialPackageId || 'plus');
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('qrph');
   const [qrConfig, setQrConfig] = useState<QrPhConfig | null>(null);
+  const [paypalConfig, setPaypalConfig] = useState<PayPalConfig | null>(null);
   const [loadingConfig, setLoadingConfig] = useState(false);
   const [orderRef, setOrderRef] = useState<string>('');
   const [referenceNumber, setReferenceNumber] = useState('');
@@ -62,16 +65,19 @@ export function PaywallModal({
     setNotes('');
     setLoadingConfig(true);
 
-    getDoc(doc(db, 'siteConfig', 'qrph'))
-      .then((snap) => {
-        if (snap.exists()) {
-          setQrConfig(snap.data() as QrPhConfig);
-        } else {
-          setQrConfig(null);
+    Promise.all([
+      getDoc(doc(db, 'siteConfig', 'qrph')).catch(() => null),
+      getDoc(doc(db, 'siteConfig', 'paypal')).catch(() => null),
+    ])
+      .then(([qrSnap, ppSnap]) => {
+        const qr = qrSnap && qrSnap.exists() ? (qrSnap.data() as QrPhConfig) : null;
+        const pp = ppSnap && ppSnap.exists() ? (ppSnap.data() as PayPalConfig) : null;
+        setQrConfig(qr);
+        setPaypalConfig(pp);
+        const qrIsReady = Boolean(qr && qr.enabled && qr.qrImageDataUrl);
+        if (!qrIsReady && resolvePayPalConfig(pp).enabled) {
+          setPaymentMethod('paypal');
         }
-      })
-      .catch(() => {
-        setQrConfig(null);
       })
       .finally(() => setLoadingConfig(false));
   }, [open]);
@@ -102,6 +108,9 @@ export function PaywallModal({
 
   const pkg = CREDIT_PACKAGES.find((p) => p.id === selectedPkg) || CREDIT_PACKAGES[2];
   const qrReady = Boolean(qrConfig && qrConfig.enabled && qrConfig.qrImageDataUrl);
+  const effectivePaypal = resolvePayPalConfig(paypalConfig);
+  const paypalReady = Boolean(effectivePaypal.enabled && effectivePaypal.paypalEmail);
+  const activeMethodReady = paymentMethod === 'paypal' ? paypalReady : qrReady;
 
   const handleCopyRef = async () => {
     if (!orderRef) return;
@@ -127,14 +136,22 @@ export function PaywallModal({
       setErrorMsg('Please use a verified Google account email before submitting a payment order.');
       return;
     }
-    if (!qrReady) {
-      setErrorMsg('QR Ph checkout is not yet active.');
+    if (!activeMethodReady) {
+      setErrorMsg(
+        paymentMethod === 'paypal'
+          ? 'PayPal checkout is currently paused.'
+          : 'QR Ph checkout is not yet active.',
+      );
       return;
     }
 
     const cleanRef = referenceNumber.trim().slice(0, 80);
     if (cleanRef.length < 4) {
-      setErrorMsg('Enter the reference number from your GCash, Maya, or banking app (at least 4 characters).');
+      setErrorMsg(
+        paymentMethod === 'paypal'
+          ? 'Enter your PayPal Transaction ID (at least 4 characters).'
+          : 'Enter the reference number from your GCash, Maya, or banking app (at least 4 characters).',
+      );
       return;
     }
 
@@ -163,7 +180,7 @@ export function PaywallModal({
         packageName: pkg.name.slice(0, 40),
         amountPhp: pkg.pricePhp,
         credits: pkg.credits,
-        paymentMethod: 'qrph',
+        paymentMethod,
         referenceNumber: cleanRef,
         status: 'pending_verification',
         createdAt: new Date().toISOString(),
@@ -207,10 +224,10 @@ export function PaywallModal({
         </button>
 
         <h2 className="pr-8 text-[22px] font-bold tracking-[-0.02em] text-[#111827] sm:text-[26px] dark:text-[#FAFAFA]">
-          {headline || 'Buy ToolShelf credits via QR Ph'}
+          {headline || 'Buy ToolShelf credits'}
         </h2>
         <p className="mt-1.5 text-[14px] text-[#6B7280] dark:text-[#A1A1AA]">
-          No subscription. Credits do not expire. Scan our QR Ph code with GCash, Maya, or any Philippine bank app.
+          No subscription. Credits do not expire. Pay via QR Ph (GCash, Maya, PH banks) or PayPal (International).
         </p>
 
         {/* Step 1: Select Credit Package */}
@@ -248,7 +265,41 @@ export function PaywallModal({
           })}
         </div>
 
-        {/* Step 2: QR Ph Payment & Verification Form */}
+        {/* Payment Method Switcher */}
+        <div className="mt-5 grid grid-cols-2 gap-2 rounded-md border border-[#E5E7EB] bg-[#FAF9F6] p-1 dark:border-[#27272A] dark:bg-[#1F1F23]">
+          <button
+            type="button"
+            onClick={() => {
+              setPaymentMethod('qrph');
+              setErrorMsg(null);
+            }}
+            className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] px-3 text-[12px] font-semibold transition-colors ${
+              paymentMethod === 'qrph'
+                ? 'bg-[#FFFFFF] text-[#111827] shadow-xs dark:bg-[#18181B] dark:text-[#FAFAFA]'
+                : 'text-[#6B7280] hover:text-[#111827] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]'
+            }`}
+          >
+            <QrCode className="h-3.5 w-3.5" />
+            QR Ph (Philippines)
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setPaymentMethod('paypal');
+              setErrorMsg(null);
+            }}
+            className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] px-3 text-[12px] font-semibold transition-colors ${
+              paymentMethod === 'paypal'
+                ? 'bg-[#FFFFFF] text-[#111827] shadow-xs dark:bg-[#18181B] dark:text-[#FAFAFA]'
+                : 'text-[#6B7280] hover:text-[#111827] dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]'
+            }`}
+          >
+            <Globe className="h-3.5 w-3.5" />
+            PayPal (International)
+          </button>
+        </div>
+
+        {/* Step 2: Payment & Verification Form */}
         {submittedOrderRef ? (
           <div className="mt-6 rounded-lg border border-[#D2F2E2] bg-[#EAF9F1] p-5 dark:border-[#2C4B3F] dark:bg-[#1E312A]">
             <div className="flex items-start gap-3">
@@ -265,42 +316,52 @@ export function PaywallModal({
           </div>
         ) : loadingConfig ? (
           <div className="mt-6 rounded-lg border border-[#E5E7EB] p-6 text-center text-[13px] text-[#6B7280] dark:border-[#27272A] dark:text-[#A1A1AA]">
-            Loading QR Ph payment details…
+            Loading payment details…
           </div>
-        ) : !qrReady ? (
+        ) : !activeMethodReady ? (
           <div className="mt-6 rounded-lg border border-[#FBE3CE] bg-[#FFF3E9] p-5 dark:border-[#543B2E] dark:bg-[#392920]">
             <div className="flex items-start gap-3">
               <QrCode className="mt-0.5 h-5 w-5 shrink-0 text-[#A4521C] dark:text-[#FFB783]" />
               <div>
                 <h3 className="text-[14px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
-                  QR Ph code not yet uploaded
+                  {paymentMethod === 'paypal' ? 'PayPal checkout is currently paused' : 'QR Ph code not yet uploaded'}
                 </h3>
                 <p className="mt-1 text-[12px] leading-relaxed text-[#6B7280] dark:text-[#A1A1AA]">
-                  QR Ph checkout is paused until the owner uploads their QR Ph code in Admin → QR Ph Payments. Please check back shortly or continue using permanently free tools.
+                  {paymentMethod === 'paypal'
+                    ? 'Please switch to QR Ph or continue using permanently free tools.'
+                    : 'QR Ph checkout is paused until the owner uploads their QR Ph code in Admin → Payments. You can switch to PayPal (International) above or use permanently free tools.'}
                 </p>
               </div>
             </div>
           </div>
         ) : (
           <div className="mt-6 grid gap-6 border-t border-[#E5E7EB] pt-6 md:grid-cols-12 dark:border-[#27272A]">
-            {/* Left: Owner QR Code */}
+            {/* Left: QR Ph or PayPal Card */}
             <div className="flex flex-col items-center rounded-lg border border-[#E5E7EB] bg-[#FAF9F6] p-4 text-center md:col-span-5 dark:border-[#27272A] dark:bg-[#1F1F23]">
-              <div className="w-full max-w-[220px] overflow-hidden rounded-md border border-[#E5E7EB] bg-white p-2">
-                <img
-                  src={qrConfig?.qrImageDataUrl}
-                  alt={`QR Ph code for ${qrConfig?.accountName || 'The Idea Shelf'}`}
-                  className="aspect-square w-full object-contain"
-                />
-              </div>
-              {qrConfig?.accountName && (
-                <p className="mt-3 text-[12px] font-semibold text-[#111827] dark:text-[#FAFAFA]">{qrConfig.accountName}</p>
+              {paymentMethod === 'paypal' ? (
+                <div className="w-full text-left">
+                  <PayPalPaymentCard config={paypalConfig} amountPhp={pkg.pricePhp} orderRef={orderRef} />
+                </div>
+              ) : (
+                <>
+                  <div className="w-full max-w-[220px] overflow-hidden rounded-md border border-[#E5E7EB] bg-white p-2">
+                    <img
+                      src={qrConfig?.qrImageDataUrl}
+                      alt={`QR Ph code for ${qrConfig?.accountName || 'The Idea Shelf'}`}
+                      className="aspect-square w-full object-contain"
+                    />
+                  </div>
+                  {qrConfig?.accountName && (
+                    <p className="mt-3 text-[12px] font-semibold text-[#111827] dark:text-[#FAFAFA]">{qrConfig.accountName}</p>
+                  )}
+                  <p className="mt-1 font-mono text-[18px] font-semibold text-accent-ink tabular-nums dark:text-[#FAFAFA]">
+                    PHP {pkg.pricePhp.toFixed(2)}
+                  </p>
+                  <p className="text-[11px] text-[#6B7280] tabular-nums dark:text-[#A1A1AA]">
+                    {pkg.name} · {pkg.credits} credits
+                  </p>
+                </>
               )}
-              <p className="mt-1 font-mono text-[18px] font-semibold text-accent-ink tabular-nums dark:text-[#FAFAFA]">
-                PHP {pkg.pricePhp.toFixed(2)}
-              </p>
-              <p className="text-[11px] text-[#6B7280] tabular-nums dark:text-[#A1A1AA]">
-                {pkg.name} · {pkg.credits} credits
-              </p>
               {orderRef && (
                 <button
                   type="button"
@@ -312,7 +373,7 @@ export function PaywallModal({
                   {copiedRef && <span className="font-sans text-accent-ink dark:text-[#FAFAFA]">Copied</span>}
                 </button>
               )}
-              {qrConfig?.instructions && (
+              {paymentMethod === 'qrph' && qrConfig?.instructions && (
                 <p className="mt-3 text-[11px] leading-relaxed text-[#6B7280] dark:text-[#A1A1AA]">
                   {qrConfig.instructions}
                 </p>
@@ -323,10 +384,14 @@ export function PaywallModal({
             <form onSubmit={handleSubmitClaim} className="space-y-3.5 md:col-span-7">
               <div>
                 <h3 className="text-[14px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
-                  Submit payment reference for verification
+                  {paymentMethod === 'paypal'
+                    ? 'Submit PayPal Transaction ID for verification'
+                    : 'Submit payment reference for verification'}
                 </h3>
                 <p className="mt-0.5 text-[12px] text-[#6B7280] dark:text-[#A1A1AA]">
-                  After transferring <strong className="tabular-nums">PHP {pkg.pricePhp.toFixed(2)}</strong> via QR Ph, enter your receipt reference number below. Credits are added after manual confirmation.
+                  {paymentMethod === 'paypal'
+                    ? `After sending PHP ${pkg.pricePhp.toFixed(2)} (or USD equivalent) to ${effectivePaypal.paypalEmail}, enter your PayPal Transaction ID below.`
+                    : `After transferring PHP ${pkg.pricePhp.toFixed(2)} via QR Ph, enter your receipt reference number below. Credits are added after manual confirmation.`}
                 </p>
               </div>
 
@@ -347,7 +412,9 @@ export function PaywallModal({
                 <>
                   <div>
                     <label className="text-[12px] font-medium text-[#6B7280] dark:text-[#A1A1AA]">
-                      GCash / Maya / Bank Reference Number *
+                      {paymentMethod === 'paypal'
+                        ? 'PayPal Transaction ID *'
+                        : 'GCash / Maya / Bank Reference Number *'}
                     </label>
                     <input
                       type="text"
@@ -355,20 +422,26 @@ export function PaywallModal({
                       maxLength={80}
                       value={referenceNumber}
                       onChange={(e) => setReferenceNumber(e.target.value)}
-                      placeholder="e.g. 1029 4857 1234"
+                      placeholder={paymentMethod === 'paypal' ? 'e.g. 5TY12345AB678901C' : 'e.g. 1029 4857 1234'}
                       className="mt-1 h-10 w-full rounded-md border border-[#E5E7EB] bg-[#FAF9F6] px-3 font-mono text-[13px] text-[#111827] outline-none focus:border-accent-ink dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
                     />
                   </div>
                   <div>
                     <label className="text-[12px] font-medium text-[#6B7280] dark:text-[#A1A1AA]">
-                      Sender Name / Account (optional)
+                      {paymentMethod === 'paypal'
+                        ? 'PayPal Sender Name or Email (optional)'
+                        : 'Sender Name / Account (optional)'}
                     </label>
                     <input
                       type="text"
                       maxLength={120}
                       value={senderName}
                       onChange={(e) => setSenderName(e.target.value)}
-                      placeholder="Name shown on your e-wallet/bank receipt"
+                      placeholder={
+                        paymentMethod === 'paypal'
+                          ? 'Name or email on your PayPal account'
+                          : 'Name shown on your e-wallet/bank receipt'
+                      }
                       className="mt-1 h-10 w-full rounded-md border border-[#E5E7EB] bg-[#FAF9F6] px-3 text-[13px] text-[#111827] outline-none focus:border-accent-ink dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
                     />
                   </div>
@@ -381,7 +454,11 @@ export function PaywallModal({
                       maxLength={500}
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
-                      placeholder="Optional bank/e-wallet app name or transfer time"
+                      placeholder={
+                        paymentMethod === 'paypal'
+                          ? 'Optional currency/USD amount sent or PayPal note'
+                          : 'Optional bank/e-wallet app name or transfer time'
+                      }
                       className="mt-1 w-full rounded-md border border-[#E5E7EB] bg-[#FAF9F6] px-3 py-2 text-[13px] text-[#111827] outline-none focus:border-accent-ink dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
                     />
                   </div>
@@ -395,7 +472,7 @@ export function PaywallModal({
                     disabled={busy}
                     className="h-11 w-full rounded-md bg-accent-fill px-4 text-[13px] font-semibold text-white hover:bg-accent-fill-hover disabled:opacity-50 dark:bg-[#FAFAFA] dark:text-[#09090B]"
                   >
-                    {busy ? 'Submitting…' : `Submit Reference (PHP ${pkg.pricePhp})`}
+                    {busy ? 'Submitting…' : `Submit ${paymentMethod === 'paypal' ? 'PayPal' : 'QR Ph'} Reference (PHP ${pkg.pricePhp})`}
                   </button>
                   <p className="text-[11px] text-[#6B7280] dark:text-[#A1A1AA]">
                     Order stays <strong>Pending verification</strong> until approved by the owner. Submitting a reference never unlocks credits automatically.
@@ -407,7 +484,9 @@ export function PaywallModal({
         )}
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E7EB] pt-4 dark:border-[#27272A]">
-          <p className="text-[12px] text-[#6B7280] dark:text-[#A1A1AA]">Payment method: QR Ph (manual verification)</p>
+          <p className="text-[12px] text-[#6B7280] dark:text-[#A1A1AA]">
+            Payment methods: QR Ph (PH) · PayPal (International) · Manual verification
+          </p>
           <button
             type="button"
             onClick={() => {

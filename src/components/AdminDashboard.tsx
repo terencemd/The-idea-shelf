@@ -27,7 +27,8 @@ import {
   updateDoc,
   type User,
 } from '../lib/firebase';
-import type { DigitalProduct, PaymentOrder, QrPhConfig, ToolDefinition } from '../lib/types';
+import type { DigitalProduct, PaymentOrder, PayPalConfig, QrPhConfig, ToolDefinition } from '../lib/types';
+import { DEFAULT_PAYPAL_CONFIG } from './PayPalPaymentCard';
 
 type OpsMode = 'daily_brief' | 'qrph_triage' | 'rate_watchdog' | 'site_health' | 'full_autopilot';
 
@@ -206,6 +207,16 @@ export function AdminDashboard({
   const [qrImageDataUrl, setQrImageDataUrl] = useState('');
   const [qrSaveMsg, setQrSaveMsg] = useState<string | null>(null);
   const [qrSaving, setQrSaving] = useState(false);
+
+  // PayPal (International) config state
+  const [paypalEnabled, setPaypalEnabled] = useState(DEFAULT_PAYPAL_CONFIG.enabled);
+  const [paypalEmail, setPaypalEmail] = useState(DEFAULT_PAYPAL_CONFIG.paypalEmail);
+  const [paypalMeUrl, setPaypalMeUrl] = useState(DEFAULT_PAYPAL_CONFIG.paypalMeUrl);
+  const [paypalAccountName, setPaypalAccountName] = useState(DEFAULT_PAYPAL_CONFIG.accountName);
+  const [paypalInstructions, setPaypalInstructions] = useState(DEFAULT_PAYPAL_CONFIG.instructions);
+  const [paypalSaveMsg, setPaypalSaveMsg] = useState<string | null>(null);
+  const [paypalSaving, setPaypalSaving] = useState(false);
+
   const [orders, setOrders] = useState<PaymentOrder[]>([]);
   const [ordersLoading, setOrdersLoading] = useState(false);
   const [orderActionMsg, setOrderActionMsg] = useState<string | null>(null);
@@ -258,16 +269,25 @@ export function AdminDashboard({
   const loadQrPhAndOrders = async () => {
     setOrdersLoading(true);
     try {
-      const [cfgSnap, ordersSnap] = await Promise.all([
-        getDoc(doc(db, 'siteConfig', 'qrph')),
+      const [cfgSnap, ppSnap, ordersSnap] = await Promise.all([
+        getDoc(doc(db, 'siteConfig', 'qrph')).catch(() => null),
+        getDoc(doc(db, 'siteConfig', 'paypal')).catch(() => null),
         getDocs(query(collection(db, 'paymentOrders'), limit(50))),
       ]);
-      if (cfgSnap.exists()) {
+      if (cfgSnap && cfgSnap.exists()) {
         const cfg = cfgSnap.data() as QrPhConfig;
         setQrEnabled(Boolean(cfg.enabled));
         setQrAccountName(cfg.accountName || '');
         setQrInstructions(cfg.instructions || '');
         setQrImageDataUrl(cfg.qrImageDataUrl || '');
+      }
+      if (ppSnap && ppSnap.exists()) {
+        const pp = ppSnap.data() as PayPalConfig;
+        setPaypalEnabled(Boolean(pp.enabled));
+        setPaypalEmail(pp.paypalEmail || DEFAULT_PAYPAL_CONFIG.paypalEmail);
+        setPaypalMeUrl(pp.paypalMeUrl || '');
+        setPaypalAccountName(pp.accountName || DEFAULT_PAYPAL_CONFIG.accountName);
+        setPaypalInstructions(pp.instructions || DEFAULT_PAYPAL_CONFIG.instructions);
       }
       const rows: PaymentOrder[] = ordersSnap.docs.map((d) => ({
         id: d.id,
@@ -474,6 +494,39 @@ export function AdminDashboard({
     }
   };
 
+  const handleSavePayPalConfig = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPaypalSaving(true);
+    setPaypalSaveMsg(null);
+    const cleanEmail = paypalEmail.trim().slice(0, 200);
+    const cleanMeUrl = paypalMeUrl.trim().slice(0, 300);
+    if (cleanMeUrl && !/^https:\/\/(www\.)?paypal\.(me|com)\//i.test(cleanMeUrl)) {
+      setPaypalSaveMsg('PayPal.me URL must start with https://paypal.me/ or https://www.paypal.com/');
+      setPaypalSaving(false);
+      return;
+    }
+    try {
+      await setDoc(doc(db, 'siteConfig', 'paypal'), {
+        enabled: paypalEnabled && Boolean(cleanEmail),
+        paypalEmail: cleanEmail,
+        paypalMeUrl: cleanMeUrl,
+        accountName: paypalAccountName.trim().slice(0, 120),
+        instructions: paypalInstructions.trim().slice(0, 1000),
+        updatedAt: new Date().toISOString(),
+        updatedBy: (user?.email || '').slice(0, 200),
+      });
+      setPaypalSaveMsg('PayPal (International) settings saved and live for checkout.');
+    } catch (err) {
+      try {
+        handleFirestoreError(err, OperationType.WRITE, 'siteConfig/paypal');
+      } catch {
+        setPaypalSaveMsg('Could not save PayPal settings. Verify admin permissions and URL format.');
+      }
+    } finally {
+      setPaypalSaving(false);
+    }
+  };
+
   const handleApproveOrder = async (order: PaymentOrder) => {
     setActionOrderId(order.id);
     setOrderActionMsg(null);
@@ -604,7 +657,7 @@ export function AdminDashboard({
       <div className="flex flex-wrap gap-2">
         {[
           ['overview', 'Overview'],
-          ['qrph', `QR Ph Payments${pendingOrders.length ? ` (${pendingOrders.length})` : ''}`],
+          ['qrph', `Payments${pendingOrders.length ? ` (${pendingOrders.length})` : ''}`],
           ['ai', 'AI Briefs'],
           ['autopilot', 'Autopilot'],
           ['integrations', 'Integrations'],
@@ -756,12 +809,92 @@ export function AdminDashboard({
             </div>
           </form>
 
+          {/* PayPal (International) Settings */}
+          <form
+            onSubmit={handleSavePayPalConfig}
+            className="space-y-4 rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-6"
+          >
+            <div>
+              <h2 className="font-serif text-xl font-semibold text-[#111827] dark:text-white">
+                PayPal (International) Settings
+              </h2>
+              <p className="mt-1 text-xs text-[#6B7280]">
+                Allows international buyers to pay via PayPal (cards or PayPal balance) and submit their PayPal Transaction ID for your manual verification below.
+              </p>
+            </div>
+            <label className="flex items-center gap-2 text-sm font-medium text-[#111827] dark:text-white">
+              <input
+                type="checkbox"
+                checked={paypalEnabled}
+                onChange={(e) => setPaypalEnabled(e.target.checked)}
+                className="accent-accent-ink"
+              />
+              Enable PayPal (International) checkout
+            </label>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="text-xs font-medium text-[#6B7280]">PayPal Receiving Email *</label>
+                <input
+                  type="email"
+                  required
+                  maxLength={200}
+                  value={paypalEmail}
+                  onChange={(e) => setPaypalEmail(e.target.value)}
+                  placeholder="terenceburgo@gmail.com"
+                  className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="text-xs font-medium text-[#6B7280]">PayPal.me Link (optional)</label>
+                <input
+                  type="url"
+                  maxLength={300}
+                  value={paypalMeUrl}
+                  onChange={(e) => setPaypalMeUrl(e.target.value)}
+                  placeholder="https://paypal.me/yourhandle"
+                  className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="text-xs font-medium text-[#6B7280]">Account Display Name</label>
+              <input
+                type="text"
+                maxLength={120}
+                value={paypalAccountName}
+                onChange={(e) => setPaypalAccountName(e.target.value)}
+                placeholder="The Idea Shelf"
+                className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-medium text-[#6B7280]">Buyer Instructions</label>
+              <textarea
+                rows={2}
+                maxLength={1000}
+                value={paypalInstructions}
+                onChange={(e) => setPaypalInstructions(e.target.value)}
+                className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm"
+              />
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="submit"
+                disabled={paypalSaving}
+                className="rounded-lg bg-accent-fill px-4 py-2 text-xs font-semibold text-white hover:bg-accent-fill-hover disabled:opacity-50"
+              >
+                {paypalSaving ? 'Saving…' : 'Save PayPal Settings'}
+              </button>
+              {paypalSaveMsg && <p className="text-xs text-accent-ink">{paypalSaveMsg}</p>}
+            </div>
+          </form>
+
           <section className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="font-serif text-xl font-semibold text-[#111827] dark:text-white">Payment Verification Queue</h2>
                 <p className="text-xs text-[#6B7280]">
-                  Always confirm receipt in your GCash/Maya/bank app before clicking Approve. Approving atomically adds credits or issues a ShiftCraft / Rentfolio / Payroll Pro / Research Stats Pro Full License entitlement.
+                  Always confirm receipt in your GCash/Maya/bank app (QR Ph) or PayPal inbox before clicking Approve. Approving atomically adds credits or issues a Full License / PDF entitlement.
                 </p>
               </div>
               <button
@@ -777,7 +910,7 @@ export function AdminDashboard({
               <p className="text-sm text-[#6B7280]">Loading orders…</p>
             ) : orders.length === 0 ? (
               <p className="rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-5 text-sm text-[#6B7280]">
-                No QR Ph payment submissions yet.
+                No payment submissions yet.
               </p>
             ) : (
               <div className="overflow-x-auto rounded-md border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B]">
@@ -785,10 +918,11 @@ export function AdminDashboard({
                   <thead className="border-b border-[#E5E7EB] dark:border-gray-800 text-[#6B7280]">
                     <tr>
                       <th className="px-4 py-2.5">Order Ref</th>
+                      <th className="px-4 py-2.5">Method</th>
                       <th className="px-4 py-2.5">Customer</th>
                       <th className="px-4 py-2.5">Package</th>
                       <th className="px-4 py-2.5">Amount</th>
-                      <th className="px-4 py-2.5">QR Ph Ref #</th>
+                      <th className="px-4 py-2.5">Ref / Txn ID</th>
                       <th className="px-4 py-2.5">Sender</th>
                       <th className="px-4 py-2.5">Status</th>
                       <th className="px-4 py-2.5">Action</th>
@@ -798,14 +932,21 @@ export function AdminDashboard({
                     {orders.map((o) => (
                       <tr key={o.id}>
                         <td className="px-4 py-2.5 font-mono text-[#111827] dark:text-white">{o.orderRef}</td>
+                        <td className="px-4 py-2.5">
+                          <span
+                            className={`inline-flex rounded px-2 py-0.5 text-[10px] font-semibold uppercase ${
+                              o.paymentMethod === 'paypal'
+                                ? 'bg-[#E8F4FD] text-[#005EA6] dark:bg-[#0070BA]/20 dark:text-[#7CC4FA]'
+                                : 'bg-[#F4F4F5] text-[#374151] dark:bg-[#27272A] dark:text-[#D4D4D8]'
+                            }`}
+                          >
+                            {o.paymentMethod === 'paypal' ? 'PayPal' : 'QR Ph'}
+                          </span>
+                        </td>
                         <td className="px-4 py-2.5">{o.userEmail}</td>
                         <td className="px-4 py-2.5">
-                          {o.packageId === 'shiftcraft' ||
-                          o.packageId === 'rentfolio' ||
-                          o.packageId === 'ph-salary-payroll-pro' ||
-                          o.packageId === 'research-stats-pro' ||
-                          o.packageId === 'med-board-qbank' ? (
-                            <span className="font-medium text-accent-ink">{o.packageName} (Full License)</span>
+                          {o.credits === 0 ? (
+                            <span className="font-medium text-accent-ink">{o.packageName}</span>
                           ) : (
                             `${o.packageName} (${o.credits} cr)`
                           )}

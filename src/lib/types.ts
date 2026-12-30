@@ -98,11 +98,23 @@ export interface UserProfile {
   updatedAt: string;
 }
 
+export type PaymentMethod = 'qrph' | 'paypal';
+
 export interface QrPhConfig {
   enabled: boolean;
   accountName: string;
   instructions: string;
   qrImageDataUrl: string;
+  updatedAt: string;
+  updatedBy?: string;
+}
+
+export interface PayPalConfig {
+  enabled: boolean;
+  paypalEmail: string;
+  paypalMeUrl: string;
+  accountName: string;
+  instructions: string;
   updatedAt: string;
   updatedBy?: string;
 }
@@ -116,7 +128,7 @@ export interface PaymentOrder {
   packageName: string;
   amountPhp: number;
   credits: number;
-  paymentMethod: 'qrph';
+  paymentMethod: PaymentMethod;
   referenceNumber: string;
   senderName?: string;
   notes?: string;

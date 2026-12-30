@@ -29,8 +29,15 @@ export function getAvailablePaymentMethods() {
     qrph: {
       available: true,
       mode: 'manual_qr' as const,
-      label: 'QR Ph (Owner QR Code)',
+      label: 'QR Ph (Philippines — GCash, Maya & PH Banks)',
       currency: 'PHP' as const,
+      verification: 'manual_owner_review' as const,
+    },
+    paypal: {
+      available: true,
+      mode: 'manual_paypal' as const,
+      label: 'PayPal (International — Cards & PayPal Balance)',
+      currency: 'PHP/USD' as const,
       verification: 'manual_owner_review' as const,
     },
   };
