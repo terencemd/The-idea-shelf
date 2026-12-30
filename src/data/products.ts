@@ -266,22 +266,4 @@ export const INITIAL_PRODUCTS: DigitalProduct[] = [
     image: PRODUCT_IMAGES['medledger'].src,
     relatedToolIds: ['invoice-generator', 'income-tax-calculator'],
   },
-  {
-    id: 'mednote-ph',
-    slug: 'mednote-ph',
-    name: 'MedNote PH',
-    tagline: 'Online written medical certificates, fit-to-work clearances, lab requests & lab interpretations.',
-    category: 'Software',
-    division: 'BusinessShelf',
-    description:
-      'Asynchronous online medical document portal reviewed by PRC-licensed physicians. Request Medical Certificates, Fit-to-Work Clearances, General Medicine Lab Requests, and Typewritten Lab Result Interpretations with QR Ph / GCash / Maya payment verification, simple 5-digit reference IDs, and mobile-ready PDF downloads.',
-    pricePhp: 300,
-    status: 'published',
-    salesMode: 'native',
-    hasAttachedFile: false,
-    formats: ['Web App', 'Signed PDF'],
-    compatibility: 'Modern mobile & desktop browsers (iOS, Android, desktop)',
-    image: PRODUCT_IMAGES['mednote-ph'].src,
-    relatedToolIds: ['pdf-merge-split', 'image-compressor'],
-  },
 ];

@@ -4,8 +4,6 @@ declare module 'firebase/app' {
     options: Record<string, unknown>;
   }
   export function initializeApp(config: Record<string, unknown>, name?: string): FirebaseApp;
-  export function getApps(): FirebaseApp[];
-  export function getApp(name?: string): FirebaseApp;
 }
 
 declare module 'firebase/auth' {
@@ -40,9 +38,7 @@ declare module 'firebase/auth' {
     user: User;
   }
 
-  export class GoogleAuthProvider {
-    setCustomParameters(params: Record<string, string>): GoogleAuthProvider;
-  }
+  export class GoogleAuthProvider {}
 
   export function getAuth(app?: FirebaseApp): Auth;
   export function signInWithPopup(auth: Auth, provider: GoogleAuthProvider): Promise<UserCredential>;
@@ -63,7 +59,6 @@ declare module 'firebase/firestore' {
   export type CollectionReference<T = DocumentData> = { id: string; path: string; readonly __type?: T };
   export type Query<T = DocumentData> = { readonly __query?: T };
   export type QueryConstraint = { readonly type: string };
-  export type Unsubscribe = () => void;
 
   export interface DocumentSnapshot<T = DocumentData> {
     id: string;
@@ -90,13 +85,6 @@ declare module 'firebase/firestore' {
     delete(docRef: DocumentReference<any>): Transaction;
   }
 
-  export interface WriteBatch {
-    set<T = DocumentData>(docRef: DocumentReference<T>, data: T, options?: { merge?: boolean }): WriteBatch;
-    update(docRef: DocumentReference<any>, data: Record<string, any>): WriteBatch;
-    delete(docRef: DocumentReference<any>): WriteBatch;
-    commit(): Promise<void>;
-  }
-
   export function getFirestore(app?: FirebaseApp, databaseId?: string): Firestore;
   export function doc(parent: Firestore | CollectionReference<any>, path: string, ...pathSegments: string[]): DocumentReference<any>;
   export function collection(parent: Firestore | DocumentReference<any>, path: string, ...pathSegments: string[]): CollectionReference<any>;
@@ -107,19 +95,11 @@ declare module 'firebase/firestore' {
   export function deleteDoc(ref: DocumentReference<any>): Promise<void>;
   export function addDoc<T = DocumentData>(ref: CollectionReference<T>, data: T): Promise<DocumentReference<T>>;
   export function getDocs<T = DocumentData>(queryRef: Query<T> | CollectionReference<T>): Promise<QuerySnapshot<T>>;
-  export function onSnapshot<T = DocumentData>(
-    queryRef: Query<T> | CollectionReference<T>,
-    onNext: (snapshot: QuerySnapshot<T>) => void,
-    onError?: (error: Error) => void
-  ): Unsubscribe;
   export function query<T = DocumentData>(ref: Query<T> | CollectionReference<T>, ...constraints: QueryConstraint[]): Query<T>;
   export function where(fieldPath: string, opStr: string, value: unknown): QueryConstraint;
   export function orderBy(fieldPath: string, directionStr?: 'asc' | 'desc'): QueryConstraint;
   export function limit(n: number): QueryConstraint;
   export function increment(n: number): any;
-  export function serverTimestamp(): any;
-  export function deleteField(): any;
-  export function writeBatch(firestore: Firestore): WriteBatch;
   export function runTransaction<T>(firestore: Firestore, updateFunction: (transaction: Transaction) => Promise<T>): Promise<T>;
 }
 

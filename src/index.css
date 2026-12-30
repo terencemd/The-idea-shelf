@@ -150,15 +150,6 @@
   transition: none;
 }
 
-.font-mono-tabular {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-.font-doc-serif {
-  font-family: Georgia, "Times New Roman", serif;
-}
-
 @media print {
   @page {
     size: landscape;
@@ -166,23 +157,6 @@
   }
   .no-print {
     display: none !important;
-  }
-  .print-only-container {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    box-shadow: none !important;
-    border: none !important;
-  }
-  .print-document-sheet {
-    box-shadow: none !important;
-    border: 1px solid #e5e7eb !important;
-    border-radius: 0 !important;
-    padding: 20px 24px !important;
-    page-break-inside: avoid;
-    break-inside: avoid;
   }
   body {
     background: #FFFFFF !important;

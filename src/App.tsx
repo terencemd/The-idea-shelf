@@ -60,7 +60,6 @@ import { PayrollProApp } from './components/payroll/PayrollProApp';
 import { StatsProApp } from './components/stats/StatsProApp';
 import { MedBoardQBankApp } from './components/qbank/MedBoardQBankApp';
 import { MedLedgerApp } from './components/medledger/MedLedgerApp';
-import { MedNoteApp } from './components/mednote/MedNoteApp';
 import { TemplateStudioApp } from './components/templates/TemplateStudioApp';
 import type { TemplateId } from './components/templates/types';
 import { ProductReviewsSection } from './components/ProductReviewsSection';
@@ -215,7 +214,6 @@ function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
     '/stats-pro': 'stats-pro',
     '/med-board-qbank': 'med-board-qbank',
     '/medledger': 'medledger',
-    '/mednote': 'mednote',
   };
   if (directViewMap[cleanPath]) {
     return { ...fallback, view: directViewMap[cleanPath] };
@@ -228,7 +226,6 @@ function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
   if (hash === '#stats-pro') return { ...fallback, view: 'stats-pro' };
   if (hash === '#med-board-qbank') return { ...fallback, view: 'med-board-qbank' };
   if (hash === '#medledger') return { ...fallback, view: 'medledger' };
-  if (hash === '#mednote') return { ...fallback, view: 'mednote' };
   if (hash === '#airbnb-template') return { ...fallback, view: 'templates', templateId: 'airbnb-website-template' };
   if (hash === '#dental-template') return { ...fallback, view: 'templates', templateId: 'dental-studio-template' };
   if (hash === '#clinic-template') return { ...fallback, view: 'templates', templateId: 'clinic-website-template' };
@@ -266,8 +263,6 @@ function getPathForView(next: AppView, templateId: TemplateId, policyKey: string
       return '/med-board-qbank';
     case 'medledger':
       return '/medledger';
-    case 'mednote':
-      return '/mednote';
     case 'templates':
       return `/templates/${templateId}`;
     case 'policy':
@@ -1995,7 +1990,7 @@ export default function App() {
                         PHP {p.pricePhp.toLocaleString()}
                       </span>
                       <span className={`text-[12px] font-semibold ${
-                        isLive || isEbookReady || p.id === 'medledger' || p.id === 'mednote-ph' || p.id === 'clinic-website-template' || p.id === 'airbnb-website-template' || p.id === 'dental-studio-template'
+                        isLive || isEbookReady || p.id === 'medledger' || p.id === 'clinic-website-template' || p.id === 'airbnb-website-template' || p.id === 'dental-studio-template'
                           ? 'text-accent-ink dark:text-[#FAFAFA]'
                           : 'text-[#6B7280] dark:text-[#A1A1AA]'
                       }`}>
@@ -2003,7 +1998,7 @@ export default function App() {
                           ? 'Open web app ↗'
                           : p.id === 'clinic-website-template' || p.id === 'airbnb-website-template' || p.id === 'dental-studio-template'
                             ? 'Interactive preview ready'
-                            : p.id === 'medledger' || p.id === 'mednote-ph'
+                            : p.id === 'medledger'
                               ? 'Interactive app ready'
                               : isLive
                                 ? 'Free trial'
@@ -2215,16 +2210,6 @@ export default function App() {
                       <ArrowRight className="h-4 w-4" />
                     </button>
                   )}
-                  {selectedProduct.id === 'mednote-ph' && (
-                    <button
-                      type="button"
-                      onClick={() => navigate('mednote')}
-                      className="inline-flex h-11 items-center gap-2 rounded-md bg-[#d92140] px-5 text-[14px] font-semibold text-white hover:bg-[#be1936]"
-                    >
-                      Open MedNote PH
-                      <ArrowRight className="h-4 w-4" />
-                    </button>
-                  )}
                   {(selectedProduct.id === 'clinic-website-template' ||
                     selectedProduct.id === 'airbnb-website-template' ||
                     selectedProduct.id === 'dental-studio-template') && (
@@ -2362,11 +2347,6 @@ export default function App() {
         {/* MEDLEDGER APP */}
         {view === 'medledger' && (
           <MedLedgerApp user={user} onSignIn={handleSignIn} onBack={() => navigate('businessshelf')} />
-        )}
-
-        {/* MEDNOTE PH APP */}
-        {view === 'mednote' && (
-          <MedNoteApp onBack={() => navigate('businessshelf')} />
         )}
 
         {/* WEBSITE TEMPLATE STUDIO */}
