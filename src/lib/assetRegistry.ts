@@ -221,6 +221,11 @@ export const PRODUCT_ASSETS: Record<string, ShelfAssetEntry> = {
     "src": "/shelf/product-medledger.webp",
     "alt": "MedLedger illustration",
     "title": "MedLedger"
+  },
+  "mednote-ph": {
+    "src": "/shelf/product-mednote-ph.png",
+    "alt": "MedNote PH logo",
+    "title": "MedNote PH"
   }
 };
 

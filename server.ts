@@ -356,6 +356,151 @@ app.post('/api/ai/ocr', async (req, res) => {
   }
 });
 
+const MedNoteVerifyReceiptSchema = z.object({
+  receiptDataUrl: z.string().min(20).max(9_000_000),
+  mimeType: z.string().min(3).max(80).optional(),
+  expectedAmount: z.number().min(0).max(100_000),
+  paymentApp: z.string().min(2).max(60),
+  typedReference: z.string().min(2).max(80),
+});
+
+app.post('/api/mednote/verify-receipt', async (req, res) => {
+  const parsed = MedNoteVerifyReceiptSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: 'Invalid receipt payload.' });
+  }
+
+  const { receiptDataUrl, mimeType, expectedAmount, paymentApp, typedReference } = parsed.data;
+  const commaIdx = receiptDataUrl.indexOf(',');
+  if (commaIdx === -1) {
+    return res.status(400).json({ error: 'Malformed receiptDataUrl.' });
+  }
+  const header = receiptDataUrl.slice(0, commaIdx);
+  const base64Data = receiptDataUrl.slice(commaIdx + 1);
+  const detectedMime = header.match(/data:([^;]+)/i)?.[1] || mimeType || 'image/jpeg';
+
+  const normalizeRef = (raw: unknown) =>
+    String(raw || '')
+      .trim()
+      .toUpperCase()
+      .replace(/[\s\-_.#]/g, '');
+
+  const recipientKeywords = (process.env.CLINIC_RECIPIENT_KEYWORDS || 'BURGO,MEDNOTE')
+    .split(',')
+    .map((s) => s.trim().toUpperCase())
+    .filter(Boolean);
+
+  try {
+    const result = await runGeminiImageOcr({
+      base64Data,
+      mimeType: detectedMime,
+      prompt: `You are verifying a Philippine payment receipt screenshot (GCash, Maya, or QR Ph / InstaPay bank transfer) for MedNote PH.
+Return ONLY valid JSON matching this schema (no markdown fences):
+{
+  "isReceipt": boolean,
+  "paymentAppDetected": string | null,
+  "extractedAmount": number | null,
+  "extractedReference": string | null,
+  "extractedRecipient": string | null,
+  "extractedDateTime": string | null,
+  "looksAlteredOrSuspicious": boolean,
+  "notes": string
+}
+Rules:
+- extractedAmount must be a plain number in PHP (e.g. 350).
+- extractedReference must be the exact Transaction / Reference Number shown on the receipt, or null if unreadable.
+- If the image is NOT a payment receipt, set isReceipt=false.`,
+      systemInstruction:
+        'You are a strict Philippine payment receipt verifier. Output ONLY raw JSON. Never fabricate unreadable numbers.',
+    });
+
+    const cleanedText = result.text.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+    let extracted: Record<string, unknown> = {};
+    try {
+      extracted = JSON.parse(cleanedText);
+    } catch {
+      extracted = {};
+    }
+
+    const flags: string[] = [];
+    const checkedAt = new Date().toISOString();
+    const normTyped = normalizeRef(typedReference);
+    const normExtracted = normalizeRef(extracted.extractedReference);
+    const amountNum =
+      typeof extracted.extractedAmount === 'number' && !Number.isNaN(extracted.extractedAmount)
+        ? extracted.extractedAmount
+        : null;
+
+    if (!extracted.isReceipt) {
+      flags.push('Uploaded image does not appear to be a valid payment receipt.');
+    }
+    if (extracted.looksAlteredOrSuspicious) {
+      flags.push('Receipt image shows signs of editing or suspicious formatting.');
+    }
+    if (amountNum === null) {
+      flags.push('Could not read payment amount on receipt.');
+    } else if (amountNum < expectedAmount) {
+      flags.push(
+        `Amount mismatch: receipt shows ₱${amountNum.toLocaleString('en-PH')}, expected ₱${expectedAmount.toLocaleString('en-PH')}.`,
+      );
+    }
+    if (!normExtracted) {
+      flags.push('Could not read Reference Number on receipt.');
+    } else if (normTyped && normExtracted !== normTyped) {
+      flags.push(
+        `Reference mismatch: receipt shows "${String(extracted.extractedReference)}", typed "${typedReference}".`,
+      );
+    }
+    if (typeof extracted.extractedRecipient === 'string' && recipientKeywords.length > 0) {
+      const upperRecip = extracted.extractedRecipient.toUpperCase();
+      if (!recipientKeywords.some((kw) => upperRecip.includes(kw))) {
+        flags.push(
+          `Recipient check: receipt shows "${extracted.extractedRecipient}" (verify this is your clinic account).`,
+        );
+      }
+    }
+
+    const status = flags.length === 0 ? 'ai_verified' : 'ai_flagged';
+    const summary =
+      status === 'ai_verified'
+        ? `AI matched ₱${amountNum} (${String(extracted.paymentAppDetected || paymentApp)}) & Ref ${String(extracted.extractedReference)}.`
+        : `AI flagged ${flags.length} issue${flags.length === 1 ? '' : 's'} — please review receipt before issuing.`;
+
+    return res.json({
+      configured: true,
+      status,
+      summary,
+      extractedAmount: amountNum ?? undefined,
+      extractedReference:
+        typeof extracted.extractedReference === 'string' ? extracted.extractedReference : undefined,
+      extractedRecipient:
+        typeof extracted.extractedRecipient === 'string' ? extracted.extractedRecipient : undefined,
+      extractedDateTime:
+        typeof extracted.extractedDateTime === 'string' ? extracted.extractedDateTime : undefined,
+      flags,
+      checkedAt,
+      verifiedBy: 'gemini-2.5-flash',
+    });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : '';
+    if (message === 'GEMINI_NOT_CONFIGURED') {
+      return res.json({
+        configured: false,
+        status: 'unverified',
+        summary: 'AI receipt check not yet enabled (GEMINI_API_KEY not set). Receipt saved for manual review.',
+        checkedAt: new Date().toISOString(),
+      });
+    }
+    return res.json({
+      configured: true,
+      status: 'unverified',
+      summary: 'AI receipt check encountered an error — receipt saved for manual review.',
+      flags: [],
+      checkedAt: new Date().toISOString(),
+    });
+  }
+});
+
 // ============================================================
 // SHELF ASSISTANT AGENT (FAQ-FIRST + TOOL-CALLING CONCIERGE)
 // ============================================================

@@ -198,4 +198,5 @@ export type AppView =
   | 'stats-pro'
   | 'med-board-qbank'
   | 'medledger'
+  | 'mednote'
   | 'templates';
