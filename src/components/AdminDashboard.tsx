@@ -845,13 +845,13 @@ export function AdminDashboard({
                 />
               </div>
               <div>
-                <label className="text-xs font-medium text-[#6B7280]">PayPal.me Link (optional)</label>
+                <label className="text-xs font-medium text-[#6B7280]">PayPal Payment Link / PayPal.me URL</label>
                 <input
                   type="url"
                   maxLength={300}
                   value={paypalMeUrl}
                   onChange={(e) => setPaypalMeUrl(e.target.value)}
-                  placeholder="https://paypal.me/yourhandle"
+                  placeholder="https://www.paypal.com/ncp/payment/..."
                   className="mt-1 w-full rounded-lg border border-[#D4D4D8] dark:border-gray-700 bg-white dark:bg-[#09090B] px-3 py-2 text-sm"
                 />
               </div>
