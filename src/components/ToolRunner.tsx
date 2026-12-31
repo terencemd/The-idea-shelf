@@ -11,7 +11,6 @@ import { AiAndOcrWorkspace } from './tools/AiAndOcrTools';
 import { FreeConverterWorkspace } from './tools/FreeConverterTools';
 import { LiveCurrencyConverter } from './tools/SimilarityAndFxTools';
 import { IntegrityCheckerWorkspace } from './tools/IntegrityCheckerWorkspace';
-import { SeoGuideSection } from './SeoGuideSection';
 
 interface ToolRunnerProps {
   tool: ToolDefinition;
@@ -174,9 +173,9 @@ export function ToolRunner({
               <span aria-hidden="true">·</span>
               <span>Output: {tool.outputFormat}</span>
             </div>
-            <h1 className="mt-1 text-[24px] font-semibold tracking-[-0.02em] text-[#111827] sm:text-[28px] dark:text-[#FAFAFA]">
+            <h2 className="mt-1 text-[22px] font-semibold tracking-[-0.02em] text-[#111827] sm:text-[24px] dark:text-[#FAFAFA]">
               {tool.name}
-            </h1>
+            </h2>
             <p className="mt-1.5 text-[14px] leading-[1.55] text-[#6B7280] dark:text-[#A1A1AA]">{tool.description}</p>
           </div>
         </div>
@@ -217,12 +216,9 @@ export function ToolRunner({
       )}
 
       {/* Primary Interactive Tool Workspace */}
-      <div className="mt-6 rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-5 sm:p-7 dark:border-[#27272A] dark:bg-[#18181B]">
+      <div className="mt-6 min-h-[360px] rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-5 sm:p-7 dark:border-[#27272A] dark:bg-[#18181B]">
         {renderWorkspace()}
       </div>
-
-      {/* Curated PH Guide, FAQs & Direct Share Link */}
-      <SeoGuideSection idOrSlug={tool.id} shareLabel="Share tool link" />
 
       {relatedProducts.length > 0 && (
         <section className="mt-10 border-t border-[#E5E7EB] pt-8 dark:border-[#27272A]">

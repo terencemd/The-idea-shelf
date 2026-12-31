@@ -1,7 +1,13 @@
-import { ALL_TOOLS } from '../src/data/tools.ts';
+import { ALL_TOOLS, TOOL_CATEGORIES } from '../src/data/tools.ts';
 import { INITIAL_PRODUCTS } from '../src/data/products.ts';
 import { POLICIES } from '../src/data/content.ts';
 import { getSeoGuide, type SeoFaqItem } from '../src/data/seoGuides.ts';
+import {
+  getCategorySeoContent,
+  getToolRichContent,
+  getToolsForCategory,
+  type ToolRichContent,
+} from '../src/data/toolContent/index.ts';
 import type { Article, DigitalProduct, ProductSeoOverride, SeoSiteConfig } from '../src/lib/types.ts';
 
 export interface SeoPageMeta {
@@ -363,18 +369,68 @@ export function resolveSeoMetadata(
     };
   }
 
+  // Tool category page: /tools/category/:category
+  if (cleanPath.startsWith('/tools/category/')) {
+    const catId = decodeURIComponent(cleanPath.slice('/tools/category/'.length)).toLowerCase();
+    const catSeo = getCategorySeoContent(catId);
+    if (catSeo) {
+      const canonicalPath = `/tools/category/${catSeo.id}`;
+      const catTools = getToolsForCategory(catSeo.id);
+      const siblingCats = TOOL_CATEGORIES.filter((c) => c.id !== catSeo.id);
+      const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+        { name: 'Home', path: '/' },
+        { name: 'Tools', path: '/tools' },
+        { name: catSeo.name, path: canonicalPath },
+      ]);
+
+      return {
+        title: catSeo.seoTitle,
+        description: catSeo.metaDescription,
+        canonicalPath,
+        canonicalUrl: `${baseUrl}${canonicalPath}`,
+        ogType: 'website',
+        ogImage: defaultOgImage,
+        statusCode: 200,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'CollectionPage',
+              name: catSeo.h1,
+              description: catSeo.metaDescription,
+              url: `${baseUrl}${canonicalPath}`,
+            },
+            breadcrumbNode,
+          ],
+        },
+        prerenderedHtml: renderPrerenderShell({
+          h1: catSeo.h1,
+          bodyParagraphs: catSeo.intro,
+          links: [
+            ...catTools.map((t) => ({
+              href: `/tools/${t.slug}`,
+              label: `${t.name} — ${t.description}`,
+            })),
+            ...siblingCats.map((c) => ({
+              href: `/tools/category/${c.id}`,
+              label: `Category: ${c.name}`,
+            })),
+          ],
+        }),
+      };
+    }
+  }
+
   // Tool detail: /tools/:slug
   if (cleanPath.startsWith('/tools/')) {
     const slug = decodeURIComponent(cleanPath.slice('/tools/'.length));
     const tool = ALL_TOOLS.find((t) => t.slug === slug || t.id === slug);
     if (tool) {
       const canonicalPath = `/tools/${tool.slug}`;
-      const guide = getSeoGuide(tool.id) || getSeoGuide(tool.slug);
-      const freeBadge = tool.permanentlyFree ? 'Free Online Tool' : 'Online Tool';
-      const title = guide?.seoTitle || `${tool.name} — ${freeBadge} | ${SITE_NAME}`;
-      const description =
-        guide?.seoDescription ||
-        (tool.statusNote ? `${tool.description} ${tool.statusNote}` : tool.description).slice(0, 160);
+      const catMeta = TOOL_CATEGORIES.find((c) => c.id === tool.category);
+      const rich: ToolRichContent | undefined = getToolRichContent(tool.slug);
+      const title = rich?.seoTitle || `${tool.name} — Online Tool | ${SITE_NAME}`;
+      const description = (rich?.metaDescription || tool.description).slice(0, 160);
 
       const appNode: Record<string, unknown> = {
         '@type': 'SoftwareApplication',
@@ -389,7 +445,7 @@ export function resolveSeoMetadata(
           priceCurrency: 'PHP',
           description: tool.permanentlyFree
             ? 'Permanently free'
-            : '3 complimentary trial uses, then pay-per-use credits',
+            : 'Complimentary free trial uses, then pay-per-use credits',
         },
         publisher: {
           '@type': 'Organization',
@@ -398,17 +454,19 @@ export function resolveSeoMetadata(
         },
       };
 
-      const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+      const breadcrumbItems = [
         { name: 'Home', path: '/' },
         { name: 'Tools', path: '/tools' },
+        ...(catMeta ? [{ name: catMeta.name, path: `/tools/category/${catMeta.id}` }] : []),
         { name: tool.name, path: canonicalPath },
-      ]);
+      ];
+      const breadcrumbNode = buildBreadcrumbList(baseUrl, breadcrumbItems);
 
       const graph: Record<string, unknown>[] = [appNode, breadcrumbNode];
-      if (guide?.faqs?.length) {
+      if (rich?.faq?.length) {
         graph.push({
           '@type': 'FAQPage',
-          mainEntity: guide.faqs.map((f: SeoFaqItem) => ({
+          mainEntity: rich.faq.map((f) => ({
             '@type': 'Question',
             name: f.question,
             acceptedAnswer: { '@type': 'Answer', text: f.answer },
@@ -416,9 +474,65 @@ export function resolveSeoMetadata(
         });
       }
 
-      const relatedTools = (tool.relatedToolIds || [])
-        .map((id) => ALL_TOOLS.find((t) => t.id === id))
+      const relatedTools = (rich?.related || [])
+        .map((s) => ALL_TOOLS.find((t) => t.slug === s || t.id === s))
         .filter((t): t is NonNullable<typeof t> => Boolean(t));
+
+      const breadcrumbHtml = breadcrumbItems
+        .map((b, idx) =>
+          idx < breadcrumbItems.length - 1
+            ? `<a href="${escapeHtmlAttr(b.path)}">${escapeHtmlText(b.name)}</a>`
+            : `<span aria-current="page">${escapeHtmlText(b.name)}</span>`,
+        )
+        .join(' › ');
+
+      const stepsHtml = rich?.steps?.length
+        ? `<section><h2>How to Use ${escapeHtmlText(tool.name)} Step by Step</h2><ol>${rich.steps
+            .map((s) => `<li>${escapeHtmlText(s)}</li>`)
+            .join('')}</ol></section>`
+        : '';
+
+      const exampleHtml = rich?.example
+        ? `<section><h2>${escapeHtmlText(rich.example.title)}</h2><p>${escapeHtmlText(
+            rich.example.scenario,
+          )}</p><dl>${rich.example.inputs
+            .map((i) => `<dt>${escapeHtmlText(i.label)}</dt><dd>${escapeHtmlText(i.value)}</dd>`)
+            .join('')}</dl><p><strong>${escapeHtmlText(rich.example.resultSummary)}</strong></p></section>`
+        : '';
+
+      const tableHtml = rich?.table
+        ? `<section><h2>${escapeHtmlText(rich.table.caption)}</h2><table><thead><tr>${rich.table.headers
+            .map((h) => `<th>${escapeHtmlText(h)}</th>`)
+            .join('')}</tr></thead><tbody>${rich.table.rows
+            .map((r) => `<tr>${r.map((c) => `<td>${escapeHtmlText(c)}</td>`).join('')}</tr>`)
+            .join('')}</tbody></table>${
+            rich.table.sourceUrl
+              ? `<p>Official reference: <a href="${escapeHtmlAttr(rich.table.sourceUrl)}" rel="noopener noreferrer">${escapeHtmlText(
+                  rich.table.sourceLabel || rich.table.sourceUrl,
+                )}</a></p>`
+              : ''
+          }</section>`
+        : '';
+
+      const faqHtml = rich?.faq?.length
+        ? `<section><h2>Frequently Asked Questions</h2>${rich.faq
+            .map((f) => `<h3>${escapeHtmlText(f.question)}</h3><p>${escapeHtmlText(f.answer)}</p>`)
+            .join('')}</section>`
+        : '';
+
+      const relatedHtml = relatedTools.length
+        ? `<nav aria-label="Related tools"><h2>More ${escapeHtmlText(
+            catMeta?.name || 'Related',
+          )} Tools</h2><ul>${relatedTools
+            .map((rt) => `<li><a href="/tools/${escapeHtmlAttr(rt.slug)}">${escapeHtmlText(rt.name)}</a></li>`)
+            .join('')}</ul></nav>`
+        : '';
+
+      const prerenderedHtml = `<div data-ssr-snapshot="true" style="max-width:960px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#111827"><nav aria-label="Breadcrumb">${breadcrumbHtml}</nav><main><h1>${escapeHtmlText(
+        rich?.h1 || tool.name,
+      )}</h1><p>${escapeHtmlText(tool.description)}</p><section><h2>About ${escapeHtmlText(
+        tool.name,
+      )}</h2>${(rich?.intro || []).map((p) => `<p>${escapeHtmlText(p)}</p>`).join('')}</section>${stepsHtml}${exampleHtml}${tableHtml}${faqHtml}${relatedHtml}</main></div>`;
 
       return {
         title,
@@ -429,17 +543,7 @@ export function resolveSeoMetadata(
         ogImage: defaultOgImage,
         statusCode: 200,
         jsonLd: { '@context': 'https://schema.org', '@graph': graph },
-        prerenderedHtml: renderPrerenderShell({
-          h1: tool.name,
-          subtitle: tool.description,
-          bodyParagraphs: [
-            tool.statusNote || '',
-            guide?.summary || '',
-          ],
-          bullets: guide?.keyPoints || tool.instructions || [],
-          faqs: guide?.faqs,
-          links: relatedTools.map((t) => ({ href: `/tools/${t.slug}`, label: t.name })),
-        }),
+        prerenderedHtml,
       };
     }
   }
@@ -943,6 +1047,36 @@ export interface SitemapEntry {
   changefreq: string;
 }
 
+/**
+ * Returns a canonical 301 redirect target path when the incoming path is a
+ * trailing-slash duplicate or a non-canonical tool/product ID alias.
+ */
+export function getCanonicalRedirectPath(rawPath: string): string | null {
+  if (!rawPath || rawPath === '/') return null;
+  // Strip trailing slash on non-root paths
+  if (rawPath.length > 1 && rawPath.endsWith('/')) {
+    const trimmed = rawPath.replace(/\/+$/, '') || '/';
+    return getCanonicalRedirectPath(trimmed) || trimmed;
+  }
+  // Canonicalize /tools/:id -> /tools/:slug
+  if (rawPath.startsWith('/tools/') && !rawPath.startsWith('/tools/category/')) {
+    const seg = decodeURIComponent(rawPath.slice('/tools/'.length));
+    const found = ALL_TOOLS.find((t) => t.id === seg || t.slug === seg);
+    if (found && found.slug !== seg) {
+      return `/tools/${found.slug}`;
+    }
+  }
+  // Canonicalize /products/:id -> /products/:slug
+  if (rawPath.startsWith('/products/')) {
+    const seg = decodeURIComponent(rawPath.slice('/products/'.length));
+    const found = INITIAL_PRODUCTS.find((p) => p.id === seg || p.slug === seg);
+    if (found && found.slug !== seg) {
+      return `/products/${found.slug}`;
+    }
+  }
+  return null;
+}
+
 export function getSitemapEntries(context: SeoResolveContext = {}, defaultLastmod = DEFAULT_LASTMOD): SitemapEntry[] {
   const overrides = context.seoConfig?.productOverrides || {};
   const configDate = (context.seoConfig?.updatedAt || '').slice(0, 10) || defaultLastmod;
@@ -967,6 +1101,15 @@ export function getSitemapEntries(context: SeoResolveContext = {}, defaultLastmo
     { path: '/med-board-qbank', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
     { path: '/medledger', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
   ];
+
+  for (const cat of TOOL_CATEGORIES) {
+    entries.push({
+      path: `/tools/category/${cat.id}`,
+      lastmod: defaultLastmod,
+      priority: '0.8',
+      changefreq: 'weekly',
+    });
+  }
 
   for (const tool of ALL_TOOLS) {
     entries.push({

@@ -218,6 +218,7 @@ export interface Article {
 export type AppView =
   | 'home'
   | 'tools'
+  | 'tool-category'
   | 'tool-detail'
   | 'store'
   | 'product-detail'

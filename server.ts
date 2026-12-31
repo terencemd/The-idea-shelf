@@ -47,6 +47,7 @@ import {
   buildAdsTxt,
   buildRobotsTxt,
   buildSitemapXml,
+  getCanonicalRedirectPath,
   injectMonetizationScripts,
   injectSeoIntoHtml,
   normalizeBaseUrl,
@@ -1103,9 +1104,24 @@ async function startServer() {
         middlewareMode: true,
         ws: process.env.DISABLE_HMR === 'true' ? false : { server: httpServer },
       },
-      appType: 'spa',
+      appType: 'custom',
     });
     app.use(vite.middlewares);
+    app.get('*', async (req, res, next) => {
+      if (req.path.startsWith('/api/') || req.path.includes('.')) return next();
+      const redirectTo = getCanonicalRedirectPath(req.path);
+      if (redirectTo) return res.redirect(301, redirectTo);
+      try {
+        const rawHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+        const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
+        const base = getCanonicalBase(req);
+        const seoMeta = resolveSeoMetadata(req.path, base);
+        const html = injectSeoIntoHtml(transformed, seoMeta);
+        return res.status(seoMeta.statusCode || 200).setHeader('Content-Type', 'text/html; charset=utf-8').send(html);
+      } catch (e) {
+        return next(e);
+      }
+    });
   } else {
     const distPath = path.resolve(process.cwd(), 'dist');
     const indexHtmlPath = path.join(distPath, 'index.html');
@@ -1128,6 +1144,10 @@ async function startServer() {
     );
 
     app.get('*', async (req, res) => {
+      const redirectTo = getCanonicalRedirectPath(req.path);
+      if (redirectTo) {
+        return res.redirect(301, redirectTo);
+      }
       if (!baseIndexHtml) {
         return res.sendFile(indexHtmlPath);
       }
