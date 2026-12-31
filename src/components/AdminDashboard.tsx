@@ -29,6 +29,7 @@ import {
 } from '../lib/firebase';
 import type { DigitalProduct, PaymentOrder, PayPalConfig, QrPhConfig, ToolDefinition } from '../lib/types';
 import { DEFAULT_PAYPAL_CONFIG } from './PayPalPaymentCard';
+import { AdminSeoPanel } from './AdminSeoPanel';
 
 type OpsMode = 'daily_brief' | 'qrph_triage' | 'rate_watchdog' | 'site_health' | 'full_autopilot';
 
@@ -187,7 +188,7 @@ export function AdminDashboard({
   products: DigitalProduct[];
   onSignIn: () => void;
 }) {
-  const [tab, setTab] = useState<'overview' | 'qrph' | 'ai' | 'autopilot' | 'integrations' | 'tools' | 'products' | 'rates'>('overview');
+  const [tab, setTab] = useState<'overview' | 'qrph' | 'ai' | 'autopilot' | 'seo' | 'integrations' | 'tools' | 'products' | 'rates'>('overview');
   const [integrations, setIntegrations] = useState<IntegrationItem[]>([]);
   const [spend, setSpend] = useState<SpendInfo | null>(null);
   const [rates, setRates] = useState<RateTableItem[]>([]);
@@ -660,6 +661,7 @@ export function AdminDashboard({
           ['qrph', `Payments${pendingOrders.length ? ` (${pendingOrders.length})` : ''}`],
           ['ai', 'AI Briefs'],
           ['autopilot', 'Autopilot'],
+          ['seo', 'SEO & Resources'],
           ['integrations', 'Integrations'],
           ['tools', `Tools (${allTools.length})`],
           ['products', `Products (${products.length})`],
@@ -1359,6 +1361,7 @@ export function AdminDashboard({
           ))}
         </div>
       )}
+      {tab === 'seo' && <AdminSeoPanel user={user} />}
     </div>
   );
 }

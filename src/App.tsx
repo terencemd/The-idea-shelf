@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Bookmark,
@@ -37,6 +37,7 @@ import {
 } from './lib/firebase';
 import type {
   AppView,
+  Article,
   DigitalProduct,
   LicensedProductId,
   ProductEntitlement,
@@ -49,19 +50,9 @@ import { INITIAL_PRODUCTS } from './data/products';
 import { CREDIT_PACKAGES, HOMEPAGE_FAQS, POLICIES } from './data/content';
 import { BrandLogo } from './components/Logo';
 import { CategoryIcon, ProductIllustration, ToolIcon } from './components/ShelfAssets';
-import { ToolRunner } from './components/ToolRunner';
 import { ShelfAssistant } from './components/ShelfAssistant';
 import { PaywallModal } from './components/PaywallModal';
 import { SoftwareLicenseModal } from './components/SoftwareLicenseModal';
-import { MyShelfView } from './components/MyShelfView';
-import { AdminDashboard } from './components/AdminDashboard';
-import { ShiftCraftApp } from './components/shiftcraft/ShiftCraftApp';
-import { RentfolioApp } from './components/rentfolio/RentfolioApp';
-import { PayrollProApp } from './components/payroll/PayrollProApp';
-import { StatsProApp } from './components/stats/StatsProApp';
-import { MedBoardQBankApp } from './components/qbank/MedBoardQBankApp';
-import { MedLedgerApp } from './components/medledger/MedLedgerApp';
-import { TemplateStudioApp } from './components/templates/TemplateStudioApp';
 import type { TemplateId } from './components/templates/types';
 import { ProductReviewsSection } from './components/ProductReviewsSection';
 import { NarratedTutorialPlayer, TutorialVideoModal } from './components/NarratedTutorialPlayer';
@@ -70,6 +61,20 @@ import {
   getProductTutorial,
   type ProductTutorial,
 } from './data/productTutorials';
+
+// Code-split heavy workspaces & admin views to keep initial bundle lean (Core Web Vitals: LCP / INP)
+const ToolRunner = lazy(() => import('./components/ToolRunner').then((m) => ({ default: m.ToolRunner })));
+const MyShelfView = lazy(() => import('./components/MyShelfView').then((m) => ({ default: m.MyShelfView })));
+const AdminDashboard = lazy(() => import('./components/AdminDashboard').then((m) => ({ default: m.AdminDashboard })));
+const ShiftCraftApp = lazy(() => import('./components/shiftcraft/ShiftCraftApp').then((m) => ({ default: m.ShiftCraftApp })));
+const RentfolioApp = lazy(() => import('./components/rentfolio/RentfolioApp').then((m) => ({ default: m.RentfolioApp })));
+const PayrollProApp = lazy(() => import('./components/payroll/PayrollProApp').then((m) => ({ default: m.PayrollProApp })));
+const StatsProApp = lazy(() => import('./components/stats/StatsProApp').then((m) => ({ default: m.StatsProApp })));
+const MedBoardQBankApp = lazy(() => import('./components/qbank/MedBoardQBankApp').then((m) => ({ default: m.MedBoardQBankApp })));
+const MedLedgerApp = lazy(() => import('./components/medledger/MedLedgerApp').then((m) => ({ default: m.MedLedgerApp })));
+const TemplateStudioApp = lazy(() => import('./components/templates/TemplateStudioApp').then((m) => ({ default: m.TemplateStudioApp })));
+const ResourcesView = lazy(() => import('./components/ResourcesView').then((m) => ({ default: m.ResourcesView })));
+const AboutView = lazy(() => import('./components/AboutView').then((m) => ({ default: m.AboutView })));
 import { AdSlot } from './components/AdSlot';
 import { SeoGuideSection } from './components/SeoGuideSection';
 import { getSeoGuide } from './data/seoGuides';
@@ -161,6 +166,7 @@ interface ParsedUrlRoute {
   product: DigitalProduct | null;
   templateId: TemplateId;
   policyKey: string;
+  articleSlug: string | null;
 }
 
 function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
@@ -171,6 +177,7 @@ function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
     product: null,
     templateId: 'clinic-website-template',
     policyKey: 'privacy',
+    articleSlug: null,
   };
 
   // Tool detail: /tools/:slug
@@ -187,6 +194,13 @@ function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
     const found = INITIAL_PRODUCTS.find((p) => p.slug === slug || p.id === slug);
     if (found) return { ...fallback, view: 'product-detail', product: found };
     return { ...fallback, view: 'store' };
+  }
+
+  // Resource article detail: /resources/:slug
+  if (cleanPath.startsWith('/resources/')) {
+    const slug = decodeURIComponent(cleanPath.slice('/resources/'.length));
+    if (slug) return { ...fallback, view: 'article-detail', articleSlug: slug };
+    return { ...fallback, view: 'resources' };
   }
 
   // Template studio: /templates or /templates/:id
@@ -213,6 +227,8 @@ function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
     '/studyshelf': 'studyshelf',
     '/businessshelf': 'businessshelf',
     '/pricing': 'pricing',
+    '/resources': 'resources',
+    '/about': 'about',
     '/myshelf': 'myshelf',
     '/admin': 'admin',
     '/shiftcraft': 'shiftcraft',
@@ -240,7 +256,7 @@ function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
   return fallback;
 }
 
-function getPathForView(next: AppView, templateId: TemplateId, policyKey: string): string {
+function getPathForView(next: AppView, templateId: TemplateId, policyKey: string, articleSlug?: string | null): string {
   switch (next) {
     case 'home':
       return '/';
@@ -254,6 +270,12 @@ function getPathForView(next: AppView, templateId: TemplateId, policyKey: string
       return '/businessshelf';
     case 'pricing':
       return '/pricing';
+    case 'resources':
+      return '/resources';
+    case 'article-detail':
+      return articleSlug ? `/resources/${articleSlug}` : '/resources';
+    case 'about':
+      return '/about';
     case 'myshelf':
       return '/myshelf';
     case 'admin':
@@ -294,6 +316,9 @@ export default function App() {
   const [selectedTool, setSelectedTool] = useState<ToolDefinition | null>(initialRoute.tool);
   const [selectedProduct, setSelectedProduct] = useState<DigitalProduct | null>(initialRoute.product);
   const [activePolicyKey, setActivePolicyKey] = useState<string>(initialRoute.policyKey);
+  const [activeArticleSlug, setActiveArticleSlug] = useState<string | null>(initialRoute.articleSlug);
+  const [publishedArticles, setPublishedArticles] = useState<Article[]>([]);
+  const [articlesLoading, setArticlesLoading] = useState(false);
 
   // Navigation & Search
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -434,35 +459,74 @@ export default function App() {
       setSelectedProduct(parsed.product);
       setActiveTemplateId(parsed.templateId);
       setActivePolicyKey(parsed.policyKey);
+      setActiveArticleSlug(parsed.articleSlug);
       window.scrollTo({ top: 0 });
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  // Load published articles when visiting Resources / Article views
+  useEffect(() => {
+    if (view !== 'resources' && view !== 'article-detail') return;
+    let active = true;
+    setArticlesLoading(true);
+    fetch('/api/articles')
+      .then((r) => (r.ok ? r.json() : { articles: [] }))
+      .then((data) => {
+        if (active && Array.isArray(data.articles)) {
+          setPublishedArticles(data.articles as Article[]);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setArticlesLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [view]);
+
   // Keep document.title, description, and canonical link synced during SPA navigation
   useEffect(() => {
     if (typeof document === 'undefined' || typeof window === 'undefined') return;
-    let title = 'The Idea Shelf – Useful Philippine Tools, Calculators & Digital Products';
+    let title = 'The Idea Shelf PH – Useful Philippine Tools, Calculators & Digital Products';
     let description =
-      'Practical browser utilities, Philippine salary & BIR calculators, free plagiarism & AI writing checker, medical board QBank, and downloadable PDF ebooks.';
-    let canonicalPath = getPathForView(view, activeTemplateId, activePolicyKey);
+      'Practical browser utilities, Philippine salary & BIR calculators, free plagiarism & AI writing checker, medical board PLE QBank, and downloadable PDF ebooks.';
+    let canonicalPath = getPathForView(view, activeTemplateId, activePolicyKey, activeArticleSlug);
 
     if (view === 'tool-detail' && selectedTool) {
       const guide = getSeoGuide(selectedTool.id) || getSeoGuide(selectedTool.slug);
       title =
         guide?.seoTitle ||
-        `${selectedTool.name} — ${selectedTool.permanentlyFree ? 'Free Online Tool' : 'Online Tool'} | The Idea Shelf`;
+        `${selectedTool.name} — ${selectedTool.permanentlyFree ? 'Free Online Tool' : 'Online Tool'} | The Idea Shelf PH`;
       description = guide?.seoDescription || selectedTool.description;
       canonicalPath = `/tools/${selectedTool.slug}`;
     } else if (view === 'product-detail' && selectedProduct) {
       const guide = getSeoGuide(selectedProduct.id) || getSeoGuide(selectedProduct.slug);
       title =
         guide?.seoTitle ||
-        `${selectedProduct.name} (PHP ${selectedProduct.pricePhp.toLocaleString()}) | The Idea Shelf`;
+        `${selectedProduct.name} (PHP ${selectedProduct.pricePhp.toLocaleString()}) | The Idea Shelf PH`;
       description =
         guide?.seoDescription || `${selectedProduct.tagline} ${selectedProduct.description}`.slice(0, 160);
       canonicalPath = `/products/${selectedProduct.slug}`;
+    } else if (view === 'article-detail' && activeArticleSlug) {
+      const matched = publishedArticles.find((a) => a.slug === activeArticleSlug);
+      if (matched) {
+        title = matched.seoTitle || `${matched.title} | The Idea Shelf PH`;
+        description = matched.metaDescription || matched.excerpt;
+      }
+      canonicalPath = `/resources/${activeArticleSlug}`;
+    } else if (view === 'resources') {
+      title = 'Resources & Guides — Philippine Tax, PLE, Clinic & Landlord Playbooks | The Idea Shelf PH';
+      description =
+        'Practical guides and tutorials for Filipino physicians, medical students, clinic managers, and landlords from The Idea Shelf PH.';
+      canonicalPath = '/resources';
+    } else if (view === 'about') {
+      title = 'About The Idea Shelf PH — Practical Tools & Digital Products';
+      description =
+        'Learn about The Idea Shelf PH: local-first browser utilities, Philippine calculators, medical education resources, and one-time-license web apps.';
+      canonicalPath = '/about';
     } else if (view === 'tools') {
       title = `All ${ALL_TOOLS.length} Online Tools & Philippine Calculators | The Idea Shelf`;
     } else if (view === 'store') {
@@ -1106,6 +1170,13 @@ export default function App() {
 
       {/* MAIN CONTENT */}
       <main className="flex-1">
+        <Suspense
+          fallback={
+            <div className="mx-auto max-w-[1040px] px-4 py-16 text-center text-[14px] text-[#6B7280] dark:text-[#A1A1AA]">
+              Loading workspace…
+            </div>
+          }
+        >
         {view === 'home' && (
           <div>
             {/* HERO — Restrained left-aligned editorial index header */}
@@ -2387,6 +2458,77 @@ export default function App() {
                 onSignIn={handleSignIn}
               />
             )}
+
+            {/* Crawlable Related Products & Related Free Tools (prevents orphaned pages & strengthens internal links) */}
+            {(() => {
+              const relatedProds = INITIAL_PRODUCTS.filter(
+                (p) => p.id !== selectedProduct.id && (p.division === selectedProduct.division || p.category === selectedProduct.category),
+              ).slice(0, 3);
+              const relatedTools = (selectedProduct.relatedToolIds || [])
+                .map((id) => ALL_TOOLS.find((t) => t.id === id))
+                .filter((t): t is ToolDefinition => Boolean(t));
+              if (relatedProds.length === 0 && relatedTools.length === 0) return null;
+              return (
+                <section className="mt-12 border-t border-[#E5E7EB] pt-8 dark:border-[#27272A]" aria-label="Related products and tools">
+                  {relatedProds.length > 0 && (
+                    <div>
+                      <h2 className="text-[17px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
+                        Related Digital Store Products
+                      </h2>
+                      <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                        {relatedProds.map((rp) => (
+                          <a
+                            key={rp.id}
+                            href={`/products/${rp.slug}`}
+                            onClick={(e) => {
+                              if (!e.metaKey && !e.ctrlKey && e.button === 0) {
+                                e.preventDefault();
+                                openProduct(rp);
+                              }
+                            }}
+                            className="flex flex-col rounded-md border border-[#E5E7EB] bg-[#FFFFFF] p-4 hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B]"
+                          >
+                            <span className="font-mono text-[11px] text-[#6B7280] dark:text-[#A1A1AA]">
+                              {rp.category} · PHP {rp.pricePhp.toLocaleString()}
+                            </span>
+                            <span className="mt-1 text-[14px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
+                              {rp.name}
+                            </span>
+                            <span className="mt-1 text-[12.5px] text-[#6B7280] dark:text-[#A1A1AA] line-clamp-2">
+                              {rp.tagline}
+                            </span>
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {relatedTools.length > 0 && (
+                    <div className={relatedProds.length > 0 ? 'mt-7' : ''}>
+                      <h3 className="text-[14px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
+                        Related Online Tools
+                      </h3>
+                      <div className="mt-2.5 flex flex-wrap gap-2">
+                        {relatedTools.map((rt) => (
+                          <a
+                            key={rt.id}
+                            href={`/tools/${rt.slug}`}
+                            onClick={(e) => {
+                              if (!e.metaKey && !e.ctrlKey && e.button === 0) {
+                                e.preventDefault();
+                                openTool(rt);
+                              }
+                            }}
+                            className="inline-flex items-center rounded-md border border-[#E5E7EB] bg-[#FAF9F6] px-3 py-1.5 text-[12.5px] font-medium text-[#111827] hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]"
+                          >
+                            {rt.name}
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </section>
+              );
+            })()}
           </div>
         )}
 
@@ -2516,6 +2658,35 @@ export default function App() {
           <AdminDashboard user={user} allTools={ALL_TOOLS} products={INITIAL_PRODUCTS} onSignIn={handleSignIn} />
         )}
 
+        {/* RESOURCES & ARTICLES */}
+        {(view === 'resources' || view === 'article-detail') && (
+          <ResourcesView
+            articles={publishedArticles}
+            loading={articlesLoading}
+            selectedSlug={view === 'article-detail' ? activeArticleSlug : null}
+            onOpenArticle={(slug) => {
+              setActiveArticleSlug(slug);
+              setView('article-detail');
+              if (typeof window !== 'undefined') {
+                window.history.pushState(null, '', `/resources/${slug}`);
+              }
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onBackToResources={() => {
+              setActiveArticleSlug(null);
+              navigate('resources');
+            }}
+            onOpenProduct={openProduct}
+            onNavigateStore={() => navigate('store')}
+            onNavigateTools={() => navigate('tools')}
+          />
+        )}
+
+        {/* ABOUT */}
+        {view === 'about' && (
+          <AboutView onNavigate={(v) => navigate(v)} />
+        )}
+
         {/* POLICY VIEWER */}
         {view === 'policy' && POLICIES[activePolicyKey] && (
           <div className="mx-auto max-w-[760px] px-4 py-12 sm:px-6">
@@ -2533,6 +2704,7 @@ export default function App() {
             </div>
           </div>
         )}
+        </Suspense>
       </main>
 
       {/* FOOTER */}
@@ -2548,9 +2720,54 @@ export default function App() {
             </div>
             <div className="space-y-2 text-[13px] text-[#6B7280] dark:text-[#A1A1AA]">
               <p className="font-semibold text-[#111827] dark:text-[#FAFAFA]">Shelf</p>
-              <button type="button" onClick={() => navigate('tools')} className="block hover:text-accent-ink dark:hover:text-[#FAFAFA]">
+              <a
+                href="/tools"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate('tools');
+                  }
+                }}
+                className="block hover:text-accent-ink dark:hover:text-[#FAFAFA]"
+              >
                 Tools ({ALL_TOOLS.length})
-              </button>
+              </a>
+              <a
+                href="/store"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate('store');
+                  }
+                }}
+                className="block hover:text-accent-ink dark:hover:text-[#FAFAFA]"
+              >
+                Digital Store ({INITIAL_PRODUCTS.length})
+              </a>
+              <a
+                href="/resources"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate('resources');
+                  }
+                }}
+                className="block hover:text-accent-ink dark:hover:text-[#FAFAFA]"
+              >
+                Resources &amp; Guides
+              </a>
+              <a
+                href="/about"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate('about');
+                  }
+                }}
+                className="block hover:text-accent-ink dark:hover:text-[#FAFAFA]"
+              >
+                About The Idea Shelf PH
+              </a>
               <button
                 type="button"
                 onClick={() => {

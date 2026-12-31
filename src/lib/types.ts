@@ -180,6 +180,41 @@ export interface ProductReview {
   updatedAt: string;
 }
 
+export interface ProductSeoOverride {
+  seoTitle?: string;
+  metaDescription?: string;
+  canonicalOverride?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  customSlug?: string;
+}
+
+export interface SeoSiteConfig {
+  googleVerificationToken?: string;
+  bingVerificationToken?: string;
+  productOverrides: Record<string, ProductSeoOverride>;
+  updatedAt: string;
+  updatedBy?: string;
+}
+
+export interface Article {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  content: string;
+  featuredImage?: string;
+  seoTitle?: string;
+  metaDescription?: string;
+  author: string;
+  publishedAt?: string;
+  updatedAt: string;
+  relatedProductIds: string[];
+  status: 'draft' | 'published';
+  category: string;
+  readingTimeMinutes: number;
+}
+
 export type AppView =
   | 'home'
   | 'tools'
@@ -189,6 +224,9 @@ export type AppView =
   | 'studyshelf'
   | 'businessshelf'
   | 'pricing'
+  | 'resources'
+  | 'article-detail'
+  | 'about'
   | 'myshelf'
   | 'admin'
   | 'policy'

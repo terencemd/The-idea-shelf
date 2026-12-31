@@ -245,6 +245,19 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Public SEO overrides & verification token config (admin-only write)
+    match /siteConfig/seo {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    // SEO Resource Center / Blog articles (published readable publicly, drafts & writes admin-only)
+    match /articles/{articleId} {
+      allow get, list: if isAdmin() || (resource != null && resource.data.status == 'published');
+      allow create, update, delete: if isValidId(articleId) && isAdmin();
+    }
+
     // Manual QR Ph payment verification queue (never auto-confirmed)
     match /paymentOrders/{orderId} {
       allow get: if isValidId(orderId) && (isAdmin() || (isSignedIn() && existing().userId == request.auth.uid));

@@ -2,6 +2,7 @@ import { ALL_TOOLS } from '../src/data/tools.ts';
 import { INITIAL_PRODUCTS } from '../src/data/products.ts';
 import { POLICIES } from '../src/data/content.ts';
 import { getSeoGuide, type SeoFaqItem } from '../src/data/seoGuides.ts';
+import type { Article, DigitalProduct, ProductSeoOverride, SeoSiteConfig } from '../src/lib/types.ts';
 
 export interface SeoPageMeta {
   title: string;
@@ -11,54 +12,92 @@ export interface SeoPageMeta {
   ogType: 'website' | 'article' | 'product' | 'book';
   ogImage?: string;
   noindex?: boolean;
+  isNotFound?: boolean;
+  statusCode?: number;
   jsonLd: Record<string, unknown>;
+  prerenderedHtml?: string;
+}
+
+export interface SeoResolveContext {
+  seoConfig?: SeoSiteConfig | null;
+  publishedArticles?: Article[];
+}
+
+export interface VerificationConfig {
+  googleToken?: string;
+  bingToken?: string;
 }
 
 const DEFAULT_FALLBACK_ORIGIN = 'https://theideashelfph.com';
-const SITE_NAME = 'The Idea Shelf';
+const SITE_NAME = 'The Idea Shelf PH';
+const DEFAULT_LASTMOD = '2026-12-31';
+
+// Live interactive web apps / template previews that have dedicated, usable public product pages
+const LIVE_INTERACTIVE_PRODUCT_IDS = new Set<string>([
+  'shiftcraft',
+  'rentfolio',
+  'ph-salary-payroll-pro',
+  'research-stats-pro',
+  'med-board-qbank',
+  'medledger',
+  'radphrase-studio',
+  'clinic-website-template',
+  'airbnb-website-template',
+  'dental-studio-template',
+]);
+
+export function isIndexableProduct(product: DigitalProduct, override?: ProductSeoOverride): boolean {
+  if (override?.noindex) return false;
+  return (
+    product.status === 'published' ||
+    product.hasAttachedFile ||
+    Boolean(product.externalUrl) ||
+    LIVE_INTERACTIVE_PRODUCT_IDS.has(product.id)
+  );
+}
 
 const APP_ROUTE_META: Record<
   string,
   { title: string; description: string; productId?: string }
 > = {
   '/shiftcraft': {
-    title: 'ShiftCraft — Clinic & Team Duty Roster Scheduler | The Idea Shelf',
+    title: 'ShiftCraft — Clinic & Team Duty Roster Scheduler | The Idea Shelf PH',
     description:
-      'Build rotating clinical and team shift schedules, track leaves, check fairness metrics, and print clean duty rosters. Free web trial + one-time QR Ph license.',
+      'Build rotating clinical and team shift schedules, track leaves, check fairness metrics, and print clean duty rosters. Free web trial + one-time license.',
     productId: 'shiftcraft',
   },
   '/rentfolio': {
-    title: 'Rentfolio — Philippine Rental Property & Submeter Manager | The Idea Shelf',
+    title: 'Rentfolio — Philippine Rental Property & Submeter Manager | The Idea Shelf PH',
     description:
       'Manage tenants, leases, electricity and water submeter billing, and monthly rent ledgers for Philippine apartments and rental units. Free web trial available.',
     productId: 'rentfolio',
   },
   '/payroll-pro': {
-    title: 'Philippine Salary & Payroll Pro — SSS, PhilHealth, Pag-IBIG & BIR | The Idea Shelf',
+    title: 'Philippine Salary & Payroll Pro — SSS, PhilHealth, Pag-IBIG & BIR | The Idea Shelf PH',
     description:
       'Multi-employee Philippine payroll calculator with editable statutory rate tables, 13th month pay tracking, batch payslips, and workbook exports.',
     productId: 'ph-salary-payroll-pro',
   },
   '/stats-pro': {
-    title: 'Research Statistics Calculator Pro — ANOVA, t-Test, Chi-Square & APA Reports | The Idea Shelf',
+    title: 'Research Statistics Calculator Pro — ANOVA, t-Test, Chi-Square & APA Reports | The Idea Shelf PH',
     description:
       'Browser-based biostatistics and research calculator for Descriptive Stats, Welch t-test, One-Way ANOVA, Chi-Square, Mann-Whitney U, and APA summary tables.',
     productId: 'research-stats-pro',
   },
   '/med-board-qbank': {
-    title: 'Philippine Medical Board Exam (PLE) Question Bank — 1,935 MCQs | The Idea Shelf',
+    title: 'Philippine Medical Board Exam (PLE) Question Bank — 1,935 MCQs | The Idea Shelf PH',
     description:
       'Practice 1,935 original board-style Philippine Physician Licensure Exam (PLE) questions across all 12 PRC subjects with 180 free trial items and timed mock exams.',
     productId: 'med-board-qbank',
   },
   '/medledger': {
-    title: 'MedLedger PH — Physician PF & BIR 2307 Tax Tracker | The Idea Shelf',
+    title: 'MedLedger PH — Physician PF & BIR 2307 Tax Tracker | The Idea Shelf PH',
     description:
       'Track hospital and HMO professional fees, clinic expenses, Form 2307 creditable withholding taxes, and compare BIR 8% vs Graduated tax regimes for Philippine doctors.',
     productId: 'medledger',
   },
   '/templates': {
-    title: 'Website Template Studio — Clinic, Dental & Airbnb Templates | The Idea Shelf',
+    title: 'Website Template Studio — Clinic, Dental & Airbnb Templates | The Idea Shelf PH',
     description:
       'Preview and customize responsive HTML website templates for Philippine clinics, dental studios, and staycation hosts before downloading a clean static package.',
   },
@@ -119,6 +158,13 @@ function escapeHtmlAttr(value: string): string {
     .replace(/>/g, '&gt;');
 }
 
+function escapeHtmlText(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 function escapeXml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -138,8 +184,89 @@ function toAbsoluteUrl(baseUrl: string, maybeRelative?: string): string | undefi
   return `${baseUrl}${maybeRelative.startsWith('/') ? '' : '/'}${maybeRelative}`;
 }
 
-export function resolveSeoMetadata(rawPath: string, baseUrl: string): SeoPageMeta {
+export function sanitizeVerificationToken(raw?: string): string | null {
+  const trimmed = (raw || '').trim();
+  if (!trimmed) return null;
+  if (/^(YOUR_|PLACEHOLDER|ACTUAL_TOKEN|EXAMPLE|REPLACE_)/i.test(trimmed)) return null;
+  if (!/^[a-zA-Z0-9._-]{8,128}$/.test(trimmed)) return null;
+  return trimmed;
+}
+
+function buildBreadcrumbList(
+  baseUrl: string,
+  items: Array<{ name: string; path: string }>,
+): Record<string, unknown> {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: `${baseUrl}${item.path}`,
+    })),
+  };
+}
+
+function renderPrerenderShell(opts: {
+  h1: string;
+  subtitle?: string;
+  bodyParagraphs?: string[];
+  bullets?: string[];
+  links?: Array<{ href: string; label: string }>;
+  faqs?: SeoFaqItem[];
+}): string {
+  const navLinks = [
+    { href: '/', label: 'Home' },
+    { href: '/tools', label: 'Tools' },
+    { href: '/store', label: 'Digital Store' },
+    { href: '/studyshelf', label: 'StudyShelf' },
+    { href: '/businessshelf', label: 'BusinessShelf' },
+    { href: '/resources', label: 'Resources' },
+    { href: '/about', label: 'About' },
+    { href: '/pricing', label: 'Pricing' },
+  ]
+    .map((l) => `<a href="${escapeHtmlAttr(l.href)}">${escapeHtmlText(l.label)}</a>`)
+    .join(' · ');
+
+  const paragraphs = (opts.bodyParagraphs || [])
+    .filter(Boolean)
+    .map((p) => `<p>${escapeHtmlText(p)}</p>`)
+    .join('\n');
+
+  const bulletHtml =
+    opts.bullets && opts.bullets.length > 0
+      ? `<ul>${opts.bullets.map((b) => `<li>${escapeHtmlText(b)}</li>`).join('')}</ul>`
+      : '';
+
+  const linksHtml =
+    opts.links && opts.links.length > 0
+      ? `<nav aria-label="Related links"><ul>${opts.links
+          .slice(0, 24)
+          .map((l) => `<li><a href="${escapeHtmlAttr(l.href)}">${escapeHtmlText(l.label)}</a></li>`)
+          .join('')}</ul></nav>`
+      : '';
+
+  const faqsHtml =
+    opts.faqs && opts.faqs.length > 0
+      ? `<section><h2>Frequently Asked Questions</h2>${opts.faqs
+          .map((f) => `<h3>${escapeHtmlText(f.question)}</h3><p>${escapeHtmlText(f.answer)}</p>`)
+          .join('')}</section>`
+      : '';
+
+  return `<div data-ssr-snapshot="true" style="max-width:960px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#111827"><header><nav aria-label="Primary">${navLinks}</nav></header><main><h1>${escapeHtmlText(
+    opts.h1,
+  )}</h1>${opts.subtitle ? `<p>${escapeHtmlText(opts.subtitle)}</p>` : ''}${paragraphs}${bulletHtml}${faqsHtml}${linksHtml}</main></div>`;
+}
+
+export function resolveSeoMetadata(
+  rawPath: string,
+  baseUrl: string,
+  context: SeoResolveContext = {},
+): SeoPageMeta {
   const cleanPath = (rawPath || '/').split('?')[0].replace(/\/+$/, '') || '/';
+  const defaultOgImage = `${baseUrl}/og-default.png`;
+  const overrides = context.seoConfig?.productOverrides || {};
+  const publishedArticles = context.publishedArticles || [];
 
   // Non-indexable private/account routes
   if (cleanPath === '/admin' || cleanPath.startsWith('/admin/') || cleanPath === '/myshelf') {
@@ -147,18 +274,92 @@ export function resolveSeoMetadata(rawPath: string, baseUrl: string): SeoPageMet
     return {
       title: isAdmin ? `Admin Dashboard | ${SITE_NAME}` : `My Shelf | ${SITE_NAME}`,
       description: isAdmin
-        ? 'Owner operations and administration dashboard for The Idea Shelf.'
-        : 'Manage your saved tools, credits, licensed apps, and downloadable PDFs on The Idea Shelf.',
+        ? 'Owner operations and administration dashboard for The Idea Shelf PH.'
+        : 'Manage your saved tools, credits, licensed apps, and downloadable PDFs on The Idea Shelf PH.',
       canonicalPath: cleanPath,
       canonicalUrl: `${baseUrl}${cleanPath}`,
       ogType: 'website',
+      ogImage: defaultOgImage,
       noindex: true,
+      statusCode: 200,
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
         name: isAdmin ? 'Admin Dashboard' : 'My Shelf',
         url: `${baseUrl}${cleanPath}`,
       },
+    };
+  }
+
+  // Homepage
+  if (cleanPath === '/') {
+    const title = 'The Idea Shelf PH – Useful Philippine Tools, Calculators & Digital Products';
+    const description =
+      'Practical browser utilities, Philippine salary & BIR calculators, free plagiarism & AI writing checker, medical board PLE QBank, clinic apps, and PDF ebooks.';
+    return {
+      title,
+      description,
+      canonicalPath: '/',
+      canonicalUrl: `${baseUrl}/`,
+      ogType: 'website',
+      ogImage: defaultOgImage,
+      statusCode: 200,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Organization',
+            name: SITE_NAME,
+            url: baseUrl,
+            logo: defaultOgImage,
+            description:
+              'Online utility tools, Philippine calculators, AI-powered productivity services, and downloadable digital products for work, study, and everyday life.',
+            areaServed: ['PH', 'Worldwide'],
+          },
+          {
+            '@type': 'WebSite',
+            name: SITE_NAME,
+            url: baseUrl,
+            potentialAction: {
+              '@type': 'SearchAction',
+              target: `${baseUrl}/tools?q={search_term_string}`,
+              'query-input': 'required name=search_term_string',
+            },
+          },
+          {
+            '@type': 'WebApplication',
+            name: SITE_NAME,
+            url: baseUrl,
+            applicationCategory: 'UtilitiesApplication',
+            operatingSystem: 'All',
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'PHP',
+            },
+          },
+        ],
+      },
+      prerenderedHtml: renderPrerenderShell({
+        h1: 'Practical tools and digital workbooks.',
+        subtitle:
+          'Browser utilities, Philippine tax and payroll calculators, PDF and image processors, and standalone digital publications.',
+        bullets: [
+          `${ALL_TOOLS.length} browser utilities including Philippine salary, 13th month pay, SSS, PhilHealth, Pag-IBIG, and BIR calculators`,
+          'One-time-license web apps: MedLedger PH, MedBoard PLE QBank, ShiftCraft, Rentfolio, Payroll Pro, and Research Stats Pro',
+          'Published PDF ebooks and responsive HTML templates with QR Ph (Philippines) and PayPal (International) checkout',
+        ],
+        links: [
+          ...INITIAL_PRODUCTS.filter((p) => isIndexableProduct(p, overrides[p.id])).map((p) => ({
+            href: `/products/${p.slug}`,
+            label: `${p.name} — PHP ${p.pricePhp.toLocaleString()}`,
+          })),
+          ...ALL_TOOLS.slice(0, 12).map((t) => ({
+            href: `/tools/${t.slug}`,
+            label: t.name,
+          })),
+        ],
+      }),
     };
   }
 
@@ -197,16 +398,27 @@ export function resolveSeoMetadata(rawPath: string, baseUrl: string): SeoPageMet
         },
       };
 
-      const faqNode = guide?.faqs?.length
-        ? {
-            '@type': 'FAQPage',
-            mainEntity: guide.faqs.map((f: SeoFaqItem) => ({
-              '@type': 'Question',
-              name: f.question,
-              acceptedAnswer: { '@type': 'Answer', text: f.answer },
-            })),
-          }
-        : null;
+      const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+        { name: 'Home', path: '/' },
+        { name: 'Tools', path: '/tools' },
+        { name: tool.name, path: canonicalPath },
+      ]);
+
+      const graph: Record<string, unknown>[] = [appNode, breadcrumbNode];
+      if (guide?.faqs?.length) {
+        graph.push({
+          '@type': 'FAQPage',
+          mainEntity: guide.faqs.map((f: SeoFaqItem) => ({
+            '@type': 'Question',
+            name: f.question,
+            acceptedAnswer: { '@type': 'Answer', text: f.answer },
+          })),
+        });
+      }
+
+      const relatedTools = (tool.relatedToolIds || [])
+        .map((id) => ALL_TOOLS.find((t) => t.id === id))
+        .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
       return {
         title,
@@ -214,9 +426,20 @@ export function resolveSeoMetadata(rawPath: string, baseUrl: string): SeoPageMet
         canonicalPath,
         canonicalUrl: `${baseUrl}${canonicalPath}`,
         ogType: 'website',
-        jsonLd: faqNode
-          ? { '@context': 'https://schema.org', '@graph': [appNode, faqNode] }
-          : { '@context': 'https://schema.org', ...appNode },
+        ogImage: defaultOgImage,
+        statusCode: 200,
+        jsonLd: { '@context': 'https://schema.org', '@graph': graph },
+        prerenderedHtml: renderPrerenderShell({
+          h1: tool.name,
+          subtitle: tool.description,
+          bodyParagraphs: [
+            tool.statusNote || '',
+            guide?.summary || '',
+          ],
+          bullets: guide?.keyPoints || tool.instructions || [],
+          faqs: guide?.faqs,
+          links: relatedTools.map((t) => ({ href: `/tools/${t.slug}`, label: t.name })),
+        }),
       };
     }
   }
@@ -224,59 +447,187 @@ export function resolveSeoMetadata(rawPath: string, baseUrl: string): SeoPageMet
   // Product detail: /products/:slug
   if (cleanPath.startsWith('/products/')) {
     const slug = decodeURIComponent(cleanPath.slice('/products/'.length));
-    const product = INITIAL_PRODUCTS.find((p) => p.slug === slug || p.id === slug);
+    const product = INITIAL_PRODUCTS.find(
+      (p) =>
+        p.slug === slug ||
+        p.id === slug ||
+        (overrides[p.id]?.customSlug && overrides[p.id]?.customSlug === slug),
+    );
     if (product) {
-      const canonicalPath = `/products/${product.slug}`;
+      const override = overrides[product.id];
+      const activeSlug = override?.customSlug?.trim() || product.slug;
+      const canonicalPath = `/products/${activeSlug}`;
+      const canonicalUrl =
+        override?.canonicalOverride && /^https?:\/\//i.test(override.canonicalOverride)
+          ? override.canonicalOverride.trim()
+          : `${baseUrl}${canonicalPath}`;
       const guide = getSeoGuide(product.id) || getSeoGuide(product.slug);
       const isEbook = product.category === 'Ebook' || product.category === 'Workbook';
-      const title = guide?.seoTitle || `${product.name} (PHP ${product.pricePhp.toLocaleString()}) | ${SITE_NAME}`;
+      const title =
+        override?.seoTitle?.trim() ||
+        guide?.seoTitle ||
+        `${product.name} (PHP ${product.pricePhp.toLocaleString()}) | ${SITE_NAME}`;
       const description =
-        guide?.seoDescription || `${product.tagline} ${product.description}`.slice(0, 160);
-      const ogImage = toAbsoluteUrl(baseUrl, product.image);
+        override?.metaDescription?.trim() ||
+        guide?.seoDescription ||
+        `${product.tagline} ${product.description}`.slice(0, 160);
+      const ogImage = toAbsoluteUrl(baseUrl, override?.ogImage || product.image) || defaultOgImage;
+      const indexable = isIndexableProduct(product, override);
+      const availability =
+        product.status === 'published' ||
+        product.hasAttachedFile ||
+        Boolean(product.externalUrl) ||
+        LIVE_INTERACTIVE_PRODUCT_IDS.has(product.id)
+          ? 'https://schema.org/InStock'
+          : 'https://schema.org/PreOrder';
 
-      const productNode: Record<string, unknown> = {
-        '@type': isEbook ? 'Book' : 'SoftwareApplication',
-        name: product.name,
-        description: product.description,
-        url: `${baseUrl}${canonicalPath}`,
-        ...(ogImage ? { image: ogImage } : {}),
-        ...(isEbook && product.pageCount ? { numberOfPages: product.pageCount, bookFormat: 'https://schema.org/EBook' } : {}),
-        ...(!isEbook ? { applicationCategory: 'BusinessApplication', operatingSystem: 'Web' } : {}),
-        offers: {
-          '@type': 'Offer',
-          price: String(product.pricePhp),
-          priceCurrency: 'PHP',
-          availability:
-            product.status === 'published' ||
-            product.hasAttachedFile ||
-            Boolean(product.externalUrl)
-              ? 'https://schema.org/InStock'
-              : 'https://schema.org/PreOrder',
-          url: `${baseUrl}${canonicalPath}`,
+      const offerNode: Record<string, unknown> = {
+        '@type': 'Offer',
+        price: String(product.pricePhp),
+        priceCurrency: 'PHP',
+        availability,
+        url: canonicalUrl,
+        seller: {
+          '@type': 'Organization',
+          name: SITE_NAME,
+          url: baseUrl,
         },
       };
 
-      const faqNode = guide?.faqs?.length
-        ? {
-            '@type': 'FAQPage',
-            mainEntity: guide.faqs.map((f: SeoFaqItem) => ({
-              '@type': 'Question',
-              name: f.question,
-              acceptedAnswer: { '@type': 'Answer', text: f.answer },
-            })),
-          }
-        : null;
+      // Never fabricate aggregateRating or review entries
+      const productNode: Record<string, unknown> = {
+        '@type': isEbook ? ['Product', 'Book'] : ['Product', 'SoftwareApplication'],
+        name: product.name,
+        description: product.description,
+        url: canonicalUrl,
+        sku: product.id,
+        brand: {
+          '@type': 'Brand',
+          name: SITE_NAME,
+        },
+        image: ogImage,
+        ...(isEbook && product.pageCount
+          ? { numberOfPages: product.pageCount, bookFormat: 'https://schema.org/EBook' }
+          : {}),
+        ...(!isEbook
+          ? {
+              applicationCategory:
+                product.division === 'StudyShelf' ? 'EducationalApplication' : 'BusinessApplication',
+              operatingSystem: 'Web',
+            }
+          : {}),
+        offers: offerNode,
+      };
+
+      const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+        { name: 'Home', path: '/' },
+        { name: 'Digital Store', path: '/store' },
+        { name: product.name, path: canonicalPath },
+      ]);
+
+      const graph: Record<string, unknown>[] = [productNode, breadcrumbNode];
+      if (guide?.faqs?.length) {
+        graph.push({
+          '@type': 'FAQPage',
+          mainEntity: guide.faqs.map((f: SeoFaqItem) => ({
+            '@type': 'Question',
+            name: f.question,
+            acceptedAnswer: { '@type': 'Answer', text: f.answer },
+          })),
+        });
+      }
+
+      const relatedProducts = INITIAL_PRODUCTS.filter(
+        (p) => p.id !== product.id && p.division === product.division && isIndexableProduct(p, overrides[p.id]),
+      ).slice(0, 4);
+      const relatedTools = (product.relatedToolIds || [])
+        .map((id) => ALL_TOOLS.find((t) => t.id === id))
+        .filter((t): t is NonNullable<typeof t> => Boolean(t));
+
+      return {
+        title,
+        description,
+        canonicalPath,
+        canonicalUrl,
+        ogType: isEbook ? 'book' : 'product',
+        ogImage,
+        noindex: !indexable,
+        statusCode: 200,
+        jsonLd: { '@context': 'https://schema.org', '@graph': graph },
+        prerenderedHtml: renderPrerenderShell({
+          h1: product.name,
+          subtitle: `${product.tagline} — PHP ${product.pricePhp.toLocaleString()} (One-time unlock, no subscription)`,
+          bodyParagraphs: [
+            product.description,
+            `Formats: ${product.formats.join(', ')} · Compatibility: ${product.compatibility}`,
+            product.editorialNote || '',
+          ],
+          bullets: guide?.keyPoints || [],
+          faqs: guide?.faqs,
+          links: [
+            ...relatedProducts.map((p) => ({ href: `/products/${p.slug}`, label: p.name })),
+            ...relatedTools.map((t) => ({ href: `/tools/${t.slug}`, label: t.name })),
+          ],
+        }),
+      };
+    }
+  }
+
+  // Resources / Articles detail: /resources/:slug
+  if (cleanPath.startsWith('/resources/')) {
+    const slug = decodeURIComponent(cleanPath.slice('/resources/'.length));
+    const article = publishedArticles.find((a) => a.slug === slug && a.status === 'published');
+    if (article) {
+      const canonicalPath = `/resources/${article.slug}`;
+      const title = article.seoTitle || `${article.title} | ${SITE_NAME}`;
+      const description = (article.metaDescription || article.excerpt).slice(0, 160);
+      const ogImage = toAbsoluteUrl(baseUrl, article.featuredImage) || defaultOgImage;
+
+      const articleNode: Record<string, unknown> = {
+        '@type': 'Article',
+        headline: article.title,
+        description,
+        image: ogImage,
+        datePublished: article.publishedAt || article.updatedAt,
+        dateModified: article.updatedAt,
+        author: {
+          '@type': 'Organization',
+          name: article.author || SITE_NAME,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: SITE_NAME,
+          url: baseUrl,
+          logo: { '@type': 'ImageObject', url: defaultOgImage },
+        },
+        mainEntityOfPage: `${baseUrl}${canonicalPath}`,
+      };
+
+      const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+        { name: 'Home', path: '/' },
+        { name: 'Resources', path: '/resources' },
+        { name: article.title, path: canonicalPath },
+      ]);
+
+      const relatedProducts = article.relatedProductIds
+        .map((id) => INITIAL_PRODUCTS.find((p) => p.id === id))
+        .filter((p): p is DigitalProduct => Boolean(p));
 
       return {
         title,
         description,
         canonicalPath,
         canonicalUrl: `${baseUrl}${canonicalPath}`,
-        ogType: isEbook ? 'book' : 'product',
+        ogType: 'article',
         ogImage,
-        jsonLd: faqNode
-          ? { '@context': 'https://schema.org', '@graph': [productNode, faqNode] }
-          : { '@context': 'https://schema.org', ...productNode },
+        statusCode: 200,
+        jsonLd: { '@context': 'https://schema.org', '@graph': [articleNode, breadcrumbNode] },
+        prerenderedHtml: renderPrerenderShell({
+          h1: article.title,
+          subtitle: article.excerpt,
+          bodyParagraphs: article.content.split(/\n{2,}/).slice(0, 12),
+          links: relatedProducts.map((p) => ({ href: `/products/${p.slug}`, label: p.name })),
+        }),
       };
     }
   }
@@ -285,7 +636,12 @@ export function resolveSeoMetadata(rawPath: string, baseUrl: string): SeoPageMet
   const appMeta = APP_ROUTE_META[cleanPath] || (cleanPath.startsWith('/templates/') ? APP_ROUTE_META['/templates'] : null);
   if (appMeta) {
     const product = appMeta.productId ? INITIAL_PRODUCTS.find((p) => p.id === appMeta.productId) : null;
-    const ogImage = toAbsoluteUrl(baseUrl, product?.image);
+    const ogImage = toAbsoluteUrl(baseUrl, product?.image) || defaultOgImage;
+    const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'Digital Store', path: '/store' },
+      { name: product?.name || appMeta.title, path: cleanPath },
+    ]);
     return {
       title: appMeta.title,
       description: appMeta.description,
@@ -293,20 +649,31 @@ export function resolveSeoMetadata(rawPath: string, baseUrl: string): SeoPageMet
       canonicalUrl: `${baseUrl}${cleanPath}`,
       ogType: 'website',
       ogImage,
+      statusCode: 200,
       jsonLd: {
         '@context': 'https://schema.org',
-        '@type': 'WebApplication',
-        name: product?.name || appMeta.title,
-        description: appMeta.description,
-        url: `${baseUrl}${cleanPath}`,
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'All',
-        offers: {
-          '@type': 'Offer',
-          price: String(product?.pricePhp ?? 0),
-          priceCurrency: 'PHP',
-        },
+        '@graph': [
+          {
+            '@type': 'WebApplication',
+            name: product?.name || appMeta.title,
+            description: appMeta.description,
+            url: `${baseUrl}${cleanPath}`,
+            applicationCategory: 'BusinessApplication',
+            operatingSystem: 'All',
+            offers: {
+              '@type': 'Offer',
+              price: String(product?.pricePhp ?? 0),
+              priceCurrency: 'PHP',
+            },
+          },
+          breadcrumbNode,
+        ],
       },
+      prerenderedHtml: renderPrerenderShell({
+        h1: product?.name || appMeta.title,
+        subtitle: appMeta.description,
+        links: product ? [{ href: `/products/${product.slug}`, label: `About ${product.name}` }] : [],
+      }),
     };
   }
 
@@ -315,112 +682,169 @@ export function resolveSeoMetadata(rawPath: string, baseUrl: string): SeoPageMet
     const key = cleanPath.slice('/policy/'.length);
     const policy = POLICIES[key];
     if (policy) {
-      const desc = (policy.sections[0]?.body || `${policy.title} for The Idea Shelf.`).slice(0, 160);
+      const desc = (policy.sections[0]?.body || `${policy.title} for The Idea Shelf PH.`).slice(0, 160);
       return {
         title: `${policy.title} | ${SITE_NAME}`,
         description: desc,
         canonicalPath: cleanPath,
         canonicalUrl: `${baseUrl}${cleanPath}`,
         ogType: 'article',
+        ogImage: defaultOgImage,
+        statusCode: 200,
         jsonLd: {
           '@context': 'https://schema.org',
-          '@type': 'WebPage',
-          name: policy.title,
-          url: `${baseUrl}${cleanPath}`,
+          '@graph': [
+            {
+              '@type': 'WebPage',
+              name: policy.title,
+              url: `${baseUrl}${cleanPath}`,
+            },
+            buildBreadcrumbList(baseUrl, [
+              { name: 'Home', path: '/' },
+              { name: policy.title, path: cleanPath },
+            ]),
+          ],
         },
+        prerenderedHtml: renderPrerenderShell({
+          h1: policy.title,
+          bodyParagraphs: policy.sections.map((s) => `${s.heading}: ${s.body}`),
+        }),
       };
     }
   }
 
-  // Top-level directory pages
-  const staticPages: Record<string, { title: string; description: string }> = {
+  // Top-level directory & editorial pages
+  const staticPages: Record<string, { title: string; description: string; schemaType?: string; h1: string }> = {
     '/tools': {
       title: `All ${ALL_TOOLS.length} Online Tools & Philippine Calculators | ${SITE_NAME}`,
       description:
         'Browse 111 practical browser utilities: Philippine salary, 13th month pay, SSS/PhilHealth/BIR calculators, PDF & image tools, plagiarism & AI writing checker, and converters.',
+      schemaType: 'CollectionPage',
+      h1: `All ${ALL_TOOLS.length} Online Tools & Philippine Calculators`,
     },
     '/store': {
       title: `Digital Store — Philippine Apps, Ebooks & Templates | ${SITE_NAME}`,
       description:
         'Explore one-time-license web apps (ShiftCraft, Rentfolio, MedLedger, PLE QBank, Payroll Pro, Stats Pro), radiology PDF ebooks, and responsive website templates.',
+      schemaType: 'CollectionPage',
+      h1: 'The Idea Shelf PH Digital Store',
     },
     '/studyshelf': {
       title: `StudyShelf — PLE Question Bank, Radiology Ebooks & Research Tools | ${SITE_NAME}`,
       description:
         'Study tools and medical references for Philippine medical students, clerks, interns, and researchers: 1,935-item PLE QBank, Radiology Sketchbook, Phrasebook, and Stats Pro.',
+      schemaType: 'CollectionPage',
+      h1: 'StudyShelf — Medical & Research Tools',
     },
     '/businessshelf': {
       title: `BusinessShelf — PH Payroll, Clinic Roster, Rental & Physician Tax Apps | ${SITE_NAME}`,
       description:
         'Practical Philippine business and clinic web apps: MedLedger PH, ShiftCraft duty scheduler, Rentfolio property ledger, Payroll Pro, and clinic website templates.',
+      schemaType: 'CollectionPage',
+      h1: 'BusinessShelf — Philippine Clinic & Small-Business Apps',
     },
     '/pricing': {
-      title: `Pricing & Credits — Pay-Per-Use via QR Ph, No Subscription | ${SITE_NAME}`,
+      title: `Pricing & Credits — Pay-Per-Use via QR Ph & PayPal, No Subscription | ${SITE_NAME}`,
       description:
-        'Start with 3 free eligible tool uses plus dozens of permanently free tools. Top up non-expiring credits from PHP 29 via GCash, Maya, or QR Ph.',
+        'Start with 3 free eligible tool uses plus dozens of permanently free tools. Top up non-expiring credits from PHP 29 via GCash, Maya, QR Ph, or PayPal.',
+      schemaType: 'WebPage',
+      h1: 'Simple Pay-Per-Use Pricing & One-Time Licenses',
+    },
+    '/resources': {
+      title: `Resources & Guides — Philippine Tax, PLE Review, Clinic & Landlord Playbooks | ${SITE_NAME}`,
+      description:
+        'Practical guides and tutorials for Filipino physicians, medical students, clinic managers, and landlords from The Idea Shelf PH.',
+      schemaType: 'CollectionPage',
+      h1: 'Resources & Practical Guides',
+    },
+    '/about': {
+      title: `About The Idea Shelf PH — Practical Tools & Digital Products`,
+      description:
+        'Learn about The Idea Shelf PH: local-first browser utilities, Philippine calculators, medical education resources, and one-time-license web apps built for the Philippines and international users.',
+      schemaType: 'AboutPage',
+      h1: 'About The Idea Shelf PH',
     },
   };
 
   if (staticPages[cleanPath]) {
     const page = staticPages[cleanPath];
+    const links =
+      cleanPath === '/store'
+        ? INITIAL_PRODUCTS.filter((p) => isIndexableProduct(p, overrides[p.id])).map((p) => ({
+            href: `/products/${p.slug}`,
+            label: `${p.name} (PHP ${p.pricePhp.toLocaleString()})`,
+          }))
+        : cleanPath === '/resources'
+          ? publishedArticles.map((a) => ({ href: `/resources/${a.slug}`, label: a.title }))
+          : cleanPath === '/tools'
+            ? ALL_TOOLS.slice(0, 24).map((t) => ({ href: `/tools/${t.slug}`, label: t.name }))
+            : [];
+
     return {
       title: page.title,
       description: page.description,
       canonicalPath: cleanPath,
       canonicalUrl: `${baseUrl}${cleanPath}`,
       ogType: 'website',
+      ogImage: defaultOgImage,
+      statusCode: 200,
       jsonLd: {
         '@context': 'https://schema.org',
-        '@type': 'CollectionPage',
-        name: page.title,
-        description: page.description,
-        url: `${baseUrl}${cleanPath}`,
+        '@graph': [
+          {
+            '@type': page.schemaType || 'CollectionPage',
+            name: page.title,
+            description: page.description,
+            url: `${baseUrl}${cleanPath}`,
+          },
+          buildBreadcrumbList(baseUrl, [
+            { name: 'Home', path: '/' },
+            { name: page.h1, path: cleanPath },
+          ]),
+        ],
       },
+      prerenderedHtml: renderPrerenderShell({
+        h1: page.h1,
+        subtitle: page.description,
+        links,
+      }),
     };
   }
 
-  // Homepage default
+  // Genuine HTTP 404 for unknown routes (prevents Soft 404s in Google Search Console)
   return {
-    title: 'The Idea Shelf – Useful Philippine Tools, Calculators & Digital Products',
-    description:
-      'Practical browser utilities, Philippine salary & BIR calculators, free plagiarism & AI writing checker, medical board QBank, and downloadable PDF ebooks.',
-    canonicalPath: '/',
-    canonicalUrl: `${baseUrl}/`,
+    title: `Page Not Found (404) | ${SITE_NAME}`,
+    description: 'The requested page could not be found on The Idea Shelf PH.',
+    canonicalPath: cleanPath,
+    canonicalUrl: `${baseUrl}${cleanPath}`,
     ogType: 'website',
+    ogImage: defaultOgImage,
+    noindex: true,
+    isNotFound: true,
+    statusCode: 404,
     jsonLd: {
       '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'Organization',
-          name: SITE_NAME,
-          url: baseUrl,
-          description:
-            'Online utility tools, Philippine calculators, AI-powered productivity services, and downloadable digital products for work, study, and everyday life.',
-          areaServed: ['PH', 'Worldwide'],
-        },
-        {
-          '@type': 'WebSite',
-          name: SITE_NAME,
-          url: baseUrl,
-        },
-        {
-          '@type': 'WebApplication',
-          name: SITE_NAME,
-          url: baseUrl,
-          applicationCategory: 'UtilitiesApplication',
-          operatingSystem: 'All',
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'PHP',
-          },
-        },
-      ],
+      '@type': 'WebPage',
+      name: 'Page Not Found',
+      url: `${baseUrl}${cleanPath}`,
     },
+    prerenderedHtml: renderPrerenderShell({
+      h1: 'Page Not Found (404)',
+      subtitle: 'The page you requested does not exist on The Idea Shelf PH.',
+      links: [
+        { href: '/', label: 'Return to Homepage' },
+        { href: '/store', label: 'Browse Digital Store' },
+        { href: '/tools', label: 'Explore 111 Online Tools' },
+      ],
+    }),
   };
 }
 
-export function injectSeoIntoHtml(html: string, meta: SeoPageMeta): string {
+export function injectSeoIntoHtml(
+  html: string,
+  meta: SeoPageMeta,
+  verification?: VerificationConfig,
+): string {
   const safeTitle = escapeHtmlAttr(meta.title);
   const safeDesc = escapeHtmlAttr(meta.description);
   const safeCanonical = escapeHtmlAttr(meta.canonicalUrl);
@@ -460,10 +884,23 @@ export function injectSeoIntoHtml(html: string, meta: SeoPageMeta): string {
   const extraHeadTags: string[] = [
     `<link rel="canonical" href="${safeCanonical}" />`,
     `<meta property="og:url" content="${safeCanonical}" />`,
+    `<meta property="og:locale" content="en_PH" />`,
   ];
+
+  const googleToken = sanitizeVerificationToken(verification?.googleToken);
+  if (googleToken) {
+    extraHeadTags.push(`<meta name="google-site-verification" content="${escapeHtmlAttr(googleToken)}" />`);
+  }
+  const bingToken = sanitizeVerificationToken(verification?.bingToken);
+  if (bingToken) {
+    extraHeadTags.push(`<meta name="msvalidate.01" content="${escapeHtmlAttr(bingToken)}" />`);
+  }
+
   if (meta.ogImage) {
     const safeImg = escapeHtmlAttr(meta.ogImage);
     extraHeadTags.push(`<meta property="og:image" content="${safeImg}" />`);
+    extraHeadTags.push(`<meta property="og:image:width" content="1200" />`);
+    extraHeadTags.push(`<meta property="og:image:height" content="630" />`);
     extraHeadTags.push(`<meta name="twitter:image" content="${safeImg}" />`);
   }
   if (meta.noindex) {
@@ -471,6 +908,12 @@ export function injectSeoIntoHtml(html: string, meta: SeoPageMeta): string {
   }
 
   out = out.replace(/<\/head>/i, `    ${extraHeadTags.join('\n    ')}\n  </head>`);
+
+  // Inject server-side prerendered semantic snapshot into #root for crawlers & zero-JS scrapers
+  if (meta.prerenderedHtml) {
+    out = out.replace(/<div id="root"><\/div>/i, `<div id="root">${meta.prerenderedHtml}</div>`);
+  }
+
   return out;
 }
 
@@ -478,57 +921,237 @@ export function buildRobotsTxt(baseUrl: string, reqHost?: string): string {
   if (shouldNoIndexHost(reqHost, baseUrl)) {
     return 'User-agent: *\nDisallow: /\n';
   }
+  // Note: /admin and /myshelf are intentionally NOT disallowed here so search engines
+  // can crawl and process their `X-Robots-Tag: noindex, nofollow` & meta robots directives.
+  // Private API endpoints and data routes remain disallowed and authenticated.
   return [
     'User-agent: *',
     'Allow: /',
-    'Disallow: /admin',
-    'Disallow: /myshelf',
+    'Allow: /assets/',
+    'Allow: /shelf/',
+    'Allow: /previews/',
     'Disallow: /api/',
     `Sitemap: ${baseUrl}/sitemap.xml`,
     '',
   ].join('\n');
 }
 
-export function buildSitemapXml(baseUrl: string, lastmod = new Date().toISOString().slice(0, 10)): string {
-  const entries: Array<{ path: string; priority: string; changefreq: string }> = [
-    { path: '/', priority: '1.0', changefreq: 'weekly' },
-    { path: '/tools', priority: '0.9', changefreq: 'weekly' },
-    { path: '/store', priority: '0.9', changefreq: 'weekly' },
-    { path: '/studyshelf', priority: '0.8', changefreq: 'weekly' },
-    { path: '/businessshelf', priority: '0.8', changefreq: 'weekly' },
-    { path: '/pricing', priority: '0.7', changefreq: 'monthly' },
-    { path: '/shiftcraft', priority: '0.8', changefreq: 'weekly' },
-    { path: '/rentfolio', priority: '0.8', changefreq: 'weekly' },
-    { path: '/payroll-pro', priority: '0.8', changefreq: 'weekly' },
-    { path: '/stats-pro', priority: '0.8', changefreq: 'weekly' },
-    { path: '/med-board-qbank', priority: '0.8', changefreq: 'weekly' },
-    { path: '/medledger', priority: '0.8', changefreq: 'weekly' },
+export interface SitemapEntry {
+  path: string;
+  lastmod: string;
+  priority: string;
+  changefreq: string;
+}
+
+export function getSitemapEntries(context: SeoResolveContext = {}, defaultLastmod = DEFAULT_LASTMOD): SitemapEntry[] {
+  const overrides = context.seoConfig?.productOverrides || {};
+  const configDate = (context.seoConfig?.updatedAt || '').slice(0, 10) || defaultLastmod;
+  const publishedOnly = (context.publishedArticles || []).filter(
+    (a) => a.status === 'published' && Boolean(a.slug),
+  );
+  const entries: SitemapEntry[] = [
+    { path: '/', lastmod: configDate, priority: '1.0', changefreq: 'weekly' },
+    { path: '/tools', lastmod: defaultLastmod, priority: '0.9', changefreq: 'weekly' },
+    { path: '/store', lastmod: configDate, priority: '0.9', changefreq: 'weekly' },
+    { path: '/studyshelf', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
+    { path: '/businessshelf', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
+    ...(publishedOnly.length > 0
+      ? [{ path: '/resources', lastmod: configDate, priority: '0.8', changefreq: 'weekly' }]
+      : []),
+    { path: '/about', lastmod: defaultLastmod, priority: '0.6', changefreq: 'monthly' },
+    { path: '/pricing', lastmod: defaultLastmod, priority: '0.7', changefreq: 'monthly' },
+    { path: '/shiftcraft', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
+    { path: '/rentfolio', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
+    { path: '/payroll-pro', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
+    { path: '/stats-pro', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
+    { path: '/med-board-qbank', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
+    { path: '/medledger', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
   ];
 
   for (const tool of ALL_TOOLS) {
     entries.push({
       path: `/tools/${tool.slug}`,
+      lastmod: defaultLastmod,
       priority: tool.permanentlyFree ? '0.8' : '0.7',
       changefreq: 'monthly',
     });
   }
 
   for (const product of INITIAL_PRODUCTS) {
+    const ov = overrides[product.id];
+    if (!isIndexableProduct(product, ov)) continue;
+    const slug = ov?.customSlug?.trim() || product.slug;
     entries.push({
-      path: `/products/${product.slug}`,
-      priority: product.status === 'published' ? '0.8' : '0.6',
+      path: `/products/${slug}`,
+      lastmod: configDate,
+      priority: product.status === 'published' ? '0.9' : '0.7',
       changefreq: 'weekly',
     });
   }
 
+  for (const article of context.publishedArticles || []) {
+    if (article.status !== 'published' || !article.slug) continue;
+    entries.push({
+      path: `/resources/${article.slug}`,
+      lastmod: (article.updatedAt || article.publishedAt || defaultLastmod).slice(0, 10),
+      priority: '0.8',
+      changefreq: 'monthly',
+    });
+  }
+
+  return entries;
+}
+
+export function buildSitemapXml(
+  baseUrl: string,
+  lastmod = DEFAULT_LASTMOD,
+  context: SeoResolveContext = {},
+): string {
+  const entries = getSitemapEntries(context, lastmod);
   const urlsXml = entries
     .map(
       (e) =>
-        `  <url>\n    <loc>${escapeXml(`${baseUrl}${e.path}`)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`,
+        `  <url>\n    <loc>${escapeXml(`${baseUrl}${e.path}`)}</loc>\n    <lastmod>${escapeXml(e.lastmod)}</lastmod>\n    <changefreq>${e.changefreq}</changefreq>\n    <priority>${e.priority}</priority>\n  </url>`,
     )
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlsXml}\n</urlset>\n`;
+}
+
+export interface SeoAuditIssue {
+  severity: 'error' | 'warning';
+  code: string;
+  target: string;
+  message: string;
+}
+
+export interface SeoAuditReport {
+  checkedAt: string;
+  sitemapUrlCount: number;
+  indexableProductsCount: number;
+  excludedProductsCount: number;
+  publishedArticlesCount: number;
+  googleVerificationConfigured: boolean;
+  bingVerificationConfigured: boolean;
+  issues: SeoAuditIssue[];
+}
+
+/**
+ * Deterministic technical SEO audit computed strictly from real codebase & Firestore data.
+ * Never fabricates traffic, rankings, or indexing status.
+ */
+export function runSeoAudit(
+  baseUrl: string,
+  context: SeoResolveContext = {},
+  verification?: VerificationConfig,
+): SeoAuditReport {
+  const issues: SeoAuditIssue[] = [];
+  const overrides = context.seoConfig?.productOverrides || {};
+  const toolIds = new Set(ALL_TOOLS.map((t) => t.id));
+  const productIds = new Set(INITIAL_PRODUCTS.map((p) => p.id));
+  const seenTitles = new Map<string, string>();
+  const seenDescriptions = new Map<string, string>();
+
+  let indexableProductsCount = 0;
+  let excludedProductsCount = 0;
+
+  for (const p of INITIAL_PRODUCTS) {
+    const ov = overrides[p.id];
+    const indexable = isIndexableProduct(p, ov);
+    if (indexable) indexableProductsCount++;
+    else excludedProductsCount++;
+
+    const meta = resolveSeoMetadata(`/products/${p.slug}`, baseUrl, context);
+    if (meta.title.length < 25 || meta.title.length > 72) {
+      issues.push({
+        severity: 'warning',
+        code: 'TITLE_LENGTH',
+        target: `/products/${p.slug}`,
+        message: `SEO title is ${meta.title.length} chars (recommended 30–65 chars).`,
+      });
+    }
+    if (meta.description.length < 70 || meta.description.length > 165) {
+      issues.push({
+        severity: 'warning',
+        code: 'DESCRIPTION_LENGTH',
+        target: `/products/${p.slug}`,
+        message: `Meta description is ${meta.description.length} chars (recommended 100–160 chars).`,
+      });
+    }
+    if (seenTitles.has(meta.title)) {
+      issues.push({
+        severity: 'error',
+        code: 'DUPLICATE_TITLE',
+        target: `/products/${p.slug}`,
+        message: `Duplicate SEO title shared with ${seenTitles.get(meta.title)}.`,
+      });
+    } else {
+      seenTitles.set(meta.title, `/products/${p.slug}`);
+    }
+    if (seenDescriptions.has(meta.description)) {
+      issues.push({
+        severity: 'error',
+        code: 'DUPLICATE_DESCRIPTION',
+        target: `/products/${p.slug}`,
+        message: `Duplicate meta description shared with ${seenDescriptions.get(meta.description)}.`,
+      });
+    } else {
+      seenDescriptions.set(meta.description, `/products/${p.slug}`);
+    }
+    if (!p.image && !ov?.ogImage) {
+      issues.push({
+        severity: 'warning',
+        code: 'MISSING_OG_IMAGE',
+        target: `/products/${p.slug}`,
+        message: 'Product has no dedicated cover or OG image; falling back to default OG image.',
+      });
+    }
+    for (const relId of p.relatedToolIds || []) {
+      if (!toolIds.has(relId)) {
+        issues.push({
+          severity: 'error',
+          code: 'BROKEN_INTERNAL_LINK',
+          target: `/products/${p.slug}`,
+          message: `relatedToolIds references unknown tool id "${relId}".`,
+        });
+      }
+    }
+  }
+
+  for (const t of ALL_TOOLS) {
+    for (const relId of t.relatedToolIds || []) {
+      if (!toolIds.has(relId)) {
+        issues.push({
+          severity: 'error',
+          code: 'BROKEN_INTERNAL_LINK',
+          target: `/tools/${t.slug}`,
+          message: `relatedToolIds references unknown tool id "${relId}".`,
+        });
+      }
+    }
+    for (const prodId of t.relatedProductIds || []) {
+      if (!productIds.has(prodId)) {
+        issues.push({
+          severity: 'error',
+          code: 'BROKEN_INTERNAL_LINK',
+          target: `/tools/${t.slug}`,
+          message: `relatedProductIds references unknown product id "${prodId}".`,
+        });
+      }
+    }
+  }
+
+  const sitemapEntries = getSitemapEntries(context);
+  return {
+    checkedAt: new Date().toISOString(),
+    sitemapUrlCount: sitemapEntries.length,
+    indexableProductsCount,
+    excludedProductsCount,
+    publishedArticlesCount: (context.publishedArticles || []).filter((a) => a.status === 'published').length,
+    googleVerificationConfigured: Boolean(sanitizeVerificationToken(verification?.googleToken)),
+    bingVerificationConfigured: Boolean(sanitizeVerificationToken(verification?.bingToken)),
+    issues,
+  };
 }
 
 // ============================================================
@@ -611,4 +1234,3 @@ export function injectMonetizationScripts(
   if (tags.length === 0) return html;
   return html.replace(/<\/head>/i, `    ${tags.join('\n    ')}\n  </head>`);
 }
-

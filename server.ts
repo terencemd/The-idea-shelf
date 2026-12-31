@@ -51,8 +51,16 @@ import {
   injectSeoIntoHtml,
   normalizeBaseUrl,
   resolveSeoMetadata,
+  runSeoAudit,
   shouldNoIndexHost,
 } from './server/seo.ts';
+import {
+  getDynamicSeoConfig,
+  getPublishedArticles,
+  invalidateSeoCache,
+} from './server/seoStore.ts';
+import { getIndexNowKey, notifyIndexNow } from './server/indexnow.ts';
+import { SEED_DRAFT_ARTICLES } from './server/seedArticles.ts';
 import {
   checkCopilotAccess,
   isCopilotAppId,
@@ -916,13 +924,18 @@ app.use((req, res, next) => {
 app.get('/robots.txt', (req, res) => {
   const reqHost = req.get('x-forwarded-host') || req.get('host');
   const base = getCanonicalBase(req);
+  res.setHeader('Cache-Control', 'public, max-age=3600');
   res.type('text/plain').send(buildRobotsTxt(base, reqHost));
 });
 
-app.get('/sitemap.xml', (req, res) => {
+app.get('/sitemap.xml', async (req, res) => {
   const base = getCanonicalBase(req);
-  res.setHeader('Cache-Control', 'public, max-age=3600');
-  res.type('application/xml').send(buildSitemapXml(base));
+  const [seoConfig, publishedArticles] = await Promise.all([
+    getDynamicSeoConfig(),
+    getPublishedArticles(),
+  ]);
+  res.setHeader('Cache-Control', 'public, max-age=1800');
+  res.type('application/xml').send(buildSitemapXml(base, undefined, { seoConfig, publishedArticles }));
 });
 
 app.get('/ads.txt', (_req, res) => {
@@ -932,6 +945,93 @@ app.get('/ads.txt', (_req, res) => {
   }
   res.setHeader('Cache-Control', 'public, max-age=3600');
   res.type('text/plain').send(content);
+});
+
+// Dynamic IndexNow verification key endpoint (e.g. /<INDEXNOW_KEY>.txt)
+app.get('/:key.txt', (req, res, next) => {
+  const key = getIndexNowKey();
+  if (req.params.key !== key) return next();
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  return res.type('text/plain; charset=utf-8').send(`${key}\n`);
+});
+
+// Public published articles API (drafts are never returned)
+app.get('/api/articles', async (_req, res) => {
+  try {
+    const articles = await getPublishedArticles();
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    return res.json({ articles });
+  } catch {
+    return res.status(500).json({ error: 'Could not load published articles.' });
+  }
+});
+
+// Admin-only SEO Audit & Status API
+app.get('/api/admin/seo/audit', async (req, res) => {
+  const authResult = await verifyAdminOrSchedulerAuth(req);
+  if (!authResult.authorized) {
+    return res.status(authResult.statusCode || 401).json({ error: authResult.error || 'Unauthorized' });
+  }
+  try {
+    const base = getCanonicalBase(req);
+    invalidateSeoCache();
+    const [seoConfig, publishedArticles] = await Promise.all([
+      getDynamicSeoConfig(),
+      getPublishedArticles(),
+    ]);
+    const googleToken = process.env.GOOGLE_SITE_VERIFICATION || seoConfig?.googleVerificationToken;
+    const bingToken = process.env.BING_SITE_VERIFICATION || seoConfig?.bingVerificationToken;
+    const report = runSeoAudit(base, { seoConfig, publishedArticles }, { googleToken, bingToken });
+    const indexNowKey = getIndexNowKey();
+    return res.json({
+      ...report,
+      canonicalBaseUrl: base,
+      sitemapUrl: `${base}/sitemap.xml`,
+      robotsUrl: `${base}/robots.txt`,
+      indexNowKeyLocation: `${base}/${indexNowKey}.txt`,
+      googleVerificationSource: process.env.GOOGLE_SITE_VERIFICATION
+        ? 'env'
+        : seoConfig?.googleVerificationToken
+          ? 'firestore'
+          : 'none',
+      bingVerificationSource: process.env.BING_SITE_VERIFICATION
+        ? 'env'
+        : seoConfig?.bingVerificationToken
+          ? 'firestore'
+          : 'none',
+    });
+  } catch (err) {
+    return res.status(500).json({ error: err instanceof Error ? err.message : 'SEO audit failed.' });
+  }
+});
+
+// Admin-only seed draft articles endpoint (keeps unpublished drafts out of public JS bundles & public APIs)
+app.get('/api/admin/seo/articles', async (req, res) => {
+  const authResult = await verifyAdminOrSchedulerAuth(req);
+  if (!authResult.authorized) {
+    return res.status(authResult.statusCode || 401).json({ error: authResult.error || 'Unauthorized' });
+  }
+  res.setHeader('Cache-Control', 'no-store, private');
+  return res.json({ articles: SEED_DRAFT_ARTICLES });
+});
+
+// Admin-only IndexNow notification endpoint (called on article/product publish, update, or delete)
+app.post('/api/admin/seo/indexnow', async (req, res) => {
+  const authResult = await verifyAdminOrSchedulerAuth(req);
+  if (!authResult.authorized) {
+    return res.status(authResult.statusCode || 401).json({ error: authResult.error || 'Unauthorized' });
+  }
+  const schema = z.object({
+    urls: z.array(z.string().min(1).max(300)).min(1).max(100),
+  });
+  const parsed = schema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: 'Provide a non-empty array of public URLs or paths.' });
+  }
+  invalidateSeoCache();
+  const base = getCanonicalBase(req);
+  const result = await notifyIndexNow(parsed.data.urls, base);
+  return res.status(result.ok ? 200 : 202).json(result);
 });
 
 const AD_FREE_ROUTE_PREFIXES = [
@@ -975,24 +1075,56 @@ async function startServer() {
     const indexHtmlPath = path.join(distPath, 'index.html');
     const baseIndexHtml = fs.existsSync(indexHtmlPath) ? fs.readFileSync(indexHtmlPath, 'utf8') : '';
 
-    // Disable automatic index.html serving so "/" also receives route-specific SEO & GA4/AdSense tags
-    app.use(express.static(distPath, { index: false }));
-    app.get('*', (req, res) => {
+    // Long-term immutable cache for Vite content-hashed assets
+    app.use(
+      '/assets',
+      express.static(path.join(distPath, 'assets'), {
+        maxAge: '1y',
+        immutable: true,
+      }),
+    );
+    // Disable automatic index.html serving so "/" also receives route-specific SEO, SSR snapshot & verification tags
+    app.use(
+      express.static(distPath, {
+        index: false,
+        maxAge: '1d',
+      }),
+    );
+
+    app.get('*', async (req, res) => {
       if (!baseIndexHtml) {
         return res.sendFile(indexHtmlPath);
       }
       const base = getCanonicalBase(req);
-      const seoMeta = resolveSeoMetadata(req.path, base);
-      let html = injectSeoIntoHtml(baseIndexHtml, seoMeta);
+      const [seoConfig, publishedArticles] = await Promise.all([
+        getDynamicSeoConfig(),
+        getPublishedArticles(),
+      ]);
+      const seoMeta = resolveSeoMetadata(req.path, base, { seoConfig, publishedArticles });
+      const googleToken = process.env.GOOGLE_SITE_VERIFICATION || seoConfig?.googleVerificationToken;
+      const bingToken = process.env.BING_SITE_VERIFICATION || seoConfig?.bingVerificationToken;
+
+      let html = injectSeoIntoHtml(baseIndexHtml, seoMeta, { googleToken, bingToken });
       html = injectMonetizationScripts(html, {
         gaId: process.env.GOOGLE_ANALYTICS_ID,
         adsenseClientId: process.env.ADSENSE_CLIENT_ID,
         adsenseSlotFreeTool: process.env.ADSENSE_SLOT_FREE_TOOL,
         adsenseSlotDirectory: process.env.ADSENSE_SLOT_DIRECTORY,
-        isAdFreeRoute: isAdFreePathname(req.path),
+        isAdFreeRoute: isAdFreePathname(req.path) || Boolean(seoMeta.isNotFound),
       });
-      res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      res.send(html);
+
+      const status = seoMeta.statusCode || 200;
+      const hasAuthHeader = Boolean(req.headers.authorization);
+      if (seoMeta.noindex || status === 404 || hasAuthHeader) {
+        if (seoMeta.noindex || status === 404) {
+          res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+        }
+        res.setHeader('Cache-Control', 'private, no-store');
+      } else {
+        // HTML is strictly non-personalized public catalog markup (auth state loads client-side only)
+        res.setHeader('Cache-Control', 'public, max-age=300, stale-while-revalidate=3600');
+      }
+      res.status(status).setHeader('Content-Type', 'text/html; charset=utf-8').send(html);
     });
   }
 
