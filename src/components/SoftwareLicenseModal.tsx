@@ -12,6 +12,7 @@ import {
 } from '../lib/firebase';
 import type { LicensedProductId, PaymentMethod, PayPalConfig, QrPhConfig } from '../lib/types';
 import { PayPalPaymentCard, resolvePayPalConfig } from './PayPalPaymentCard';
+import { trackAddToCart, trackBeginCheckout } from '../lib/analytics';
 
 export interface SoftwareLicenseModalProps {
   open: boolean;
@@ -53,6 +54,14 @@ export function SoftwareLicenseModal({
 
   useEffect(() => {
     if (!open) return;
+    const item = {
+      item_id: productId,
+      item_name: productTitle,
+      item_category: 'Digital Product',
+      price: pricePhp,
+    };
+    trackAddToCart(item);
+    trackBeginCheckout(item, paymentMethod);
     setSubmittedRef(null);
     setErrorMsg(null);
     setReferenceNumber('');

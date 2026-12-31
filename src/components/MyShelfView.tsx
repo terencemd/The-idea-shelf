@@ -14,6 +14,7 @@ import {
   type User,
 } from '../lib/firebase';
 import type { DigitalProduct, PaymentOrder, ProductEntitlement, ToolDefinition } from '../lib/types';
+import { trackPurchaseOnce } from '../lib/analytics';
 import { ProductIllustration, ToolIcon } from './ShelfAssets';
 
 interface MyShelfProps {
@@ -119,6 +120,21 @@ export function MyShelfView({
         }));
         rows.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
         setPaymentOrders(rows);
+        for (const order of rows) {
+          if (order.status === 'verified' && order.orderRef) {
+            trackPurchaseOnce({
+              transactionId: order.orderRef,
+              valuePhp: order.amountPhp,
+              paymentMethod: order.paymentMethod,
+              item: {
+                item_id: order.packageId,
+                item_name: order.packageName,
+                item_category: order.credits > 0 ? 'Credits' : 'Digital Product',
+                price: order.amountPhp,
+              },
+            });
+          }
+        }
         setShiftcraftLicense(readActive(shfSnap));
         setRentfolioLicense(readActive(rntSnap));
         setPayrollLicense(readActive(paySnap));

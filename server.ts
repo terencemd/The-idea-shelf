@@ -62,6 +62,12 @@ import {
 import { getIndexNowKey, notifyIndexNow } from './server/indexnow.ts';
 import { SEED_DRAFT_ARTICLES } from './server/seedArticles.ts';
 import {
+  getSeoDashboardTelemetry,
+  recordIndexNowRun,
+  runSeoMonitor,
+  type SeoMonitorMode,
+} from './server/seoMonitor.ts';
+import {
   checkCopilotAccess,
   isCopilotAppId,
   runAppCopilot,
@@ -1031,7 +1037,37 @@ app.post('/api/admin/seo/indexnow', async (req, res) => {
   invalidateSeoCache();
   const base = getCanonicalBase(req);
   const result = await notifyIndexNow(parsed.data.urls, base);
+  recordIndexNowRun(result);
   return res.status(result.ok ? 200 : 202).json(result);
+});
+
+// Admin-only Search Performance & Telemetry API (7, 28, 90 days; real data only — never fabricated)
+app.get('/api/admin/seo/telemetry', async (req, res) => {
+  const authResult = await verifyAdminOrSchedulerAuth(req);
+  if (!authResult.authorized) {
+    return res.status(authResult.statusCode || 401).json({ error: authResult.error || 'Unauthorized' });
+  }
+  const rawDays = Number(req.query.days);
+  const days: 7 | 28 | 90 = rawDays === 7 ? 7 : rawDays === 90 ? 90 : 28;
+  const base = getCanonicalBase(req);
+  const telemetry = await getSeoDashboardTelemetry(days, base);
+  res.setHeader('Cache-Control', 'no-store, private');
+  return res.json(telemetry);
+});
+
+// Admin / Cloud Scheduler Automated SEO Monitor (daily, weekly, monthly)
+app.post('/api/admin/seo/monitor/run', async (req, res) => {
+  const authResult = await verifyAdminOrSchedulerAuth(req);
+  if (!authResult.authorized) {
+    return res.status(authResult.statusCode || 401).json({ error: authResult.error || 'Unauthorized' });
+  }
+  const rawMode = typeof req.body?.mode === 'string' ? req.body.mode : 'daily';
+  const mode: SeoMonitorMode =
+    rawMode === 'weekly' ? 'weekly' : rawMode === 'monthly' ? 'monthly' : 'daily';
+  const base = getCanonicalBase(req);
+  const report = await runSeoMonitor(mode, base);
+  res.setHeader('Cache-Control', 'no-store, private');
+  return res.json(report);
 });
 
 const AD_FREE_ROUTE_PREFIXES = [

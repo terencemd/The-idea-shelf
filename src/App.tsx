@@ -78,7 +78,14 @@ const AboutView = lazy(() => import('./components/AboutView').then((m) => ({ def
 import { AdSlot } from './components/AdSlot';
 import { SeoGuideSection } from './components/SeoGuideSection';
 import { getSeoGuide } from './data/seoGuides';
-import { trackEvent, trackPageView } from './lib/analytics';
+import {
+  trackEvent,
+  trackFileDownload,
+  trackPageView,
+  trackSelectItem,
+  trackSignUp,
+  trackViewItem,
+} from './lib/analytics';
 
 const HERO_SHORTCUTS: Array<{ label: string; toolId: string }> = [
   { label: 'Merge PDF', toolId: 'merge-pdf' },
@@ -569,6 +576,12 @@ export default function App() {
   };
 
   const openProduct = (product: DigitalProduct) => {
+    trackSelectItem({
+      item_id: product.id,
+      item_name: product.name,
+      item_category: product.category,
+      price: product.pricePhp,
+    });
     setSelectedProduct(product);
     setView('product-detail');
     setSearchOpen(false);
@@ -577,6 +590,17 @@ export default function App() {
     pushUrlPath(`/products/${product.slug}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  useEffect(() => {
+    if (view === 'product-detail' && selectedProduct) {
+      trackViewItem({
+        item_id: selectedProduct.id,
+        item_name: selectedProduct.name,
+        item_category: selectedProduct.category,
+        price: selectedProduct.pricePhp,
+      });
+    }
+  }, [view, selectedProduct?.id]);
 
   const openTemplate = (id: TemplateId) => {
     setActiveTemplateId(id);
@@ -702,7 +726,14 @@ export default function App() {
 
   const handleSignIn = async () => {
     try {
-      await signInWithGoogle();
+      const signedInUser = await signInWithGoogle();
+      if (signedInUser?.uid && typeof window !== 'undefined') {
+        const key = `tis_ga4_signup_${signedInUser.uid}`;
+        if (!window.localStorage.getItem(key)) {
+          window.localStorage.setItem(key, '1');
+          trackSignUp('google');
+        }
+      }
     } catch {
       // User dismissed popup
     }
@@ -2341,6 +2372,12 @@ export default function App() {
                           disabled={ebookDownloading}
                           onClick={() => {
                             trackEvent('ebook_download_started', { product_id: selectedProduct.id });
+                            trackFileDownload({
+                              fileName: selectedProduct.fileName || `${selectedProduct.slug}.pdf`,
+                              fileExtension: 'pdf',
+                              productId: selectedProduct.id,
+                              kind: 'full_pdf',
+                            });
                             handleDownloadSelectedEbook(selectedProduct);
                           }}
                           className="inline-flex h-11 items-center gap-2 rounded-md bg-accent-fill px-5 text-[14px] font-semibold text-white hover:bg-accent-fill-hover disabled:opacity-50 dark:bg-[#FAFAFA] dark:text-[#09090B]"
@@ -2369,7 +2406,15 @@ export default function App() {
                           href={selectedProduct.previewUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onClick={() => trackEvent('sample_pdf_opened', { product_id: selectedProduct.id })}
+                          onClick={() => {
+                            trackEvent('sample_pdf_opened', { product_id: selectedProduct.id });
+                            trackFileDownload({
+                              fileName: selectedProduct.previewUrl?.split('/').pop() || `${selectedProduct.slug}-sample.pdf`,
+                              fileExtension: 'pdf',
+                              productId: selectedProduct.id,
+                              kind: 'sample',
+                            });
+                          }}
                           className="inline-flex h-11 items-center gap-2 rounded-md border border-[#E5E7EB] bg-[#FFFFFF] px-4 text-[14px] font-medium text-[#111827] hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]"
                         >
                           <FileText className="h-4 w-4" />

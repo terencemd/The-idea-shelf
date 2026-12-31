@@ -23,6 +23,7 @@ import {
 } from '../lib/firebase';
 import { INITIAL_PRODUCTS } from '../data/products';
 import type { Article, ProductSeoOverride, SeoSiteConfig } from '../lib/types';
+import { AdminSeoTelemetrySection } from './AdminSeoTelemetrySection';
 
 interface AdminSeoAuditResponse {
   checkedAt: string;
@@ -349,6 +350,8 @@ export function AdminSeoPanel({ user }: AdminSeoPanelProps) {
 
   return (
     <div className="space-y-8">
+      <AdminSeoTelemetrySection />
+
       {/* Section 1: Live Technical SEO Audit & Sitemap/IndexNow Status */}
       <div className="rounded-xl border border-[#E5E7EB] dark:border-gray-800 bg-white dark:bg-[#18181B] p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">

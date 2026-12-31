@@ -13,6 +13,7 @@ import {
 } from '../lib/firebase';
 import type { PaymentMethod, PayPalConfig, QrPhConfig } from '../lib/types';
 import { PayPalPaymentCard, resolvePayPalConfig } from './PayPalPaymentCard';
+import { trackAddToCart, trackBeginCheckout } from '../lib/analytics';
 
 interface PaywallModalProps {
   open: boolean;
@@ -84,6 +85,15 @@ export function PaywallModal({
 
   useEffect(() => {
     if (!open) return;
+    const currentPkg = CREDIT_PACKAGES.find((p) => p.id === selectedPkg) || CREDIT_PACKAGES[2];
+    const item = {
+      item_id: currentPkg.id,
+      item_name: `${currentPkg.name} (${currentPkg.credits} Credits)`,
+      item_category: 'Credits',
+      price: currentPkg.pricePhp,
+    };
+    trackAddToCart(item);
+    trackBeginCheckout(item, paymentMethod);
     let cancelled = false;
     fetch('/api/payments/qrph/reference', {
       method: 'POST',
