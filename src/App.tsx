@@ -81,8 +81,10 @@ import { getSeoGuide } from './data/seoGuides';
 import { ToolBreadcrumbs, ToolRichContentSection } from './components/ToolRichContentSection';
 import { CategoryPageView } from './components/CategoryPageView';
 import { IdPictureClusterView } from './components/IdPictureClusterView';
+import { PleFunnelView } from './components/PleFunnelView';
 import { getCategorySeoContent, getToolRichContent } from './data/toolContent';
 import { ID_PICTURE_HUB_SEO, getIdPictureSpec, type IdPicturePresetConfig } from './data/idPictureSpecs';
+import { QBANK_SUBJECTS, QBANK_TOTAL_QUESTIONS } from './data/qbankIndex';
 import {
   trackEvent,
   trackFileDownload,
@@ -181,6 +183,7 @@ interface ParsedUrlRoute {
   articleSlug: string | null;
   categoryId: ToolCategoryId | null;
   idSpecSlug: string | null;
+  pleSubjectId: string | null;
 }
 
 function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
@@ -194,7 +197,25 @@ function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
     articleSlug: null,
     categoryId: null,
     idSpecSlug: null,
+    pleSubjectId: null,
   };
+
+  // PLE Funnel: /ple, /ple/daily-quiz, /ple/practice, /ple/:subject
+  if (cleanPath === '/ple') {
+    return { ...fallback, view: 'ple-hub' };
+  }
+  if (cleanPath === '/ple/daily-quiz') {
+    return { ...fallback, view: 'ple-daily-quiz' };
+  }
+  if (cleanPath === '/ple/practice') {
+    return { ...fallback, view: 'med-board-qbank' };
+  }
+  if (cleanPath.startsWith('/ple/')) {
+    const subj = decodeURIComponent(cleanPath.slice('/ple/'.length)).toLowerCase();
+    const matched = QBANK_SUBJECTS.find((s) => s.id === subj);
+    if (matched) return { ...fallback, view: 'ple-subject', pleSubjectId: matched.id };
+    return { ...fallback, view: 'ple-hub' };
+  }
 
   // ID Picture Hub & 6 Requirement Subpages
   if (cleanPath === '/id-picture') {
@@ -270,7 +291,7 @@ function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
     '/rentfolio': 'rentfolio',
     '/payroll-pro': 'payroll-pro',
     '/stats-pro': 'stats-pro',
-    '/med-board-qbank': 'med-board-qbank',
+    '/med-board-qbank': 'ple-hub',
     '/medledger': 'medledger',
   };
   if (directViewMap[cleanPath]) {
@@ -282,7 +303,7 @@ function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
   if (hash === '#rentfolio') return { ...fallback, view: 'rentfolio' };
   if (hash === '#payroll-pro') return { ...fallback, view: 'payroll-pro' };
   if (hash === '#stats-pro') return { ...fallback, view: 'stats-pro' };
-  if (hash === '#med-board-qbank') return { ...fallback, view: 'med-board-qbank' };
+  if (hash === '#med-board-qbank') return { ...fallback, view: 'ple-hub' };
   if (hash === '#medledger') return { ...fallback, view: 'medledger' };
   if (hash === '#airbnb-template') return { ...fallback, view: 'templates', templateId: 'airbnb-website-template' };
   if (hash === '#dental-template') return { ...fallback, view: 'templates', templateId: 'dental-studio-template' };
@@ -298,6 +319,7 @@ function getPathForView(
   articleSlug?: string | null,
   categoryId?: ToolCategoryId | null,
   idSpecSlug?: string | null,
+  pleSubjectId?: string | null,
 ): string {
   switch (next) {
     case 'home':
@@ -310,6 +332,12 @@ function getPathForView(
       return '/id-picture';
     case 'id-picture-spec':
       return idSpecSlug ? `/id-picture/${idSpecSlug}` : '/id-picture';
+    case 'ple-hub':
+      return '/ple';
+    case 'ple-daily-quiz':
+      return '/ple/daily-quiz';
+    case 'ple-subject':
+      return pleSubjectId ? `/ple/${pleSubjectId}` : '/ple';
     case 'store':
       return '/store';
     case 'studyshelf':
@@ -337,7 +365,7 @@ function getPathForView(
     case 'stats-pro':
       return '/stats-pro';
     case 'med-board-qbank':
-      return '/med-board-qbank';
+      return '/ple/practice';
     case 'medledger':
       return '/medledger';
     case 'templates':
@@ -367,6 +395,7 @@ export default function App() {
   const [activeArticleSlug, setActiveArticleSlug] = useState<string | null>(initialRoute.articleSlug);
   const [activeCategoryId, setActiveCategoryId] = useState<ToolCategoryId | null>(initialRoute.categoryId);
   const [activeIdSpecSlug, setActiveIdSpecSlug] = useState<string | null>(initialRoute.idSpecSlug);
+  const [activePleSubjectId, setActivePleSubjectId] = useState<string | null>(initialRoute.pleSubjectId);
   const [publishedArticles, setPublishedArticles] = useState<Article[]>([]);
   const [articlesLoading, setArticlesLoading] = useState(false);
 
@@ -512,6 +541,7 @@ export default function App() {
       setActiveArticleSlug(parsed.articleSlug);
       setActiveCategoryId(parsed.categoryId);
       setActiveIdSpecSlug(parsed.idSpecSlug);
+      setActivePleSubjectId(parsed.pleSubjectId);
       window.scrollTo({ top: 0 });
     };
     window.addEventListener('popstate', onPopState);
@@ -552,6 +582,7 @@ export default function App() {
       activeArticleSlug,
       activeCategoryId,
       activeIdSpecSlug,
+      activePleSubjectId,
     );
 
     if (view === 'tool-detail' && selectedTool) {
@@ -580,6 +611,22 @@ export default function App() {
         title = spec.seoTitle;
         description = spec.metaDescription;
         canonicalPath = `/id-picture/${spec.slug}`;
+      }
+    } else if (view === 'ple-hub') {
+      title = `Philippine PLE Practice Questions — ${QBANK_TOTAL_QUESTIONS.toLocaleString()} Items Across 12 Subjects | The Idea Shelf`;
+      description = `Practice for the PRC Physician Licensure Examination with ${QBANK_TOTAL_QUESTIONS.toLocaleString()} questions, free 20-item daily quiz, and full rationales across all 12 PLE subjects.`;
+      canonicalPath = '/ple';
+    } else if (view === 'ple-daily-quiz') {
+      title = 'Free PLE Daily 20-Question Quiz — Philippine Medical Board Drill | The Idea Shelf';
+      description =
+        'Test your PRC Physician Licensure Exam readiness with 20 seeded daily questions across all 12 PLE subjects, scored instantly in your browser.';
+      canonicalPath = '/ple/daily-quiz';
+    } else if (view === 'ple-subject' && activePleSubjectId) {
+      const subj = QBANK_SUBJECTS.find((s) => s.id === activePleSubjectId);
+      if (subj) {
+        title = `PLE ${subj.name} Practice Questions & Study Outline (${subj.questionCount} Items) | The Idea Shelf`;
+        description = `Review PRC PLE ${subj.name} with 3 free sample questions and rationales, high-yield study outline, and ${subj.questionCount} full bank items.`;
+        canonicalPath = `/ple/${subj.id}`;
       }
     } else if (view === 'product-detail' && selectedProduct) {
       const guide = getSeoGuide(selectedProduct.id) || getSeoGuide(selectedProduct.slug);
@@ -643,7 +690,19 @@ export default function App() {
     activeArticleSlug,
     activeCategoryId,
     activeIdSpecSlug,
+    activePleSubjectId,
   ]);
+
+  const openPleSubject = (subjectId: string) => {
+    setActivePleSubjectId(subjectId);
+    setView('ple-subject');
+    setSearchOpen(false);
+    setHeaderSearchOpen(false);
+    setToolsMegaOpen(false);
+    setMobileMenuOpen(false);
+    pushUrlPath(`/ple/${subjectId}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const openIdPictureSpec = (slug?: string) => {
     setSearchOpen(false);
@@ -2120,6 +2179,24 @@ export default function App() {
             onNavigateHub={() => openIdPictureSpec()}
             onOpenSpec={(slug) => openIdPictureSpec(slug)}
             onLaunchMakerWithPreset={launchIdMakerWithPreset}
+          />
+        )}
+
+        {/* PLE FUNNEL (/ple, /ple/:subject, /ple/daily-quiz) */}
+        {(view === 'ple-hub' || view === 'ple-subject' || view === 'ple-daily-quiz') && (
+          <PleFunnelView
+            mode={view === 'ple-daily-quiz' ? 'daily-quiz' : view === 'ple-subject' ? 'subject' : 'hub'}
+            subjectId={activePleSubjectId}
+            onNavigateHome={() => navigate('home')}
+            onNavigatePleHub={() => navigate('ple-hub')}
+            onOpenPleSubject={openPleSubject}
+            onOpenDailyQuiz={() => navigate('ple-daily-quiz')}
+            onLaunchFullQBank={() => navigate('med-board-qbank')}
+            onOpenProductPage={() => {
+              const qbankProd = INITIAL_PRODUCTS.find((p) => p.id === 'med-board-qbank');
+              if (qbankProd) openProduct(qbankProd);
+            }}
+            onEmailCaptured={(source) => trackEvent('email_captured', { source })}
           />
         )}
 

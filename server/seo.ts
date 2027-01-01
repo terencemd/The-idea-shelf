@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { ALL_TOOLS, TOOL_CATEGORIES } from '../src/data/tools.ts';
 import { INITIAL_PRODUCTS } from '../src/data/products.ts';
 import { POLICIES } from '../src/data/content.ts';
@@ -13,6 +15,7 @@ import {
   ID_PICTURE_SPECS,
   getIdPictureSpec,
 } from '../src/data/idPictureSpecs.ts';
+import { QBANK_SUBJECTS, QBANK_TOTAL_QUESTIONS } from '../src/data/qbankIndex.ts';
 import type { Article, DigitalProduct, ProductSeoOverride, SeoSiteConfig } from '../src/lib/types.ts';
 
 export interface SeoPageMeta {
@@ -484,6 +487,160 @@ export function resolveSeoMetadata(
               href: `/id-picture/${s.slug}`,
               label: `${s.shortLabel} Requirements`,
             })),
+          ],
+        }),
+      };
+    }
+  }
+
+  // PLE Funnel: /ple, /ple/daily-quiz, /ple/practice, and 12 /ple/:subject pages
+  if (cleanPath === '/ple' || cleanPath === '/ple/practice') {
+    const canonicalPath = '/ple';
+    const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'Philippine PLE Question Bank', path: canonicalPath },
+    ]);
+    return {
+      title: `Philippine PLE Practice Questions — ${QBANK_TOTAL_QUESTIONS.toLocaleString()} Items Across 12 Subjects | The Idea Shelf`,
+      description: `Practice for the PRC Physician Licensure Examination with ${QBANK_TOTAL_QUESTIONS.toLocaleString()} questions, free 20-item daily quiz, and full rationales across all 12 PLE subjects.`,
+      canonicalPath,
+      canonicalUrl: `${baseUrl}${canonicalPath}`,
+      ogType: 'website',
+      ogImage: defaultOgImage,
+      statusCode: 200,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'CollectionPage',
+            name: 'Philippine PLE Practice Questions & 12-Subject Question Bank',
+            description: `12-subject Philippine Physician Licensure Examination reviewer with ${QBANK_TOTAL_QUESTIONS.toLocaleString()} questions and rationales.`,
+            url: `${baseUrl}${canonicalPath}`,
+          },
+          breadcrumbNode,
+        ],
+      },
+      prerenderedHtml: renderPrerenderShell({
+        h1: 'Philippine PLE Practice Questions & 12-Subject Question Bank',
+        subtitle: `PRC Physician Licensure Exam · ${QBANK_TOTAL_QUESTIONS.toLocaleString()} Questions · PHP 990 One-Time Unlock`,
+        bodyParagraphs: [
+          `Prepare for all four days of the Philippine Physician Licensure Examination (PLE) with ${QBANK_TOTAL_QUESTIONS.toLocaleString()} board-style clinical vignettes, 1.5-step concept drills, Philippine DOH/CPG items, and full rationales.`,
+          'Take today’s free 20-question Daily PLE Quiz or browse 3 free sample questions and high-yield study outlines for every subject below.',
+        ],
+        links: [
+          { href: '/ple/daily-quiz', label: 'Take Free 20-Item Daily PLE Quiz' },
+          { href: '/products/medical-board-exam-question-bank', label: 'Unlock Full PLE Question Bank (PHP 990 One-Time)' },
+          ...QBANK_SUBJECTS.map((s) => ({
+            href: `/ple/${s.id}`,
+            label: `${s.name} (Day ${s.day} · ${s.questionCount} items)`,
+          })),
+        ],
+      }),
+    };
+  }
+
+  if (cleanPath === '/ple/daily-quiz') {
+    const canonicalPath = '/ple/daily-quiz';
+    const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'PLE Reviewer', path: '/ple' },
+      { name: 'Daily 20-Item Quiz', path: canonicalPath },
+    ]);
+    return {
+      title: 'Free PLE Daily 20-Question Quiz — Philippine Medical Board Drill | The Idea Shelf',
+      description:
+        'Test your PRC Physician Licensure Exam readiness with 20 seeded daily questions across all 12 PLE subjects, scored instantly in your browser with rationales.',
+      canonicalPath,
+      canonicalUrl: `${baseUrl}${canonicalPath}`,
+      ogType: 'website',
+      ogImage: defaultOgImage,
+      statusCode: 200,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebPage',
+            name: 'Free Philippine PLE Daily 20-Question Quiz',
+            url: `${baseUrl}${canonicalPath}`,
+          },
+          breadcrumbNode,
+        ],
+      },
+      prerenderedHtml: renderPrerenderShell({
+        h1: 'Free Philippine PLE Daily 20-Question Quiz',
+        subtitle: '20 Seeded Daily Items · All 12 PRC PLE Subjects · Instant Browser Scoring',
+        bodyParagraphs: [
+          `Drill 20 fresh questions drawn daily from our ${QBANK_TOTAL_QUESTIONS.toLocaleString()}-question Philippine PLE bank covering Anatomy, Biochemistry, Microbiology, Physiology, Legal Medicine, Pathology, Pharmacology, Surgery, Internal Medicine, OB-GYN, Pediatrics, and Preventive Medicine.`,
+        ],
+        links: [
+          { href: '/ple', label: 'Back to PLE 12-Subject Hub' },
+          { href: '/products/medical-board-exam-question-bank', label: 'Unlock Full 1,935-Question Bank (PHP 990)' },
+        ],
+      }),
+    };
+  }
+
+  if (cleanPath.startsWith('/ple/')) {
+    const subjId = decodeURIComponent(cleanPath.slice('/ple/'.length)).toLowerCase();
+    const subjIdx = QBANK_SUBJECTS.findIndex((s) => s.id === subjId);
+    if (subjIdx >= 0) {
+      const subj = QBANK_SUBJECTS[subjIdx];
+      const canonicalPath = `/ple/${subj.id}`;
+      const sibling1 = QBANK_SUBJECTS[(subjIdx + 1) % QBANK_SUBJECTS.length];
+      const sibling2 = QBANK_SUBJECTS[(subjIdx + 2) % QBANK_SUBJECTS.length];
+      const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+        { name: 'Home', path: '/' },
+        { name: 'PLE Reviewer', path: '/ple' },
+        { name: subj.name, path: canonicalPath },
+      ]);
+
+      // Read 3 sample questions directly from public/qbank/<subject>.json (zero duplication)
+      let sampleParagraphs: string[] = [];
+      try {
+        const qPath = path.resolve(process.cwd(), 'public', 'qbank', `${subj.id}.json`);
+        if (fs.existsSync(qPath)) {
+          const parsed = JSON.parse(fs.readFileSync(qPath, 'utf8'));
+          const list = Array.isArray(parsed?.questions) ? parsed.questions : Array.isArray(parsed) ? parsed : [];
+          sampleParagraphs = list.slice(0, 3).map((q: { stem?: string; choices?: string[]; answerIndex?: number; explanation?: string }, i: number) => {
+            const ans = typeof q.answerIndex === 'number' && Array.isArray(q.choices) ? q.choices[q.answerIndex] : '';
+            return `Sample Q${i + 1}: ${q.stem || ''} Answer: ${ans}. Rationale: ${q.explanation || ''}`;
+          });
+        }
+      } catch {
+        // Ignore optional disk read errors
+      }
+
+      return {
+        title: `PLE ${subj.name} Practice Questions & Study Outline (${subj.questionCount} Items) | The Idea Shelf`,
+        description: `Review PRC PLE ${subj.name} with 3 free sample questions and rationales, high-yield study outline, and ${subj.questionCount} full bank items.`,
+        canonicalPath,
+        canonicalUrl: `${baseUrl}${canonicalPath}`,
+        ogType: 'article',
+        ogImage: defaultOgImage,
+        statusCode: 200,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'WebPage',
+              name: `PLE ${subj.name} Practice Questions & Study Outline`,
+              description: subj.description,
+              url: `${baseUrl}${canonicalPath}`,
+            },
+            breadcrumbNode,
+          ],
+        },
+        prerenderedHtml: renderPrerenderShell({
+          h1: `PLE ${subj.name} Practice Questions & Study Outline`,
+          subtitle: `PLE Day ${subj.day} · ${subj.questionCount} Questions · Primary Refs: ${subj.defaultRef}`,
+          bodyParagraphs: [subj.description, ...sampleParagraphs],
+          bullets: subj.highYieldFocus,
+          links: [
+            { href: '/products/medical-board-exam-question-bank', label: `Unlock All ${subj.questionCount} ${subj.shortName} Questions (PHP 990)` },
+            { href: '/ple/daily-quiz', label: 'Take Free 20-Item Daily PLE Quiz' },
+            { href: `/ple/${sibling1.id}`, label: `Next Subject: ${sibling1.name}` },
+            { href: `/ple/${sibling2.id}`, label: `Also Review: ${sibling2.name}` },
+            { href: '/ple', label: 'All 12 PLE Subjects' },
           ],
         }),
       };
@@ -1195,6 +1352,10 @@ export function getCanonicalRedirectPath(rawPath: string): string | null {
       return `/products/${found.slug}`;
     }
   }
+  // Canonicalize legacy /med-board-qbank -> /ple (301 redirect)
+  if (rawPath === '/med-board-qbank') {
+    return '/ple';
+  }
   return null;
 }
 
@@ -1219,7 +1380,14 @@ export function getSitemapEntries(context: SeoResolveContext = {}, defaultLastmo
     { path: '/rentfolio', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
     { path: '/payroll-pro', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
     { path: '/stats-pro', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
-    { path: '/med-board-qbank', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
+    { path: '/ple', lastmod: defaultLastmod, priority: '0.9', changefreq: 'weekly' },
+    { path: '/ple/daily-quiz', lastmod: defaultLastmod, priority: '0.85', changefreq: 'daily' },
+    ...QBANK_SUBJECTS.map((s) => ({
+      path: `/ple/${s.id}`,
+      lastmod: defaultLastmod,
+      priority: '0.8',
+      changefreq: 'monthly',
+    })),
     { path: '/medledger', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
   ];
 
