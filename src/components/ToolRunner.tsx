@@ -11,7 +11,6 @@ import { AiAndOcrWorkspace } from './tools/AiAndOcrTools';
 import { FreeConverterWorkspace } from './tools/FreeConverterTools';
 import { LiveCurrencyConverter } from './tools/SimilarityAndFxTools';
 import { IntegrityCheckerWorkspace } from './tools/IntegrityCheckerWorkspace';
-import { SeoGuideSection } from './SeoGuideSection';
 
 interface ToolRunnerProps {
   tool: ToolDefinition;
@@ -174,9 +173,9 @@ export function ToolRunner({
               <span aria-hidden="true">·</span>
               <span>Output: {tool.outputFormat}</span>
             </div>
-            <h1 className="mt-1 text-[24px] font-semibold tracking-[-0.02em] text-[#111827] sm:text-[28px] dark:text-[#FAFAFA]">
+            <h2 className="mt-1 text-[22px] font-semibold tracking-[-0.02em] text-[#111827] sm:text-[24px] dark:text-[#FAFAFA]">
               {tool.name}
-            </h1>
+            </h2>
             <p className="mt-1.5 text-[14px] leading-[1.55] text-[#6B7280] dark:text-[#A1A1AA]">{tool.description}</p>
           </div>
         </div>
@@ -195,18 +194,46 @@ export function ToolRunner({
               </span>
             )}
           </div>
-          <button
-            type="button"
-            onClick={() => onToggleFavorite(tool.id)}
-            className={`inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-[13px] font-medium transition-colors ${
-              isFavorite
-                ? 'border-line-hover bg-[#F4F4F5] text-accent-ink dark:border-[#3F3F46] dark:bg-[#27272A] dark:text-[#FAFAFA]'
-                : 'border-[#E5E7EB] bg-[#FFFFFF] text-[#111827] hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]'
-            }`}
-          >
-            {isFavorite ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
-            {isFavorite ? 'Saved' : 'Save tool'}
-          </button>
+          <div className="flex items-center gap-2">
+            {(tool.slug === 'sss-contribution-calculator' ||
+              tool.slug === '13th-month-pay-calculator' ||
+              tool.slug === 'salary-calculator-philippines' ||
+              tool.slug === 'philippine-gwa-calculator' ||
+              tool.slug === 'electricity-submeter-calculator') && (
+              <button
+                type="button"
+                onClick={() => {
+                  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://theideashelfph.com';
+                  const snippet = `<iframe src="${origin}/embed/${tool.slug}" width="100%" height="580" style="border:1px solid #E5E7EB;border-radius:8px;" loading="lazy" title="${tool.name} — The Idea Shelf PH"></iframe>`;
+                  navigator.clipboard?.writeText(snippet).catch(() => {});
+                  const btn = document.getElementById(`embed-copy-${tool.slug}`);
+                  if (btn) {
+                    const prev = btn.textContent;
+                    btn.textContent = 'Embed code copied!';
+                    setTimeout(() => {
+                      btn.textContent = prev;
+                    }, 1800);
+                  }
+                }}
+                id={`embed-copy-${tool.slug}`}
+                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#E5E7EB] bg-[#FAF9F6] px-3 text-[12.5px] font-medium text-[#111827] hover:border-line-hover dark:border-[#27272A] dark:bg-[#1F1F23] dark:text-[#FAFAFA]"
+              >
+                Copy embed code
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => onToggleFavorite(tool.id)}
+              className={`inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-[13px] font-medium transition-colors ${
+                isFavorite
+                  ? 'border-line-hover bg-[#F4F4F5] text-accent-ink dark:border-[#3F3F46] dark:bg-[#27272A] dark:text-[#FAFAFA]'
+                  : 'border-[#E5E7EB] bg-[#FFFFFF] text-[#111827] hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#FAFAFA]'
+              }`}
+            >
+              {isFavorite ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
+              {isFavorite ? 'Saved' : 'Save tool'}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -217,12 +244,9 @@ export function ToolRunner({
       )}
 
       {/* Primary Interactive Tool Workspace */}
-      <div className="mt-6 rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-5 sm:p-7 dark:border-[#27272A] dark:bg-[#18181B]">
+      <div className="mt-6 min-h-[360px] rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-5 sm:p-7 dark:border-[#27272A] dark:bg-[#18181B]">
         {renderWorkspace()}
       </div>
-
-      {/* Curated PH Guide, FAQs & Direct Share Link */}
-      <SeoGuideSection idOrSlug={tool.id} shareLabel="Share tool link" />
 
       {relatedProducts.length > 0 && (
         <section className="mt-10 border-t border-[#E5E7EB] pt-8 dark:border-[#27272A]">

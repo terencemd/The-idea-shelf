@@ -5,9 +5,9 @@ import type { AgentAction, AgentDefinition, AgentMessage, AgentRunResult, Verifi
 // Zero-cost FAQ retrieval shortcut for simple generic questions before invoking Gemini
 const FAQ_KB: Array<{ keywords: string[]; answer: string; actions?: AgentAction[] }> = [
   {
-    keywords: ['free trial', '3 free', 'libre', 'complimentary'],
+    keywords: ['free trial', '10 free', '3 free', 'libre', 'complimentary'],
     answer:
-      'Every new visitor gets 3 complimentary uses across eligible tools—no subscription needed. Permanently free tools (Word Counter, Age/Date/Unit Calculators, Password Generator, Basic QR Generator, Random Name Picker, and Text Case Converter) never use your free allowance or credits.',
+      'Every new visitor gets 10 complimentary uses across eligible AI-backed tools—no subscription needed. All 30 PDF & image utilities, Philippine calculators, and core converters are permanently free and never use your free allowance or credits.',
   },
   {
     keywords: ['credit package', 'price', 'packages', 'presyo', 'magkano'],

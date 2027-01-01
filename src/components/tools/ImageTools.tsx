@@ -53,14 +53,29 @@ export function ImageToolWorkspace({
   const [resultPdfBytes, setResultPdfBytes] = useState<Uint8Array | null>(null);
   const [resultMeta, setResultMeta] = useState<string | null>(null);
 
-  // ID Picture options
-  const [idPreset, setIdPreset] = useState<keyof typeof ID_PRESETS>(tool.id === 'passport-photo-formatter' ? '35x45' : '2x2');
+  // ID Picture options (hydrate from one-click ?preset=... links when present)
+  const initialSearchParams =
+    typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+  const qsPreset = initialSearchParams?.get('preset');
+  const resolvedInitPreset: keyof typeof ID_PRESETS =
+    qsPreset === '1x1' || qsPreset === '2x2' || qsPreset === '35x45' || qsPreset === 'custom'
+      ? qsPreset
+      : tool.id === 'passport-photo-formatter'
+        ? '35x45'
+        : '2x2';
+  const qsBg = initialSearchParams?.get('bg');
+  const qsSheet = initialSearchParams?.get('sheet');
+  const qsCopies = Number(initialSearchParams?.get('copies') || '');
+
+  const [idPreset, setIdPreset] = useState<keyof typeof ID_PRESETS>(resolvedInitPreset);
   const [customW, setCustomW] = useState(1.5);
   const [customH, setCustomH] = useState(2);
-  const [bgColor, setBgColor] = useState('#FFFFFF');
-  const [nameTag, setNameTag] = useState('');
-  const [copies, setCopies] = useState(4);
-  const [sheetSize, setSheetSize] = useState<keyof typeof SHEET_SIZES>('4r');
+  const [bgColor, setBgColor] = useState(qsBg && /^#[0-9a-fA-F]{6}$/.test(qsBg) ? qsBg : '#FFFFFF');
+  const [nameTag, setNameTag] = useState(initialSearchParams?.get('nametag') || '');
+  const [copies, setCopies] = useState(Number.isFinite(qsCopies) && qsCopies >= 1 && qsCopies <= 48 ? qsCopies : 4);
+  const [sheetSize, setSheetSize] = useState<keyof typeof SHEET_SIZES>(
+    qsSheet === 'a4' || qsSheet === '4r' || qsSheet === 'letter' ? qsSheet : '4r',
+  );
 
   // Compressor / Resizer / Format
   const [quality, setQuality] = useState(0.8);

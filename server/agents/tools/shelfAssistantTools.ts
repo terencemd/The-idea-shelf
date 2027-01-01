@@ -268,7 +268,7 @@ const getMyAccountStatusTool: AgentTool<typeof EmptySchema> = {
         signedIn: true,
         emailVerified: auth.emailVerified,
         creditBalance: typeof profile?.creditBalance === 'number' ? profile.creditBalance : 0,
-        freeUsesRemaining: typeof profile?.freeUsesRemaining === 'number' ? profile.freeUsesRemaining : 3,
+        freeUsesRemaining: typeof profile?.freeUsesRemaining === 'number' ? profile.freeUsesRemaining : 10,
         activeLicenses,
       },
       actions: [

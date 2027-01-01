@@ -43,10 +43,13 @@ import {
   runAdminOpsAgent,
   verifyAdminOrSchedulerAuth,
 } from './server/agents/adminOps.ts';
+import { sendOrderSubmittedEmail, sendOrderVerifiedEmail } from './server/email.ts';
+import { queryFirestoreByField } from './server/agents/firestoreRest.ts';
 import {
   buildAdsTxt,
   buildRobotsTxt,
   buildSitemapXml,
+  getCanonicalRedirectPath,
   injectMonetizationScripts,
   injectSeoIntoHtml,
   normalizeBaseUrl,
@@ -85,6 +88,13 @@ app.use(
     },
   }),
 );
+
+// Allow third-party iframe embedding ONLY on /embed/* widget routes
+app.use('/embed', (_req, res, next) => {
+  res.removeHeader('X-Frame-Options');
+  res.setHeader('Content-Security-Policy', 'frame-ancestors *');
+  next();
+});
 
 // Cookie parser helper (no extra dependency needed)
 function parseCookies(cookieHeader: string | undefined): Record<string, string> {
@@ -180,12 +190,109 @@ app.post('/api/session/consume-free', (req, res) => {
   if (!result.allowed) {
     return res.status(402).json({
       error: 'FREE_TRIAL_EXHAUSTED',
-      message: "You've used your 3 free tools! Buy credits to continue.",
+      message: `You've used your ${APP_CONFIG.freeTrialLimit} free AI tool uses! Buy non-expiring credits to continue.`,
       freeUsesRemaining: 0,
       guestToken: signedToken,
     });
   }
   return res.json({ allowed: true, consumed: true, freeUsesRemaining: result.remaining, guestToken: signedToken });
+});
+
+// ============================================================
+// PUBLIC ORDER STATUS LOOKUP (NO PII) & TRANSACTIONAL EMAILS
+// ============================================================
+app.get('/api/orders/status/:ref', async (req, res) => {
+  const ref = String(req.params.ref || '').trim().slice(0, 80);
+  if (!ref) return res.status(400).json({ found: false, referenceCode: '' });
+
+  try {
+    const authHeader = req.headers.authorization;
+    const bearer = authHeader?.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+    let matches = await queryFirestoreByField('paymentOrders', 'referenceNumber', ref, bearer, 1).catch(() => []);
+    if (matches.length === 0) {
+      matches = await queryFirestoreByField('paymentOrders', 'orderRef', ref, bearer, 1).catch(() => []);
+    }
+    if (matches.length === 0) {
+      return res.json({ found: false, referenceCode: ref });
+    }
+    const order = (matches[0].data || {}) as Record<string, unknown>;
+    const rawStatus = String(order.status || 'pending_verification');
+    const normalizedStatus: 'pending' | 'verified' | 'rejected' =
+      rawStatus === 'verified' || rawStatus === 'approved'
+        ? 'verified'
+        : rawStatus === 'rejected'
+          ? 'rejected'
+          : 'pending';
+
+    return res.json({
+      found: true,
+      referenceCode: String(order.referenceNumber || order.orderRef || ref),
+      status: normalizedStatus,
+      itemLabel: String(order.packageName || 'Credit Pack / Digital License'),
+      amountPhp: typeof order.amountPhp === 'number' ? order.amountPhp : undefined,
+      createdAt: typeof order.createdAt === 'string' ? order.createdAt : undefined,
+      verifiedAt: typeof order.verifiedAt === 'string' ? order.verifiedAt : undefined,
+    });
+  } catch {
+    return res.json({ found: false, referenceCode: ref });
+  }
+});
+
+const OrderSubmittedEmailSchema = z.object({
+  referenceCode: z.string().min(3).max(80),
+  itemLabel: z.string().min(1).max(160),
+  amountPhp: z.number().min(1).max(100000),
+});
+
+app.post('/api/orders/notify-submitted', async (req, res) => {
+  const authHeader = req.headers.authorization;
+  if (!authHeader?.startsWith('Bearer ')) {
+    return res.status(401).json({ error: 'Authentication required' });
+  }
+  const identity = await verifyFirebaseIdToken(authHeader.slice(7).trim());
+  if (!identity?.email) {
+    return res.status(401).json({ error: 'Invalid or unverified session' });
+  }
+  const parsed = OrderSubmittedEmailSchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: 'Invalid payload' });
+
+  const baseUrl = normalizeBaseUrl(process.env.CANONICAL_SITE_URL || `https://${req.get('host') || 'theideashelfph.com'}`);
+  const statusUrl = `${baseUrl}/orders/${encodeURIComponent(parsed.data.referenceCode)}`;
+  const emailResult = await sendOrderSubmittedEmail({
+    to: identity.email,
+    referenceCode: parsed.data.referenceCode,
+    itemLabel: parsed.data.itemLabel,
+    amountPhp: parsed.data.amountPhp,
+    statusUrl,
+  });
+  return res.json({ ok: true, emailResult });
+});
+
+const OrderVerifiedEmailSchema = z.object({
+  buyerEmail: z.string().email().max(200),
+  referenceCode: z.string().min(3).max(80),
+  itemLabel: z.string().min(1).max(160),
+  creditsAdded: z.number().int().min(0).optional(),
+});
+
+app.post('/api/admin/orders/notify-verified', async (req, res) => {
+  const authCheck = await verifyAdminOrSchedulerAuth(req);
+  if (!authCheck.authorized) {
+    return res.status(403).json({ error: 'Admin authorization required' });
+  }
+  const parsed = OrderVerifiedEmailSchema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: 'Invalid payload' });
+
+  const baseUrl = normalizeBaseUrl(process.env.CANONICAL_SITE_URL || `https://${req.get('host') || 'theideashelfph.com'}`);
+  const statusUrl = `${baseUrl}/orders/${encodeURIComponent(parsed.data.referenceCode)}`;
+  const emailResult = await sendOrderVerifiedEmail({
+    to: parsed.data.buyerEmail,
+    referenceCode: parsed.data.referenceCode,
+    itemLabel: parsed.data.itemLabel,
+    creditsAdded: parsed.data.creditsAdded,
+    statusUrl,
+  });
+  return res.json({ ok: true, emailResult });
 });
 
 // ============================================================
@@ -1103,9 +1210,24 @@ async function startServer() {
         middlewareMode: true,
         ws: process.env.DISABLE_HMR === 'true' ? false : { server: httpServer },
       },
-      appType: 'spa',
+      appType: 'custom',
     });
     app.use(vite.middlewares);
+    app.get('*', async (req, res, next) => {
+      if (req.path.startsWith('/api/') || req.path.includes('.')) return next();
+      const redirectTo = getCanonicalRedirectPath(req.path);
+      if (redirectTo) return res.redirect(301, redirectTo);
+      try {
+        const rawHtml = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
+        const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
+        const base = getCanonicalBase(req);
+        const seoMeta = resolveSeoMetadata(req.path, base);
+        const html = injectSeoIntoHtml(transformed, seoMeta);
+        return res.status(seoMeta.statusCode || 200).setHeader('Content-Type', 'text/html; charset=utf-8').send(html);
+      } catch (e) {
+        return next(e);
+      }
+    });
   } else {
     const distPath = path.resolve(process.cwd(), 'dist');
     const indexHtmlPath = path.join(distPath, 'index.html');
@@ -1128,6 +1250,10 @@ async function startServer() {
     );
 
     app.get('*', async (req, res) => {
+      const redirectTo = getCanonicalRedirectPath(req.path);
+      if (redirectTo) {
+        return res.redirect(301, redirectTo);
+      }
       if (!baseIndexHtml) {
         return res.sendFile(indexHtmlPath);
       }

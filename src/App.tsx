@@ -78,12 +78,29 @@ const AboutView = lazy(() => import('./components/AboutView').then((m) => ({ def
 import { AdSlot } from './components/AdSlot';
 import { SeoGuideSection } from './components/SeoGuideSection';
 import { getSeoGuide } from './data/seoGuides';
+import { ToolBreadcrumbs, ToolRichContentSection } from './components/ToolRichContentSection';
+import { CategoryPageView } from './components/CategoryPageView';
+import { IdPictureClusterView } from './components/IdPictureClusterView';
+import { PleFunnelView } from './components/PleFunnelView';
+import { RadPhraseMoatView } from './components/RadPhraseMoatView';
+import { OrderStatusView } from './components/OrderStatusView';
+const CalculatorWorkspace = lazy(() =>
+  import('./components/tools/CalculatorTools').then((m) => ({ default: m.CalculatorWorkspace })),
+);
+import { getCategorySeoContent, getToolRichContent } from './data/toolContent';
+import { ID_PICTURE_HUB_SEO, getIdPictureSpec, type IdPicturePresetConfig } from './data/idPictureSpecs';
+import { QBANK_SUBJECTS, QBANK_TOTAL_QUESTIONS } from './data/qbankIndex';
 import {
+  trackCreditPackClicked,
+  trackEmailCaptured,
   trackEvent,
   trackFileDownload,
   trackPageView,
+  trackProductFreeTrialStarted,
   trackSelectItem,
   trackSignUp,
+  trackToolCompleted,
+  trackToolStarted,
   trackViewItem,
 } from './lib/analytics';
 
@@ -174,6 +191,10 @@ interface ParsedUrlRoute {
   templateId: TemplateId;
   policyKey: string;
   articleSlug: string | null;
+  categoryId: ToolCategoryId | null;
+  idSpecSlug: string | null;
+  pleSubjectId: string | null;
+  orderRef: string | null;
 }
 
 function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
@@ -185,7 +206,69 @@ function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
     templateId: 'clinic-website-template',
     policyKey: 'privacy',
     articleSlug: null,
+    categoryId: null,
+    idSpecSlug: null,
+    pleSubjectId: null,
+    orderRef: null,
   };
+
+  // Embeddable calculator widgets: /embed/:tool
+  if (cleanPath.startsWith('/embed/')) {
+    const rawSlug = decodeURIComponent(cleanPath.slice('/embed/'.length)).toLowerCase();
+    const normalized = rawSlug === 'gwa-calculator' ? 'philippine-gwa-calculator' : rawSlug;
+    const found = ALL_TOOLS.find((t) => t.slug === normalized || t.id === normalized);
+    if (found) return { ...fallback, view: 'embed-tool', tool: found };
+  }
+
+  // Order status page: /orders or /orders/:ref
+  if (cleanPath === '/orders' || cleanPath.startsWith('/orders/')) {
+    const ref = cleanPath.startsWith('/orders/') ? decodeURIComponent(cleanPath.slice('/orders/'.length)) : '';
+    return { ...fallback, view: 'order-status', orderRef: ref };
+  }
+
+  // RadPhrase moat pages: /radphrase and /radphrase/philhealth-rsp
+  if (cleanPath === '/radphrase') {
+    return { ...fallback, view: 'radphrase' };
+  }
+  if (cleanPath === '/radphrase/philhealth-rsp') {
+    return { ...fallback, view: 'radphrase-philhealth-rsp' };
+  }
+
+  // PLE Funnel: /ple, /ple/daily-quiz, /ple/practice, /ple/:subject
+  if (cleanPath === '/ple') {
+    return { ...fallback, view: 'ple-hub' };
+  }
+  if (cleanPath === '/ple/daily-quiz') {
+    return { ...fallback, view: 'ple-daily-quiz' };
+  }
+  if (cleanPath === '/ple/practice') {
+    return { ...fallback, view: 'med-board-qbank' };
+  }
+  if (cleanPath.startsWith('/ple/')) {
+    const subj = decodeURIComponent(cleanPath.slice('/ple/'.length)).toLowerCase();
+    const matched = QBANK_SUBJECTS.find((s) => s.id === subj);
+    if (matched) return { ...fallback, view: 'ple-subject', pleSubjectId: matched.id };
+    return { ...fallback, view: 'ple-hub' };
+  }
+
+  // ID Picture Hub & 6 Requirement Subpages
+  if (cleanPath === '/id-picture') {
+    return { ...fallback, view: 'id-picture-hub' };
+  }
+  if (cleanPath.startsWith('/id-picture/')) {
+    const slug = decodeURIComponent(cleanPath.slice('/id-picture/'.length)).toLowerCase();
+    const spec = getIdPictureSpec(slug);
+    if (spec) return { ...fallback, view: 'id-picture-spec', idSpecSlug: spec.slug };
+    return { ...fallback, view: 'id-picture-hub' };
+  }
+
+  // Tool category: /tools/category/:category
+  if (cleanPath.startsWith('/tools/category/')) {
+    const rawCat = decodeURIComponent(cleanPath.slice('/tools/category/'.length));
+    const matchedCat = TOOL_CATEGORIES.find((c) => c.id === rawCat);
+    if (matchedCat) return { ...fallback, view: 'tool-category', categoryId: matchedCat.id };
+    return { ...fallback, view: 'tools' };
+  }
 
   // Tool detail: /tools/:slug
   if (cleanPath.startsWith('/tools/')) {
@@ -242,7 +325,7 @@ function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
     '/rentfolio': 'rentfolio',
     '/payroll-pro': 'payroll-pro',
     '/stats-pro': 'stats-pro',
-    '/med-board-qbank': 'med-board-qbank',
+    '/med-board-qbank': 'ple-hub',
     '/medledger': 'medledger',
   };
   if (directViewMap[cleanPath]) {
@@ -254,7 +337,7 @@ function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
   if (hash === '#rentfolio') return { ...fallback, view: 'rentfolio' };
   if (hash === '#payroll-pro') return { ...fallback, view: 'payroll-pro' };
   if (hash === '#stats-pro') return { ...fallback, view: 'stats-pro' };
-  if (hash === '#med-board-qbank') return { ...fallback, view: 'med-board-qbank' };
+  if (hash === '#med-board-qbank') return { ...fallback, view: 'ple-hub' };
   if (hash === '#medledger') return { ...fallback, view: 'medledger' };
   if (hash === '#airbnb-template') return { ...fallback, view: 'templates', templateId: 'airbnb-website-template' };
   if (hash === '#dental-template') return { ...fallback, view: 'templates', templateId: 'dental-studio-template' };
@@ -263,12 +346,36 @@ function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
   return fallback;
 }
 
-function getPathForView(next: AppView, templateId: TemplateId, policyKey: string, articleSlug?: string | null): string {
+function getPathForView(
+  next: AppView,
+  templateId: TemplateId,
+  policyKey: string,
+  articleSlug?: string | null,
+  categoryId?: ToolCategoryId | null,
+  idSpecSlug?: string | null,
+  pleSubjectId?: string | null,
+): string {
   switch (next) {
     case 'home':
       return '/';
     case 'tools':
       return '/tools';
+    case 'tool-category':
+      return categoryId ? `/tools/category/${categoryId}` : '/tools';
+    case 'id-picture-hub':
+      return '/id-picture';
+    case 'id-picture-spec':
+      return idSpecSlug ? `/id-picture/${idSpecSlug}` : '/id-picture';
+    case 'ple-hub':
+      return '/ple';
+    case 'ple-daily-quiz':
+      return '/ple/daily-quiz';
+    case 'ple-subject':
+      return pleSubjectId ? `/ple/${pleSubjectId}` : '/ple';
+    case 'radphrase':
+      return '/radphrase';
+    case 'radphrase-philhealth-rsp':
+      return '/radphrase/philhealth-rsp';
     case 'store':
       return '/store';
     case 'studyshelf':
@@ -296,7 +403,7 @@ function getPathForView(next: AppView, templateId: TemplateId, policyKey: string
     case 'stats-pro':
       return '/stats-pro';
     case 'med-board-qbank':
-      return '/med-board-qbank';
+      return '/ple/practice';
     case 'medledger':
       return '/medledger';
     case 'templates':
@@ -324,6 +431,10 @@ export default function App() {
   const [selectedProduct, setSelectedProduct] = useState<DigitalProduct | null>(initialRoute.product);
   const [activePolicyKey, setActivePolicyKey] = useState<string>(initialRoute.policyKey);
   const [activeArticleSlug, setActiveArticleSlug] = useState<string | null>(initialRoute.articleSlug);
+  const [activeCategoryId, setActiveCategoryId] = useState<ToolCategoryId | null>(initialRoute.categoryId);
+  const [activeIdSpecSlug, setActiveIdSpecSlug] = useState<string | null>(initialRoute.idSpecSlug);
+  const [activePleSubjectId, setActivePleSubjectId] = useState<string | null>(initialRoute.pleSubjectId);
+  const [activeOrderRef, setActiveOrderRef] = useState<string>(initialRoute.orderRef || '');
   const [publishedArticles, setPublishedArticles] = useState<Article[]>([]);
   const [articlesLoading, setArticlesLoading] = useState(false);
 
@@ -343,7 +454,7 @@ export default function App() {
 
   // Auth & User State
   const [user, setUser] = useState<User | null>(null);
-  const [freeUsesRemaining, setFreeUsesRemaining] = useState<number>(3);
+  const [freeUsesRemaining, setFreeUsesRemaining] = useState<number>(10);
   const [guestToken, setGuestToken] = useState<string | null>(null);
   const [creditBalance, setCreditBalance] = useState<number>(0);
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -418,7 +529,7 @@ export default function App() {
         if (snap.exists()) {
           const data = snap.data();
           setCreditBalance(typeof data.creditBalance === 'number' ? data.creditBalance : 0);
-          setFreeUsesRemaining(typeof data.freeUsesRemaining === 'number' ? data.freeUsesRemaining : 3);
+          setFreeUsesRemaining(typeof data.freeUsesRemaining === 'number' ? data.freeUsesRemaining : 10);
           setFavorites(Array.isArray(data.favorites) ? data.favorites : []);
           setRecentTools(Array.isArray(data.recentTools) ? data.recentTools : []);
           setWishlist(Array.isArray(data.wishlist) ? data.wishlist : []);
@@ -430,7 +541,7 @@ export default function App() {
             email: (fbUser.email || '').slice(0, 200),
             role: 'customer',
             creditBalance: 0,
-            freeUsesRemaining: 3,
+            freeUsesRemaining: 10,
             favorites: [],
             recentTools: [],
             wishlist: [],
@@ -467,6 +578,9 @@ export default function App() {
       setActiveTemplateId(parsed.templateId);
       setActivePolicyKey(parsed.policyKey);
       setActiveArticleSlug(parsed.articleSlug);
+      setActiveCategoryId(parsed.categoryId);
+      setActiveIdSpecSlug(parsed.idSpecSlug);
+      setActivePleSubjectId(parsed.pleSubjectId);
       window.scrollTo({ top: 0 });
     };
     window.addEventListener('popstate', onPopState);
@@ -500,15 +614,59 @@ export default function App() {
     let title = 'The Idea Shelf PH – Useful Philippine Tools, Calculators & Digital Products';
     let description =
       'Practical browser utilities, Philippine salary & BIR calculators, free plagiarism & AI writing checker, medical board PLE QBank, and downloadable PDF ebooks.';
-    let canonicalPath = getPathForView(view, activeTemplateId, activePolicyKey, activeArticleSlug);
+    let canonicalPath = getPathForView(
+      view,
+      activeTemplateId,
+      activePolicyKey,
+      activeArticleSlug,
+      activeCategoryId,
+      activeIdSpecSlug,
+      activePleSubjectId,
+    );
 
     if (view === 'tool-detail' && selectedTool) {
+      const rich = getToolRichContent(selectedTool.slug);
       const guide = getSeoGuide(selectedTool.id) || getSeoGuide(selectedTool.slug);
       title =
+        rich?.seoTitle ||
         guide?.seoTitle ||
-        `${selectedTool.name} — ${selectedTool.permanentlyFree ? 'Free Online Tool' : 'Online Tool'} | The Idea Shelf PH`;
-      description = guide?.seoDescription || selectedTool.description;
+        `${selectedTool.name} — ${selectedTool.permanentlyFree ? 'Free Online Tool' : 'Online Tool'} | The Idea Shelf`;
+      description = rich?.metaDescription || guide?.seoDescription || selectedTool.description;
       canonicalPath = `/tools/${selectedTool.slug}`;
+    } else if (view === 'tool-category' && activeCategoryId) {
+      const catSeo = getCategorySeoContent(activeCategoryId);
+      if (catSeo) {
+        title = catSeo.seoTitle;
+        description = catSeo.metaDescription;
+      }
+      canonicalPath = `/tools/category/${activeCategoryId}`;
+    } else if (view === 'id-picture-hub') {
+      title = ID_PICTURE_HUB_SEO.seoTitle;
+      description = ID_PICTURE_HUB_SEO.metaDescription;
+      canonicalPath = '/id-picture';
+    } else if (view === 'id-picture-spec' && activeIdSpecSlug) {
+      const spec = getIdPictureSpec(activeIdSpecSlug);
+      if (spec) {
+        title = spec.seoTitle;
+        description = spec.metaDescription;
+        canonicalPath = `/id-picture/${spec.slug}`;
+      }
+    } else if (view === 'ple-hub') {
+      title = `Philippine PLE Practice Questions — ${QBANK_TOTAL_QUESTIONS.toLocaleString()} Items Across 12 Subjects | The Idea Shelf`;
+      description = `Practice for the PRC Physician Licensure Examination with ${QBANK_TOTAL_QUESTIONS.toLocaleString()} questions, free 20-item daily quiz, and full rationales across all 12 PLE subjects.`;
+      canonicalPath = '/ple';
+    } else if (view === 'ple-daily-quiz') {
+      title = 'Free PLE Daily 20-Question Quiz — Philippine Medical Board Drill | The Idea Shelf';
+      description =
+        'Test your PRC Physician Licensure Exam readiness with 20 seeded daily questions across all 12 PLE subjects, scored instantly in your browser.';
+      canonicalPath = '/ple/daily-quiz';
+    } else if (view === 'ple-subject' && activePleSubjectId) {
+      const subj = QBANK_SUBJECTS.find((s) => s.id === activePleSubjectId);
+      if (subj) {
+        title = `PLE ${subj.name} Practice Questions & Study Outline (${subj.questionCount} Items) | The Idea Shelf`;
+        description = `Review PRC PLE ${subj.name} with 3 free sample questions and rationales, high-yield study outline, and ${subj.questionCount} full bank items.`;
+        canonicalPath = `/ple/${subj.id}`;
+      }
     } else if (view === 'product-detail' && selectedProduct) {
       const guide = getSeoGuide(selectedProduct.id) || getSeoGuide(selectedProduct.slug);
       title =
@@ -562,9 +720,78 @@ export default function App() {
       }
     }
     trackPageView(canonicalPath, title);
-  }, [view, selectedTool, selectedProduct, activeTemplateId, activePolicyKey]);
+  }, [
+    view,
+    selectedTool,
+    selectedProduct,
+    activeTemplateId,
+    activePolicyKey,
+    activeArticleSlug,
+    activeCategoryId,
+    activeIdSpecSlug,
+    activePleSubjectId,
+  ]);
+
+  const openPleSubject = (subjectId: string) => {
+    setActivePleSubjectId(subjectId);
+    setView('ple-subject');
+    setSearchOpen(false);
+    setHeaderSearchOpen(false);
+    setToolsMegaOpen(false);
+    setMobileMenuOpen(false);
+    pushUrlPath(`/ple/${subjectId}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openIdPictureSpec = (slug?: string) => {
+    setSearchOpen(false);
+    setHeaderSearchOpen(false);
+    setToolsMegaOpen(false);
+    setMobileMenuOpen(false);
+    if (slug) {
+      setActiveIdSpecSlug(slug);
+      setView('id-picture-spec');
+      pushUrlPath(`/id-picture/${slug}`);
+    } else {
+      setActiveIdSpecSlug(null);
+      setView('id-picture-hub');
+      pushUrlPath('/id-picture');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const launchIdMakerWithPreset = (preset?: IdPicturePresetConfig, specSlug?: string) => {
+    const makerTool = ALL_TOOLS.find((t) => t.id === 'id-picture-maker');
+    if (!makerTool) return;
+    const qs = preset
+      ? `?${new URLSearchParams({
+          preset: preset.idPreset,
+          bg: preset.bgColor,
+          sheet: preset.sheetSize,
+          copies: String(preset.copies),
+          ...(preset.nameTagDefault ? { nametag: preset.nameTagDefault } : {}),
+          ...(specSlug ? { spec: specSlug } : {}),
+        }).toString()}`
+      : '';
+    pushUrlPath(`/tools/${makerTool.slug}${qs}`);
+    setSelectedTool(makerTool);
+    setView('tool-detail');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openCategory = (catId: ToolCategoryId) => {
+    setActiveCategoryId(catId);
+    setView('tool-category');
+    setSearchOpen(false);
+    setHeaderSearchOpen(false);
+    setToolsMegaOpen(false);
+    setMobileMenuOpen(false);
+    pushUrlPath(`/tools/category/${catId}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const openTool = (tool: ToolDefinition) => {
+    trackToolStarted(tool.slug, tool.category, Boolean(tool.permanentlyFree));
     setSelectedTool(tool);
     setView('tool-detail');
     setSearchOpen(false);
@@ -624,6 +851,16 @@ export default function App() {
   };
 
   const navigate = (next: AppView) => {
+    if (
+      next === 'shiftcraft' ||
+      next === 'rentfolio' ||
+      next === 'payroll-pro' ||
+      next === 'stats-pro' ||
+      next === 'med-board-qbank' ||
+      next === 'medledger'
+    ) {
+      trackProductFreeTrialStarted(next);
+    }
     setView(next);
     setToolsMegaOpen(false);
     setMobileMenuOpen(false);
@@ -658,6 +895,7 @@ export default function App() {
   };
 
   const handleSuccessfulUse = async (tool: ToolDefinition): Promise<boolean> => {
+    trackToolCompleted(tool.slug, tool.category, Boolean(tool.permanentlyFree));
     const nextRecents = [tool.id, ...recentTools.filter((id) => id !== tool.id)].slice(0, 20);
     setRecentTools(nextRecents);
 
@@ -718,6 +956,7 @@ export default function App() {
         createdAt: new Date().toISOString(),
       });
       setNewsletterEmail('');
+      trackEmailCaptured('footer_newsletter');
       setNewsletterMsg("You're on the list for new tool releases and updates.");
     } catch {
       setNewsletterMsg('Could not subscribe right now. Please try again later.');
@@ -888,6 +1127,32 @@ export default function App() {
       setEbookDownloading(false);
     }
   };
+
+  if (view === 'embed-tool' && selectedTool) {
+    return (
+      <div className="flex min-h-[540px] flex-col justify-between bg-[#FFFFFF] p-4 text-[#111827] dark:bg-[#18181B] dark:text-[#FAFAFA]">
+        <div>
+          <h1 className="mb-3 text-[16px] font-semibold tracking-tight text-[#111827] dark:text-[#FAFAFA]">
+            {selectedTool.name}
+          </h1>
+          <Suspense fallback={<div className="min-h-[420px] py-8 text-center text-[13px] text-[#6B7280]">Loading calculator…</div>}>
+            <CalculatorWorkspace tool={selectedTool} />
+          </Suspense>
+        </div>
+        <div className="mt-4 flex items-center justify-between border-t border-[#E5E7EB] pt-2.5 text-[11.5px] text-[#6B7280] dark:border-[#27272A] dark:text-[#A1A1AA]">
+          <span>Free Philippine Calculator Widget</span>
+          <a
+            href={`https://theideashelfph.com/tools/${selectedTool.slug}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#111827] underline hover:opacity-80 dark:text-[#FAFAFA]"
+          >
+            Powered by The Idea Shelf →
+          </a>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-[#111827] dark:bg-[#09090B] dark:text-[#FAFAFA]">
@@ -1816,6 +2081,24 @@ export default function App() {
                 );
               })}
             </div>
+            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[#6B7280] dark:text-[#A1A1AA]">
+              <span className="font-medium">Category pages:</span>
+              {TOOL_CATEGORIES.map((c) => (
+                <a
+                  key={c.id}
+                  href={`/tools/category/${c.id}`}
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && e.button === 0) {
+                      e.preventDefault();
+                      openCategory(c.id);
+                    }
+                  }}
+                  className="underline decoration-[#D1D5DB] underline-offset-2 hover:text-[#111827] dark:decoration-[#3F3F46] dark:hover:text-[#FAFAFA]"
+                >
+                  {c.name}
+                </a>
+              ))}
+            </div>
 
             {/* Favorites / Recent strip when populated and viewing all */}
             {categoryFilter === 'all' && !searchQuery.trim() && (favoriteToolObjects.length > 0 || recentToolObjects.length > 0) && (
@@ -1955,21 +2238,115 @@ export default function App() {
           </div>
         )}
 
+        {/* TOOL CATEGORY PAGE */}
+        {view === 'tool-category' && activeCategoryId && (
+          <CategoryPageView
+            categoryId={activeCategoryId}
+            onNavigateHome={() => navigate('home')}
+            onNavigateTools={() => navigate('tools')}
+            onNavigateCategory={openCategory}
+            onOpenTool={openTool}
+          />
+        )}
+
+        {/* ID PICTURE SPECS CLUSTER (/id-picture and /id-picture/:slug) */}
+        {(view === 'id-picture-hub' || view === 'id-picture-spec') && (
+          <IdPictureClusterView
+            spec={view === 'id-picture-spec' && activeIdSpecSlug ? getIdPictureSpec(activeIdSpecSlug) : null}
+            onNavigateHome={() => navigate('home')}
+            onNavigateHub={() => openIdPictureSpec()}
+            onOpenSpec={(slug) => openIdPictureSpec(slug)}
+            onLaunchMakerWithPreset={launchIdMakerWithPreset}
+          />
+        )}
+
+        {/* PLE FUNNEL (/ple, /ple/:subject, /ple/daily-quiz) */}
+        {(view === 'ple-hub' || view === 'ple-subject' || view === 'ple-daily-quiz') && (
+          <PleFunnelView
+            mode={view === 'ple-daily-quiz' ? 'daily-quiz' : view === 'ple-subject' ? 'subject' : 'hub'}
+            subjectId={activePleSubjectId}
+            onNavigateHome={() => navigate('home')}
+            onNavigatePleHub={() => navigate('ple-hub')}
+            onOpenPleSubject={openPleSubject}
+            onOpenDailyQuiz={() => navigate('ple-daily-quiz')}
+            onLaunchFullQBank={() => navigate('med-board-qbank')}
+            onOpenProductPage={() => {
+              const qbankProd = INITIAL_PRODUCTS.find((p) => p.id === 'med-board-qbank');
+              if (qbankProd) openProduct(qbankProd);
+            }}
+            onEmailCaptured={(source) => trackEvent('email_captured', { source })}
+          />
+        )}
+
+        {/* RADPHRASE MOAT PAGES (/radphrase and /radphrase/philhealth-rsp) */}
+        {(view === 'radphrase' || view === 'radphrase-philhealth-rsp') && (
+          <RadPhraseMoatView
+            subpage={view === 'radphrase-philhealth-rsp' ? 'philhealth-rsp' : 'hub'}
+            onNavigateHome={() => navigate('home')}
+            onNavigateRadPhrase={() => navigate('radphrase')}
+            onNavigatePhilHealthRsp={() => navigate('radphrase-philhealth-rsp')}
+            onOpenRadPhraseProduct={() => {
+              const prod = INITIAL_PRODUCTS.find((p) => p.id === 'radphrase-studio');
+              if (prod) openProduct(prod);
+            }}
+            onOpenPhrasebookProduct={() => {
+              const prod = INITIAL_PRODUCTS.find((p) => p.id === 'radiology-phrasebook');
+              if (prod) openProduct(prod);
+            }}
+          />
+        )}
+
+        {/* ORDER STATUS PAGE (/orders/:ref) */}
+        {view === 'order-status' && (
+          <OrderStatusView
+            initialRef={activeOrderRef}
+            onNavigateHome={() => navigate('home')}
+            onNavigateMyShelf={() => navigate('myshelf')}
+            onLookupRef={(ref) => {
+              setActiveOrderRef(ref);
+              pushUrlPath(`/orders/${encodeURIComponent(ref)}`);
+            }}
+          />
+        )}
+
         {/* TOOL WORKSPACE */}
         {view === 'tool-detail' && selectedTool && (
           <>
-            <ToolRunner
+            <ToolBreadcrumbs
               tool={selectedTool}
-              allTools={ALL_TOOLS}
-              products={INITIAL_PRODUCTS}
-              isFavorite={favorites.includes(selectedTool.id)}
-              freeUsesRemaining={freeUsesRemaining}
-              creditBalance={creditBalance}
-              onToggleFavorite={handleToggleFavorite}
-              onBack={() => navigate('tools')}
+              onNavigateHome={() => navigate('home')}
+              onNavigateTools={() => navigate('tools')}
+              onNavigateCategory={openCategory}
+            />
+            <div className="min-h-[420px]">
+              <Suspense
+                fallback={
+                  <div className="mx-auto max-w-[1040px] px-4 py-8 sm:px-6">
+                    <div className="min-h-[360px] rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-6 text-[13px] text-[#6B7280] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#A1A1AA]">
+                      Loading interactive tool…
+                    </div>
+                  </div>
+                }
+              >
+                <ToolRunner
+                  tool={selectedTool}
+                  allTools={ALL_TOOLS}
+                  products={INITIAL_PRODUCTS}
+                  isFavorite={favorites.includes(selectedTool.id)}
+                  freeUsesRemaining={freeUsesRemaining}
+                  creditBalance={creditBalance}
+                  onToggleFavorite={handleToggleFavorite}
+                  onBack={() => navigate('tools')}
+                  onOpenTool={openTool}
+                  onOpenProduct={openProduct}
+                  onSuccessfulUse={handleSuccessfulUse}
+                />
+              </Suspense>
+            </div>
+            <ToolRichContentSection
+              tool={selectedTool}
               onOpenTool={openTool}
-              onOpenProduct={openProduct}
-              onSuccessfulUse={handleSuccessfulUse}
+              onNavigateCategory={openCategory}
             />
             {selectedTool.permanentlyFree && (
               <div className="mx-auto max-w-[1120px] px-4 pb-10 sm:px-6">
@@ -2625,7 +3002,7 @@ export default function App() {
               Pricing &amp; Credits
             </h1>
             <p className="mt-2 max-w-2xl text-[15px] text-[#6B7280] dark:text-[#A1A1AA]">
-              Start with 3 free eligible tool uses. Many calculators, converters, and generators are permanently free. Purchased credits have no subscription and do not expire.
+              Start with 10 free eligible AI tool uses. All 30 PDF &amp; image tools, calculators, converters, and generators are permanently free. Purchased credits have no subscription and do not expire.
             </p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
               {CREDIT_PACKAGES.map((pkg) => (
@@ -2653,10 +3030,14 @@ export default function App() {
                       {pkg.credits} credits
                     </p>
                     <p className="mt-2.5 text-[13px] text-[#6B7280] dark:text-[#A1A1AA]">{pkg.note}</p>
+                    <p className="mt-2 text-[11.5px] font-medium text-[#15803D] dark:text-[#4ADE80]">
+                      Usually verified within 1–4 hours (8 AM – 10 PM PHT)
+                    </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => {
+                      trackCreditPackClicked(pkg.id, pkg.pricePhp, pkg.credits, 'pricing_page');
                       setPaywallPackageId(pkg.id);
                       setPaywallOpen(true);
                     }}

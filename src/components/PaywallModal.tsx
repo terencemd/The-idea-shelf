@@ -13,7 +13,12 @@ import {
 } from '../lib/firebase';
 import type { PaymentMethod, PayPalConfig, QrPhConfig } from '../lib/types';
 import { PayPalPaymentCard, resolvePayPalConfig } from './PayPalPaymentCard';
-import { trackAddToCart, trackBeginCheckout } from '../lib/analytics';
+import {
+  trackAddToCart,
+  trackBeginCheckout,
+  trackCheckoutReferenceSubmitted,
+  trackCreditPackClicked,
+} from '../lib/analytics';
 
 interface PaywallModalProps {
   open: boolean;
@@ -203,10 +208,33 @@ export function PaywallModal({
       if (cleanNotes) payload.notes = cleanNotes;
 
       await addDoc(collection(db, 'paymentOrders'), payload);
-      setSubmittedOrderRef(finalOrderRef);
+      trackCheckoutReferenceSubmitted({
+        packageId: pkg.id,
+        paymentMethod,
+        valuePhp: pkg.pricePhp,
+      });
+      setSubmittedOrderRef(cleanRef || finalOrderRef);
       setStatusMsg(
-        `Submitted for owner verification. Credits (${pkg.credits}) are added only after we confirm your transfer in our account.`,
+        `Submitted for owner verification. Usually verified within 1–4 hours (8 AM – 10 PM PHT). Credits (${pkg.credits}) are added once we confirm your transfer.`,
       );
+      // Fire non-blocking confirmation email (gracefully no-ops in dry-run if Resend keys unset)
+      user
+        .getIdToken()
+        .then((idToken) =>
+          fetch('/api/orders/notify-submitted', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${idToken}`,
+            },
+            body: JSON.stringify({
+              referenceCode: cleanRef || finalOrderRef,
+              itemLabel: `${pkg.name} Pack (${pkg.credits} credits)`,
+              amountPhp: pkg.pricePhp,
+            }),
+          }),
+        )
+        .catch(() => {});
       setReferenceNumber('');
       setNotes('');
       if (onOrderSubmitted) onOrderSubmitted();
@@ -270,9 +298,32 @@ export function PaywallModal({
                   PHP {item.pricePhp}
                 </p>
                 <p className="text-[11px] text-[#6B7280] tabular-nums dark:text-[#A1A1AA]">{item.credits} credits</p>
+                <p className="mt-1 text-[10px] text-[#15803D] dark:text-[#4ADE80]">Usually verified in 1–4 hrs</p>
               </button>
             );
           })}
+        </div>
+
+        {/* Clear 3-Step Walkthrough + Where to Find Your Reference Number */}
+        <div className="mt-4 rounded-md border border-[#E5E7EB] bg-[#FAF9F6] p-3.5 text-[12px] dark:border-[#27272A] dark:bg-[#1F1F23]">
+          <p className="font-semibold text-[#111827] dark:text-[#FAFAFA]">How QR Ph Top-Up Works (3 Quick Steps)</p>
+          <ol className="mt-1.5 grid gap-2 text-[#4B5563] sm:grid-cols-3 dark:text-[#D4D4D8]">
+            <li><strong>1. Scan QR Ph</strong> using GCash, Maya, BPI, BDO, UnionBank, or SeaBank and send exact amount.</li>
+            <li><strong>2. Copy Reference No.</strong> from your transfer receipt (see highlighted box below).</li>
+            <li><strong>3. Paste &amp; Track</strong> below—usually verified within 1–4 hours (8 AM – 10 PM PHT).</li>
+          </ol>
+          <div className="mt-3 flex flex-wrap items-center gap-3 rounded border border-dashed border-[#D1D5DB] bg-[#FFFFFF] p-2.5 dark:border-[#3F3F46] dark:bg-[#18181B]">
+            <svg width="132" height="58" viewBox="0 0 132 58" fill="none" aria-label="GCash or Maya receipt reference number location diagram" className="shrink-0">
+              <rect x="1" y="1" width="130" height="56" rx="5" fill="#F9FAFB" stroke="#D1D5DB" />
+              <text x="10" y="16" fontSize="8" fill="#6B7280" fontFamily="monospace">TRANSFER SUCCESS</text>
+              <text x="10" y="28" fontSize="8" fill="#374151" fontFamily="monospace">Amount: PHP {pkg.pricePhp}.00</text>
+              <rect x="7" y="34" width="118" height="17" rx="3" fill="#FEF3C7" stroke="#D97706" strokeWidth="1.2" />
+              <text x="11" y="45" fontSize="8.5" fontWeight="bold" fill="#92400E" fontFamily="monospace">Ref No. 9012 3456 7890</text>
+            </svg>
+            <p className="flex-1 text-[11.5px] leading-relaxed text-[#4B5563] dark:text-[#A1A1AA]">
+              Look at the bottom of your GCash, Maya, or bank receipt for <strong>Ref. No. / Reference Number</strong> (usually 10–13 digits or alphanumeric) and paste it below.
+            </p>
+          </div>
         </div>
 
         {/* Payment Method Switcher */}
@@ -318,6 +369,15 @@ export function PaywallModal({
                 <h3 className="text-[14px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
                   Payment submitted for verification ({submittedOrderRef})
                 </h3>
+                <p className="mt-1.5 text-[12.5px] text-[#1C7450] dark:text-[#8EE0BA]">
+                  Track your live status anytime at{' '}
+                  <a
+                    href={`/orders/${encodeURIComponent(submittedOrderRef)}`}
+                    className="font-mono font-semibold underline"
+                  >
+                    /orders/{submittedOrderRef}
+                  </a>
+                </p>
                 <p className="mt-1 text-[12px] leading-relaxed text-[#6B7280] dark:text-[#A1A1AA]">
                   {statusMsg} You can track your order status anytime inside My Shelf.
                 </p>

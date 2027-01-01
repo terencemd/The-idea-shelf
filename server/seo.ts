@@ -1,7 +1,21 @@
-import { ALL_TOOLS } from '../src/data/tools.ts';
+import fs from 'fs';
+import path from 'path';
+import { ALL_TOOLS, TOOL_CATEGORIES } from '../src/data/tools.ts';
 import { INITIAL_PRODUCTS } from '../src/data/products.ts';
 import { POLICIES } from '../src/data/content.ts';
 import { getSeoGuide, type SeoFaqItem } from '../src/data/seoGuides.ts';
+import {
+  getCategorySeoContent,
+  getToolRichContent,
+  getToolsForCategory,
+  type ToolRichContent,
+} from '../src/data/toolContent/index.ts';
+import {
+  ID_PICTURE_HUB_SEO,
+  ID_PICTURE_SPECS,
+  getIdPictureSpec,
+} from '../src/data/idPictureSpecs.ts';
+import { QBANK_SUBJECTS, QBANK_TOTAL_QUESTIONS } from '../src/data/qbankIndex.ts';
 import type { Article, DigitalProduct, ProductSeoOverride, SeoSiteConfig } from '../src/lib/types.ts';
 
 export interface SeoPageMeta {
@@ -363,18 +377,457 @@ export function resolveSeoMetadata(
     };
   }
 
+  // ID Picture Hub & 6 Requirement Subpages: /id-picture and /id-picture/:slug
+  if (cleanPath === '/id-picture') {
+    const canonicalPath = '/id-picture';
+    const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'ID Picture Specs', path: canonicalPath },
+    ]);
+    return {
+      title: ID_PICTURE_HUB_SEO.seoTitle,
+      description: ID_PICTURE_HUB_SEO.metaDescription,
+      canonicalPath,
+      canonicalUrl: `${baseUrl}${canonicalPath}`,
+      ogType: 'website',
+      ogImage: defaultOgImage,
+      statusCode: 200,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'CollectionPage',
+            name: ID_PICTURE_HUB_SEO.h1,
+            description: ID_PICTURE_HUB_SEO.metaDescription,
+            url: `${baseUrl}${canonicalPath}`,
+          },
+          breadcrumbNode,
+        ],
+      },
+      prerenderedHtml: renderPrerenderShell({
+        h1: ID_PICTURE_HUB_SEO.h1,
+        bodyParagraphs: [ID_PICTURE_HUB_SEO.intro],
+        links: [
+          { href: '/tools/id-picture-maker', label: 'Open ID Picture Maker (Free Browser Tool)' },
+          ...ID_PICTURE_SPECS.map((s) => ({
+            href: `/id-picture/${s.slug}`,
+            label: `${s.shortLabel} — ${s.specs.dimensions} (${s.specs.pixelsAt300Dpi})`,
+          })),
+        ],
+      }),
+    };
+  }
+
+  if (cleanPath.startsWith('/id-picture/')) {
+    const specSlug = decodeURIComponent(cleanPath.slice('/id-picture/'.length)).toLowerCase();
+    const spec = getIdPictureSpec(specSlug);
+    if (spec) {
+      const canonicalPath = `/id-picture/${spec.slug}`;
+      const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+        { name: 'Home', path: '/' },
+        { name: 'ID Picture Specs', path: '/id-picture' },
+        { name: spec.shortLabel, path: canonicalPath },
+      ]);
+      const faqNode =
+        spec.faqs.length > 0
+          ? {
+              '@type': 'FAQPage',
+              mainEntity: spec.faqs.map((f) => ({
+                '@type': 'Question',
+                name: f.question,
+                acceptedAnswer: { '@type': 'Answer', text: f.answer },
+              })),
+            }
+          : null;
+      const presetQuery = new URLSearchParams({
+        preset: spec.preset.idPreset,
+        bg: spec.preset.bgColor,
+        sheet: spec.preset.sheetSize,
+        copies: String(spec.preset.copies),
+        ...(spec.preset.nameTagDefault ? { nametag: spec.preset.nameTagDefault } : {}),
+        spec: spec.slug,
+      }).toString();
+
+      return {
+        title: spec.seoTitle,
+        description: spec.metaDescription,
+        canonicalPath,
+        canonicalUrl: `${baseUrl}${canonicalPath}`,
+        ogType: 'article',
+        ogImage: defaultOgImage,
+        statusCode: 200,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'WebPage',
+              name: spec.h1,
+              description: spec.metaDescription,
+              url: `${baseUrl}${canonicalPath}`,
+            },
+            breadcrumbNode,
+            ...(faqNode ? [faqNode] : []),
+          ],
+        },
+        prerenderedHtml: renderPrerenderShell({
+          h1: spec.h1,
+          subtitle: `${spec.issuingBody} · ${spec.specs.dimensions} · ${spec.specs.pixelsAt300Dpi}`,
+          bodyParagraphs: [
+            spec.summary,
+            `Official requirement (${spec.officialSourceLabel}): "${spec.officialQuote}"`,
+            `Dimensions: ${spec.specs.dimensions} | Pixels at 300 DPI: ${spec.specs.pixelsAt300Dpi} | Background: ${spec.specs.background} | Name Tag: ${spec.specs.nameTagRule} | Attire: ${spec.specs.attireRule} | Freshness: ${spec.specs.validity}`,
+            spec.printSheetExplanation,
+          ],
+          bullets: spec.commonRejections.map((r) => `Common rejection: ${r}`),
+          faqs: spec.faqs,
+          links: [
+            { href: `/tools/id-picture-maker?${presetQuery}`, label: `Open ${spec.shortLabel} Preset in ID Picture Maker` },
+            { href: '/id-picture', label: 'All Philippine ID Photo Specs' },
+            ...ID_PICTURE_SPECS.filter((s) => s.slug !== spec.slug).map((s) => ({
+              href: `/id-picture/${s.slug}`,
+              label: `${s.shortLabel} Requirements`,
+            })),
+          ],
+        }),
+      };
+    }
+  }
+
+  // PLE Funnel: /ple, /ple/daily-quiz, /ple/practice, and 12 /ple/:subject pages
+  if (cleanPath === '/ple' || cleanPath === '/ple/practice') {
+    const canonicalPath = '/ple';
+    const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'Philippine PLE Question Bank', path: canonicalPath },
+    ]);
+    return {
+      title: `Philippine PLE Practice Questions — ${QBANK_TOTAL_QUESTIONS.toLocaleString()} Items Across 12 Subjects | The Idea Shelf`,
+      description: `Practice for the PRC Physician Licensure Examination with ${QBANK_TOTAL_QUESTIONS.toLocaleString()} questions, free 20-item daily quiz, and full rationales across all 12 PLE subjects.`,
+      canonicalPath,
+      canonicalUrl: `${baseUrl}${canonicalPath}`,
+      ogType: 'website',
+      ogImage: defaultOgImage,
+      statusCode: 200,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'CollectionPage',
+            name: 'Philippine PLE Practice Questions & 12-Subject Question Bank',
+            description: `12-subject Philippine Physician Licensure Examination reviewer with ${QBANK_TOTAL_QUESTIONS.toLocaleString()} questions and rationales.`,
+            url: `${baseUrl}${canonicalPath}`,
+          },
+          breadcrumbNode,
+        ],
+      },
+      prerenderedHtml: renderPrerenderShell({
+        h1: 'Philippine PLE Practice Questions & 12-Subject Question Bank',
+        subtitle: `PRC Physician Licensure Exam · ${QBANK_TOTAL_QUESTIONS.toLocaleString()} Questions · PHP 990 One-Time Unlock`,
+        bodyParagraphs: [
+          `Prepare for all four days of the Philippine Physician Licensure Examination (PLE) with ${QBANK_TOTAL_QUESTIONS.toLocaleString()} board-style clinical vignettes, 1.5-step concept drills, Philippine DOH/CPG items, and full rationales.`,
+          'Take today’s free 20-question Daily PLE Quiz or browse 3 free sample questions and high-yield study outlines for every subject below.',
+        ],
+        links: [
+          { href: '/ple/daily-quiz', label: 'Take Free 20-Item Daily PLE Quiz' },
+          { href: '/products/medical-board-exam-question-bank', label: 'Unlock Full PLE Question Bank (PHP 990 One-Time)' },
+          ...QBANK_SUBJECTS.map((s) => ({
+            href: `/ple/${s.id}`,
+            label: `${s.name} (Day ${s.day} · ${s.questionCount} items)`,
+          })),
+        ],
+      }),
+    };
+  }
+
+  if (cleanPath === '/ple/daily-quiz') {
+    const canonicalPath = '/ple/daily-quiz';
+    const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'PLE Reviewer', path: '/ple' },
+      { name: 'Daily 20-Item Quiz', path: canonicalPath },
+    ]);
+    return {
+      title: 'Free PLE Daily 20-Question Quiz — Philippine Medical Board Drill | The Idea Shelf',
+      description:
+        'Test your PRC Physician Licensure Exam readiness with 20 seeded daily questions across all 12 PLE subjects, scored instantly in your browser with rationales.',
+      canonicalPath,
+      canonicalUrl: `${baseUrl}${canonicalPath}`,
+      ogType: 'website',
+      ogImage: defaultOgImage,
+      statusCode: 200,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebPage',
+            name: 'Free Philippine PLE Daily 20-Question Quiz',
+            url: `${baseUrl}${canonicalPath}`,
+          },
+          breadcrumbNode,
+        ],
+      },
+      prerenderedHtml: renderPrerenderShell({
+        h1: 'Free Philippine PLE Daily 20-Question Quiz',
+        subtitle: '20 Seeded Daily Items · All 12 PRC PLE Subjects · Instant Browser Scoring',
+        bodyParagraphs: [
+          `Drill 20 fresh questions drawn daily from our ${QBANK_TOTAL_QUESTIONS.toLocaleString()}-question Philippine PLE bank covering Anatomy, Biochemistry, Microbiology, Physiology, Legal Medicine, Pathology, Pharmacology, Surgery, Internal Medicine, OB-GYN, Pediatrics, and Preventive Medicine.`,
+        ],
+        links: [
+          { href: '/ple', label: 'Back to PLE 12-Subject Hub' },
+          { href: '/products/medical-board-exam-question-bank', label: 'Unlock Full 1,935-Question Bank (PHP 990)' },
+        ],
+      }),
+    };
+  }
+
+  if (cleanPath.startsWith('/ple/')) {
+    const subjId = decodeURIComponent(cleanPath.slice('/ple/'.length)).toLowerCase();
+    const subjIdx = QBANK_SUBJECTS.findIndex((s) => s.id === subjId);
+    if (subjIdx >= 0) {
+      const subj = QBANK_SUBJECTS[subjIdx];
+      const canonicalPath = `/ple/${subj.id}`;
+      const sibling1 = QBANK_SUBJECTS[(subjIdx + 1) % QBANK_SUBJECTS.length];
+      const sibling2 = QBANK_SUBJECTS[(subjIdx + 2) % QBANK_SUBJECTS.length];
+      const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+        { name: 'Home', path: '/' },
+        { name: 'PLE Reviewer', path: '/ple' },
+        { name: subj.name, path: canonicalPath },
+      ]);
+
+      // Read 3 sample questions directly from public/qbank/<subject>.json (zero duplication)
+      let sampleParagraphs: string[] = [];
+      try {
+        const qPath = path.resolve(process.cwd(), 'public', 'qbank', `${subj.id}.json`);
+        if (fs.existsSync(qPath)) {
+          const parsed = JSON.parse(fs.readFileSync(qPath, 'utf8'));
+          const list = Array.isArray(parsed?.questions) ? parsed.questions : Array.isArray(parsed) ? parsed : [];
+          sampleParagraphs = list.slice(0, 3).map((q: { stem?: string; choices?: string[]; answerIndex?: number; explanation?: string }, i: number) => {
+            const ans = typeof q.answerIndex === 'number' && Array.isArray(q.choices) ? q.choices[q.answerIndex] : '';
+            return `Sample Q${i + 1}: ${q.stem || ''} Answer: ${ans}. Rationale: ${q.explanation || ''}`;
+          });
+        }
+      } catch {
+        // Ignore optional disk read errors
+      }
+
+      return {
+        title: `PLE ${subj.name} Practice Questions & Study Outline (${subj.questionCount} Items) | The Idea Shelf`,
+        description: `Review PRC PLE ${subj.name} with 3 free sample questions and rationales, high-yield study outline, and ${subj.questionCount} full bank items.`,
+        canonicalPath,
+        canonicalUrl: `${baseUrl}${canonicalPath}`,
+        ogType: 'article',
+        ogImage: defaultOgImage,
+        statusCode: 200,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'WebPage',
+              name: `PLE ${subj.name} Practice Questions & Study Outline`,
+              description: subj.description,
+              url: `${baseUrl}${canonicalPath}`,
+            },
+            breadcrumbNode,
+          ],
+        },
+        prerenderedHtml: renderPrerenderShell({
+          h1: `PLE ${subj.name} Practice Questions & Study Outline`,
+          subtitle: `PLE Day ${subj.day} · ${subj.questionCount} Questions · Primary Refs: ${subj.defaultRef}`,
+          bodyParagraphs: [subj.description, ...sampleParagraphs],
+          bullets: subj.highYieldFocus,
+          links: [
+            { href: '/products/medical-board-exam-question-bank', label: `Unlock All ${subj.questionCount} ${subj.shortName} Questions (PHP 990)` },
+            { href: '/ple/daily-quiz', label: 'Take Free 20-Item Daily PLE Quiz' },
+            { href: `/ple/${sibling1.id}`, label: `Next Subject: ${sibling1.name}` },
+            { href: `/ple/${sibling2.id}`, label: `Also Review: ${sibling2.name}` },
+            { href: '/ple', label: 'All 12 PLE Subjects' },
+          ],
+        }),
+      };
+    }
+  }
+
+  // RadPhrase Moat Pages: /radphrase and /radphrase/philhealth-rsp
+  if (cleanPath === '/radphrase') {
+    const canonicalPath = '/radphrase';
+    const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'RadPhrase Templates', path: canonicalPath },
+    ]);
+    return {
+      title: 'Structured Radiology Report Templates — Chest X-Ray, CT Brain, Ultrasound & MRI | The Idea Shelf',
+      description:
+        'Copy-ready structured radiology report templates for Philippine radiologists (CXR, Plain CT Brain, Whole Abdomen US, Lumbar MRI) plus PhilHealth CF4/RSP reporting checklist.',
+      canonicalPath,
+      canonicalUrl: `${baseUrl}${canonicalPath}`,
+      ogType: 'website',
+      ogImage: defaultOgImage,
+      statusCode: 200,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebPage',
+            name: 'Structured Radiology Report Templates (X-Ray, CT, Ultrasound, MRI)',
+            url: `${baseUrl}${canonicalPath}`,
+          },
+          breadcrumbNode,
+        ],
+      },
+      prerenderedHtml: renderPrerenderShell({
+        h1: 'Structured Radiology Report Templates (X-Ray, CT, Ultrasound, MRI)',
+        subtitle: 'Terse, clinical templates built for Philippine reading rooms and PhilHealth CF4 documentation',
+        bodyParagraphs: [
+          'Copy-ready structured normal templates for Chest PA, Non-Contrast Cranial CT, Whole Abdomen Ultrasound, and Lumbar Spine MRI.',
+          'Includes PhilHealth CF4 / RSP documentation reference and direct access to RadPhrase Studio and The Radiology Reporting Phrasebook.',
+        ],
+        links: [
+          { href: '/radphrase/philhealth-rsp', label: 'PhilHealth CF4 & RSP Radiology Reporting Requirements' },
+          { href: '/products/radphrase-studio', label: 'RadPhrase Studio' },
+          { href: '/products/the-radiology-reporting-phrasebook', label: 'The Radiology Reporting Phrasebook (PDF)' },
+        ],
+      }),
+    };
+  }
+
+  if (cleanPath === '/radphrase/philhealth-rsp') {
+    const canonicalPath = '/radphrase/philhealth-rsp';
+    const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'RadPhrase Templates', path: '/radphrase' },
+      { name: 'PhilHealth / RSP Reporting', path: canonicalPath },
+    ]);
+    return {
+      title: 'PhilHealth CF4 & RSP Radiology Reporting Requirements (PH) | The Idea Shelf',
+      description:
+        'Clinical documentation checklist for Philippine radiologists: PhilHealth CF4/eSOA diagnostic imaging attachments, DOH AO 2020-0035, PCR sign-off, and RSP audit standards.',
+      canonicalPath,
+      canonicalUrl: `${baseUrl}${canonicalPath}`,
+      ogType: 'article',
+      ogImage: defaultOgImage,
+      statusCode: 200,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Article',
+            headline: 'PhilHealth CF4 & RSP Radiology Reporting Requirements (PH)',
+            url: `${baseUrl}${canonicalPath}`,
+          },
+          breadcrumbNode,
+        ],
+      },
+      prerenderedHtml: renderPrerenderShell({
+        h1: 'PhilHealth CF4 & RSP Radiology Reporting Requirements (PH)',
+        subtitle: 'Clinical Documentation Reference for Philippine Radiologists',
+        bodyParagraphs: [
+          'PhilHealth e-Claims (CF4 / Part III) require scanned official diagnostic imaging reports signed and dated by a qualified interpreting physician (FPCR/DPBR under DOH AO 2020-0035) within the 60-calendar-day post-discharge filing window.',
+          'Ionizing radiation facilities maintain DOH/FDA CDHHRR LTO/CFR authorization and a documented Radiation Protection/Safety Program (RSP) overseen by a Radiation Protection Officer (RPO).',
+        ],
+        links: [
+          { href: '/radphrase', label: 'Structured Radiology Report Templates' },
+          { href: '/products/radphrase-studio', label: 'RadPhrase Studio' },
+        ],
+      }),
+    };
+  }
+
+  // Order status lookup page: /orders/:ref (transactional, noindex)
+  if (cleanPath === '/orders' || cleanPath.startsWith('/orders/')) {
+    return {
+      title: 'Check Order Status — The Idea Shelf PH',
+      description: 'Check the manual QR Ph / PayPal verification status of your order on The Idea Shelf PH.',
+      canonicalPath: '/orders',
+      canonicalUrl: `${baseUrl}/orders`,
+      ogType: 'website',
+      ogImage: defaultOgImage,
+      noindex: true,
+      statusCode: 200,
+      jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Order Status' },
+    };
+  }
+
+  // Embeddable calculator widgets: /embed/:tool (noindex, canonical points to full tool page)
+  if (cleanPath.startsWith('/embed/')) {
+    const slug = decodeURIComponent(cleanPath.slice('/embed/'.length)).toLowerCase();
+    const mappedSlug = slug === 'gwa-calculator' ? 'philippine-gwa-calculator' : slug;
+    const tool = ALL_TOOLS.find((t) => t.slug === mappedSlug || t.id === mappedSlug);
+    const canonicalPath = tool ? `/tools/${tool.slug}` : '/tools';
+    return {
+      title: tool ? `${tool.name} Widget | The Idea Shelf` : 'Calculator Widget | The Idea Shelf',
+      description: tool ? tool.description : 'Embeddable Philippine calculator widget from The Idea Shelf.',
+      canonicalPath,
+      canonicalUrl: `${baseUrl}${canonicalPath}`,
+      ogType: 'website',
+      ogImage: defaultOgImage,
+      noindex: true,
+      statusCode: 200,
+      jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: tool?.name || 'Embed Widget' },
+    };
+  }
+
+  // Tool category page: /tools/category/:category
+  if (cleanPath.startsWith('/tools/category/')) {
+    const catId = decodeURIComponent(cleanPath.slice('/tools/category/'.length)).toLowerCase();
+    const catSeo = getCategorySeoContent(catId);
+    if (catSeo) {
+      const canonicalPath = `/tools/category/${catSeo.id}`;
+      const catTools = getToolsForCategory(catSeo.id);
+      const siblingCats = TOOL_CATEGORIES.filter((c) => c.id !== catSeo.id);
+      const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+        { name: 'Home', path: '/' },
+        { name: 'Tools', path: '/tools' },
+        { name: catSeo.name, path: canonicalPath },
+      ]);
+
+      return {
+        title: catSeo.seoTitle,
+        description: catSeo.metaDescription,
+        canonicalPath,
+        canonicalUrl: `${baseUrl}${canonicalPath}`,
+        ogType: 'website',
+        ogImage: defaultOgImage,
+        statusCode: 200,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'CollectionPage',
+              name: catSeo.h1,
+              description: catSeo.metaDescription,
+              url: `${baseUrl}${canonicalPath}`,
+            },
+            breadcrumbNode,
+          ],
+        },
+        prerenderedHtml: renderPrerenderShell({
+          h1: catSeo.h1,
+          bodyParagraphs: catSeo.intro,
+          links: [
+            ...catTools.map((t) => ({
+              href: `/tools/${t.slug}`,
+              label: `${t.name} — ${t.description}`,
+            })),
+            ...siblingCats.map((c) => ({
+              href: `/tools/category/${c.id}`,
+              label: `Category: ${c.name}`,
+            })),
+          ],
+        }),
+      };
+    }
+  }
+
   // Tool detail: /tools/:slug
   if (cleanPath.startsWith('/tools/')) {
     const slug = decodeURIComponent(cleanPath.slice('/tools/'.length));
     const tool = ALL_TOOLS.find((t) => t.slug === slug || t.id === slug);
     if (tool) {
       const canonicalPath = `/tools/${tool.slug}`;
-      const guide = getSeoGuide(tool.id) || getSeoGuide(tool.slug);
-      const freeBadge = tool.permanentlyFree ? 'Free Online Tool' : 'Online Tool';
-      const title = guide?.seoTitle || `${tool.name} — ${freeBadge} | ${SITE_NAME}`;
-      const description =
-        guide?.seoDescription ||
-        (tool.statusNote ? `${tool.description} ${tool.statusNote}` : tool.description).slice(0, 160);
+      const catMeta = TOOL_CATEGORIES.find((c) => c.id === tool.category);
+      const rich: ToolRichContent | undefined = getToolRichContent(tool.slug);
+      const title = rich?.seoTitle || `${tool.name} — Online Tool | ${SITE_NAME}`;
+      const description = (rich?.metaDescription || tool.description).slice(0, 160);
 
       const appNode: Record<string, unknown> = {
         '@type': 'SoftwareApplication',
@@ -389,7 +842,7 @@ export function resolveSeoMetadata(
           priceCurrency: 'PHP',
           description: tool.permanentlyFree
             ? 'Permanently free'
-            : '3 complimentary trial uses, then pay-per-use credits',
+            : 'Complimentary free trial uses, then pay-per-use credits',
         },
         publisher: {
           '@type': 'Organization',
@@ -398,17 +851,19 @@ export function resolveSeoMetadata(
         },
       };
 
-      const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+      const breadcrumbItems = [
         { name: 'Home', path: '/' },
         { name: 'Tools', path: '/tools' },
+        ...(catMeta ? [{ name: catMeta.name, path: `/tools/category/${catMeta.id}` }] : []),
         { name: tool.name, path: canonicalPath },
-      ]);
+      ];
+      const breadcrumbNode = buildBreadcrumbList(baseUrl, breadcrumbItems);
 
       const graph: Record<string, unknown>[] = [appNode, breadcrumbNode];
-      if (guide?.faqs?.length) {
+      if (rich?.faq?.length) {
         graph.push({
           '@type': 'FAQPage',
-          mainEntity: guide.faqs.map((f: SeoFaqItem) => ({
+          mainEntity: rich.faq.map((f) => ({
             '@type': 'Question',
             name: f.question,
             acceptedAnswer: { '@type': 'Answer', text: f.answer },
@@ -416,9 +871,65 @@ export function resolveSeoMetadata(
         });
       }
 
-      const relatedTools = (tool.relatedToolIds || [])
-        .map((id) => ALL_TOOLS.find((t) => t.id === id))
+      const relatedTools = (rich?.related || [])
+        .map((s) => ALL_TOOLS.find((t) => t.slug === s || t.id === s))
         .filter((t): t is NonNullable<typeof t> => Boolean(t));
+
+      const breadcrumbHtml = breadcrumbItems
+        .map((b, idx) =>
+          idx < breadcrumbItems.length - 1
+            ? `<a href="${escapeHtmlAttr(b.path)}">${escapeHtmlText(b.name)}</a>`
+            : `<span aria-current="page">${escapeHtmlText(b.name)}</span>`,
+        )
+        .join(' › ');
+
+      const stepsHtml = rich?.steps?.length
+        ? `<section><h2>How to Use ${escapeHtmlText(tool.name)} Step by Step</h2><ol>${rich.steps
+            .map((s) => `<li>${escapeHtmlText(s)}</li>`)
+            .join('')}</ol></section>`
+        : '';
+
+      const exampleHtml = rich?.example
+        ? `<section><h2>${escapeHtmlText(rich.example.title)}</h2><p>${escapeHtmlText(
+            rich.example.scenario,
+          )}</p><dl>${rich.example.inputs
+            .map((i) => `<dt>${escapeHtmlText(i.label)}</dt><dd>${escapeHtmlText(i.value)}</dd>`)
+            .join('')}</dl><p><strong>${escapeHtmlText(rich.example.resultSummary)}</strong></p></section>`
+        : '';
+
+      const tableHtml = rich?.table
+        ? `<section><h2>${escapeHtmlText(rich.table.caption)}</h2><table><thead><tr>${rich.table.headers
+            .map((h) => `<th>${escapeHtmlText(h)}</th>`)
+            .join('')}</tr></thead><tbody>${rich.table.rows
+            .map((r) => `<tr>${r.map((c) => `<td>${escapeHtmlText(c)}</td>`).join('')}</tr>`)
+            .join('')}</tbody></table>${
+            rich.table.sourceUrl
+              ? `<p>Official reference: <a href="${escapeHtmlAttr(rich.table.sourceUrl)}" rel="noopener noreferrer">${escapeHtmlText(
+                  rich.table.sourceLabel || rich.table.sourceUrl,
+                )}</a></p>`
+              : ''
+          }</section>`
+        : '';
+
+      const faqHtml = rich?.faq?.length
+        ? `<section><h2>Frequently Asked Questions</h2>${rich.faq
+            .map((f) => `<h3>${escapeHtmlText(f.question)}</h3><p>${escapeHtmlText(f.answer)}</p>`)
+            .join('')}</section>`
+        : '';
+
+      const relatedHtml = relatedTools.length
+        ? `<nav aria-label="Related tools"><h2>More ${escapeHtmlText(
+            catMeta?.name || 'Related',
+          )} Tools</h2><ul>${relatedTools
+            .map((rt) => `<li><a href="/tools/${escapeHtmlAttr(rt.slug)}">${escapeHtmlText(rt.name)}</a></li>`)
+            .join('')}</ul></nav>`
+        : '';
+
+      const prerenderedHtml = `<div data-ssr-snapshot="true" style="max-width:960px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#111827"><nav aria-label="Breadcrumb">${breadcrumbHtml}</nav><main><h1>${escapeHtmlText(
+        rich?.h1 || tool.name,
+      )}</h1><p>${escapeHtmlText(tool.description)}</p><section><h2>About ${escapeHtmlText(
+        tool.name,
+      )}</h2>${(rich?.intro || []).map((p) => `<p>${escapeHtmlText(p)}</p>`).join('')}</section>${stepsHtml}${exampleHtml}${tableHtml}${faqHtml}${relatedHtml}</main></div>`;
 
       return {
         title,
@@ -429,17 +940,7 @@ export function resolveSeoMetadata(
         ogImage: defaultOgImage,
         statusCode: 200,
         jsonLd: { '@context': 'https://schema.org', '@graph': graph },
-        prerenderedHtml: renderPrerenderShell({
-          h1: tool.name,
-          subtitle: tool.description,
-          bodyParagraphs: [
-            tool.statusNote || '',
-            guide?.summary || '',
-          ],
-          bullets: guide?.keyPoints || tool.instructions || [],
-          faqs: guide?.faqs,
-          links: relatedTools.map((t) => ({ href: `/tools/${t.slug}`, label: t.name })),
-        }),
+        prerenderedHtml,
       };
     }
   }
@@ -746,7 +1247,7 @@ export function resolveSeoMetadata(
     '/pricing': {
       title: `Pricing & Credits — Pay-Per-Use via QR Ph & PayPal, No Subscription | ${SITE_NAME}`,
       description:
-        'Start with 3 free eligible tool uses plus dozens of permanently free tools. Top up non-expiring credits from PHP 29 via GCash, Maya, QR Ph, or PayPal.',
+        'Start with 10 free eligible AI tool uses plus 77 permanently free PDF, image, calculator, and converter tools. Top up non-expiring credits from PHP 29 via GCash, Maya, QR Ph, or PayPal.',
       schemaType: 'WebPage',
       h1: 'Simple Pay-Per-Use Pricing & One-Time Licenses',
     },
@@ -943,6 +1444,43 @@ export interface SitemapEntry {
   changefreq: string;
 }
 
+/**
+ * Returns a canonical 301 redirect target path when the incoming path is a
+ * trailing-slash duplicate or a non-canonical tool/product ID alias.
+ */
+export function getCanonicalRedirectPath(rawPath: string): string | null {
+  if (!rawPath || rawPath === '/') return null;
+  // Strip trailing slash on non-root paths
+  if (rawPath.length > 1 && rawPath.endsWith('/')) {
+    const trimmed = rawPath.replace(/\/+$/, '') || '/';
+    return getCanonicalRedirectPath(trimmed) || trimmed;
+  }
+  // Canonicalize /tools/:id -> /tools/:slug
+  if (rawPath.startsWith('/tools/') && !rawPath.startsWith('/tools/category/')) {
+    const seg = decodeURIComponent(rawPath.slice('/tools/'.length));
+    const found = ALL_TOOLS.find((t) => t.id === seg || t.slug === seg);
+    if (found && found.slug !== seg) {
+      return `/tools/${found.slug}`;
+    }
+  }
+  // Canonicalize /products/:id -> /products/:slug
+  if (rawPath.startsWith('/products/')) {
+    const seg = decodeURIComponent(rawPath.slice('/products/'.length));
+    const found = INITIAL_PRODUCTS.find((p) => p.id === seg || p.slug === seg);
+    if (found && found.slug !== seg) {
+      return `/products/${found.slug}`;
+    }
+  }
+  // Canonicalize legacy /med-board-qbank -> /ple (301 redirect)
+  if (rawPath === '/med-board-qbank') {
+    return '/ple';
+  }
+  if (rawPath === '/tools/gwa-calculator') {
+    return '/tools/philippine-gwa-calculator';
+  }
+  return null;
+}
+
 export function getSitemapEntries(context: SeoResolveContext = {}, defaultLastmod = DEFAULT_LASTMOD): SitemapEntry[] {
   const overrides = context.seoConfig?.productOverrides || {};
   const configDate = (context.seoConfig?.updatedAt || '').slice(0, 10) || defaultLastmod;
@@ -964,9 +1502,42 @@ export function getSitemapEntries(context: SeoResolveContext = {}, defaultLastmo
     { path: '/rentfolio', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
     { path: '/payroll-pro', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
     { path: '/stats-pro', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
-    { path: '/med-board-qbank', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
+    { path: '/ple', lastmod: defaultLastmod, priority: '0.9', changefreq: 'weekly' },
+    { path: '/ple/daily-quiz', lastmod: defaultLastmod, priority: '0.85', changefreq: 'daily' },
+    ...QBANK_SUBJECTS.map((s) => ({
+      path: `/ple/${s.id}`,
+      lastmod: defaultLastmod,
+      priority: '0.8',
+      changefreq: 'monthly',
+    })),
+    { path: '/radphrase', lastmod: defaultLastmod, priority: '0.85', changefreq: 'monthly' },
+    { path: '/radphrase/philhealth-rsp', lastmod: defaultLastmod, priority: '0.8', changefreq: 'monthly' },
     { path: '/medledger', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
   ];
+
+  for (const cat of TOOL_CATEGORIES) {
+    entries.push({
+      path: `/tools/category/${cat.id}`,
+      lastmod: defaultLastmod,
+      priority: '0.8',
+      changefreq: 'weekly',
+    });
+  }
+
+  entries.push({
+    path: '/id-picture',
+    lastmod: defaultLastmod,
+    priority: '0.9',
+    changefreq: 'weekly',
+  });
+  for (const spec of ID_PICTURE_SPECS) {
+    entries.push({
+      path: `/id-picture/${spec.slug}`,
+      lastmod: defaultLastmod,
+      priority: '0.85',
+      changefreq: 'monthly',
+    });
+  }
 
   for (const tool of ALL_TOOLS) {
     entries.push({
