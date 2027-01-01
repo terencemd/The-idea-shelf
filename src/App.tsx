@@ -82,6 +82,7 @@ import { ToolBreadcrumbs, ToolRichContentSection } from './components/ToolRichCo
 import { CategoryPageView } from './components/CategoryPageView';
 import { IdPictureClusterView } from './components/IdPictureClusterView';
 import { PleFunnelView } from './components/PleFunnelView';
+import { RadPhraseMoatView } from './components/RadPhraseMoatView';
 import { getCategorySeoContent, getToolRichContent } from './data/toolContent';
 import { ID_PICTURE_HUB_SEO, getIdPictureSpec, type IdPicturePresetConfig } from './data/idPictureSpecs';
 import { QBANK_SUBJECTS, QBANK_TOTAL_QUESTIONS } from './data/qbankIndex';
@@ -199,6 +200,14 @@ function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
     idSpecSlug: null,
     pleSubjectId: null,
   };
+
+  // RadPhrase moat pages: /radphrase and /radphrase/philhealth-rsp
+  if (cleanPath === '/radphrase') {
+    return { ...fallback, view: 'radphrase' };
+  }
+  if (cleanPath === '/radphrase/philhealth-rsp') {
+    return { ...fallback, view: 'radphrase-philhealth-rsp' };
+  }
 
   // PLE Funnel: /ple, /ple/daily-quiz, /ple/practice, /ple/:subject
   if (cleanPath === '/ple') {
@@ -338,6 +347,10 @@ function getPathForView(
       return '/ple/daily-quiz';
     case 'ple-subject':
       return pleSubjectId ? `/ple/${pleSubjectId}` : '/ple';
+    case 'radphrase':
+      return '/radphrase';
+    case 'radphrase-philhealth-rsp':
+      return '/radphrase/philhealth-rsp';
     case 'store':
       return '/store';
     case 'studyshelf':
@@ -2197,6 +2210,24 @@ export default function App() {
               if (qbankProd) openProduct(qbankProd);
             }}
             onEmailCaptured={(source) => trackEvent('email_captured', { source })}
+          />
+        )}
+
+        {/* RADPHRASE MOAT PAGES (/radphrase and /radphrase/philhealth-rsp) */}
+        {(view === 'radphrase' || view === 'radphrase-philhealth-rsp') && (
+          <RadPhraseMoatView
+            subpage={view === 'radphrase-philhealth-rsp' ? 'philhealth-rsp' : 'hub'}
+            onNavigateHome={() => navigate('home')}
+            onNavigateRadPhrase={() => navigate('radphrase')}
+            onNavigatePhilHealthRsp={() => navigate('radphrase-philhealth-rsp')}
+            onOpenRadPhraseProduct={() => {
+              const prod = INITIAL_PRODUCTS.find((p) => p.id === 'radphrase-studio');
+              if (prod) openProduct(prod);
+            }}
+            onOpenPhrasebookProduct={() => {
+              const prod = INITIAL_PRODUCTS.find((p) => p.id === 'radiology-phrasebook');
+              if (prod) openProduct(prod);
+            }}
           />
         )}
 

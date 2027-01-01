@@ -225,6 +225,8 @@ export type AppView =
   | 'ple-hub'
   | 'ple-subject'
   | 'ple-daily-quiz'
+  | 'radphrase'
+  | 'radphrase-philhealth-rsp'
   | 'store'
   | 'product-detail'
   | 'studyshelf'

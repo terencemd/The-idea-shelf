@@ -647,6 +647,91 @@ export function resolveSeoMetadata(
     }
   }
 
+  // RadPhrase Moat Pages: /radphrase and /radphrase/philhealth-rsp
+  if (cleanPath === '/radphrase') {
+    const canonicalPath = '/radphrase';
+    const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'RadPhrase Templates', path: canonicalPath },
+    ]);
+    return {
+      title: 'Structured Radiology Report Templates — Chest X-Ray, CT Brain, Ultrasound & MRI | The Idea Shelf',
+      description:
+        'Copy-ready structured radiology report templates for Philippine radiologists (CXR, Plain CT Brain, Whole Abdomen US, Lumbar MRI) plus PhilHealth CF4/RSP reporting checklist.',
+      canonicalPath,
+      canonicalUrl: `${baseUrl}${canonicalPath}`,
+      ogType: 'website',
+      ogImage: defaultOgImage,
+      statusCode: 200,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebPage',
+            name: 'Structured Radiology Report Templates (X-Ray, CT, Ultrasound, MRI)',
+            url: `${baseUrl}${canonicalPath}`,
+          },
+          breadcrumbNode,
+        ],
+      },
+      prerenderedHtml: renderPrerenderShell({
+        h1: 'Structured Radiology Report Templates (X-Ray, CT, Ultrasound, MRI)',
+        subtitle: 'Terse, clinical templates built for Philippine reading rooms and PhilHealth CF4 documentation',
+        bodyParagraphs: [
+          'Copy-ready structured normal templates for Chest PA, Non-Contrast Cranial CT, Whole Abdomen Ultrasound, and Lumbar Spine MRI.',
+          'Includes PhilHealth CF4 / RSP documentation reference and direct access to RadPhrase Studio and The Radiology Reporting Phrasebook.',
+        ],
+        links: [
+          { href: '/radphrase/philhealth-rsp', label: 'PhilHealth CF4 & RSP Radiology Reporting Requirements' },
+          { href: '/products/radphrase-studio', label: 'RadPhrase Studio' },
+          { href: '/products/the-radiology-reporting-phrasebook', label: 'The Radiology Reporting Phrasebook (PDF)' },
+        ],
+      }),
+    };
+  }
+
+  if (cleanPath === '/radphrase/philhealth-rsp') {
+    const canonicalPath = '/radphrase/philhealth-rsp';
+    const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'RadPhrase Templates', path: '/radphrase' },
+      { name: 'PhilHealth / RSP Reporting', path: canonicalPath },
+    ]);
+    return {
+      title: 'PhilHealth CF4 & RSP Radiology Reporting Requirements (PH) | The Idea Shelf',
+      description:
+        'Clinical documentation checklist for Philippine radiologists: PhilHealth CF4/eSOA diagnostic imaging attachments, DOH AO 2020-0035, PCR sign-off, and RSP audit standards.',
+      canonicalPath,
+      canonicalUrl: `${baseUrl}${canonicalPath}`,
+      ogType: 'article',
+      ogImage: defaultOgImage,
+      statusCode: 200,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Article',
+            headline: 'PhilHealth CF4 & RSP Radiology Reporting Requirements (PH)',
+            url: `${baseUrl}${canonicalPath}`,
+          },
+          breadcrumbNode,
+        ],
+      },
+      prerenderedHtml: renderPrerenderShell({
+        h1: 'PhilHealth CF4 & RSP Radiology Reporting Requirements (PH)',
+        subtitle: 'Clinical Documentation Reference for Philippine Radiologists',
+        bodyParagraphs: [
+          'PhilHealth e-Claims (CF4 / Part III) require scanned official diagnostic imaging reports signed and dated by a qualified interpreting physician (FPCR/DPBR under DOH AO 2020-0035) within the 60-calendar-day post-discharge filing window.',
+          'Ionizing radiation facilities maintain DOH/FDA CDHHRR LTO/CFR authorization and a documented Radiation Protection/Safety Program (RSP) overseen by a Radiation Protection Officer (RPO).',
+        ],
+        links: [
+          { href: '/radphrase', label: 'Structured Radiology Report Templates' },
+          { href: '/products/radphrase-studio', label: 'RadPhrase Studio' },
+        ],
+      }),
+    };
+  }
+
   // Tool category page: /tools/category/:category
   if (cleanPath.startsWith('/tools/category/')) {
     const catId = decodeURIComponent(cleanPath.slice('/tools/category/'.length)).toLowerCase();
@@ -1356,6 +1441,9 @@ export function getCanonicalRedirectPath(rawPath: string): string | null {
   if (rawPath === '/med-board-qbank') {
     return '/ple';
   }
+  if (rawPath === '/tools/gwa-calculator') {
+    return '/tools/philippine-gwa-calculator';
+  }
   return null;
 }
 
@@ -1388,6 +1476,8 @@ export function getSitemapEntries(context: SeoResolveContext = {}, defaultLastmo
       priority: '0.8',
       changefreq: 'monthly',
     })),
+    { path: '/radphrase', lastmod: defaultLastmod, priority: '0.85', changefreq: 'monthly' },
+    { path: '/radphrase/philhealth-rsp', lastmod: defaultLastmod, priority: '0.8', changefreq: 'monthly' },
     { path: '/medledger', lastmod: defaultLastmod, priority: '0.8', changefreq: 'weekly' },
   ];
 

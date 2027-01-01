@@ -150,59 +150,61 @@ export const CORE_CONTENT_OVERRIDES: Record<string, ToolRichContent> = {
 
   'electricity-submeter-calculator': {
     slug: 'electricity-submeter-calculator',
-    h1: 'Compute Tenant Electricity Submeter Bill (Philippines)',
-    seoTitle: 'Compute Electricity Submeter Bill — PH Tenant kWh Split | The Idea Shelf',
+    h1: 'Paano Mag-Compute ng Kuryente ng Tenant (Submeter Calculator PH)',
+    seoTitle: 'Paano Mag-Compute ng Kuryente ng Tenant — Submeter Calculator | The Idea Shelf',
     metaDescription:
-      'Compute fair electricity submeter charges for apartments, dorms, and commercial tenants in the Philippines using actual Meralco or utility peso-per-kWh rates.',
+      'Alamin paano mag-compute ng kuryente ng tenant gamit ang submeter at totoong Meralco peso-per-kWh rate. Libre, transparent, at iwas-away sa singilan.',
     intro: [
-      'For apartment owners, dormitory operators, bedspace landlords, and commercial lessors across the Philippines, computing monthly tenant electricity from a submeter is the fastest way to prevent billing disputes. Instead of guessing a flat rate, you calculate the exact effective peso-per-kWh rate directly from your main utility bill (such as Meralco, VECO, or your provincial electric cooperative) and multiply it by each tenant’s actual kilowatt-hour usage.',
-      'The formula is transparent and easy for tenants to verify: subtract the previous month’s submeter reading from the current month’s reading to get exact kWh consumed, then multiply by the effective rate (Main Bill Total Peso Amount ÷ Main Bill Total kWh Consumed). Providing a clear itemized breakdown—showing previous reading, current reading, kWh used, rate per kWh, and total due—builds trust and speeds up monthly collections.',
-      'This free Electricity Submeter Calculator runs right in your browser so you can compute single or multiple tenant bills in seconds and copy a clean summary for Viber, Messenger, or printed monthly statements.',
-      'In Philippine apartments, boarding houses, and condo subleases, most misunderstandings happen when tenants see only a final peso amount without seeing how the kWh rate was derived. Because Meralco and provincial electric cooperative generation charges fluctuate every billing cycle, dividing the current month’s Total Amount Due (excluding past-due arrears) by the current month’s Total kWh Consumed gives every tenant a verifiable, apples-to-apples peso-per-kWh rate. Pairing that rate with a quick reference check of common Philippine appliances—such as a 1.0 HP inverter aircon, induction cooker, electric kettle, or refrigerator—also helps tenants understand why their bill rose during hot summer months like April and May, keeping landlord-tenant relationships smooth and transparent.',
+      'Kung landlord ka ng apartment, boarding house, bedspace, o condo unit sa Pilipinas, isa sa pinakamadalas itanong buwan-buwan ay: "Paano mag-compute ng kuryente ng tenant nang tama at patas?" Imbes na manghula ng flat rate o gumamit ng lumang singil per kWh, mas madaling iwasan ang reklamo kapag diretso mong kinukuha ang totoong effective peso-per-kWh rate mula sa mismong Meralco, VECO, Davao Light, o electric cooperative bill ninyo.',
+      'Simple lang ang formula na madaling i-check ng tenant: ibawas ang Previous Submeter Reading sa Current Submeter Reading para makuha ang eksaktong kWh na nagamit ng unit, tapos i-multiply sa Effective Rate (Total Current Bill ÷ Total kWh sa Main Bill). Kasama na sa effective rate na ito ang generation charge, transmission, distribution, system loss, universal charges, at VAT kaya walang hidden patong at klaro ang hati.',
+      'Libre at 100% sa browser lang tumatakbo ang Electricity Submeter Calculator na ito—walang kailangan i-download at walang sign-up. Pwedeng-pwede kang mag-compute para sa isa o maraming pinto sa loob ng ilang segundo, tapos i-copy ang itemized breakdown para i-send diretso sa Messenger o Viber ng tenant mo tuwing due date.',
+      'Pro tip para iwas-dispute: kuhanan ng malinaw na photo ang submeter ng bawat unit sa parehong araw kada buwan (halimbawa, tuwing ika-15 o ika-30) at isama sa message ang screenshot ng Total Amount Due at Total kWh ng main Meralco bill. Kapag kita ng tenant ang previous reading, current reading, kWh used, at actual rate per kWh, mas mabilis ang bayaran at mas maayos ang samahan.',
     ],
     steps: [
-      'Take a photo of the tenant’s electric submeter on your monthly billing date and note the current kWh reading.',
-      'Enter the previous month’s kWh reading and the current month’s kWh reading.',
-      'Enter either your effective peso-per-kWh rate (Total Main Bill ÷ Total Main kWh) or your lease’s agreed submeter rate.',
-      'Review the computed kWh consumption and exact peso amount due, then copy or print the breakdown for your tenant.',
+      'Kuhanan ng photo ang electric submeter ng tenant sa araw ng billing at isulat ang Current Reading (kWh).',
+      'I-enter ang Previous Reading (noong nakaraang buwan) at ang Current Reading sa calculator.',
+      'Kunin ang actual peso-per-kWh rate mula sa main Meralco/utility bill: Total Current Charges ÷ Total Main kWh Consumed.',
+      'I-check ang lumabas na kWh consumption at eksaktong halaga sa PHP, tapos i-copy o i-print para ipadala sa tenant.',
     ],
     example: {
-      title: 'Worked Example: Apartment Tenant Submeter Bill (Meralco-Style Rate)',
-      scenario: 'A landlord’s main Meralco bill totals ₱7,680.00 for 640 kWh (effective rate: ₱12.00/kWh). Unit 2B’s submeter moved from 1,420 kWh to 1,565 kWh.',
+      title: 'Worked Example: Meralco-Style Bill Breakdown para sa Unit 2B',
+      scenario:
+        'Ang main Meralco bill ng apartment ngayong buwan ay ₱8,925.00 para sa 700 kWh total consumption (Generation ₱4,760 + Transmission/System Loss ₱1,050 + Distribution ₱1,680 + Subsidies/FIT-All/VAT ₱1,435). Ang submeter ng Unit 2B ay gumalaw mula 2,140 kWh papuntang 2,295 kWh.',
       inputs: [
-        { label: 'Previous Submeter Reading', value: '1,420 kWh' },
-        { label: 'Current Submeter Reading', value: '1,565 kWh' },
-        { label: 'Tenant Consumption (1,565 − 1,420)', value: '145 kWh' },
-        { label: 'Effective Rate (₱7,680 ÷ 640 kWh)', value: '₱12.00 / kWh' },
+        { label: 'Main Meralco Bill Total (Current Charges Only)', value: '₱8,925.00 ÷ 700 kWh = ₱12.75 / kWh' },
+        { label: 'Previous Submeter Reading (Unit 2B)', value: '2,140 kWh' },
+        { label: 'Current Submeter Reading (Unit 2B)', value: '2,295 kWh' },
+        { label: 'Tenant kWh Consumption (2,295 − 2,140)', value: '155 kWh' },
       ],
-      resultSummary: 'Unit 2B Electricity Charge: 145 kWh × ₱12.00 = ₱1,740.00.',
+      resultSummary:
+        'Singil sa Kuryente ng Unit 2B: 155 kWh × ₱12.75 = ₱1,976.25 (klaro at madaling i-verify ng tenant).',
     },
     table: APPLIANCE_WATTAGE_TABLE,
     faq: [
       {
-        question: 'How do I compute the exact peso-per-kWh rate from a Meralco bill?',
+        question: 'Paano kunin ang eksaktong rate per kWh sa Meralco bill?',
         answer:
-          'Divide the Total Amount Due on your current electricity bill (excluding any previous unpaid balance or late fees) by the Total kWh Consumption shown on the same bill.',
+          'I-divide ang Total Current Amount Due (huwag isama ang lumang unpaid balance o disconnection fee) sa Total kWh Consumption na nakasulat sa parehong Meralco bill.',
       },
       {
-        question: 'What if the sum of all tenant submeters is slightly lower than the main meter?',
+        question: 'Bakit mas mababa minsan ang total ng lahat ng submeter kumpara sa main meter?',
         answer:
-          'The difference usually comes from common-area lighting, water pumps, hallways, or minor submeter tolerance. Landlords typically cover common areas in association dues or split the common-area kWh transparently as stated in the lease.',
+          'Madalas ito dahil sa common-area ilaw (hallway, gate, hagdan), water pump, o maliit na tolerance ng lumang submeter. Pwedeng isama ang common-area share sa napagkasunduang lease terms o association dues.',
       },
       {
-        question: 'How should I document submeter readings to avoid tenant disputes?',
+        question: 'Pwede bang magpatong ng fixed rate per kWh ang landlord?',
         answer:
-          'Take a timestamped smartphone photo of each submeter on the same day every month and share the previous reading, current reading, kWh used, and copy of the main utility bill rate with your tenant.',
+          'Mas ligtas at iwas-reklamo kung actual utility rate ang gamit at nakasulat nang malinaw sa kontrata ng upa kung paano kinukuwenta ang kuryente at common areas.',
       },
       {
-        question: 'Does this calculator work for VECO, Davao Light, and provincial cooperatives?',
+        question: 'Gumagana ba ito sa VECO, Davao Light, at provincial electric cooperatives?',
         answer:
-          'Yes. Because you enter your own effective peso-per-kWh rate from your local electric bill, it works for Meralco, Visayan Electric, Davao Light, and all Philippine electric cooperatives.',
+          'Oo! Dahil ikaw mismo ang maglalagay ng effective peso-per-kWh rate mula sa bill mo, gagana ito sa Meralco, VECO, Davao Light, BENECO, CENECO, at lahat ng coop sa Pilipinas.',
       },
       {
-        question: 'Can I manage multiple units, water submeters, and rent ledgers together?',
+        question: 'Paano kung marami akong pinto at may tubig + renta pa?',
         answer:
-          'Yes—check out Rentfolio in our Digital Store for multi-unit tenant directories, lease tracking, and printable combined rent + electricity + water statements.',
+          'Subukan ang Rentfolio sa aming Digital Store para sa multi-unit tenant tracker at printable combined rent + electricity + water statements.',
       },
     ],
     related: [
@@ -211,6 +213,83 @@ export const CORE_CONTENT_OVERRIDES: Record<string, ToolRichContent> = {
       'appliance-electricity-calculator',
       'rental-yield-calculator',
       'bill-splitter',
+    ],
+  },
+
+  'english-to-tagalog': {
+    slug: 'english-to-tagalog',
+    h1: 'Translate English to Natural Tagalog (Emails, School & Letters)',
+    seoTitle: 'Translate English to Natural Tagalog — Emails, Letters & School | The Idea Shelf',
+    metaDescription:
+      'Translate English to natural, polite Filipino/Tagalog for work email replies, school assignments, and formal letters—with Taglish & po/opo tone options.',
+    intro: [
+      'Generic machine translators often turn everyday English into stiff, robotic textbook Tagalog that sounds awkward when sent to a Filipino boss, client, barangay office, or teacher. This English to Tagalog Translator is tuned specifically for the real writing jobs Filipinos do every day: polite workplace email replies, school essays and Filipino subject assignments, customer support messages, and formal request or excuse letters.',
+      'Instead of literal word-for-word substitution, you can choose the register that matches your reader—Natural Conversational Filipino (with natural po/opo politeness), Formal Tagalog (for academic papers, speeches, and government letters), or Workplace Taglish (for fast, friendly client and team chat replies). That way, phrases like "Please let me know if you need anything else" become natural "Pakisabi lang po kung may kailangan pa kayo" rather than clunky direct translations.',
+      'Students use this tool to check Filipino comprehension and polish essays while keeping grammar natural; HR officers, freelancers, and small business owners use it to draft clear announcements, billing reminders, and official notices in minutes. You can inspect and tweak every translated sentence right inside the workspace before copying it into Gmail, Viber, Word, or Google Docs.',
+      'Before sending any formal letter or submitting a school paper, read the translated Filipino draft aloud once to verify honorifics (G./Gng./Bb., po/opo), proper nouns, dates, and technical terms that should remain in English—especially in Philippine legal, medical, and business correspondence.',
+    ],
+    steps: [
+      'Paste your English email reply, school paragraph, or letter draft into the input box.',
+      'Select your preferred Filipino register: Polite Everyday Tagalog (with po/opo), Formal Filipino, or Natural Taglish.',
+      'Click Translate to generate a smooth, context-aware Filipino version.',
+      'Review names, dates, and honorifics, then copy the finished translation directly to your email, document, or chat.',
+    ],
+    example: {
+      title: '3 Worked Before/After Examples (Email Reply, School & Letter Draft)',
+      scenario: 'Real-world English drafts converted into natural, ready-to-use Philippine Filipino:',
+      inputs: [
+        {
+          label: '1. Work Email Reply (Before → After)',
+          value:
+            '"Hi Ma’am, I attached the revised report. Please let me know if you need changes." → "Magandang araw po, Ma’am. Naka-attach na po ang na-revise na report. Pakisabi lang po kung may kailangan pa pong baguhin."',
+        },
+        {
+          label: '2. School Requirement (Before → After)',
+          value:
+            '"Climate change affects coastal communities through stronger typhoons and rising sea levels." → "Malaki ang epekto ng pagbabago ng klima sa mga pamayanang nasa baybayin dahil sa mas malalakas na bagyo at pagtaas ng lebel ng dagat."',
+        },
+        {
+          label: '3. Formal Excuse / Request Letter (Before → After)',
+          value:
+            '"I respectfully request permission to be excused from class on Friday due to a medical check-up." → "Magalang ko pong hinihiling na maipagpaumanhin ang aking pagliban sa klase sa Biyernes dahil sa aking medikal na pagsusuri."',
+        },
+      ],
+      resultSummary:
+        'Produces natural, culturally accurate Filipino with proper po/opo politeness and zero robotic phrasing.',
+    },
+    faq: [
+      {
+        question: 'Does this translator include polite Filipino ("po" and "opo") automatically?',
+        answer:
+          'Yes. When translating workplace emails, client messages, or formal letters, it uses natural Filipino politeness markers ("po", "paki-") appropriate for Philippine communication.',
+      },
+      {
+        question: 'Can I use this for Filipino school essays and assignments?',
+        answer:
+          'Yes. Choose the Formal Filipino style for academic essays, summaries, and reflections, then review technical terms against your teacher’s rubric.',
+      },
+      {
+        question: 'What is the difference between Formal Tagalog and Workplace Taglish?',
+        answer:
+          'Formal Tagalog uses complete Filipino vocabulary suitable for speeches, school papers, and official letters, while Workplace Taglish keeps common English office terms (report, schedule, invoice, deadline) natural for everyday PH emails and chats.',
+      },
+      {
+        question: 'Can I translate Tagalog or Taglish back into professional English?',
+        answer:
+          'Yes—use our sibling Tagalog to English and Taglish to English tools linked below.',
+      },
+      {
+        question: 'Are my emails or letters published anywhere?',
+        answer:
+          'No. Text you paste is processed strictly to generate your translation and is never published on our site.',
+      },
+    ],
+    related: [
+      'tagalog-to-english',
+      'taglish-to-english',
+      'professional-email-writer',
+      'letter-generator',
+      'grammar-checker',
     ],
   },
 
