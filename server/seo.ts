@@ -1213,7 +1213,7 @@ export function resolveSeoMetadata(
     '/pricing': {
       title: `Pricing & Credits — Pay-Per-Use via QR Ph & PayPal, No Subscription | ${SITE_NAME}`,
       description:
-        'Start with 3 free eligible tool uses plus dozens of permanently free tools. Top up non-expiring credits from PHP 29 via GCash, Maya, QR Ph, or PayPal.',
+        'Start with 10 free eligible AI tool uses plus 77 permanently free PDF, image, calculator, and converter tools. Top up non-expiring credits from PHP 29 via GCash, Maya, QR Ph, or PayPal.',
       schemaType: 'WebPage',
       h1: 'Simple Pay-Per-Use Pricing & One-Time Licenses',
     },

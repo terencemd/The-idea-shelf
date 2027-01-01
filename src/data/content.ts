@@ -10,8 +10,8 @@ export const CREDIT_PACKAGES: CreditPackage[] = [
 
 export const HOMEPAGE_FAQS = [
   {
-    q: 'How do the 3 complimentary tool uses work?',
-    a: 'Every new visitor receives three free successful uses shared across eligible ToolShelf tools—no subscription or credit card required. Failed processing, invalid files, and permanently free tools never count toward your allowance.',
+    q: 'How do the 10 complimentary tool uses work?',
+    a: 'Every new visitor receives ten (10) free successful uses shared across eligible AI-backed ToolShelf tools—no subscription or credit card required. All 30 PDF & image utilities, calculators, and core converters are permanently free, and failed runs never count toward your allowance.',
   },
   {
     q: 'Which tools are permanently free?',

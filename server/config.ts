@@ -16,7 +16,7 @@ export const APP_CONFIG = {
   estimatedPhpPer1kInputTokens: 0.015,
   estimatedPhpPer1kOutputTokens: 0.06,
   maxRetries: 3,
-  freeTrialLimit: 3,
+  freeTrialLimit: 10,
 };
 
 export interface IntegrationStatusItem {

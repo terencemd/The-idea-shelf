@@ -395,7 +395,7 @@ export function MyShelfView({
         <div>
           <p className="text-[12px] text-[#6B7280] dark:text-[#A1A1AA]">Free uses left</p>
           <p className="mt-1 font-mono text-[24px] font-semibold text-accent-ink tabular-nums dark:text-[#FAFAFA]">
-            {freeUsesRemaining} / 3
+            {freeUsesRemaining} / 10
           </p>
         </div>
         <div>

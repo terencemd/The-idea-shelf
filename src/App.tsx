@@ -428,7 +428,7 @@ export default function App() {
 
   // Auth & User State
   const [user, setUser] = useState<User | null>(null);
-  const [freeUsesRemaining, setFreeUsesRemaining] = useState<number>(3);
+  const [freeUsesRemaining, setFreeUsesRemaining] = useState<number>(10);
   const [guestToken, setGuestToken] = useState<string | null>(null);
   const [creditBalance, setCreditBalance] = useState<number>(0);
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -503,7 +503,7 @@ export default function App() {
         if (snap.exists()) {
           const data = snap.data();
           setCreditBalance(typeof data.creditBalance === 'number' ? data.creditBalance : 0);
-          setFreeUsesRemaining(typeof data.freeUsesRemaining === 'number' ? data.freeUsesRemaining : 3);
+          setFreeUsesRemaining(typeof data.freeUsesRemaining === 'number' ? data.freeUsesRemaining : 10);
           setFavorites(Array.isArray(data.favorites) ? data.favorites : []);
           setRecentTools(Array.isArray(data.recentTools) ? data.recentTools : []);
           setWishlist(Array.isArray(data.wishlist) ? data.wishlist : []);
@@ -515,7 +515,7 @@ export default function App() {
             email: (fbUser.email || '').slice(0, 200),
             role: 'customer',
             creditBalance: 0,
-            freeUsesRemaining: 3,
+            freeUsesRemaining: 10,
             favorites: [],
             recentTools: [],
             wishlist: [],
@@ -2924,7 +2924,7 @@ export default function App() {
               Pricing &amp; Credits
             </h1>
             <p className="mt-2 max-w-2xl text-[15px] text-[#6B7280] dark:text-[#A1A1AA]">
-              Start with 3 free eligible tool uses. Many calculators, converters, and generators are permanently free. Purchased credits have no subscription and do not expire.
+              Start with 10 free eligible AI tool uses. All 30 PDF &amp; image tools, calculators, converters, and generators are permanently free. Purchased credits have no subscription and do not expire.
             </p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
               {CREDIT_PACKAGES.map((pkg) => (
