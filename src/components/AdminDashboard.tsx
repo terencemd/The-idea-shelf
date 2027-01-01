@@ -607,6 +607,26 @@ export function AdminDashboard({
           ? `Approved ${order.orderRef}. Issued ${order.packageName} (${generatedLicenseId}) to ${order.userEmail}.`
           : `Approved ${order.orderRef}. Added ${order.credits} credits to ${order.userEmail}.`,
       );
+      if (order.userEmail && user) {
+        user
+          .getIdToken()
+          .then((idToken) =>
+            fetch('/api/admin/orders/notify-verified', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${idToken}`,
+              },
+              body: JSON.stringify({
+                buyerEmail: order.userEmail,
+                referenceCode: order.referenceNumber || order.orderRef,
+                itemLabel: order.packageName,
+                creditsAdded: isSoftwareLicense ? 0 : order.credits,
+              }),
+            }),
+          )
+          .catch(() => {});
+      }
       await loadQrPhAndOrders();
     } catch (err) {
       setOrderActionMsg(err instanceof Error ? err.message : 'Could not approve order.');

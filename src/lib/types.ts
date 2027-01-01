@@ -227,6 +227,7 @@ export type AppView =
   | 'ple-daily-quiz'
   | 'radphrase'
   | 'radphrase-philhealth-rsp'
+  | 'order-status'
   | 'store'
   | 'product-detail'
   | 'studyshelf'

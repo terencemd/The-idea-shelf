@@ -732,6 +732,21 @@ export function resolveSeoMetadata(
     };
   }
 
+  // Order status lookup page: /orders/:ref (transactional, noindex)
+  if (cleanPath === '/orders' || cleanPath.startsWith('/orders/')) {
+    return {
+      title: 'Check Order Status — The Idea Shelf PH',
+      description: 'Check the manual QR Ph / PayPal verification status of your order on The Idea Shelf PH.',
+      canonicalPath: '/orders',
+      canonicalUrl: `${baseUrl}/orders`,
+      ogType: 'website',
+      ogImage: defaultOgImage,
+      noindex: true,
+      statusCode: 200,
+      jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Order Status' },
+    };
+  }
+
   // Tool category page: /tools/category/:category
   if (cleanPath.startsWith('/tools/category/')) {
     const catId = decodeURIComponent(cleanPath.slice('/tools/category/'.length)).toLowerCase();

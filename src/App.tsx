@@ -83,6 +83,7 @@ import { CategoryPageView } from './components/CategoryPageView';
 import { IdPictureClusterView } from './components/IdPictureClusterView';
 import { PleFunnelView } from './components/PleFunnelView';
 import { RadPhraseMoatView } from './components/RadPhraseMoatView';
+import { OrderStatusView } from './components/OrderStatusView';
 import { getCategorySeoContent, getToolRichContent } from './data/toolContent';
 import { ID_PICTURE_HUB_SEO, getIdPictureSpec, type IdPicturePresetConfig } from './data/idPictureSpecs';
 import { QBANK_SUBJECTS, QBANK_TOTAL_QUESTIONS } from './data/qbankIndex';
@@ -185,6 +186,7 @@ interface ParsedUrlRoute {
   categoryId: ToolCategoryId | null;
   idSpecSlug: string | null;
   pleSubjectId: string | null;
+  orderRef: string | null;
 }
 
 function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
@@ -199,7 +201,14 @@ function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
     categoryId: null,
     idSpecSlug: null,
     pleSubjectId: null,
+    orderRef: null,
   };
+
+  // Order status page: /orders or /orders/:ref
+  if (cleanPath === '/orders' || cleanPath.startsWith('/orders/')) {
+    const ref = cleanPath.startsWith('/orders/') ? decodeURIComponent(cleanPath.slice('/orders/'.length)) : '';
+    return { ...fallback, view: 'order-status', orderRef: ref };
+  }
 
   // RadPhrase moat pages: /radphrase and /radphrase/philhealth-rsp
   if (cleanPath === '/radphrase') {
@@ -409,6 +418,7 @@ export default function App() {
   const [activeCategoryId, setActiveCategoryId] = useState<ToolCategoryId | null>(initialRoute.categoryId);
   const [activeIdSpecSlug, setActiveIdSpecSlug] = useState<string | null>(initialRoute.idSpecSlug);
   const [activePleSubjectId, setActivePleSubjectId] = useState<string | null>(initialRoute.pleSubjectId);
+  const [activeOrderRef, setActiveOrderRef] = useState<string>(initialRoute.orderRef || '');
   const [publishedArticles, setPublishedArticles] = useState<Article[]>([]);
   const [articlesLoading, setArticlesLoading] = useState(false);
 
@@ -2231,6 +2241,19 @@ export default function App() {
           />
         )}
 
+        {/* ORDER STATUS PAGE (/orders/:ref) */}
+        {view === 'order-status' && (
+          <OrderStatusView
+            initialRef={activeOrderRef}
+            onNavigateHome={() => navigate('home')}
+            onNavigateMyShelf={() => navigate('myshelf')}
+            onLookupRef={(ref) => {
+              setActiveOrderRef(ref);
+              pushUrlPath(`/orders/${encodeURIComponent(ref)}`);
+            }}
+          />
+        )}
+
         {/* TOOL WORKSPACE */}
         {view === 'tool-detail' && selectedTool && (
           <>
@@ -2952,6 +2975,9 @@ export default function App() {
                       {pkg.credits} credits
                     </p>
                     <p className="mt-2.5 text-[13px] text-[#6B7280] dark:text-[#A1A1AA]">{pkg.note}</p>
+                    <p className="mt-2 text-[11.5px] font-medium text-[#15803D] dark:text-[#4ADE80]">
+                      Usually verified within 1–4 hours (8 AM – 10 PM PHT)
+                    </p>
                   </div>
                   <button
                     type="button"
