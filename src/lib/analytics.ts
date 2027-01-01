@@ -154,3 +154,59 @@ export function trackFileDownload(params: {
     ...(params.kind ? { download_kind: params.kind } : {}),
   });
 }
+
+// ============================================================
+// FUNNEL & ACTIVATION EVENTS (STRICTLY NO PII IN PAYLOADS)
+// ============================================================
+
+export function trackToolStarted(toolSlug: string, category: string, isFree: boolean): void {
+  sendGtagEvent('tool_started', {
+    tool_slug: toolSlug,
+    tool_category: category,
+    is_free: isFree,
+  });
+}
+
+export function trackToolCompleted(toolSlug: string, category: string, isFree: boolean): void {
+  sendGtagEvent('tool_completed', {
+    tool_slug: toolSlug,
+    tool_category: category,
+    is_free: isFree,
+  });
+}
+
+export function trackCreditPackClicked(packageId: string, pricePhp: number, credits: number, surface: string): void {
+  sendGtagEvent('credit_pack_clicked', {
+    package_id: packageId,
+    currency: 'PHP',
+    value: pricePhp,
+    credits,
+    surface,
+  });
+}
+
+export function trackCheckoutReferenceSubmitted(params: {
+  packageId: string;
+  paymentMethod: string;
+  valuePhp: number;
+}): void {
+  sendGtagEvent('checkout_reference_submitted', {
+    package_id: params.packageId,
+    payment_method: params.paymentMethod,
+    currency: 'PHP',
+    value: params.valuePhp,
+  });
+}
+
+export function trackProductFreeTrialStarted(productId: string): void {
+  sendGtagEvent('product_free_trial_started', {
+    product_id: productId,
+  });
+}
+
+export function trackEmailCaptured(source: string): void {
+  sendGtagEvent('email_captured', {
+    source,
+  });
+}
+

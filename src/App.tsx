@@ -91,11 +91,16 @@ import { getCategorySeoContent, getToolRichContent } from './data/toolContent';
 import { ID_PICTURE_HUB_SEO, getIdPictureSpec, type IdPicturePresetConfig } from './data/idPictureSpecs';
 import { QBANK_SUBJECTS, QBANK_TOTAL_QUESTIONS } from './data/qbankIndex';
 import {
+  trackCreditPackClicked,
+  trackEmailCaptured,
   trackEvent,
   trackFileDownload,
   trackPageView,
+  trackProductFreeTrialStarted,
   trackSelectItem,
   trackSignUp,
+  trackToolCompleted,
+  trackToolStarted,
   trackViewItem,
 } from './lib/analytics';
 
@@ -786,6 +791,7 @@ export default function App() {
   };
 
   const openTool = (tool: ToolDefinition) => {
+    trackToolStarted(tool.slug, tool.category, Boolean(tool.permanentlyFree));
     setSelectedTool(tool);
     setView('tool-detail');
     setSearchOpen(false);
@@ -845,6 +851,16 @@ export default function App() {
   };
 
   const navigate = (next: AppView) => {
+    if (
+      next === 'shiftcraft' ||
+      next === 'rentfolio' ||
+      next === 'payroll-pro' ||
+      next === 'stats-pro' ||
+      next === 'med-board-qbank' ||
+      next === 'medledger'
+    ) {
+      trackProductFreeTrialStarted(next);
+    }
     setView(next);
     setToolsMegaOpen(false);
     setMobileMenuOpen(false);
@@ -879,6 +895,7 @@ export default function App() {
   };
 
   const handleSuccessfulUse = async (tool: ToolDefinition): Promise<boolean> => {
+    trackToolCompleted(tool.slug, tool.category, Boolean(tool.permanentlyFree));
     const nextRecents = [tool.id, ...recentTools.filter((id) => id !== tool.id)].slice(0, 20);
     setRecentTools(nextRecents);
 
@@ -939,6 +956,7 @@ export default function App() {
         createdAt: new Date().toISOString(),
       });
       setNewsletterEmail('');
+      trackEmailCaptured('footer_newsletter');
       setNewsletterMsg("You're on the list for new tool releases and updates.");
     } catch {
       setNewsletterMsg('Could not subscribe right now. Please try again later.');
@@ -3019,6 +3037,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => {
+                      trackCreditPackClicked(pkg.id, pkg.pricePhp, pkg.credits, 'pricing_page');
                       setPaywallPackageId(pkg.id);
                       setPaywallOpen(true);
                     }}

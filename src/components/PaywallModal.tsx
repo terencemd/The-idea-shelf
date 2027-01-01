@@ -13,7 +13,12 @@ import {
 } from '../lib/firebase';
 import type { PaymentMethod, PayPalConfig, QrPhConfig } from '../lib/types';
 import { PayPalPaymentCard, resolvePayPalConfig } from './PayPalPaymentCard';
-import { trackAddToCart, trackBeginCheckout } from '../lib/analytics';
+import {
+  trackAddToCart,
+  trackBeginCheckout,
+  trackCheckoutReferenceSubmitted,
+  trackCreditPackClicked,
+} from '../lib/analytics';
 
 interface PaywallModalProps {
   open: boolean;
@@ -203,6 +208,11 @@ export function PaywallModal({
       if (cleanNotes) payload.notes = cleanNotes;
 
       await addDoc(collection(db, 'paymentOrders'), payload);
+      trackCheckoutReferenceSubmitted({
+        packageId: pkg.id,
+        paymentMethod,
+        valuePhp: pkg.pricePhp,
+      });
       setSubmittedOrderRef(cleanRef || finalOrderRef);
       setStatusMsg(
         `Submitted for owner verification. Usually verified within 1–4 hours (8 AM – 10 PM PHT). Credits (${pkg.credits}) are added once we confirm your transfer.`,
