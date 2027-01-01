@@ -89,6 +89,13 @@ app.use(
   }),
 );
 
+// Allow third-party iframe embedding ONLY on /embed/* widget routes
+app.use('/embed', (_req, res, next) => {
+  res.removeHeader('X-Frame-Options');
+  res.setHeader('Content-Security-Policy', 'frame-ancestors *');
+  next();
+});
+
 // Cookie parser helper (no extra dependency needed)
 function parseCookies(cookieHeader: string | undefined): Record<string, string> {
   const out: Record<string, string> = {};

@@ -228,6 +228,7 @@ export type AppView =
   | 'radphrase'
   | 'radphrase-philhealth-rsp'
   | 'order-status'
+  | 'embed-tool'
   | 'store'
   | 'product-detail'
   | 'studyshelf'

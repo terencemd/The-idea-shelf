@@ -84,6 +84,9 @@ import { IdPictureClusterView } from './components/IdPictureClusterView';
 import { PleFunnelView } from './components/PleFunnelView';
 import { RadPhraseMoatView } from './components/RadPhraseMoatView';
 import { OrderStatusView } from './components/OrderStatusView';
+const CalculatorWorkspace = lazy(() =>
+  import('./components/tools/CalculatorTools').then((m) => ({ default: m.CalculatorWorkspace })),
+);
 import { getCategorySeoContent, getToolRichContent } from './data/toolContent';
 import { ID_PICTURE_HUB_SEO, getIdPictureSpec, type IdPicturePresetConfig } from './data/idPictureSpecs';
 import { QBANK_SUBJECTS, QBANK_TOTAL_QUESTIONS } from './data/qbankIndex';
@@ -203,6 +206,14 @@ function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
     pleSubjectId: null,
     orderRef: null,
   };
+
+  // Embeddable calculator widgets: /embed/:tool
+  if (cleanPath.startsWith('/embed/')) {
+    const rawSlug = decodeURIComponent(cleanPath.slice('/embed/'.length)).toLowerCase();
+    const normalized = rawSlug === 'gwa-calculator' ? 'philippine-gwa-calculator' : rawSlug;
+    const found = ALL_TOOLS.find((t) => t.slug === normalized || t.id === normalized);
+    if (found) return { ...fallback, view: 'embed-tool', tool: found };
+  }
 
   // Order status page: /orders or /orders/:ref
   if (cleanPath === '/orders' || cleanPath.startsWith('/orders/')) {
@@ -1098,6 +1109,32 @@ export default function App() {
       setEbookDownloading(false);
     }
   };
+
+  if (view === 'embed-tool' && selectedTool) {
+    return (
+      <div className="flex min-h-[540px] flex-col justify-between bg-[#FFFFFF] p-4 text-[#111827] dark:bg-[#18181B] dark:text-[#FAFAFA]">
+        <div>
+          <h1 className="mb-3 text-[16px] font-semibold tracking-tight text-[#111827] dark:text-[#FAFAFA]">
+            {selectedTool.name}
+          </h1>
+          <Suspense fallback={<div className="min-h-[420px] py-8 text-center text-[13px] text-[#6B7280]">Loading calculator…</div>}>
+            <CalculatorWorkspace tool={selectedTool} />
+          </Suspense>
+        </div>
+        <div className="mt-4 flex items-center justify-between border-t border-[#E5E7EB] pt-2.5 text-[11.5px] text-[#6B7280] dark:border-[#27272A] dark:text-[#A1A1AA]">
+          <span>Free Philippine Calculator Widget</span>
+          <a
+            href={`https://theideashelfph.com/tools/${selectedTool.slug}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#111827] underline hover:opacity-80 dark:text-[#FAFAFA]"
+          >
+            Powered by The Idea Shelf →
+          </a>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-[#111827] dark:bg-[#09090B] dark:text-[#FAFAFA]">

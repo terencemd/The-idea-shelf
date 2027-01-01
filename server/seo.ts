@@ -747,6 +747,25 @@ export function resolveSeoMetadata(
     };
   }
 
+  // Embeddable calculator widgets: /embed/:tool (noindex, canonical points to full tool page)
+  if (cleanPath.startsWith('/embed/')) {
+    const slug = decodeURIComponent(cleanPath.slice('/embed/'.length)).toLowerCase();
+    const mappedSlug = slug === 'gwa-calculator' ? 'philippine-gwa-calculator' : slug;
+    const tool = ALL_TOOLS.find((t) => t.slug === mappedSlug || t.id === mappedSlug);
+    const canonicalPath = tool ? `/tools/${tool.slug}` : '/tools';
+    return {
+      title: tool ? `${tool.name} Widget | The Idea Shelf` : 'Calculator Widget | The Idea Shelf',
+      description: tool ? tool.description : 'Embeddable Philippine calculator widget from The Idea Shelf.',
+      canonicalPath,
+      canonicalUrl: `${baseUrl}${canonicalPath}`,
+      ogType: 'website',
+      ogImage: defaultOgImage,
+      noindex: true,
+      statusCode: 200,
+      jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: tool?.name || 'Embed Widget' },
+    };
+  }
+
   // Tool category page: /tools/category/:category
   if (cleanPath.startsWith('/tools/category/')) {
     const catId = decodeURIComponent(cleanPath.slice('/tools/category/'.length)).toLowerCase();
