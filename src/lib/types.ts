@@ -220,6 +220,8 @@ export type AppView =
   | 'tools'
   | 'tool-category'
   | 'tool-detail'
+  | 'id-picture-hub'
+  | 'id-picture-spec'
   | 'store'
   | 'product-detail'
   | 'studyshelf'

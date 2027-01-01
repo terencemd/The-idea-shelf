@@ -281,6 +281,42 @@ export function ToolRichContentSection({
             </div>
           </div>
         )}
+
+        {(tool.slug === 'id-picture-maker' || tool.slug === 'passport-photo-formatter') && (
+          <div className="border-t border-[#E5E7EB] pt-8 dark:border-[#27272A]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-[18px] font-semibold tracking-tight text-[#111827] dark:text-[#FAFAFA]">
+                Official Philippine ID Photo Guides &amp; One-Click Presets
+              </h2>
+              <a
+                href="/id-picture"
+                className="inline-flex items-center gap-1 text-[13px] font-medium text-accent-ink hover:underline dark:text-[#FAFAFA]"
+              >
+                All ID Photo Specs
+                <ArrowRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                { slug: 'prc-exam', label: 'PRC Exam 2×2 Photo', note: '600×600 px · White BG · Collar' },
+                { slug: 'nbi-clearance', label: 'NBI & Police Clearance 2×2', note: 'Onsite rules + Form No. 5 / PNP' },
+                { slug: 'passport-35x45mm', label: 'Passport 35×45 mm', note: 'ICAO / Schengen / Japan / DFA' },
+                { slug: 'visa-2x2', label: 'US Visa 2×2 (DS-160)', note: '600×600 px · ≤240 KB · No glasses' },
+                { slug: 'school-id', label: 'School ID (1×1 / 2×2)', note: 'Enrollment + optional name tag' },
+                { slug: '1x1', label: '1×1 ID Picture', note: '300×300 px · 48 copies / A4' },
+              ].map((spec) => (
+                <a
+                  key={spec.slug}
+                  href={`/id-picture/${spec.slug}`}
+                  className="flex flex-col rounded-md border border-[#E5E7EB] bg-[#FFFFFF] p-4 hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B]"
+                >
+                  <span className="text-[14px] font-semibold text-[#111827] dark:text-[#FAFAFA]">{spec.label}</span>
+                  <span className="mt-1 font-mono text-[11.5px] text-[#6B7280] dark:text-[#A1A1AA]">{spec.note}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -80,7 +80,9 @@ import { SeoGuideSection } from './components/SeoGuideSection';
 import { getSeoGuide } from './data/seoGuides';
 import { ToolBreadcrumbs, ToolRichContentSection } from './components/ToolRichContentSection';
 import { CategoryPageView } from './components/CategoryPageView';
+import { IdPictureClusterView } from './components/IdPictureClusterView';
 import { getCategorySeoContent, getToolRichContent } from './data/toolContent';
+import { ID_PICTURE_HUB_SEO, getIdPictureSpec, type IdPicturePresetConfig } from './data/idPictureSpecs';
 import {
   trackEvent,
   trackFileDownload,
@@ -178,6 +180,7 @@ interface ParsedUrlRoute {
   policyKey: string;
   articleSlug: string | null;
   categoryId: ToolCategoryId | null;
+  idSpecSlug: string | null;
 }
 
 function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
@@ -190,7 +193,19 @@ function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
     policyKey: 'privacy',
     articleSlug: null,
     categoryId: null,
+    idSpecSlug: null,
   };
+
+  // ID Picture Hub & 6 Requirement Subpages
+  if (cleanPath === '/id-picture') {
+    return { ...fallback, view: 'id-picture-hub' };
+  }
+  if (cleanPath.startsWith('/id-picture/')) {
+    const slug = decodeURIComponent(cleanPath.slice('/id-picture/'.length)).toLowerCase();
+    const spec = getIdPictureSpec(slug);
+    if (spec) return { ...fallback, view: 'id-picture-spec', idSpecSlug: spec.slug };
+    return { ...fallback, view: 'id-picture-hub' };
+  }
 
   // Tool category: /tools/category/:category
   if (cleanPath.startsWith('/tools/category/')) {
@@ -282,6 +297,7 @@ function getPathForView(
   policyKey: string,
   articleSlug?: string | null,
   categoryId?: ToolCategoryId | null,
+  idSpecSlug?: string | null,
 ): string {
   switch (next) {
     case 'home':
@@ -290,6 +306,10 @@ function getPathForView(
       return '/tools';
     case 'tool-category':
       return categoryId ? `/tools/category/${categoryId}` : '/tools';
+    case 'id-picture-hub':
+      return '/id-picture';
+    case 'id-picture-spec':
+      return idSpecSlug ? `/id-picture/${idSpecSlug}` : '/id-picture';
     case 'store':
       return '/store';
     case 'studyshelf':
@@ -346,6 +366,7 @@ export default function App() {
   const [activePolicyKey, setActivePolicyKey] = useState<string>(initialRoute.policyKey);
   const [activeArticleSlug, setActiveArticleSlug] = useState<string | null>(initialRoute.articleSlug);
   const [activeCategoryId, setActiveCategoryId] = useState<ToolCategoryId | null>(initialRoute.categoryId);
+  const [activeIdSpecSlug, setActiveIdSpecSlug] = useState<string | null>(initialRoute.idSpecSlug);
   const [publishedArticles, setPublishedArticles] = useState<Article[]>([]);
   const [articlesLoading, setArticlesLoading] = useState(false);
 
@@ -490,6 +511,7 @@ export default function App() {
       setActivePolicyKey(parsed.policyKey);
       setActiveArticleSlug(parsed.articleSlug);
       setActiveCategoryId(parsed.categoryId);
+      setActiveIdSpecSlug(parsed.idSpecSlug);
       window.scrollTo({ top: 0 });
     };
     window.addEventListener('popstate', onPopState);
@@ -523,7 +545,14 @@ export default function App() {
     let title = 'The Idea Shelf PH – Useful Philippine Tools, Calculators & Digital Products';
     let description =
       'Practical browser utilities, Philippine salary & BIR calculators, free plagiarism & AI writing checker, medical board PLE QBank, and downloadable PDF ebooks.';
-    let canonicalPath = getPathForView(view, activeTemplateId, activePolicyKey, activeArticleSlug, activeCategoryId);
+    let canonicalPath = getPathForView(
+      view,
+      activeTemplateId,
+      activePolicyKey,
+      activeArticleSlug,
+      activeCategoryId,
+      activeIdSpecSlug,
+    );
 
     if (view === 'tool-detail' && selectedTool) {
       const rich = getToolRichContent(selectedTool.slug);
@@ -541,6 +570,17 @@ export default function App() {
         description = catSeo.metaDescription;
       }
       canonicalPath = `/tools/category/${activeCategoryId}`;
+    } else if (view === 'id-picture-hub') {
+      title = ID_PICTURE_HUB_SEO.seoTitle;
+      description = ID_PICTURE_HUB_SEO.metaDescription;
+      canonicalPath = '/id-picture';
+    } else if (view === 'id-picture-spec' && activeIdSpecSlug) {
+      const spec = getIdPictureSpec(activeIdSpecSlug);
+      if (spec) {
+        title = spec.seoTitle;
+        description = spec.metaDescription;
+        canonicalPath = `/id-picture/${spec.slug}`;
+      }
     } else if (view === 'product-detail' && selectedProduct) {
       const guide = getSeoGuide(selectedProduct.id) || getSeoGuide(selectedProduct.slug);
       title =
@@ -594,7 +634,52 @@ export default function App() {
       }
     }
     trackPageView(canonicalPath, title);
-  }, [view, selectedTool, selectedProduct, activeTemplateId, activePolicyKey, activeArticleSlug, activeCategoryId]);
+  }, [
+    view,
+    selectedTool,
+    selectedProduct,
+    activeTemplateId,
+    activePolicyKey,
+    activeArticleSlug,
+    activeCategoryId,
+    activeIdSpecSlug,
+  ]);
+
+  const openIdPictureSpec = (slug?: string) => {
+    setSearchOpen(false);
+    setHeaderSearchOpen(false);
+    setToolsMegaOpen(false);
+    setMobileMenuOpen(false);
+    if (slug) {
+      setActiveIdSpecSlug(slug);
+      setView('id-picture-spec');
+      pushUrlPath(`/id-picture/${slug}`);
+    } else {
+      setActiveIdSpecSlug(null);
+      setView('id-picture-hub');
+      pushUrlPath('/id-picture');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const launchIdMakerWithPreset = (preset?: IdPicturePresetConfig, specSlug?: string) => {
+    const makerTool = ALL_TOOLS.find((t) => t.id === 'id-picture-maker');
+    if (!makerTool) return;
+    const qs = preset
+      ? `?${new URLSearchParams({
+          preset: preset.idPreset,
+          bg: preset.bgColor,
+          sheet: preset.sheetSize,
+          copies: String(preset.copies),
+          ...(preset.nameTagDefault ? { nametag: preset.nameTagDefault } : {}),
+          ...(specSlug ? { spec: specSlug } : {}),
+        }).toString()}`
+      : '';
+    pushUrlPath(`/tools/${makerTool.slug}${qs}`);
+    setSelectedTool(makerTool);
+    setView('tool-detail');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const openCategory = (catId: ToolCategoryId) => {
     setActiveCategoryId(catId);
@@ -2024,6 +2109,17 @@ export default function App() {
             onNavigateTools={() => navigate('tools')}
             onNavigateCategory={openCategory}
             onOpenTool={openTool}
+          />
+        )}
+
+        {/* ID PICTURE SPECS CLUSTER (/id-picture and /id-picture/:slug) */}
+        {(view === 'id-picture-hub' || view === 'id-picture-spec') && (
+          <IdPictureClusterView
+            spec={view === 'id-picture-spec' && activeIdSpecSlug ? getIdPictureSpec(activeIdSpecSlug) : null}
+            onNavigateHome={() => navigate('home')}
+            onNavigateHub={() => openIdPictureSpec()}
+            onOpenSpec={(slug) => openIdPictureSpec(slug)}
+            onLaunchMakerWithPreset={launchIdMakerWithPreset}
           />
         )}
 

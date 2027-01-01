@@ -8,6 +8,11 @@ import {
   getToolsForCategory,
   type ToolRichContent,
 } from '../src/data/toolContent/index.ts';
+import {
+  ID_PICTURE_HUB_SEO,
+  ID_PICTURE_SPECS,
+  getIdPictureSpec,
+} from '../src/data/idPictureSpecs.ts';
 import type { Article, DigitalProduct, ProductSeoOverride, SeoSiteConfig } from '../src/lib/types.ts';
 
 export interface SeoPageMeta {
@@ -367,6 +372,122 @@ export function resolveSeoMetadata(
         ],
       }),
     };
+  }
+
+  // ID Picture Hub & 6 Requirement Subpages: /id-picture and /id-picture/:slug
+  if (cleanPath === '/id-picture') {
+    const canonicalPath = '/id-picture';
+    const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'ID Picture Specs', path: canonicalPath },
+    ]);
+    return {
+      title: ID_PICTURE_HUB_SEO.seoTitle,
+      description: ID_PICTURE_HUB_SEO.metaDescription,
+      canonicalPath,
+      canonicalUrl: `${baseUrl}${canonicalPath}`,
+      ogType: 'website',
+      ogImage: defaultOgImage,
+      statusCode: 200,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'CollectionPage',
+            name: ID_PICTURE_HUB_SEO.h1,
+            description: ID_PICTURE_HUB_SEO.metaDescription,
+            url: `${baseUrl}${canonicalPath}`,
+          },
+          breadcrumbNode,
+        ],
+      },
+      prerenderedHtml: renderPrerenderShell({
+        h1: ID_PICTURE_HUB_SEO.h1,
+        bodyParagraphs: [ID_PICTURE_HUB_SEO.intro],
+        links: [
+          { href: '/tools/id-picture-maker', label: 'Open ID Picture Maker (Free Browser Tool)' },
+          ...ID_PICTURE_SPECS.map((s) => ({
+            href: `/id-picture/${s.slug}`,
+            label: `${s.shortLabel} — ${s.specs.dimensions} (${s.specs.pixelsAt300Dpi})`,
+          })),
+        ],
+      }),
+    };
+  }
+
+  if (cleanPath.startsWith('/id-picture/')) {
+    const specSlug = decodeURIComponent(cleanPath.slice('/id-picture/'.length)).toLowerCase();
+    const spec = getIdPictureSpec(specSlug);
+    if (spec) {
+      const canonicalPath = `/id-picture/${spec.slug}`;
+      const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+        { name: 'Home', path: '/' },
+        { name: 'ID Picture Specs', path: '/id-picture' },
+        { name: spec.shortLabel, path: canonicalPath },
+      ]);
+      const faqNode =
+        spec.faqs.length > 0
+          ? {
+              '@type': 'FAQPage',
+              mainEntity: spec.faqs.map((f) => ({
+                '@type': 'Question',
+                name: f.question,
+                acceptedAnswer: { '@type': 'Answer', text: f.answer },
+              })),
+            }
+          : null;
+      const presetQuery = new URLSearchParams({
+        preset: spec.preset.idPreset,
+        bg: spec.preset.bgColor,
+        sheet: spec.preset.sheetSize,
+        copies: String(spec.preset.copies),
+        ...(spec.preset.nameTagDefault ? { nametag: spec.preset.nameTagDefault } : {}),
+        spec: spec.slug,
+      }).toString();
+
+      return {
+        title: spec.seoTitle,
+        description: spec.metaDescription,
+        canonicalPath,
+        canonicalUrl: `${baseUrl}${canonicalPath}`,
+        ogType: 'article',
+        ogImage: defaultOgImage,
+        statusCode: 200,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'WebPage',
+              name: spec.h1,
+              description: spec.metaDescription,
+              url: `${baseUrl}${canonicalPath}`,
+            },
+            breadcrumbNode,
+            ...(faqNode ? [faqNode] : []),
+          ],
+        },
+        prerenderedHtml: renderPrerenderShell({
+          h1: spec.h1,
+          subtitle: `${spec.issuingBody} · ${spec.specs.dimensions} · ${spec.specs.pixelsAt300Dpi}`,
+          bodyParagraphs: [
+            spec.summary,
+            `Official requirement (${spec.officialSourceLabel}): "${spec.officialQuote}"`,
+            `Dimensions: ${spec.specs.dimensions} | Pixels at 300 DPI: ${spec.specs.pixelsAt300Dpi} | Background: ${spec.specs.background} | Name Tag: ${spec.specs.nameTagRule} | Attire: ${spec.specs.attireRule} | Freshness: ${spec.specs.validity}`,
+            spec.printSheetExplanation,
+          ],
+          bullets: spec.commonRejections.map((r) => `Common rejection: ${r}`),
+          faqs: spec.faqs,
+          links: [
+            { href: `/tools/id-picture-maker?${presetQuery}`, label: `Open ${spec.shortLabel} Preset in ID Picture Maker` },
+            { href: '/id-picture', label: 'All Philippine ID Photo Specs' },
+            ...ID_PICTURE_SPECS.filter((s) => s.slug !== spec.slug).map((s) => ({
+              href: `/id-picture/${s.slug}`,
+              label: `${s.shortLabel} Requirements`,
+            })),
+          ],
+        }),
+      };
+    }
   }
 
   // Tool category page: /tools/category/:category
@@ -1108,6 +1229,21 @@ export function getSitemapEntries(context: SeoResolveContext = {}, defaultLastmo
       lastmod: defaultLastmod,
       priority: '0.8',
       changefreq: 'weekly',
+    });
+  }
+
+  entries.push({
+    path: '/id-picture',
+    lastmod: defaultLastmod,
+    priority: '0.9',
+    changefreq: 'weekly',
+  });
+  for (const spec of ID_PICTURE_SPECS) {
+    entries.push({
+      path: `/id-picture/${spec.slug}`,
+      lastmod: defaultLastmod,
+      priority: '0.85',
+      changefreq: 'monthly',
     });
   }
 
