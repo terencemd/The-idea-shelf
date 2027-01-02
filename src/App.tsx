@@ -7,7 +7,6 @@ import {
   Download,
   ExternalLink,
   FileText,
-  HeartPulse,
   LayoutGrid,
   List,
   Lock,
@@ -1818,9 +1817,17 @@ export default function App() {
                   }}
                   className="shelf-card flex flex-col items-start rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-4 text-left hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:hover:border-[#3F3F46]"
                 >
-                  <div className="shelf-icon flex h-12 w-12 items-center justify-center rounded-lg bg-[#ECFDF5] text-[#059669] dark:bg-[#064E3B]/40 dark:text-[#34D399]">
-                    <HeartPulse className="h-6 w-6" />
-                  </div>
+                  <img
+                    src="/shelf/category-health-wellness.webp"
+                    alt=""
+                    aria-hidden="true"
+                    width={48}
+                    height={48}
+                    loading="lazy"
+                    decoding="async"
+                    className="shelf-icon shrink-0 select-none object-contain"
+                    style={{ width: 48, height: 48 }}
+                  />
                   <h3 className="mt-3 text-[15px] font-semibold leading-snug text-[#111827] dark:text-[#FAFAFA]">
                     Health &amp; Wellness
                   </h3>

@@ -62,6 +62,12 @@ export const HEALTH_STANDARDS_SEO = {
     'How The Idea Shelf PH compiles educational health calculators and guides from published peer-reviewed studies, international guidelines, and DOST-FNRI data.',
 };
 
+export const HEALTH_CATEGORY_ICON_SRC = '/shelf/category-health-wellness.webp';
+
+export function getHealthToolIconSrc(slug: string): string {
+  return `/shelf/health-${slug}.webp`;
+}
+
 export const HEALTH_TOOLS: HealthToolMeta[] = [
   {
     slug: 'protein-needs-calculator',
@@ -393,45 +399,53 @@ export const HEALTH_ARTICLES: HealthArticleMeta[] = [
     excerpt:
       'Why the 0.8 g/kg baseline RDA is only a minimum floor after age 40, how hormonal shifts affect muscle retention, and how to hit your daily protein target with everyday Filipino meals.',
     calculatorSlug: 'protein-needs-calculator',
-    readingTimeMinutes: 5,
+    readingTimeMinutes: 7,
     updatedAt: '2027-01-02',
     sections: [
       {
         h2: 'Why the Standard 0.8 g/kg RDA Is Only a Starting Floor',
         paragraphs: [
-          'Most adults have heard the standard Recommended Dietary Allowance (RDA) of 0.8 grams of protein per kilogram of body weight per day. However, nutrition researchers note that 0.8 g/kg was established primarily to prevent deficiency in younger sedentary adults—not to optimize muscle preservation, bone strength, or metabolic resilience during midlife.',
-          '[EDITORIAL NOTE — expand with practical Philippine examples of typical daily protein intake on a rice-heavy diet vs. balanced protein-first plates.]',
+          'Most adults have heard the standard World Health Organization (WHO) and National Academies Recommended Dietary Allowance (RDA) of 0.8 grams of protein per kilogram of body weight per day. However, nitrogen-balance studies that established 0.8 g/kg were designed primarily to prevent overt deficiency in younger, sedentary adults—not to optimize skeletal muscle preservation, bone mineral density, or metabolic resilience during midlife.',
+          'In a typical Philippine rice-heavy day—for example, two pandesal with 3-in-1 coffee at breakfast (~6 g protein), a small portion of pork sinigang with two cups of rice at lunch (~20 g), and a modest piece of fried fish with rice at dinner (~22 g)—total daily intake often hovers around 45–50 grams. For a 60 kg woman, that barely reaches 0.75–0.83 g/kg and leaves breakfast almost completely devoid of amino acids.',
         ],
       },
       {
         h2: 'What Changes After Age 40 and During Perimenopause',
         paragraphs: [
-          'Beginning in our late 30s and accelerating through the 40s and 50s, adults gradually lose skeletal muscle mass (sarcopenia) and develop mild anabolic resistance—meaning muscles require a slightly higher per-meal protein signal to trigger repair and maintenance.',
+          'Beginning in the late 30s and accelerating through the 40s and 50s, adults gradually lose skeletal muscle mass (age-related sarcopenia) at roughly 3–8% per decade if inactive. Muscle tissue also develops mild anabolic resistance, meaning older muscle fibers require a slightly stronger per-meal leucine and essential amino acid signal to stimulate muscle protein synthesis.',
         ],
         subsections: [
           {
             h3: 'Hormonal shifts and body composition',
-            body: 'Declining estrogen during perimenopause and menopause is associated with shifts toward central fat storage and faster lean-mass loss unless countered by resistance training and adequate dietary protein.',
+            body: 'Longitudinal cohort studies such as the Study of Women’s Health Across the Nation (SWAN) show that declining estrogen across perimenopause and menopause is accompanied by accelerated lean-mass loss and a shift toward visceral abdominal fat—even when total body weight stays flat. Pairing progressive resistance training with higher dietary protein directly counters both trends.',
           },
           {
             h3: 'Evidence-based daily ranges (1.0–1.6 g/kg)',
-            body: 'Groups such as PROT-AGE and ESPEN commonly discuss 1.0–1.2 g/kg/day for healthy older adults, rising toward 1.2–1.6 g/kg/day for women who strength train regularly or are managing fat loss while protecting muscle.',
+            body: 'The PROT-AGE Study Group (Bauer et al., JAMDA) and ESPEN clinical nutrition guidelines recommend 1.0–1.2 g/kg/day for healthy adults over 50, while sports nutrition position stands (ISSN; Phillips et al.) support 1.2–1.6 g/kg/day for women who strength train regularly or are in a calorie deficit and want to protect lean tissue.',
+          },
+          {
+            h3: 'Bone health and satiety benefits',
+            body: 'Meta-analyses from the National Osteoporosis Foundation and European bone societies indicate that adequate-to-higher protein intake—when paired with sufficient dietary calcium and vitamin D—supports rather than harms bone mineral density in older women, while also improving meal satiety and blood glucose stability.',
           },
         ],
       },
       {
-        h2: 'Spreading Protein Across Filipino Meals',
+        h2: 'Spreading Protein Evenly Across Everyday Filipino Meals',
         paragraphs: [
-          'In many Filipino households, breakfast is light on protein (pandesal and coffee) while dinner carries most of the meat or fish. Distributing roughly 20–30 grams of protein across breakfast, lunch, and dinner supports steadier satiety and muscle protein synthesis throughout the day.',
+          'Human tracer studies (including Mamerow et al., Journal of Nutrition) demonstrate that distributing protein evenly across three meals—roughly 25–30 grams per meal—stimulates 24-hour muscle protein synthesis more effectively than skewing 70% of daily protein into dinner alone.',
         ],
         subsections: [
           {
-            h3: 'Sample Philippine high-protein anchors',
-            body: 'Two eggs plus cottage cheese or tokwa at breakfast, grilled bangus or chicken tinola at lunch, and lean pork sinigang or fish with monggo at dinner can easily reach 75–95 grams without expensive imported powders.',
+            h3: 'A realistic 85-gram Filipino day (no expensive powders required)',
+            body: 'Breakfast (~24 g): 2 whole boiled or scrambled eggs (12 g) + 1/2 cup pan-seared tokwa or cottage cheese/Greek yogurt (10–12 g) + 1 pandesal. Lunch (~30 g): 120 g grilled bangus or chicken inasal breast (28–30 g) + 1/2 to 1 cup rice + pinakbet or chop suey. Merienda (~10 g): 1 cup unsweetened soy milk or a handful of unsalted peanuts + boiled egg. Dinner (~26 g): 100 g lean pork or fish sinigang (22 g) + 1/2 cup ginisang monggo or veggies (4–6 g).',
           },
           {
-            h3: 'When to check with your doctor first',
-            body: 'If you have known chronic kidney disease (CKD), impaired eGFR, or other metabolic conditions, always review your protein target with your physician or Registered Nutritionist-Dietitian before increasing intake.',
+            h3: 'Adjusting for higher body weight',
+            body: 'If you have a higher BMI, multiplying total scale weight by 1.4–1.6 g/kg can overshoot actual lean-mass requirements. Many Registered Nutritionist-Dietitians calculate protein from an adjusted or goal body weight instead.',
+          },
+          {
+            h3: 'When to check with a clinician first',
+            body: 'If you have known chronic kidney disease (CKD), reduced eGFR, or proteinuria, do not jump to high-protein diets on your own—review your individualized g/kg range with your nephrologist or Registered Nutritionist-Dietitian.',
           },
         ],
       },
@@ -446,40 +460,54 @@ export const HEALTH_ARTICLES: HealthArticleMeta[] = [
     excerpt:
       'A plain-language walk-through of the STRAW+10 menopause stages, why symptoms can start years before periods stop, and a checklist for your next OB-GYN consultation.',
     calculatorSlug: 'menopause-symptom-timeline-estimator',
-    readingTimeMinutes: 6,
+    readingTimeMinutes: 7,
     updatedAt: '2027-01-02',
     sections: [
       {
         h2: 'Perimenopause vs. Menopause: Clarifying the Terms',
         paragraphs: [
-          'Menopause itself is a single clinical milestone—defined retrospectively once a woman has gone 12 consecutive months without a menstrual period (with no other medical cause). Perimenopause is the multi-year transition leading up to that point, when ovarian hormone patterns fluctuate unpredictably.',
+          'Menopause itself is a single retrospective milestone—defined once a woman has gone 12 consecutive months without a menstrual period with no other medical or surgical cause. In large Asian and Philippine observational cohorts, natural menopause typically occurs between ages 48 and 52, though anywhere from 45 to 55 is within the normal range.',
+          'Perimenopause is the multi-year transitional window leading up to that final menstrual period. Rather than a smooth decline, ovarian estradiol fluctuates wildly from month to month while progesterone drops earlier—explaining why women in their early-to-mid 40s can experience night sweats, sleep disruption, or heavy cycles even while periods still arrive monthly.',
         ],
       },
       {
         h2: 'The STRAW+10 Stages Explained Simply',
         paragraphs: [
-          'Clinicians commonly reference the STRAW+10 staging system to describe where someone is along the reproductive aging spectrum.',
+          'International menopause societies (The Menopause Society / NAMS, IMS, and Harlow et al., 2012) use the STRAW+10 staging criteria as the global benchmark for describing reproductive aging based primarily on menstrual cycle patterns rather than single-day blood hormone snapshots.',
         ],
         subsections: [
           {
-            h3: 'Early perimenopause',
-            body: 'Cycle lengths begin varying by 7 days or more compared with your usual baseline. Sleep disruption, subtle mood shifts, or occasional hot flashes may appear even while periods still come most months.',
+            h3: 'Early menopausal transition (Early perimenopause, Stage -2)',
+            body: 'Defined by a persistent difference of 7 days or more in consecutive menstrual cycle lengths (for example, shifting from a steady 28-day cycle to 22-day and 36-day cycles). Sleep fragmentation, new anxiety or irritability, brain fog, and subtle hot flashes often begin here.',
           },
           {
-            h3: 'Late perimenopause',
-            body: 'Intervals between periods stretch to 60 days or longer. Vasomotor symptoms (hot flashes and night sweats) and vaginal dryness often become more noticeable.',
+            h3: 'Late menopausal transition (Late perimenopause, Stage -1)',
+            body: 'Intervals of amenorrhea stretch to 60 days or longer. Anovulatory cycles become common, and vasomotor symptoms (hot flashes, night sweats) plus genitourinary symptoms (vaginal dryness, urinary frequency) tend to peak in frequency.',
           },
           {
-            h3: 'Postmenopause',
-            body: 'Begins after 12 consecutive period-free months. Focus shifts toward long-term bone density, cardiovascular health, strength preservation, and managing any persistent genitourinary symptoms.',
+            h3: 'Early and late postmenopause (Stages +1 and +2)',
+            body: 'Begins after 12 consecutive months with no period. While hot flashes gradually ease for many women over 2–7 years (SWAN data show a median duration of ~7.4 years), long-term preventive priorities shift toward bone density (DEXA screening), cardiovascular risk (lipids, blood pressure, glucose), resistance training, and local treatment for persistent vaginal dryness.',
           },
         ],
       },
       {
-        h2: 'Preparing for Your OB-GYN Appointment',
+        h2: 'Preparing for Your Philippine OB-GYN Appointment',
         paragraphs: [
-          'Bringing a 6- to 12-month cycle log, a list of your most disruptive symptoms, and your family history (cardiovascular disease, breast cancer, osteoporosis) helps your OB-GYN tailor safe, evidence-based options—and rule out thyroid or anemia look-alikes.',
-          '[EDITORIAL NOTE — expand with Philippine OB-GYN consultation questions and red-flag bleeding reminders.]',
+          'Because thyroid disorders (hypothyroidism or hyperthyroidism), iron-deficiency anemia, vitamin D deficiency, and chronic sleep debt can closely mimic perimenopause, a structured clinic visit helps separate hormonal transition from treatable look-alikes.',
+        ],
+        subsections: [
+          {
+            h3: 'What to bring to your consultation',
+            body: 'Bring a 6- to 12-month log of period start dates and flow changes, your top 3 most disruptive symptoms, current medications/supplements, and personal or family history of breast cancer, blood clots, stroke, cardiovascular disease, or osteoporosis.',
+          },
+          {
+            h3: 'Red-flag bleeding symptoms that should never be brushed off as “just menopause”',
+            body: 'Seek prompt OB-GYN evaluation for any vaginal bleeding after 12 full months without a period (postmenopausal bleeding), bleeding after intercourse, soaking through pads every 1–2 hours, or periods lasting longer than 7–8 days.',
+          },
+          {
+            h3: 'Questions to ask about evidence-based options',
+            body: 'Ask whether menopausal hormone therapy (MHT), low-dose local vaginal estrogen, or non-hormonal evidence-based options are appropriate for your symptom profile and health history, and whether baseline lipids, fasting glucose, thyroid (TSH), or mammography/cervical screening are due.',
+          },
         ],
       },
     ],
@@ -493,36 +521,41 @@ export const HEALTH_ARTICLES: HealthArticleMeta[] = [
     excerpt:
       'You do not need expensive imported superfoods to eat well with PCOS. Learn how to balance everyday Filipino ulam, rice portions, and merienda for steadier insulin and energy.',
     calculatorSlug: 'pcos-symptom-cycle-tracker',
-    readingTimeMinutes: 5,
+    readingTimeMinutes: 7,
     updatedAt: '2027-01-02',
     sections: [
       {
         h2: 'Why Insulin Sensitivity Sits at the Center of PCOS Nutrition',
         paragraphs: [
-          'Many—though not all—women with PCOS experience underlying insulin resistance. Rather than crash dieting or cutting out rice overnight, international PCOS guidelines emphasize sustainable, balanced eating patterns that smooth out blood sugar swings.',
+          'The 2023 International Evidence-Based Guideline for the Assessment and Management of PCOS (Teede et al.) emphasizes that insulin resistance affects a large proportion of women with PCOS across all body sizes—not only those with higher BMI. Elevated circulating insulin stimulates ovarian androgen production and makes energy crashes, cravings, and irregular ovulation harder to manage.',
+          'Importantly, the guideline concludes that no single named “PCOS diet” outperforms all others. Instead, sustainable dietary patterns that moderate glycemic load, prioritize fiber and lean protein, and fit a person’s actual culture and budget produce the best long-term metabolic and ovulatory outcomes.',
         ],
       },
       {
         h2: 'Building a PCOS-Friendly Filipino Plate',
         paragraphs: [
-          'A simple visual rule works well in any Filipino kitchen or carinderia: fill half the plate with non-starchy gulay, a quarter with lean protein, and a quarter with smart carbohydrates.',
+          'A visual Pinggang Pinoy–inspired plate works effortlessly whether you cook at home or eat at a neighborhood carinderia: fill half the plate with non-starchy gulay, a quarter with lean protein, and a quarter with smart carbohydrates. Eating vegetables and protein first before rice has also been shown in clinical meal-sequence studies (Shukla et al., Diabetes Care) to blunt post-meal glucose and insulin peaks.',
         ],
         subsections: [
           {
             h3: 'Smart rice and starch habits',
-            body: 'Pair smaller rice portions (1/2 to 3/4 cup) with higher-fiber ulam such as pinakbet, chop suey, ginisang monggo, or sinigang vegetables—or mix white rice half-and-half with red/brown rice or mais.',
+            body: 'You do not need to ban rice forever. Try keeping white rice to 1/2 to 3/4 cup per meal, mixing white rice half-and-half with brown/red rice or corn grits (mais), or swapping rice for adlai or boiled kamote a few times a week. Avoid doubling starches on the same plate (such as pancit plus rice).',
+          },
+          {
+            h3: 'Affordable 3-day Filipino PCOS meal inspiration',
+            body: 'Day 1: Tortang talong + 1/2 cup rice (breakfast); chicken tinola with extra sayote and malunggay + 1/2 cup rice (lunch); grilled tilapia + ensaladang pipino/kamatis + 1/2 cup rice (dinner). Day 2: 2 boiled eggs + 1 slice whole-wheat bread + papaya (breakfast); ginisang monggo with malunggay + pan-seared tokwa (lunch); pork sinigang with kangkong, sitaw, and okra + 1/2 cup rice (dinner). Day 3: Oatmeal cooked with unsweetened soy milk + boiled egg (breakfast); chicken inasal + chop suey + 1/2 cup rice (lunch); grilled bangus + pinakbet (dinner).',
           },
           {
             h3: 'Rethinking Filipino merienda',
-            body: 'Swap sugary 3-in-1 coffee, milk tea, and pastries for boiled eggs, unsalted peanuts, tokwa, skyflakes with cheese, or a small fruit paired with protein.',
+            body: 'Sweetened 3-in-1 coffee, full-sugar milk tea, ensaymada, and turon create rapid insulin spikes. Practical local swaps include boiled eggs, unsalted roasted peanuts, tokwa with vinegar-garlic dip, SkyFlakes with cheese, or a small fruit (like guava or half a mango) paired with protein.',
           },
         ],
       },
       {
-        h2: 'Tracking Cycles and Habits Alongside Nutrition',
+        h2: 'Tracking Cycles, Sleep, and Movement Alongside Nutrition',
         paragraphs: [
-          'Because PCOS responds gradually over months rather than days, tracking cycle intervals, sleep, stress, and movement privately gives you concrete feedback to share with your OB-GYN or endocrinologist.',
-          '[EDITORIAL NOTE — expand with sample 3-day affordable Filipino PCOS meal ideas.]',
+          'In PCOS, cycle regularity, acne, energy, and metabolic markers shift gradually over 3 to 6 months rather than overnight. Combining balanced meals with 150+ minutes per week of brisk walking plus two short resistance-training sessions improves muscle glucose uptake independently of weight loss.',
+          'Keeping a private, browser-local log of period dates, cycle intervals, sleep quality, stress, and symptoms gives your OB-GYN or endocrinologist objective trend data to guide lab testing (such as fasting glucose/OGTT, lipid profile, and thyroid/prolactin workup when indicated).',
         ],
       },
     ],
@@ -536,36 +569,41 @@ export const HEALTH_ARTICLES: HealthArticleMeta[] = [
     excerpt:
       'Practical, realistic swaps for everyday Filipino meals—from rice and pandesal to merienda and drinks—without giving up family dishes.',
     calculatorSlug: 'diabetes-carb-counting-helper',
-    readingTimeMinutes: 5,
+    readingTimeMinutes: 7,
     updatedAt: '2027-01-02',
     sections: [
       {
         h2: 'Why Total Carbs and Portion Size Matter Most',
         paragraphs: [
-          'In Philippine meals, carbohydrates add up fastest when multiple starches share one plate—for example, eating pancit bihon alongside white rice, or pairing pandesal with sweetened 3-in-1 coffee.',
+          'According to the American Diabetes Association (ADA) Standards of Care and Philippine food exchange principles (DOST-FNRI), total carbohydrate quantity per meal is the primary dietary driver of post-meal blood glucose excursions. In Philippine households, carbohydrates climb fastest when multiple starches share one plate—such as eating pancit bihon alongside white rice, pairing three pandesal with sweetened 3-in-1 coffee, or ordering unlimited rice with grilled ulam.',
+          'You do not have to cook separate “special” meals away from your family. Most traditional Filipino ulam—like tinola, sinigang, grilled bangus, inihaw na manok, pinakbet, and chop suey—are naturally low in carbohydrates; the biggest wins come from adjusting the starch side and liquid sugars.',
         ],
       },
       {
-        h2: 'Everyday Filipino Swaps That Make a Measurable Difference',
+        h2: 'Before-and-After Filipino Meal Swaps',
         paragraphs: [
-          'Small, repeatable swaps are far easier to sustain than rigid restrictions.',
+          'Seeing exact carbohydrate differences in familiar household measures (cups, pieces, glasses) makes everyday adjustments much easier to stick with.',
         ],
         subsections: [
           {
-            h3: 'Breakfast & Rice Swaps',
-            body: 'Swap 2 cups of white rice for 1/2 to 1 cup of rice plus extra tinola or sinigang vegetables; swap 3-in-1 coffee sachets for brewed black coffee with a splash of unsweetened milk.',
+            h3: 'Breakfast swap (~71 g carbs → ~31 g carbs)',
+            body: 'Before: 2 pandesal (36 g) + 1 sachet 3-in-1 coffee (15 g) + 1 medium banana (20 g) = ~71 g carbs, minimal protein. After: 1 pandesal (18 g) + 2 scrambled eggs with tomatoes/malunggay (3 g) + brewed black coffee with a splash of unsweetened milk (2 g) + 1/2 cup papaya (8 g) = ~31 g carbs with ~14 g protein.',
           },
           {
-            h3: 'Merienda & Fruit Portions',
-            body: 'Portion ripe mango to half a cheek (~15 g carbs) or 8–10 lanzones instead of a full plate, and avoid double-starch snacks like turon paired with sweetened drinks.',
+            h3: 'Lunch swap (~104 g carbs → ~44 g carbs)',
+            body: 'Before: 2 cups white rice (90 g) + menudo with potatoes (14 g) + sweetened iced tea (28 g) = ~132 g carbs. After: 3/4 cup white/brown rice blend (32 g) + chicken tinola with sayote and malunggay (7 g) + unsweetened calamansi water (4 g) = ~43 g carbs.',
+          },
+          {
+            h3: 'Merienda & fruit swap (~93 g carbs → ~19 g carbs)',
+            body: 'Before: 1 turon (35 g) + 1 medium 100%-sugar milk tea with pearls (58 g) = ~93 g carbs. After: 1 small cup taho with half-arnibal and no sago (~14 g) or 1/2 cheek ripe carabao mango (15 g) + unsalted peanuts (4 g) = ~18–19 g carbs.',
           },
         ],
       },
       {
-        h2: 'Using a Plate Carb Counter Before Meals',
+        h2: 'Practical Habits for Eating Out and Family Gatherings',
         paragraphs: [
-          'Practicing with household portions (cups, slices, pieces) builds visual intuition quickly so you can estimate meals at home or at family gatherings with confidence. Always align meal targets with your physician or RND.',
-          '[EDITORIAL NOTE — expand with sample before/after Filipino meal comparisons.]',
+          'At fiestas or restaurants, pick one primary carbohydrate (either rice OR pancit OR spaghetti—not all three), fill half your plate with vegetable dishes and grilled/soupy ulam first, and save sweets like halo-halo or kakanin for small shared portions after a protein-rich meal.',
+          'Use the Diabetes Carb Counting Helper before meals to build intuition for household portions, and always confirm your personal per-meal carb range and medication timing with your physician or Registered Nutritionist-Dietitian.',
         ],
       },
     ],
@@ -579,36 +617,41 @@ export const HEALTH_ARTICLES: HealthArticleMeta[] = [
     excerpt:
       'Navigating a kidney-friendly diet in the Philippines: which local gulay and fruits are lower in potassium, which high-K foods to watch, and why hidden phosphate additives matter.',
     calculatorSlug: 'renal-diet-potassium-phosphorus-checker',
-    readingTimeMinutes: 6,
+    readingTimeMinutes: 8,
     updatedAt: '2027-01-02',
     sections: [
       {
-        h2: 'Understanding Potassium and Phosphorus in CKD',
+        h2: 'Understanding Potassium and Phosphorus in Chronic Kidney Disease',
         paragraphs: [
-          'When kidney function declines, potassium and phosphorus can accumulate in the bloodstream. Not every patient with chronic kidney disease needs the same restriction—targets depend on your CKD stage, latest blood tests, medications, and dialysis schedule.',
+          'Healthy kidneys filter excess potassium and phosphorus out of the bloodstream daily. As kidney function declines in Chronic Kidney Disease (CKD), blood potassium (hyperkalemia) and serum phosphorus (hyperphosphatemia) can rise to unsafe levels, increasing risks for heart rhythm disturbances and vascular calcification.',
+          'Per the NKF KDOQI 2020 Clinical Practice Guideline for Nutrition in CKD, dietary potassium and phosphorus limits are always individualized—they depend on your CKD stage, latest serum K and P lab values, residual urine output, medications (such as ACE inhibitors, ARBs, or potassium binders), and dialysis schedule. Never restrict foods unnecessarily without confirming your targets with your nephrologist and renal dietitian.',
         ],
       },
       {
         h2: 'Lower-Potassium Filipino Kitchen Staples',
         paragraphs: [
-          'Several familiar Philippine ingredients are naturally lower in potassium when kept to standard portions.',
+          'In renal nutrition, “low potassium” generally refers to foods supplying roughly ≤150–200 mg of potassium per standard serving (1/2 cup cooked vegetables or 1 small fruit). Portion control still matters: eating triple portions of a low-K food turns it into a high-K load.',
         ],
         subsections: [
           {
-            h3: 'Renal-friendlier vegetables & fruits',
-            body: 'Sayote, upo, repolyo (cabbage), peeled pipino, talong, and sitaw (1/2 cup cooked) alongside peeled apples, grapes, fresh pineapple, and half-cup sliced mango generally sit in the lower-potassium tier.',
+            h3: 'Renal-friendlier vegetables, fruits & staples',
+            body: 'Vegetables (1/2 cup): sayote (~105 mg), upo (~120 mg), repolyo/cabbage (~145 mg), peeled pipino (~85 mg), labanos (~135 mg), singkamas (~98 mg), talong (~120 mg), okra (~108 mg), and sitaw (~135 mg). Fruits: fresh pineapple chunks (~90 mg), peeled small apple (~125 mg), half-cup sliced mango (~140 mg), and grapes (~145 mg). Staples: steamed white rice (~55 mg/cup), bihon (~15 mg/cup), sotanghon (~18 mg/cup), and plain pandesal (~45 mg).',
           },
           {
             h3: 'Common Philippine high-potassium traps',
-            body: 'Buko juice (coconut water), bananas, avocado, kalabasa, potatoes, kamote, tomatoes, monggo, and concentrated soup broths can raise daily potassium quickly.',
+            body: 'Buko juice / coconut water (~580 mg per cup) is one of the highest-potassium drinks in the Philippines and a frequent cause of sudden hyperkalemia in CKD. Other high-K items include bananas (~400 mg), guava/bayabas (~417 mg), avocado (~365 mg/half), potatoes (~440 mg), kamote (~390 mg), kalabasa (~350 mg), tomatoes/tomato sauces, monggo, malunggay, and concentrated meat/vegetable soup broths.',
+          },
+          {
+            h3: 'Double-boiling (leaching) vegetables when needed',
+            body: 'Because potassium is water-soluble, peeling and dicing root vegetables, soaking them in warm water, then boiling in a large volume of unsalted water and discarding the cooking water can reduce potassium content by roughly 30–50%—though it does not remove potassium completely, so portions must still stay modest.',
           },
         ],
       },
       {
-        h2: 'Watching Out for Hidden Inorganic Phosphorus',
+        h2: 'Watching Out for Hidden Inorganic Phosphorus Additives',
         paragraphs: [
-          'Processed meats (hotdogs, tocino, canned meats), dark colas, and packaged mixes frequently contain phosphate additives that are absorbed at nearly 90–100%. Freshly cooked whole ingredients—like egg whites, fresh poultry, and plain white rice—make phosphorus control much easier.',
-          '[EDITORIAL NOTE — expand with double-boiling/leaching steps and a reminder to verify all limits with a nephrologist and renal RND.]',
+          'Not all dietary phosphorus is absorbed equally. Published renal nutrition studies (Kalantar-Zadeh et al.; KDOQI 2020) show that plant phosphorus (such as in tokwa) is absorbed at ~30–50%, animal phosphorus (fresh chicken, fish, eggs) at ~40–60%, and inorganic phosphate additives in processed foods at **90–100%**.',
+          'In Philippine supermarkets, inspect ingredient labels for “PHOS” words (sodium phosphate, phosphoric acid, pyrophosphate) in hotdogs, tocino, corned beef, canned meats, dark colas, instant noodles, and 3-in-1 coffee creamers. Choosing freshly cooked proteins—especially egg whites (10 mg P per 2 whites), fresh poultry, and plain white rice—keeps phosphorus control far simpler.',
         ],
       },
     ],
@@ -622,36 +665,37 @@ export const HEALTH_ARTICLES: HealthArticleMeta[] = [
     excerpt:
       'An educational overview of gestational diabetes mellitus (GDM) in Philippine prenatal care—risk factors, how OGTT screening works, and how it is typically managed.',
     calculatorSlug: 'gestational-diabetes-risk-checker',
-    readingTimeMinutes: 5,
+    readingTimeMinutes: 7,
     updatedAt: '2027-01-02',
     sections: [
       {
         h2: 'What Is Gestational Diabetes Mellitus (GDM)?',
         paragraphs: [
-          'Gestational diabetes is elevated blood glucose first recognized during pregnancy. Pregnancy hormones from the placenta naturally increase insulin resistance so nutrients reach the baby; in some mothers, the pancreas cannot keep pace with the extra insulin demand.',
+          'Gestational diabetes mellitus (GDM) is glucose intolerance first recognized during pregnancy. As pregnancy progresses, placental hormones naturally increase maternal insulin resistance to ensure steady glucose delivery to the growing fetus. In some pregnancies, the mother’s pancreas cannot increase insulin output enough to keep blood sugar within pregnancy targets.',
+          'Southeast Asian and Filipino women carry a higher baseline population risk for GDM compared with several Western cohorts—which is why Philippine Obstetrical and Gynecological Society (POGS) and ADA guidelines emphasize routine prenatal screening rather than waiting for symptoms.',
         ],
       },
       {
         h2: 'Standard Screening in Philippine Prenatal Care',
         paragraphs: [
-          'Because GDM rarely causes obvious symptoms on its own, laboratory screening is essential.',
+          'Because GDM rarely causes noticeable thirst or fatigue on its own, laboratory blood glucose testing is the only way to diagnose or rule it out.',
         ],
         subsections: [
           {
-            h3: 'The Oral Glucose Tolerance Test (OGTT)',
-            body: 'OB-GYNs in the Philippines commonly order a 75 g Oral Glucose Tolerance Test between 24 and 28 weeks of pregnancy—or earlier at the first prenatal visit if you have prior GDM, PCOS, strong family history, or higher pre-pregnancy BMI.',
+            h3: 'The 75 g Oral Glucose Tolerance Test (OGTT)',
+            body: 'Standard screening uses a 75-gram Oral Glucose Tolerance Test (fasting, 1-hour, and 2-hour blood draws) typically scheduled between 24 and 28 weeks of gestation (IADPSG / WHO / ADA criteria). If you have early risk factors—such as prior GDM, PCOS, first-degree family history of diabetes, pre-pregnancy BMI ≥25 (WHO Asia-Pacific obese range), or prior macrosomic baby (≥4.0 kg)—your OB-GYN may screen earlier at your first prenatal visit and repeat at 24–28 weeks if initially normal.',
           },
           {
-            h3: 'Why early detection protects mother and baby',
-            body: 'Managing blood sugar promptly reduces risks of excessive birth weight (macrosomia), cesarean delivery, preeclampsia, and newborn hypoglycemia.',
+            h3: 'Why early detection protects both mother and baby',
+            body: 'Landmark trials (HAPO Study, ACHOIS, and Landon et al., NEJM) demonstrated that identifying and managing elevated maternal glucose significantly lowers rates of excessive fetal growth (macrosomia), shoulder dystocia, cesarean delivery, preeclampsia, and newborn hypoglycemia.',
           },
         ],
       },
       {
-        h2: 'Day-to-Day Management and Follow-Up After Delivery',
+        h2: 'Day-to-Day Care and Postpartum Follow-Up',
         paragraphs: [
-          'First-line care usually centers on balanced Filipino meal spacing, gentle OB-approved walking, and capillary blood glucose monitoring, with insulin added if needed. A postpartum glucose check 6–12 weeks after delivery is also important.',
-          '[EDITORIAL NOTE — expand with POGS/ADA reference notes and questions to bring to your prenatal clinic.]',
+          'For most expectant mothers diagnosed with GDM, first-line management focuses on medical nutrition therapy—spacing carbohydrates evenly into three modest meals and two-to-three snacks using familiar Filipino foods (smaller rice portions paired with protein and vegetables)—combined with gentle OB-approved walking (such as 15–20 minutes after meals) and capillary blood glucose monitoring. When diet and activity alone do not meet targets, insulin (or medication approved by your OB-GYN/endocrinologist) is added safely.',
+          'Even though blood sugar usually normalizes right after delivery, women who had GDM face a higher lifetime risk of type 2 diabetes. Guidelines recommend a postpartum 75 g OGTT at 6 to 12 weeks after delivery, followed by periodic screening every 1–3 years. Bring a list of your personal risk factors and ask your OB-GYN when your OGTT should be scheduled.',
         ],
       },
     ],
@@ -665,36 +709,37 @@ export const HEALTH_ARTICLES: HealthArticleMeta[] = [
     excerpt:
       'What the top and bottom blood pressure numbers actually measure, how AHA/ACC categories work, and how to avoid the most common home blood pressure measurement mistakes.',
     calculatorSlug: 'blood-pressure-category-checker',
-    readingTimeMinutes: 5,
+    readingTimeMinutes: 6,
     updatedAt: '2027-01-02',
     sections: [
       {
-        h2: 'Systolic vs. Diastolic: What Both Numbers Mean',
+        h2: 'Systolic vs. Diastolic: What Both Numbers Measure',
         paragraphs: [
-          'The top number (systolic) reflects the pressure in your arteries when your heart contracts and pumps blood. The bottom number (diastolic) reflects the pressure in your arteries while your heart rests between beats.',
+          'Blood pressure is recorded in millimeters of mercury (mmHg) as two numbers. The top number (systolic) measures the peak pressure in your arteries when your heart contracts and pumps blood out. The bottom number (diastolic) measures the resting pressure in your arteries while your heart refills between beats.',
+          'When systolic and diastolic fall into different categories, clinical guidelines (AHA/ACC) assign the higher category—for example, 134/76 mmHg falls into Stage 1 because of the systolic value, and 124/92 mmHg falls into Stage 2 because of the diastolic value.',
         ],
       },
       {
-        h2: 'AHA/ACC Blood Pressure Categories at a Glance',
+        h2: 'AHA/ACC Categories and Proper Home Measurement',
         paragraphs: [
-          'Clinicians classify adult blood pressure into Normal (<120/<80), Elevated (120–129/<80), Stage 1 (130–139 or 80–89), and Stage 2 (≥140 or ≥90). Readings above 180/120 mmHg warrant immediate medical attention, especially with symptoms.',
+          'Under the AHA/ACC adult hypertension guideline: Normal is <120 and <80 mmHg; Elevated is 120–129 and <80 mmHg; Stage 1 is 130–139 or 80–89 mmHg; and Stage 2 is ≥140 or ≥90 mmHg. Readings above 180/120 mmHg require urgent medical attention—immediately call emergency services or go to an ER if accompanied by chest pain, shortness of breath, neurological weakness, vision changes, or severe headache.',
         ],
         subsections: [
           {
-            h3: 'Why one reading is not a diagnosis',
-            body: 'Stress, caffeine, a full bladder, talking during measurement, or rushing into the clinic can temporarily spike blood pressure. Doctors look at averaged readings taken properly over several days.',
+            h3: 'Why a single reading is not a diagnosis',
+            body: 'Pain, anxiety (“white-coat effect”), caffeine, a full bladder, talking, or walking briskly right before testing can raise blood pressure by 10–25 mmHg temporarily. Clinicians diagnose hypertension from properly averaged readings taken on at least two separate occasions or via a structured 7-day home blood pressure log.',
           },
           {
-            h3: 'Home monitoring best practices',
-            body: 'Sit quietly for 5 minutes with back supported, feet uncrossed, and an upper-arm cuff positioned at heart level. Log morning and evening readings for a week before your clinic follow-up.',
+            h3: '5-step home cuff checklist (AHA / PSH)',
+            body: '1) Avoid coffee, exercise, and smoking for 30 minutes and empty your bladder. 2) Sit quietly for 5 minutes with back supported and feet flat on the floor (legs uncrossed). 3) Use a validated upper-arm cuff of the right size on a bare arm supported at heart level. 4) Take 2 readings 1 minute apart in the morning (before medications) and evening. 5) Log both readings for 5–7 days to show your doctor.',
           },
         ],
       },
       {
-        h2: 'Everyday Habits That Support Healthy Blood Pressure',
+        h2: 'Practical Philippine Sodium & Lifestyle Swaps',
         paragraphs: [
-          'In Philippine diets, sodium from patis, toyo, bagoong, instant noodles, and processed meats is a major modifiable driver of elevated blood pressure. Pairing home cooking with regular walking and prescribed medications makes a substantial difference.',
-          '[EDITORIAL NOTE — expand with Philippine sodium swap examples.]',
+          'In the Philippines, hypertension is a leading preventable driver of stroke, heart disease, and chronic kidney disease. Beyond prescribed medications, reducing daily sodium toward <2,000 mg/day (WHO) or <1,500–2,300 mg/day (AHA) produces measurable blood pressure drops.',
+          'Common local sodium sources add up fast: 1 tablespoon of patis or toyo holds ~900–1,200 mg sodium, and a single instant noodle pack can exceed 1,500 mg. Flavoring home dishes with calamansi, garlic, ginger, onion, black pepper, and vinegar—while cutting back on bagoong, tuyo, instant seasoning cubes, and processed meats—makes a meaningful difference alongside 150 minutes of weekly brisk walking.',
         ],
       },
     ],
@@ -708,36 +753,36 @@ export const HEALTH_ARTICLES: HealthArticleMeta[] = [
     excerpt:
       'Why a BMI of 24 can already signal elevated cardiometabolic risk in Filipino and Asian adults, and how pairing Asian BMI with Waist-to-Height Ratio gives a clearer picture.',
     calculatorSlug: 'bmi-waist-to-height-calculator',
-    readingTimeMinutes: 5,
+    readingTimeMinutes: 7,
     updatedAt: '2027-01-02',
     sections: [
       {
         h2: 'Global WHO Cutoffs vs. WHO Asia-Pacific Cutoffs',
         paragraphs: [
-          'Most international charts label BMI 25.0 as the start of overweight and 30.0 as obesity. However, the WHO Western Pacific Region (WPRO) established lower action thresholds for Asian populations: 23.0–24.9 for Overweight (At Risk), 25.0–29.9 for Obese Class I, and ≥30.0 for Obese Class II.',
+          'Most Western websites and fitness apps use the standard global WHO BMI thresholds: Normal 18.5–24.9, Overweight 25.0–29.9, and Obese ≥30.0. However, following extensive Asian epidemiological research, the WHO Western Pacific Region (WPRO) and International Association for the Study of Obesity (IASO) established lower action thresholds for Asian adults: Normal 18.5–22.9, Overweight (At Risk) 23.0–24.9, Obese Class I 25.0–29.9, and Obese Class II ≥30.0.',
+          'Philippine national nutrition surveys conducted by DOST-FNRI show rising rates of overweight and obesity among Filipino adults—and when evaluated with Asian-Pacific thresholds, an even larger share of adults fall into the elevated cardiometabolic risk zone earlier in life.',
         ],
       },
       {
         h2: 'The Science Behind Lower Thresholds in Filipinos',
         paragraphs: [
-          'At the same height and weight, Asian adults on average carry a slightly higher percentage of body fat—and specifically more visceral abdominal fat around the liver and pancreas—than European cohorts.',
+          'Body-composition studies comparing Asian and European cohorts (WHO Expert Consultation, The Lancet 2004; Deurenberg et al.) consistently find that at the exact same age, sex, and BMI, Asian adults carry a higher percentage of total body fat—and disproportionately more visceral adipose tissue stored around abdominal organs such as the liver and pancreas.',
         ],
         subsections: [
           {
-            h3: 'Earlier cardiometabolic risk',
-            body: 'Because visceral fat drives insulin resistance and vascular inflammation, risks for type 2 diabetes, fatty liver, and hypertension begin climbing earlier in Filipino adults—often in the BMI 23–25 range.',
+            h3: 'Earlier onset of diabetes and hypertension',
+            body: 'Visceral fat is metabolically active and drives hepatic insulin resistance and low-grade vascular inflammation. As a result, Filipino and Asian adults develop type 2 diabetes, metabolic dysfunction–associated fatty liver disease (MASLD), dyslipidemia, and hypertension at lower BMI values—often starting in the 23.0–25.0 range.',
           },
           {
-            h3: 'Why Waist-to-Height Ratio completes the picture',
-            body: 'BMI cannot distinguish muscle mass from abdominal fat. Checking whether your waist circumference is less than half your height (WHtR < 0.50) adds a simple, direct check on central adiposity.',
+            h3: 'Why Waist-to-Height Ratio (WHtR) completes the picture',
+            body: 'BMI alone cannot distinguish skeletal muscle from abdominal fat—a muscular person can have a BMI of 26 with low visceral fat, while a thin-limbed adult with a BMI of 22 can still carry central abdominal fat. Systematic reviews (Ashwell et al.; NICE UK guidelines) show that keeping your waist circumference under half your height (WHtR < 0.50) is a simple, sex- and ethnicity-consistent marker of lower central fat risk.',
           },
         ],
       },
       {
         h2: 'Using Anthropometrics as a Conversation Starter, Not a Verdict',
         paragraphs: [
-          'Neither BMI nor Waist-to-Height Ratio diagnoses health on its own. Combine these numbers with routine labs (fasting glucose/HbA1c, lipid profile, blood pressure) and discuss realistic goals with your primary care physician.',
-          '[EDITORIAL NOTE — expand with DOST-FNRI Philippine health trends.]',
+          'Neither BMI nor Waist-to-Height Ratio diagnoses health or disease by itself. Instead, treat them as early screening signals to pair with routine preventive labs—fasting blood glucose or HbA1c, fasting lipid profile, blood pressure, and liver enzymes—and discuss sustainable nutrition and strength-training goals with your primary care physician.',
         ],
       },
     ],

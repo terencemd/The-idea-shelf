@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import {
   HEALTH_ARTICLES,
+  HEALTH_CATEGORY_ICON_SRC,
   HEALTH_DISCLAIMER,
   HEALTH_EVIDENCE_STANDARD,
   HEALTH_HUB_SEO,
@@ -17,10 +18,37 @@ import {
   HEALTH_TOOLS,
   getHealthArticle,
   getHealthTool,
+  getHealthToolIconSrc,
   type HealthArticleMeta,
   type HealthToolMeta,
 } from '../../data/health/healthCatalog';
 import { HealthCalculatorWorkspace } from './HealthCalculators';
+
+function HealthToolIcon({
+  slug,
+  size = 44,
+  className = '',
+  priority = false,
+}: {
+  slug: string;
+  size?: number;
+  className?: string;
+  priority?: boolean;
+}) {
+  return (
+    <img
+      src={getHealthToolIconSrc(slug)}
+      alt=""
+      aria-hidden="true"
+      width={size}
+      height={size}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+      className={`shrink-0 select-none object-contain ${className}`}
+      style={{ width: size, height: size }}
+    />
+  );
+}
 
 interface HealthSectionViewProps {
   mode: 'hub' | 'tool' | 'article' | 'standards';
@@ -167,11 +195,14 @@ export function HealthSectionView({
 
           {pairedTool && (
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#E5E7EB] bg-[#FAF9F6] p-4 dark:border-[#27272A] dark:bg-[#18181B]">
-              <div>
-                <p className="text-[12px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
-                  Interactive Companion Tool (Free)
-                </p>
-                <p className="text-[12.5px] text-[#6B7280] dark:text-[#A1A1AA]">{pairedTool.name}</p>
+              <div className="flex items-center gap-3">
+                <HealthToolIcon slug={pairedTool.slug} size={40} priority />
+                <div>
+                  <p className="text-[12px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
+                    Interactive Companion Tool (Free)
+                  </p>
+                  <p className="text-[12.5px] text-[#6B7280] dark:text-[#A1A1AA]">{pairedTool.name}</p>
+                </div>
               </div>
               <a
                 href={`/health/${pairedTool.slug}`}
@@ -263,8 +294,9 @@ export function HealthSectionView({
           <span className="font-medium text-[#111827] dark:text-[#FAFAFA]" aria-current="page">{tool.name}</span>
         </nav>
 
-        <header className="mt-4 flex flex-wrap items-start justify-between gap-4 border-b border-[#E5E7EB] pb-6 dark:border-[#27272A]">
-          <div className="max-w-2xl">
+        <header className="mt-4 flex flex-wrap items-start gap-4 border-b border-[#E5E7EB] pb-6 dark:border-[#27272A]">
+          <HealthToolIcon slug={tool.slug} size={52} priority className="mt-0.5" />
+          <div className="min-w-0 flex-1 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2 text-[12px]">
               <span className="font-semibold text-[#15803D] dark:text-[#4ADE80]">Free</span>
               <span aria-hidden="true" className="text-[#9CA3AF]">·</span>
@@ -378,8 +410,11 @@ export function HealthSectionView({
                 }}
                 className="shelf-card flex flex-col rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-4 hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B]"
               >
-                <span className="font-mono text-[11px] font-semibold text-[#15803D] dark:text-[#4ADE80]">Free</span>
-                <p className="mt-1 text-[14.5px] font-semibold text-[#111827] dark:text-[#FAFAFA]">{rt.name}</p>
+                <div className="flex items-center justify-between gap-2">
+                  <HealthToolIcon slug={rt.slug} size={36} className="shelf-icon" />
+                  <span className="font-mono text-[11px] font-semibold text-[#15803D] dark:text-[#4ADE80]">Free</span>
+                </div>
+                <p className="mt-2.5 text-[14.5px] font-semibold text-[#111827] dark:text-[#FAFAFA]">{rt.name}</p>
                 <p className="mt-1 line-clamp-2 text-[12.5px] text-[#6B7280] dark:text-[#A1A1AA]">{rt.description}</p>
               </a>
             ))}
@@ -399,17 +434,30 @@ export function HealthSectionView({
       </nav>
 
       <header className="mt-4 flex flex-wrap items-end justify-between gap-4 border-b border-[#E5E7EB] pb-6 dark:border-[#27272A]">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-accent-ink dark:text-[#A1A1AA]">
-            <HeartPulse className="h-4 w-4" />
-            <span>{HEALTH_TOOLS.length} Free Browser Tools · Published Research Reference</span>
+        <div className="flex items-start gap-4 max-w-3xl">
+          <img
+            src={HEALTH_CATEGORY_ICON_SRC}
+            alt=""
+            aria-hidden="true"
+            width={56}
+            height={56}
+            loading="eager"
+            decoding="async"
+            className="hidden sm:block mt-1 shrink-0 select-none object-contain"
+            style={{ width: 56, height: 56 }}
+          />
+          <div>
+            <div className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-accent-ink dark:text-[#A1A1AA]">
+              <HeartPulse className="h-4 w-4 sm:hidden" />
+              <span>{HEALTH_TOOLS.length} Free Browser Tools · Published Research Reference</span>
+            </div>
+            <h1 className="mt-1.5 text-[26px] sm:text-[34px] font-semibold tracking-[-0.02em] text-[#111827] dark:text-[#FAFAFA]">
+              {HEALTH_HUB_SEO.h1}
+            </h1>
+            <p className="mt-2 text-[14.5px] leading-relaxed text-[#6B7280] dark:text-[#A1A1AA]">
+              {HEALTH_HUB_SEO.intro}
+            </p>
           </div>
-          <h1 className="mt-1.5 text-[26px] sm:text-[34px] font-semibold tracking-[-0.02em] text-[#111827] dark:text-[#FAFAFA]">
-            {HEALTH_HUB_SEO.h1}
-          </h1>
-          <p className="mt-2 text-[14.5px] leading-relaxed text-[#6B7280] dark:text-[#A1A1AA]">
-            {HEALTH_HUB_SEO.intro}
-          </p>
         </div>
         <a
           href="/health/standards"
@@ -425,9 +473,9 @@ export function HealthSectionView({
         </a>
       </header>
 
-      {/* 8 Calculators Card Grid */}
+      {/* 8 Calculators Card Grid — mirrors main Tools directory card layout */}
       <section className="mt-8" aria-label="Health and wellness calculators">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4 sm:gap-4">
           {HEALTH_TOOLS.map((t) => (
             <a
               key={t.slug}
@@ -438,23 +486,23 @@ export function HealthSectionView({
                   onOpenHealthTool(t.slug);
                 }
               }}
-              className="shelf-card flex h-full flex-col rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-5 text-left hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:hover:border-[#3F3F46]"
+              className="shelf-card flex h-full flex-col items-start rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-4 sm:p-5 text-left hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:hover:border-[#3F3F46]"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11.5px] text-[#6B7280] dark:text-[#A1A1AA]">{t.shortTag}</span>
-                <span className="rounded bg-[#F0FDF4] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#15803D] dark:bg-[#052E16] dark:text-[#4ADE80]">
+              <HealthToolIcon slug={t.slug} size={44} className="shelf-icon" />
+              <h2 className="mt-3 text-[15px] font-semibold leading-snug text-[#111827] dark:text-[#FAFAFA]">
+                {t.name}
+              </h2>
+              <p className="mt-1.5 flex-1 text-[12.5px] leading-[1.5] text-[#6B7280] dark:text-[#A1A1AA]">
+                {t.description}
+              </p>
+              <div className="mt-3.5 flex w-full items-center justify-between gap-2 text-[12px]">
+                <span className="truncate font-medium text-[#6B7280] dark:text-[#A1A1AA]">
+                  {t.shortTag}
+                </span>
+                <span className="shrink-0 font-mono font-semibold text-[#15803D] tabular-nums dark:text-[#4ADE80]">
                   Free
                 </span>
               </div>
-              <h2 className="mt-2.5 text-[16px] font-semibold leading-snug text-[#111827] dark:text-[#FAFAFA]">
-                {t.name}
-              </h2>
-              <p className="mt-1.5 flex-1 text-[13px] leading-relaxed text-[#6B7280] dark:text-[#A1A1AA]">
-                {t.description}
-              </p>
-              <span className="mt-3 inline-flex items-center gap-1 text-[12px] font-semibold text-[#111827] dark:text-[#FAFAFA]">
-                Open tool <ArrowRight className="h-3.5 w-3.5" />
-              </span>
             </a>
           ))}
         </div>
