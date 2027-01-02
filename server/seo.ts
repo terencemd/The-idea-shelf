@@ -16,6 +16,16 @@ import {
   getIdPictureSpec,
 } from '../src/data/idPictureSpecs.ts';
 import { QBANK_SUBJECTS, QBANK_TOTAL_QUESTIONS } from '../src/data/qbankIndex.ts';
+import {
+  HEALTH_ARTICLES,
+  HEALTH_DISCLAIMER,
+  HEALTH_EVIDENCE_STANDARD,
+  HEALTH_HUB_SEO,
+  HEALTH_STANDARDS_SEO,
+  HEALTH_TOOLS,
+  getHealthArticle,
+  getHealthTool,
+} from '../src/data/health/healthCatalog.ts';
 import type { Article, DigitalProduct, ProductSeoOverride, SeoSiteConfig } from '../src/lib/types.ts';
 
 export interface SeoPageMeta {
@@ -730,6 +740,263 @@ export function resolveSeoMetadata(
         ],
       }),
     };
+  }
+
+  // Health & Wellness Hub: /health
+  if (cleanPath === '/health') {
+    const canonicalPath = '/health';
+    const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'Health & Wellness', path: canonicalPath },
+    ]);
+    return {
+      title: HEALTH_HUB_SEO.seoTitle,
+      description: HEALTH_HUB_SEO.metaDescription.slice(0, 160),
+      canonicalPath,
+      canonicalUrl: `${baseUrl}${canonicalPath}`,
+      ogType: 'website',
+      ogImage: defaultOgImage,
+      statusCode: 200,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'CollectionPage',
+            name: HEALTH_HUB_SEO.h1,
+            description: HEALTH_HUB_SEO.metaDescription,
+            url: `${baseUrl}${canonicalPath}`,
+          },
+          breadcrumbNode,
+        ],
+      },
+      prerenderedHtml: renderPrerenderShell({
+        h1: HEALTH_HUB_SEO.h1,
+        subtitle: 'Free, private, browser-based health calculators grounded in published research',
+        bodyParagraphs: [HEALTH_HUB_SEO.intro, HEALTH_EVIDENCE_STANDARD.summary, HEALTH_DISCLAIMER],
+        links: [
+          ...HEALTH_TOOLS.map((t) => ({
+            href: `/health/${t.slug}`,
+            label: `${t.name} (Free) — ${t.description}`,
+          })),
+          ...HEALTH_ARTICLES.map((a) => ({
+            href: `/health/articles/${a.slug}`,
+            label: `Guide: ${a.title}`,
+          })),
+          { href: '/health/standards', label: 'Our Health Content Standards & Published Research Sources' },
+          { href: '/store', label: 'Digital Store — Digital editions coming soon' },
+        ],
+      }),
+    };
+  }
+
+  // Health & Wellness Standards Page: /health/standards
+  if (cleanPath === '/health/standards') {
+    const canonicalPath = '/health/standards';
+    const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+      { name: 'Home', path: '/' },
+      { name: 'Health & Wellness', path: '/health' },
+      { name: 'Content Standards', path: canonicalPath },
+    ]);
+    return {
+      title: HEALTH_STANDARDS_SEO.seoTitle,
+      description: HEALTH_STANDARDS_SEO.metaDescription.slice(0, 160),
+      canonicalPath,
+      canonicalUrl: `${baseUrl}${canonicalPath}`,
+      ogType: 'website',
+      ogImage: defaultOgImage,
+      statusCode: 200,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebPage',
+            name: HEALTH_STANDARDS_SEO.h1,
+            description: HEALTH_STANDARDS_SEO.metaDescription,
+            url: `${baseUrl}${canonicalPath}`,
+          },
+          breadcrumbNode,
+        ],
+      },
+      prerenderedHtml: renderPrerenderShell({
+        h1: HEALTH_STANDARDS_SEO.h1,
+        subtitle: 'Published peer-reviewed research sources, privacy policy, and educational scope',
+        bodyParagraphs: [
+          HEALTH_EVIDENCE_STANDARD.summary,
+          'All calculators and trackers under /health run 100% locally in your browser with no server upload or account storage.',
+          HEALTH_DISCLAIMER,
+        ],
+        links: [
+          { href: '/health', label: 'Back to Health & Wellness Calculators' },
+          ...HEALTH_TOOLS.map((t) => ({ href: `/health/${t.slug}`, label: t.name })),
+        ],
+      }),
+    };
+  }
+
+  // Health & Wellness Supporting Articles: /health/articles/:slug
+  if (cleanPath.startsWith('/health/articles/')) {
+    const slug = decodeURIComponent(cleanPath.slice('/health/articles/'.length)).toLowerCase();
+    const article = getHealthArticle(slug);
+    if (article) {
+      const canonicalPath = `/health/articles/${article.slug}`;
+      const pairedTool = getHealthTool(article.calculatorSlug);
+      const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+        { name: 'Home', path: '/' },
+        { name: 'Health & Wellness', path: '/health' },
+        { name: article.title, path: canonicalPath },
+      ]);
+      const sectionsHtml = article.sections
+        .map(
+          (sec) =>
+            `<section><h2>${escapeHtmlText(sec.h2)}</h2>${sec.paragraphs
+              .map((p) => `<p>${escapeHtmlText(p)}</p>`)
+              .join('')}${(sec.subsections || [])
+              .map((sub) => `<h3>${escapeHtmlText(sub.h3)}</h3><p>${escapeHtmlText(sub.body)}</p>`)
+              .join('')}</section>`,
+        )
+        .join('');
+
+      const prerenderedHtml = `<div data-ssr-snapshot="true" style="max-width:860px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#111827"><nav aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/health">Health &amp; Wellness</a> › <span aria-current="page">${escapeHtmlText(
+        article.title,
+      )}</span></nav><main><article><h1>${escapeHtmlText(article.title)}</h1><p>${escapeHtmlText(
+        article.excerpt,
+      )}</p><p><em>${escapeHtmlText(HEALTH_DISCLAIMER)}</em></p>${sectionsHtml}<aside><h2>${escapeHtmlText(
+        HEALTH_EVIDENCE_STANDARD.title,
+      )}</h2><p>${escapeHtmlText(
+        HEALTH_EVIDENCE_STANDARD.summary,
+      )}</p><p><a href="/health/standards">Read our health content standards</a></p></aside>${
+        pairedTool
+          ? `<p>Related calculator: <a href="/health/${escapeHtmlAttr(pairedTool.slug)}">${escapeHtmlText(
+              pairedTool.name,
+            )}</a></p>`
+          : ''
+      }</article></main></div>`;
+
+      return {
+        title: article.seoTitle,
+        description: article.metaDescription.slice(0, 160),
+        canonicalPath,
+        canonicalUrl: `${baseUrl}${canonicalPath}`,
+        ogType: 'article',
+        ogImage: defaultOgImage,
+        statusCode: 200,
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Article',
+              headline: article.title,
+              description: article.metaDescription,
+              url: `${baseUrl}${canonicalPath}`,
+              dateModified: article.updatedAt,
+              publisher: {
+                '@type': 'Organization',
+                name: SITE_NAME,
+                url: baseUrl,
+              },
+            },
+            breadcrumbNode,
+          ],
+        },
+        prerenderedHtml,
+      };
+    }
+  }
+
+  // Health & Wellness Calculators: /health/:slug
+  if (cleanPath.startsWith('/health/')) {
+    const slug = decodeURIComponent(cleanPath.slice('/health/'.length)).toLowerCase();
+    const hTool = getHealthTool(slug);
+    if (hTool) {
+      const canonicalPath = `/health/${hTool.slug}`;
+      const pairedArticle = getHealthArticle(hTool.articleSlug);
+      const relatedTools = hTool.relatedSlugs
+        .map((s) => getHealthTool(s))
+        .filter((t): t is NonNullable<typeof t> => Boolean(t));
+      const breadcrumbNode = buildBreadcrumbList(baseUrl, [
+        { name: 'Home', path: '/' },
+        { name: 'Health & Wellness', path: '/health' },
+        { name: hTool.name, path: canonicalPath },
+      ]);
+
+      const graph: Record<string, unknown>[] = [
+        {
+          '@type': 'WebApplication',
+          name: hTool.name,
+          description: hTool.description,
+          url: `${baseUrl}${canonicalPath}`,
+          applicationCategory: 'HealthApplication',
+          operatingSystem: 'Web',
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'PHP',
+            description: 'Free browser-based educational calculator',
+          },
+          publisher: {
+            '@type': 'Organization',
+            name: SITE_NAME,
+            url: baseUrl,
+          },
+        },
+        breadcrumbNode,
+      ];
+
+      if (hTool.faqs.length > 0) {
+        graph.push({
+          '@type': 'FAQPage',
+          mainEntity: hTool.faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.question,
+            acceptedAnswer: { '@type': 'Answer', text: f.answer },
+          })),
+        });
+      }
+
+      const methodologyHtml = `<section><h2>About This Tool &amp; Methodology</h2>${hTool.methodology
+        .map((m) => `<p>${escapeHtmlText(m)}</p>`)
+        .join('')}<h3>Published References</h3><ul>${hTool.references
+        .map((r) => `<li><strong>${escapeHtmlText(r.name)}:</strong> ${escapeHtmlText(r.note)}</li>`)
+        .join('')}</ul></section>`;
+
+      const faqHtml = hTool.faqs.length
+        ? `<section><h2>Frequently Asked Questions</h2>${hTool.faqs
+            .map((f) => `<h3>${escapeHtmlText(f.question)}</h3><p>${escapeHtmlText(f.answer)}</p>`)
+            .join('')}</section>`
+        : '';
+
+      const relatedHtml = `<nav aria-label="Related health tools"><h2>Related Health &amp; Wellness Resources</h2><ul>${
+        pairedArticle
+          ? `<li><a href="/health/articles/${escapeHtmlAttr(pairedArticle.slug)}">Guide: ${escapeHtmlText(
+              pairedArticle.title,
+            )}</a></li>`
+          : ''
+      }${relatedTools
+        .map((rt) => `<li><a href="/health/${escapeHtmlAttr(rt.slug)}">${escapeHtmlText(rt.name)}</a></li>`)
+        .join('')}<li><a href="/health/standards">Our Health Content Standards</a></li></ul></nav>`;
+
+      const prerenderedHtml = `<div data-ssr-snapshot="true" style="max-width:960px;margin:0 auto;padding:32px 20px;font-family:Inter,system-ui,sans-serif;color:#111827"><nav aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/health">Health &amp; Wellness</a> › <span aria-current="page">${escapeHtmlText(
+        hTool.name,
+      )}</span></nav><main><h1>${escapeHtmlText(hTool.h1)}</h1><p>${escapeHtmlText(
+        hTool.description,
+      )}</p><p><strong>Educational disclaimer:</strong> ${escapeHtmlText(
+        HEALTH_DISCLAIMER,
+      )}</p>${methodologyHtml}${faqHtml}<aside><h2>${escapeHtmlText(
+        HEALTH_EVIDENCE_STANDARD.title,
+      )}</h2><p>${escapeHtmlText(HEALTH_EVIDENCE_STANDARD.summary)}</p></aside>${relatedHtml}</main></div>`;
+
+      return {
+        title: hTool.seoTitle,
+        description: hTool.metaDescription.slice(0, 160),
+        canonicalPath,
+        canonicalUrl: `${baseUrl}${canonicalPath}`,
+        ogType: 'website',
+        ogImage: defaultOgImage,
+        statusCode: 200,
+        jsonLd: { '@context': 'https://schema.org', '@graph': graph },
+        prerenderedHtml,
+      };
+    }
   }
 
   // Order status lookup page: /orders/:ref (transactional, noindex)
@@ -1566,6 +1833,28 @@ export function getSitemapEntries(context: SeoResolveContext = {}, defaultLastmo
       path: `/resources/${article.slug}`,
       lastmod: (article.updatedAt || article.publishedAt || defaultLastmod).slice(0, 10),
       priority: '0.8',
+      changefreq: 'monthly',
+    });
+  }
+
+  // Health & Wellness section: hub, standards, 8 calculators, 8 supporting articles
+  entries.push(
+    { path: '/health', lastmod: '2027-01-01', priority: '0.9', changefreq: 'weekly' },
+    { path: '/health/standards', lastmod: '2027-01-01', priority: '0.6', changefreq: 'monthly' },
+  );
+  for (const hTool of HEALTH_TOOLS) {
+    entries.push({
+      path: `/health/${hTool.slug}`,
+      lastmod: '2027-01-01',
+      priority: '0.8',
+      changefreq: 'monthly',
+    });
+  }
+  for (const hArticle of HEALTH_ARTICLES) {
+    entries.push({
+      path: `/health/articles/${hArticle.slug}`,
+      lastmod: hArticle.updatedAt || '2027-01-01',
+      priority: '0.7',
       changefreq: 'monthly',
     });
   }

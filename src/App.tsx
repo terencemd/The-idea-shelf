@@ -7,6 +7,7 @@ import {
   Download,
   ExternalLink,
   FileText,
+  HeartPulse,
   LayoutGrid,
   List,
   Lock,
@@ -75,6 +76,9 @@ const MedLedgerApp = lazy(() => import('./components/medledger/MedLedgerApp').th
 const TemplateStudioApp = lazy(() => import('./components/templates/TemplateStudioApp').then((m) => ({ default: m.TemplateStudioApp })));
 const ResourcesView = lazy(() => import('./components/ResourcesView').then((m) => ({ default: m.ResourcesView })));
 const AboutView = lazy(() => import('./components/AboutView').then((m) => ({ default: m.AboutView })));
+const HealthSectionView = lazy(() =>
+  import('./components/health/HealthSectionView').then((m) => ({ default: m.HealthSectionView })),
+);
 import { AdSlot } from './components/AdSlot';
 import { SeoGuideSection } from './components/SeoGuideSection';
 import { getSeoGuide } from './data/seoGuides';
@@ -90,6 +94,13 @@ const CalculatorWorkspace = lazy(() =>
 import { getCategorySeoContent, getToolRichContent } from './data/toolContent';
 import { ID_PICTURE_HUB_SEO, getIdPictureSpec, type IdPicturePresetConfig } from './data/idPictureSpecs';
 import { QBANK_SUBJECTS, QBANK_TOTAL_QUESTIONS } from './data/qbankIndex';
+import {
+  HEALTH_HUB_SEO,
+  HEALTH_STANDARDS_SEO,
+  HEALTH_TOOLS,
+  getHealthArticle,
+  getHealthTool,
+} from './data/health/healthCatalog';
 import {
   trackCreditPackClicked,
   trackEmailCaptured,
@@ -194,6 +205,7 @@ interface ParsedUrlRoute {
   categoryId: ToolCategoryId | null;
   idSpecSlug: string | null;
   pleSubjectId: string | null;
+  healthSlug: string | null;
   orderRef: string | null;
 }
 
@@ -209,8 +221,29 @@ function parseUrlRoute(pathname: string, hash: string): ParsedUrlRoute {
     categoryId: null,
     idSpecSlug: null,
     pleSubjectId: null,
+    healthSlug: null,
     orderRef: null,
   };
+
+  // Health & Wellness section: /health, /health/standards, /health/articles/:slug, /health/:slug
+  if (cleanPath === '/health') {
+    return { ...fallback, view: 'health-hub' };
+  }
+  if (cleanPath === '/health/standards') {
+    return { ...fallback, view: 'health-standards' };
+  }
+  if (cleanPath.startsWith('/health/articles/')) {
+    const slug = decodeURIComponent(cleanPath.slice('/health/articles/'.length)).toLowerCase();
+    const article = getHealthArticle(slug);
+    if (article) return { ...fallback, view: 'health-article', healthSlug: article.slug };
+    return { ...fallback, view: 'health-hub' };
+  }
+  if (cleanPath.startsWith('/health/')) {
+    const slug = decodeURIComponent(cleanPath.slice('/health/'.length)).toLowerCase();
+    const tool = getHealthTool(slug);
+    if (tool) return { ...fallback, view: 'health-tool', healthSlug: tool.slug };
+    return { ...fallback, view: 'health-hub' };
+  }
 
   // Embeddable calculator widgets: /embed/:tool
   if (cleanPath.startsWith('/embed/')) {
@@ -354,6 +387,7 @@ function getPathForView(
   categoryId?: ToolCategoryId | null,
   idSpecSlug?: string | null,
   pleSubjectId?: string | null,
+  healthSlug?: string | null,
 ): string {
   switch (next) {
     case 'home':
@@ -376,6 +410,14 @@ function getPathForView(
       return '/radphrase';
     case 'radphrase-philhealth-rsp':
       return '/radphrase/philhealth-rsp';
+    case 'health-hub':
+      return '/health';
+    case 'health-standards':
+      return '/health/standards';
+    case 'health-tool':
+      return healthSlug ? `/health/${healthSlug}` : '/health';
+    case 'health-article':
+      return healthSlug ? `/health/articles/${healthSlug}` : '/health';
     case 'store':
       return '/store';
     case 'studyshelf':
@@ -434,6 +476,7 @@ export default function App() {
   const [activeCategoryId, setActiveCategoryId] = useState<ToolCategoryId | null>(initialRoute.categoryId);
   const [activeIdSpecSlug, setActiveIdSpecSlug] = useState<string | null>(initialRoute.idSpecSlug);
   const [activePleSubjectId, setActivePleSubjectId] = useState<string | null>(initialRoute.pleSubjectId);
+  const [activeHealthSlug, setActiveHealthSlug] = useState<string | null>(initialRoute.healthSlug);
   const [activeOrderRef, setActiveOrderRef] = useState<string>(initialRoute.orderRef || '');
   const [publishedArticles, setPublishedArticles] = useState<Article[]>([]);
   const [articlesLoading, setArticlesLoading] = useState(false);
@@ -581,6 +624,7 @@ export default function App() {
       setActiveCategoryId(parsed.categoryId);
       setActiveIdSpecSlug(parsed.idSpecSlug);
       setActivePleSubjectId(parsed.pleSubjectId);
+      setActiveHealthSlug(parsed.healthSlug);
       window.scrollTo({ top: 0 });
     };
     window.addEventListener('popstate', onPopState);
@@ -622,6 +666,7 @@ export default function App() {
       activeCategoryId,
       activeIdSpecSlug,
       activePleSubjectId,
+      activeHealthSlug,
     );
 
     if (view === 'tool-detail' && selectedTool) {
@@ -666,6 +711,28 @@ export default function App() {
         title = `PLE ${subj.name} Practice Questions & Study Outline (${subj.questionCount} Items) | The Idea Shelf`;
         description = `Review PRC PLE ${subj.name} with 3 free sample questions and rationales, high-yield study outline, and ${subj.questionCount} full bank items.`;
         canonicalPath = `/ple/${subj.id}`;
+      }
+    } else if (view === 'health-hub') {
+      title = HEALTH_HUB_SEO.seoTitle;
+      description = HEALTH_HUB_SEO.metaDescription;
+      canonicalPath = '/health';
+    } else if (view === 'health-standards') {
+      title = HEALTH_STANDARDS_SEO.seoTitle;
+      description = HEALTH_STANDARDS_SEO.metaDescription;
+      canonicalPath = '/health/standards';
+    } else if (view === 'health-tool' && activeHealthSlug) {
+      const hTool = getHealthTool(activeHealthSlug);
+      if (hTool) {
+        title = hTool.seoTitle;
+        description = hTool.metaDescription;
+        canonicalPath = `/health/${hTool.slug}`;
+      }
+    } else if (view === 'health-article' && activeHealthSlug) {
+      const hArt = getHealthArticle(activeHealthSlug);
+      if (hArt) {
+        title = hArt.seoTitle;
+        description = hArt.metaDescription;
+        canonicalPath = `/health/articles/${hArt.slug}`;
       }
     } else if (view === 'product-detail' && selectedProduct) {
       const guide = getSeoGuide(selectedProduct.id) || getSeoGuide(selectedProduct.slug);
@@ -730,7 +797,30 @@ export default function App() {
     activeCategoryId,
     activeIdSpecSlug,
     activePleSubjectId,
+    activeHealthSlug,
   ]);
+
+  const openHealthTool = (slug: string) => {
+    setActiveHealthSlug(slug);
+    setView('health-tool');
+    setSearchOpen(false);
+    setHeaderSearchOpen(false);
+    setToolsMegaOpen(false);
+    setMobileMenuOpen(false);
+    pushUrlPath(`/health/${slug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openHealthArticle = (slug: string) => {
+    setActiveHealthSlug(slug);
+    setView('health-article');
+    setSearchOpen(false);
+    setHeaderSearchOpen(false);
+    setToolsMegaOpen(false);
+    setMobileMenuOpen(false);
+    pushUrlPath(`/health/articles/${slug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const openPleSubject = (subjectId: string) => {
     setActivePleSubjectId(subjectId);
@@ -1235,6 +1325,22 @@ export default function App() {
                 </div>
               )}
             </div>
+            <a
+              href="/health"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                  e.preventDefault();
+                  navigate('health-hub');
+                }
+              }}
+              className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#111827] dark:hover:text-[#FAFAFA] ${
+                view === 'health-hub' || view === 'health-tool' || view === 'health-article' || view === 'health-standards'
+                  ? 'font-semibold text-accent-ink dark:text-[#FAFAFA]'
+                  : ''
+              }`}
+            >
+              Health &amp; Wellness
+            </a>
             <button
               type="button"
               onClick={() => navigate('store')}
@@ -1325,6 +1431,18 @@ export default function App() {
               >
                 Tools ({ALL_TOOLS.length})
               </button>
+              <a
+                href="/health"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    navigate('health-hub');
+                  }
+                }}
+                className="rounded-md px-3 py-2.5 text-left hover:bg-[#F4F4F5] dark:hover:bg-[#1F1F23]"
+              >
+                Health &amp; Wellness ({HEALTH_TOOLS.length})
+              </a>
               <button type="button" onClick={() => navigate('store')} className="rounded-md px-3 py-2.5 text-left hover:bg-[#F4F4F5] dark:hover:bg-[#1F1F23]">
                 Digital Store ({INITIAL_PRODUCTS.length})
               </button>
@@ -1690,6 +1808,26 @@ export default function App() {
                     </button>
                   );
                 })}
+                <a
+                  href="/health"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      navigate('health-hub');
+                    }
+                  }}
+                  className="shelf-card flex flex-col items-start rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-4 text-left hover:border-line-hover dark:border-[#27272A] dark:bg-[#18181B] dark:hover:border-[#3F3F46]"
+                >
+                  <div className="shelf-icon flex h-12 w-12 items-center justify-center rounded-lg bg-[#ECFDF5] text-[#059669] dark:bg-[#064E3B]/40 dark:text-[#34D399]">
+                    <HeartPulse className="h-6 w-6" />
+                  </div>
+                  <h3 className="mt-3 text-[15px] font-semibold leading-snug text-[#111827] dark:text-[#FAFAFA]">
+                    Health &amp; Wellness
+                  </h3>
+                  <p className="mt-0.5 text-[13px] text-[#6B7280] tabular-nums dark:text-[#A1A1AA]">
+                    {HEALTH_TOOLS.length} free tools
+                  </p>
+                </a>
               </div>
             </section>
 
@@ -2294,6 +2432,41 @@ export default function App() {
               if (prod) openProduct(prod);
             }}
           />
+        )}
+
+        {/* HEALTH & WELLNESS SECTION (/health, /health/:slug, /health/articles/:slug, /health/standards) */}
+        {(view === 'health-hub' ||
+          view === 'health-tool' ||
+          view === 'health-article' ||
+          view === 'health-standards') && (
+          <Suspense
+            fallback={
+              <div className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6">
+                <div className="min-h-[360px] rounded-[6px] border border-[#E5E7EB] bg-[#FFFFFF] p-6 text-[13px] text-[#6B7280] dark:border-[#27272A] dark:bg-[#18181B] dark:text-[#A1A1AA]">
+                  Loading Health &amp; Wellness workspace…
+                </div>
+              </div>
+            }
+          >
+            <HealthSectionView
+              mode={
+                view === 'health-standards'
+                  ? 'standards'
+                  : view === 'health-article'
+                    ? 'article'
+                    : view === 'health-tool'
+                      ? 'tool'
+                      : 'hub'
+              }
+              slug={activeHealthSlug}
+              onNavigateHome={() => navigate('home')}
+              onNavigateHealthHub={() => navigate('health-hub')}
+              onOpenHealthTool={openHealthTool}
+              onOpenHealthArticle={openHealthArticle}
+              onOpenHealthStandards={() => navigate('health-standards')}
+              onNavigateStore={() => navigate('store')}
+            />
+          </Suspense>
         )}
 
         {/* ORDER STATUS PAGE (/orders/:ref) */}
