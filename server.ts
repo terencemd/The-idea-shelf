@@ -6,6 +6,7 @@ import path from 'path';
 import { z } from 'zod';
 import { APP_CONFIG, getIntegrationStatuses } from './server/config.ts';
 import { getSpendSnapshot, runGeminiImageOcr, runGeminiText, updateSpendLimits } from './server/gemini.ts';
+import { runFreeToolFallback } from './server/aiFallbacks.ts';
 import { getIntegrityCheckerStatus, runIntegrityCheckerAgent } from './server/agents/integrityCheckerAgent.ts';
 import {
   checkRateLimit,
@@ -414,6 +415,20 @@ app.post('/api/ai/tool', async (req, res) => {
       usage: result.usage,
     });
   } catch (err) {
+    // Automatic zero-API-key fallback for English<->Tagalog Translator, Grammar Checker, and Text Summarizer
+    try {
+      const fallback = await runFreeToolFallback(toolId, inputText, options);
+      if (fallback) {
+        return res.json({
+          output: fallback.output,
+          model: `free-fallback:${fallback.engine}`,
+          usage: { inputTokens: 0, outputTokens: 0, estimatedPhp: 0 },
+        });
+      }
+    } catch {
+      // Fall through to standard error handling if the free fallback also fails
+    }
+
     const message = err instanceof Error ? err.message : 'AI_ERROR';
     if (message === 'GEMINI_NOT_CONFIGURED') {
       return res.status(503).json({

@@ -8,7 +8,7 @@ export const APP_CONFIG = {
   nodeEnv: process.env.NODE_ENV || 'development',
   adminEmail: (process.env.ADMIN_EMAIL || 'TerenceBurgo@gmail.com').toLowerCase(),
   timezone: process.env.BUSINESS_TIMEZONE || 'Asia/Manila',
-  geminiModel: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+  geminiModel: process.env.GEMINI_MODEL || 'gemini-3-flash-preview',
   sessionSecret: process.env.SCHEDULER_SECRET || EPHEMERAL_SESSION_SECRET,
   dailyAiBudgetPhp: 100,
   monthlyAiBudgetPhp: 1500,
